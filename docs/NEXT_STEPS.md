@@ -24,3 +24,6 @@ Forja C y variantes visuales aprobadas. Revisar redacción de preguntas sobre Gu
 
 ## Siguiente revisión v0.9
 Revisar atlas y piloto de cinco escenas (rutas A/B/C/observación), tono, claridad y agencia. Aprobar o ajustar mitología y magia pendientes; completar ocho variantes de arquetipo tras validar piloto. Después hoja maestra Ursak y prueba visual 410×502; no firmware ni hosting todavía.
+
+## Siguiente revisión v0.10
+Leer PILOT_V010, evaluar voces, ritmo, riesgos y retorno futuro. Aprobar o ajustar canon, magia y reglas de personalidad; crear variantes para ocho arquetipos y probar lectura física. Hoja Ursak y storyboard siguen pendientes. No firmware ni hosting.

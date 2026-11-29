@@ -39,4 +39,8 @@
 | D29 | Regiones independientes y pueblos NPC sin ampliar selector de raza | atlas, grafo, prueba de rutas alternativas y revisión de mapa sin spoilers |
 | D30 | Piloto hermoso, épico y emocional sin moraleja impuesta | lectura y prueba de 3 rutas, observación, sin don y cooperación opcional |
 
+| D31 | Prosa original, evocadora y accesible; voz individual | rúbrica VOICE_V010, lectura ciega y perfiles contrastantes |
+| D32 | Libertad y consecuencias persistentes, sin elecciones falsas | probar exploración opcional, rutas A/B/C/D y retorno posterior, modo clásico/IA |
+| D33 | Narración legible en pantalla, sin truncar ni ocultar decisiones | prototipo 410×502, retomar página y prueba física |
+
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

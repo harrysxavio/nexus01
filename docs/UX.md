@@ -29,3 +29,6 @@ Raza → casta → tres preguntas de ficción (una por pantalla, opciones pagina
 
 ## Adenda v0.8
 Tres preguntas sobre Guía con aviso breve de finalidad; opciones grandes paginadas. Si forja falla ofrecer Pre-forjado IA / Esperar; explicar diferencia y permanencia antes de confirmar. Herramientas disponibles. Mostrar estado don Disponible / En recuperación / No aplicable (candidato). Colores de efectos no únicos indicadores de estado.
+
+## Adenda v0.10
+Modo escena (arte dominante), lectura (arte reducido y texto), decisión (contexto y botones grandes), crónica consultable. Paginación provisional 20–35 palabras cuando espacio lo permita; corte natural y retomar. Menú de refugio ofrece continuar historia, explorar o descansar/conversar; rutas y riesgos visibles. Validar en hardware.

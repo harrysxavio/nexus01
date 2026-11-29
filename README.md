@@ -2,7 +2,7 @@
 
 Dos o más Guías Arcanos acompañan a protagonistas autónomos llamados Raiders en Eldrath, un mundo de fantasía original. Hardware objetivo: Waveshare ESP32-S3-Touch-AMOLED-2.06 (410 × 502 px).
 
-## Estado: v0.9 — preproducción, revisión humana
+## Estado: v0.10 — preproducción, revisión humana
 No implementar firmware, backend ni integración IA hasta aprobación explícita. Las decisiones expresadas por el dueño están recogidas en [brief maestro](docs/VISION_V03.md); las propuestas no aprobadas están identificadas. [Índice de entregables](docs/INDEX_V03.md).
 
 - [Jugabilidad](docs/GAMEPLAY.md) · [Raiders](docs/RAIDERS.md) · [Narrativa](docs/NARRATIVE.md) · [Círculo](docs/CIRCLE.md)
@@ -26,3 +26,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Atlas y piloto v0.9
 [Atlas](docs/ATLAS_V09.md) · [Mapa de autor](design/v09/atlas.svg) · [Dirección narrativa](docs/NARRATIVE_STYLE_V09.md) · [Piloto El puente de las mil luces](docs/PILOT_V09.md). Propuestas para revisión; no firmware.
+
+## Narrativa v0.10
+[Dirección literaria y libertad](docs/NARRATIVE_V010.md) · [Voces y rúbrica](docs/VOICE_V010.md) · [Piloto revisado](docs/PILOT_V010.md). Revisión humana pendiente; sin implementación.

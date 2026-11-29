@@ -45,3 +45,7 @@ Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobaci�
 ## Confirmado v0.9
 - Eldrath incluye regiones independientes y de libre comercio, peligro, misterio y tránsito; otras razas como NPC únicamente. Tono hermoso y épico, con continuidad emocional. Mantener tres razas jugables.
 - Propuestas pendientes: 12 regiones y 5 pueblos del ATLAS_V09, mapa esquemático, guion piloto y reglas de viaje/comercio. Avanzar en diseño no equivale a aprobar mitología, nombres o reglas previamente candidatas. No implementar todavía.
+
+## Confirmado v0.10
+- Requisito de prosa evocadora y accesible, sensación de gran novela de fantasía épica; voces según personalidad y libertad de aventura. Referentes por cualidades generales, no imitación textual. Atlas v0.9 aceptado como dirección ("me parece bien"), no inferir aprobación individual de nombres, fronteras o canon.
+- Propuestas: cuatro niveles de contenido, storylets y ramificación persistente, rúbrica, perfiles de voz, paginación y revisión literaria del piloto; pendientes validación humana. No implementar aún.

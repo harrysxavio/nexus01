@@ -38,3 +38,6 @@ Preguntas del propio Guía, influencia limitada, voluntaria y transparente. Vari
 
 ## Adenda confirmada v0.9
 Regiones independientes, comerciales, peligrosas, misteriosas y de tránsito; otros pueblos NPC no seleccionables. Tono hermoso y épico. Atlas, estilo y piloto candidatos en ATLAS_V09, NARRATIVE_STYLE_V09 y PILOT_V09.
+
+## Adenda confirmada v0.10
+Sensación de novela de fantasía épica accesible, prosa bella y atractiva, personajes con voz según personalidad, libertad de aventura. NARRATIVE_V010, VOICE_V010 y PILOT_V010 contienen propuestas de diseño y escritura. No copia de franquicias.

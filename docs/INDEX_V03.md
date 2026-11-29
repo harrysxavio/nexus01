@@ -1,4 +1,4 @@
-# Índice de preproducción v0.9 (sobre base v0.3)
+# Índice de preproducción v0.10 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -12,6 +12,9 @@
 | [ATLAS_V09](ATLAS_V09.md) | Regiones, pueblos NPC, rutas y mapa de autor |
 | [NARRATIVE_STYLE_V09](NARRATIVE_STYLE_V09.md) | Estándar literario |
 | [PILOT_V09](PILOT_V09.md) | Cinco escenas y rutas alternativas |
+| [NARRATIVE_V010](NARRATIVE_V010.md) | Dirección literaria, libertad y storylets |
+| [VOICE_V010](VOICE_V010.md) | Voces individuales, contrato IA y rúbrica |
+| [PILOT_V010](PILOT_V010.md) | Revisión literaria, rutas y retorno posterior |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |

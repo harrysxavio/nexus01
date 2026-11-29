@@ -32,3 +32,5 @@ Adenda v0.5: casta influye en intención, vocabulario y forma de resolver proble
 Adenda v0.6: cada protagonista tiene valores y objetivo propio, que modulan intención y compatibilidad contextual. Trama común con variantes, sin editor ni lección obligatoria. Ver CHARACTERS_V06.
 
 Adenda v0.7: nueve arquetipos generan individuos diferentes; don exclusivo de IA según perfil ficticio y habilidad declarada, efecto limitado por motor. Reglas de uso y equilibrio en DON_FORGE_V07; modo offline de creación pendiente, no confundir con aplicación offline del don.
+
+Adenda v0.10: libertad por destinos, actividades opcionales y storylets elegibles; saga con hitos y arcos personales, vida cotidiana. Consecuencias persisten al reconverger; observar/no intervenir cuando proceda. Ver NARRATIVE_V010 y PILOT_V010. No introducir mundo abierto continuo ni farmeo obligatorio.

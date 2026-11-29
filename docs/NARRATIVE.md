@@ -35,3 +35,6 @@ Mitología candidata MYTHOLOGY_V08: Trama, Velo, Resonancia, Desvanecimiento, tr
 
 ## Adenda v0.9
 [NARRATIVE_STYLE_V09](NARRATIVE_STYLE_V09.md): estándar de belleza, épica, humor y emoción. [PILOT_V09](PILOT_V09.md): cinco escenas, rutas A/B/C y observación, consecuencias y variantes cooperativas. Sustituye ejemplos históricos como piloto prioritario, pendiente revisión. No es campaña completa ni firmware. Atlas y pueblos secundarios en ATLAS_V09.
+
+## Adenda v0.10
+Requisito: sensación de novela de fantasía épica y accesible, diálogos relacionados con personalidad, gran aventura con libertad. [NARRATIVE_V010](NARRATIVE_V010.md), [VOICE_V010](VOICE_V010.md), [PILOT_V010](PILOT_V010.md). Cuatro niveles de contenido, storylets elegibles y ramificación con consecuencias persistentes. No copiar autores/franquicias. Modo clásico literario, IA opcional restringida al resultado autorizado.
