@@ -20,8 +20,5 @@ Cuerpos bípedos, manos funcionales humanoides, hocicos/picos/orejas/escamas/pel
 - **Silvestres / Liebre parda de bosque:** Pelaje pardo moteado, orejas largas, manto verde musgo y amuleto vegetal. Animación ambiental: Sembrar, escuchar el suelo o recoger hierbas.
 - **Duna / Liebre dorada de estepa/desierto:** Pelaje arena, orejas muy largas de punta oscura, capa óxido y armadura ligera. Animación ambiental: Revisar huellas, estirar piernas o ajustar correas.
 
-## Producción por fases
-Nueve diseños conceptuales estáticos son útiles para definir mundo; no producir nueve sets completos. Crear hoja de modelo de un protagonista piloto (propuesta Saeryn), frontal/perfil/espalda/3-4, 4 expresiones, paleta, proporciones, pivote, arma overlay. Probar sprite 80×96, retrato 128×128, idle/walk/interact/reaction; comparar a tamaño real 410×502 y medir en placa. Luego producir otros dos protagonistas con misma guía. NPC inicialmente retrato o sprite ambiental reutilizable; no prometer nueve personajes jugables. Con tres protagonistas y cuatro clips de 6 cuadros = 72 cuadros; con nueve = 216 antes de equipo/expresiones. Carga por escena, no todo simultáneo. Aprobar hoja y presupuesto antes de escalar.
-
-## Entrega visual
-El catálogo JSON es referencia textual y datos candidatos; no sprites definitivos. Los mockups v0.3 con lobo/ciervo/cuervo quedan históricos. La próxima revisión debe validar 9 siluetas, tres protagonistas y método de asignación de casta; después se producen hojas maestras.
+## Producción actualizada v0.6
+Los nueve linajes son jugables por elección de raza y casta. Los conceptos v0.5 se conservan; ver [ANIMATION_REUSE_V06](ANIMATION_REUSE_V06.md) para las tres bases de movimiento y nueve variantes. Priorizar hoja maestra y prueba de los tres osos antes de escalar. No afirmar que las imágenes conceptuales son sprites. Los SVG v0.3 son históricos; catálogo v0.6 vigente.

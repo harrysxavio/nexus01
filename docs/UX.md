@@ -7,7 +7,7 @@ Raíz no circular: Círculo ← Santuario → Aventura → Herramientas. Swipe i
 | Vista | Contenido y acción |
 |---|---|
 | Santuario | Hora, Raider animado pequeño, estado del círculo; continuar historia |
-| Selección | Una raza/protagonista fijo por página, casta visible (propuesta pendiente); elegir raza; luego don asignado, arma una por página, prólogo |
+| Selección | Elegir una raza por página, luego una casta por página; ficha del protagonista fijo sin spoilers, confirmación, don asignado, arma una por página, prólogo |
 | Aventura | Escena viva, intención del Raider, observar |
 | Decisión | Narración breve, 1–2 influencias por página, opción de habilidad cuando aplicable |
 | Encuentro | Escena animada, estrategia, una decisión de clímax; sin barra de ataque repetitivo |
@@ -22,4 +22,4 @@ Raíz no circular: Círculo ← Santuario → Aventura → Herramientas. Swipe i
 
 Sincronización no equivale a presencia. Etiquetar fallos y pendientes. No mostrar consejos morales como notificaciones obligatorias. Mantener voz de interfaz separada del mundo; los Raiders no saben de los Guías.
 
-Adenda v0.5: no sumar pantalla de selector de casta hasta aprobación; ver RAIDERS. Los nueve linajes pueden consultarse en códice paginado, no una grilla densa.
+Adenda v0.6: selector paginado de raza y casta aprobado, nueve protagonistas fijos. Botón grande confirmar; no selector de apariencia ni cambios de personaje posteriores. El códice puede mostrar los nueve linajes sin revelar pasados completos.

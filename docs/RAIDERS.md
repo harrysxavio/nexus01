@@ -1,10 +1,10 @@
-# Raiders — catálogo v0.5
+# Raiders — catálogo v0.6
 
 ## Confirmado por propietario
 Especie Raider: humanoides animales, tres razas iniciales Dracónico, Oso y Liebre. Castas erudita, chamánica y guerrera en cada raza, relevantes para identidad cultural y personalidad. Osos: polar erudito, panda chamánico, rojo guerrero. El oso rojo se interpreta como variedad fantástica cobriza (no panda rojo), a confirmar. Personajes mixtos, adultos jóvenes, apariencia equilibrada animal/humanoide, pixel art detallado. No editor ni avatar del Guía.
 
-## Propuesta: conservar el alcance inicial
-Hay 3 razas × 3 castas = 9 linajes culturales. Mantener un protagonista fijo por raza (3 protagonistas en MVP), con casta fija y sin selector de casta; los otros 6 son conceptos para NPC y ampliaciones. Alternativa pendiente de decisión: asignar casta aleatoria o permitir elegirla, lo que exige hasta 9 protagonistas y hojas de sprites. No aprobar implícitamente ninguna ampliación; esta propuesta conserva el requisito anterior. Una instancia por Guía/campaña. Coincidencia de raza en Círculo sigue pendiente de resolución narrativa.
+## Alcance confirmado v0.6
+Elegir raza y casta (opción C). Nueve combinaciones jugables, un protagonista fijo por combinación, sin editor ni cambio posterior. Los nombres/conceptos v0.5 se conservan; seis nombres nuevos y arcos candidatos en CHARACTERS_V06. Casta elegida explícitamente, don aleatorio persistente y arma a elección. Tres bases de animación por raza, no nueve rigs. Coincidencia de personajes en Círculo pendiente.
 
 ## Catálogo candidato
 ### Dracónicos — Aethrakar (nombre candidato)
@@ -34,18 +34,15 @@ Comunidades de estepas, bosques y caminos; redes de mensajeros, inventiva y rela
 | Chamánica | Silvestres | Liebre parda de bosque | Escuchan la tierra, preservan senderos y ceremonias de cosecha. | Pertenecer frente a explorar lo desconocido. |
 | Guerrera | Duna | Liebre dorada de estepa/desierto | Exploradores de caravanas, protectores de viajeros y estrategas móviles. | Actuar pronto frente a pedir apoyo. |
 
-## Protagonistas propuestos (no aprobados)
-- **Saeryn** — Dracónicos, Argénteos, femenino, adulta joven. Cartógrafa aprendiz. Su mentor desapareció al investigar una estrella que no figuraba en los mapas. Quiere encontrarlo, pero teme admitir que no entiende el fenómeno. Humor irónico. Arco: Aprender que el conocimiento no exige tener todas las respuestas.
-- **Tovan** — Osos, Bambú, masculino, adulto joven. Chamán aprendiz que salió de su arboleda para llevar una semilla ancestral a un refugio. Se preocupa por todos y oculta sus propias dudas; habla con humor tranquilo. Arco: Aprender a cuidar de sí mismo sin abandonar a otros.
-- **Neris** — Liebres, Duna, femenino, adulta joven. Guardiana de caravana en su primer viaje independiente. Prometió regresar con una historia digna de contar. Es rápida, ingeniosa y teme decepcionar a sus compañeros. Arco: Descubrir que valentía también significa esperar y pedir ayuda.
-Los pasados son anclas fijas candidatas; las variaciones de recuerdos, motivaciones y rasgos se asignan de un catálogo compatible, sin cambiar identidad visual. La casta no bloquea armas, dones, profesiones ni opciones por sí sola. No asociar virtud, maldad o inteligencia innata a raza/casta.
+## Protagonistas
+Ver [CHARACTERS_V06](CHARACTERS_V06.md): Saeryn, Maelor, Kaedra, Orven, Tovan, Rhydan, Elira, Siven y Neris. Los seis nombres nuevos y fichas profundas son candidatos. El catálogo v0.6 es la referencia vigente.
 
-## Onboarding propuesto
-1. Guía invisible; 3 cartas de raza paginadas con protagonista fijo y casta visible.
-2. Seleccionar raza; confirmar, asignar semilla persistente y un don aleatorio elegible.
-3. Seleccionar una de cuatro armas; confirmar. No selector de aspecto, género, nombre ni casta en esta propuesta.
-4. Presentar prólogo, trasfondo y personalidad compatible. No formulario.
-5. Raider vive su primera escena; Guía influye después de conocerlo.
+## Onboarding confirmado y propuesta UX
+1. Guía invisible; elegir una de tres razas paginadas.
+2. Elegir una de tres castas de esa raza; mostrar retrato y ficha sin spoilers del protagonista fijo. Confirmar raza y casta.
+3. Asignar semilla persistente y don aleatorio elegible; no reroll por reinicio.
+4. Elegir una de cuatro armas; confirmar. No editor de aspecto, género o nombre.
+5. Presentar prólogo personal y comenzar. No revelar arco completo.
 
 ## Armas y dones (candidatos existentes)
 Espada de hierro (proteger/abrir paso), bastón rúnico (canalizar/descifrar), arco de fresno (distancia/señales), martillo de viajero (reparar/derribar).
@@ -55,4 +52,4 @@ Dones: Eco del sendero, Luz velada, Mano serena, Pulso de piedra, Oído de torme
 Casta aporta inclinaciones iniciales y contexto cultural; pasado e individualidad modulan. Usar motor determinista de PERSONALITY_ENGINE.md. No puntuación moral ni destino fijo. Identidad, raza y casta no cambian por una experiencia; madurez y conducta sí.
 
 ## Arte
-Ver [CASTE_ART_V05](CASTE_ART_V05.md) y [catálogo estructurado](../design/v05/raider-catalog.json). Los diseños anteriores Varkin, Sylren, Korvath y sus personajes son históricos; no usarlos como protagonistas vigentes.
+Ver [CASTE_ART_V05](CASTE_ART_V05.md) y [catálogo estructurado](../design/v06/character-catalog.json). Los diseños anteriores Varkin, Sylren, Korvath y sus personajes son históricos; no usarlos como protagonistas vigentes.

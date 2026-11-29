@@ -27,4 +27,6 @@ Reloj, Pomodoro y notas no son requisitos para avanzar. No otorgar ventaja narra
 ## Adenda v0.4
 El crecimiento usa evidencia de resultados vividos, rasgos lentos y estados rápidos, con fórmula candidata en [PERSONALITY_ENGINE](PERSONALITY_ENGINE.md). El modo clásico y el compartido aplican las mismas reglas versionadas. Wi-Fi requerido para colaboración remota; BLE opcional para configuración/proximidad.
 
-Adenda v0.5: casta influye en intención, vocabulario y forma de resolver problemas; no bloquea armas/dones ni predetermina éxito. Cada raza tendrá 3 castas; método de asignación pendiente. Ejemplos con Varkin/Brann son históricos, a adaptar a protagonistas aprobados.
+Adenda v0.5: casta influye en intención, vocabulario y forma de resolver problemas; no bloquea armas/dones ni predetermina éxito. Cada raza tendrá 3 castas; método resuelto v0.6: elegir raza y casta. Ejemplos con Varkin/Brann son históricos, a adaptar a protagonistas aprobados.
+
+Adenda v0.6: cada protagonista tiene valores y objetivo propio, que modulan intención y compatibilidad contextual. Trama común con variantes, sin editor ni lección obligatoria. Ver CHARACTERS_V06.

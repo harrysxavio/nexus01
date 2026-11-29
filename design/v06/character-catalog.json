@@ -1,0 +1,463 @@
+{
+  "version": "0.6",
+  "status": "concepts_pending_review",
+  "confirmed": {
+    "species": "Raiders",
+    "races": [
+      "draconic",
+      "bear",
+      "hare"
+    ],
+    "castes": [
+      "scholar",
+      "shaman",
+      "warrior"
+    ],
+    "bearMapping": {
+      "scholar": "polar",
+      "shaman": "panda",
+      "warrior": "red"
+    },
+    "gender": "mixed",
+    "appearance": "balanced",
+    "age": "young_adult",
+    "style": "detailed_pixel_art",
+    "casteSelection": "choose_race_and_caste",
+    "playableCombinations": 9,
+    "noEditor": true,
+    "sharedAnimationByRace": true
+  },
+  "races": [
+    {
+      "id": "draconic",
+      "name": "Dracónicos",
+      "candidate": "Aethrakar",
+      "culture": "Ciudades de piedra volcánica, archivos celestes y juramentos antiguos. Debate entre conservar la memoria y aceptar el cambio.",
+      "castes": [
+        {
+          "id": "scholar",
+          "name": "Argénteos",
+          "variant": "Dragón plateado",
+          "look": "Escamas plata fría, cuernos finos hacia atrás, ojos ámbar, manto azul pizarra; tablilla astral.",
+          "tradition": "Archivistas de estrellas y constructores de mapas; contrastan testimonios.",
+          "tension": "Perfeccionismo frente a incertidumbre.",
+          "cue": "Examinar una tablilla o trazar una constelación."
+        },
+        {
+          "id": "shaman",
+          "name": "Jade",
+          "variant": "Dragón esmeralda",
+          "look": "Escamas jade, cresta corta orgánica, manto musgo y cuentas de bronce; bastón ceremonial no arma obligatoria.",
+          "tradition": "Custodian fuentes termales y rituales de equilibrio; interpretan huellas.",
+          "tension": "Tradición frente a evidencia nueva.",
+          "cue": "Escuchar el viento o encender una runa."
+        },
+        {
+          "id": "warrior",
+          "name": "Obsidianos",
+          "variant": "Dragón negro volcánico",
+          "look": "Escamas carbón con reflejos cobre, cuernos robustos, capa vino oscuro; brazal ceremonial.",
+          "tradition": "Guardianes de pasos montañosos; entrenan estrategia y protección.",
+          "tension": "Deber frente a deseos propios.",
+          "cue": "Ajustar el brazal o vigilar un paso."
+        }
+      ]
+    },
+    {
+      "id": "bear",
+      "name": "Osos",
+      "candidate": "Ursak",
+      "culture": "Clanes de bosques, tundra y montañas; hospitalidad, memoria oral y pactos comunitarios.",
+      "castes": [
+        {
+          "id": "scholar",
+          "name": "Albos",
+          "variant": "Oso polar",
+          "look": "Pelaje marfil, hocico ancho, manto azul noche, broche dorado; códice.",
+          "tradition": "Conservan memoria de inviernos y estudian rutas, estrellas y medicina.",
+          "tension": "Certeza frente a la necesidad de improvisar.",
+          "cue": "Escribir en un códice o ajustar un mapa."
+        },
+        {
+          "id": "shaman",
+          "name": "Bambú",
+          "variant": "Panda gigante",
+          "look": "Pelaje blanco y negro, túnica jade apagado, cinturón de cuerda, cuentas de madera.",
+          "tradition": "Mediadores, cuidadores de arboledas y narradores de rituales comunitarios.",
+          "tension": "Cuidar a otros frente a expresar sus propias necesidades.",
+          "cue": "Preparar té, escuchar o meditar."
+        },
+        {
+          "id": "warrior",
+          "name": "Bermejos",
+          "variant": "Oso rojo ficticio",
+          "look": "Pelaje rojo cobrizo y oscuro, hombros robustos, capa burdeos, cuero y bronce.",
+          "tradition": "Guardianes de caravanas y refugios; practican resistencia y defensa.",
+          "tension": "Proteger frente a confiar la responsabilidad a otros.",
+          "cue": "Reparar equipo o montar guardia."
+        }
+      ]
+    },
+    {
+      "id": "hare",
+      "name": "Liebres",
+      "candidate": "Lethari",
+      "culture": "Comunidades de estepas, bosques y caminos; redes de mensajeros, inventiva y relatos viajeros.",
+      "castes": [
+        {
+          "id": "scholar",
+          "name": "Nivales",
+          "variant": "Liebre ártica blanca",
+          "look": "Pelaje blanco grisáceo, orejas altas de puntas oscuras, manto azul gris, lentes o estuche de mapas.",
+          "tradition": "Cartógrafos, cronistas y observadores de ciclos estacionales.",
+          "tension": "Prever todo frente a aceptar sorpresas.",
+          "cue": "Desplegar mapas o contar estrellas."
+        },
+        {
+          "id": "shaman",
+          "name": "Silvestres",
+          "variant": "Liebre parda de bosque",
+          "look": "Pelaje pardo moteado, orejas largas, manto verde musgo y amuleto vegetal.",
+          "tradition": "Escuchan la tierra, preservan senderos y ceremonias de cosecha.",
+          "tension": "Pertenecer frente a explorar lo desconocido.",
+          "cue": "Sembrar, escuchar el suelo o recoger hierbas."
+        },
+        {
+          "id": "warrior",
+          "name": "Duna",
+          "variant": "Liebre dorada de estepa/desierto",
+          "look": "Pelaje arena, orejas muy largas de punta oscura, capa óxido y armadura ligera.",
+          "tradition": "Exploradores de caravanas, protectores de viajeros y estrategas móviles.",
+          "tension": "Actuar pronto frente a pedir apoyo.",
+          "cue": "Revisar huellas, estirar piernas o ajustar correas."
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "saeryn",
+      "name": "Saeryn",
+      "race": "draconic",
+      "caste": "scholar",
+      "gender": "femenino",
+      "focus": "La cartógrafa de estrellas olvidadas",
+      "values": [
+        "verdad",
+        "curiosidad",
+        "rigor"
+      ],
+      "motivation": "Encontrar a su mentor desaparecido.",
+      "contradiction": "Busca certezas cuando debe actuar sin respuestas.",
+      "past": "Encontró una estrella ausente de los atlas y su mentor desapareció tras seguir su rastro. La última carta tenía una corrección hecha con su propia letra, que no recuerda haber escrito.",
+      "reveal": "El mapa no registra destinos: conserva caminos que alguien decidió olvidar. El mentor ocultó una ruta para proteger a otros.",
+      "climax": "Publicar el descubrimiento, proteger el secreto o buscar una tercera vía con consentimiento de los afectados.",
+      "arc": "Aceptar incertidumbre sin renunciar al rigor.",
+      "voice": "Ironía precisa, observaciones curiosas.",
+      "token": "Atlas con una página en blanco",
+      "illustrativeTraitVector": [
+        42,
+        48,
+        65,
+        46,
+        62
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "maelor",
+      "name": "Maelor",
+      "race": "draconic",
+      "caste": "shaman",
+      "gender": "masculino",
+      "focus": "El oyente de las fuentes",
+      "values": [
+        "equilibrio",
+        "compasión",
+        "tradición"
+      ],
+      "motivation": "Averiguar por qué las fuentes ancestrales han perdido su canto.",
+      "contradiction": "Defiende ritos que a veces no comprenden el problema.",
+      "past": "Fue aprendiz de un custodio que interrumpió un ritual para salvar a un desconocido. Desde entonces el consejo discute qué significó ese acto.",
+      "reveal": "La fuente no está enferma: cambió su curso para alimentar a una comunidad olvidada.",
+      "climax": "Restaurar el cauce antiguo, reconocer el nuevo pacto o negociar otra distribución.",
+      "arc": "Distinguir fidelidad a los valores de obediencia a las costumbres.",
+      "voice": "Metáforas naturales, humor literal.",
+      "token": "Cuenco de piedra con una grieta",
+      "illustrativeTraitVector": [
+        55,
+        48,
+        42,
+        65,
+        64
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "kaedra",
+      "name": "Kaedra",
+      "race": "draconic",
+      "caste": "warrior",
+      "gender": "femenino",
+      "focus": "La guardiana del juramento roto",
+      "values": [
+        "honor",
+        "protección",
+        "responsabilidad"
+      ],
+      "motivation": "Encontrar a la caravana que su orden abandonó.",
+      "contradiction": "Confunde obediencia con cumplir su deber.",
+      "past": "Recibió una medalla por sostener un paso, pero el registro oficial omite a los viajeros que quedaron del otro lado.",
+      "reveal": "El juramento original protegía a viajeros, no a una frontera. Alguien alteró su interpretación.",
+      "climax": "Desafiar una orden injusta, negociar una evacuación o proteger al grupo por otra ruta.",
+      "arc": "Elegir responsabilidad propia incluso cuando contradice la autoridad.",
+      "voice": "Directa, humor seco.",
+      "token": "Medalla con un nombre borrado",
+      "illustrativeTraitVector": [
+        40,
+        70,
+        43,
+        58,
+        52
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "orven",
+      "name": "Orven",
+      "race": "bear",
+      "caste": "scholar",
+      "gender": "masculino",
+      "focus": "El cronista del invierno sin nombre",
+      "values": [
+        "memoria",
+        "precisión",
+        "justicia"
+      ],
+      "motivation": "Reconstruir la historia de un pueblo ausente de los registros.",
+      "contradiction": "Confía más en documentos que en relatos contradictorios.",
+      "past": "Su familia custodia un archivo de inviernos. Un anciano recuerda una aldea que no aparece en ninguno de sus libros.",
+      "reveal": "Los archivos fueron modificados tras una evacuación; conservar la verdad implica reconocer testimonios incompletos.",
+      "climax": "Reconstruir la memoria con fuentes diversas, publicar incertidumbres o consensuar un memorial.",
+      "arc": "Comprender que un dato ausente no equivale a una vida inexistente.",
+      "voice": "Meticuloso, chistes de inventario.",
+      "token": "Códice de hojas cosidas",
+      "illustrativeTraitVector": [
+        48,
+        44,
+        56,
+        55,
+        70
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "tovan",
+      "name": "Tovan",
+      "race": "bear",
+      "caste": "shaman",
+      "gender": "masculino",
+      "focus": "El guardián de la última semilla",
+      "values": [
+        "cuidado",
+        "curiosidad",
+        "constancia"
+      ],
+      "motivation": "Llevar una semilla ancestral al refugio y comprender por qué no germina.",
+      "contradiction": "Busca arreglar todos los problemas antes de aceptar que algunos necesitan tiempo o ayuda.",
+      "past": "Aprendió a observar ciclos, patrones y pequeños cambios en la arboleda. Su mentora le entregó una semilla que no respondía a los métodos conocidos. En su diario dejó una instrucción extraña: no medir solamente lo que crece.",
+      "reveal": "La semilla responde a un pacto de cuidado compartido, no a un único método; los registros omiten la participación de otros guardianes.",
+      "climax": "Diseñar una prueba con los compañeros, confiar en una señal nueva o detenerse para cuidar el refugio antes de sembrar.",
+      "arc": "Conservar el ingenio y la perseverancia, aprender a compartir cargas, tolerar incertidumbre y valorar el proceso. Es una historia ficticia universal, no un diagnóstico ni un programa para modificar al jugador.",
+      "voice": "Humor tranquilo, analogías de naturaleza y té.",
+      "token": "Semilla en una caja con marcas de observación",
+      "illustrativeTraitVector": [
+        57,
+        49,
+        61,
+        63,
+        58
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "rhydan",
+      "name": "Rhydan",
+      "race": "bear",
+      "caste": "warrior",
+      "gender": "masculino",
+      "focus": "El protector de la hoguera vacía",
+      "values": [
+        "lealtad",
+        "fortaleza",
+        "hospitalidad"
+      ],
+      "motivation": "Encontrar a los viajeros de un refugio que juró proteger.",
+      "contradiction": "Intenta soportar responsabilidades que podría compartir.",
+      "past": "Llegó tarde a una hoguera abandonada. Halló un mensaje de agradecimiento que no sabía cómo interpretar.",
+      "reveal": "Los viajeros organizaron su propia evacuación; algunos ahora ayudan a otros refugios.",
+      "climax": "Delegar la búsqueda, sostener un paso o reconocer el plan independiente de los viajeros.",
+      "arc": "Proteger sin decidir por todos ni cargar solo con cada destino.",
+      "voice": "Frases cortas y humor inesperadamente delicado.",
+      "token": "Llave de un refugio",
+      "illustrativeTraitVector": [
+        43,
+        72,
+        46,
+        59,
+        48
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "elira",
+      "name": "Elira",
+      "race": "hare",
+      "caste": "scholar",
+      "gender": "femenino",
+      "focus": "La cartógrafa de caminos imposibles",
+      "values": [
+        "libertad",
+        "exactitud",
+        "descubrimiento"
+      ],
+      "motivation": "Cartografiar una ruta que aparece en relatos pero nunca en sus mapas.",
+      "contradiction": "Quiere prever cada desvío de una aventura imprevisible.",
+      "past": "Heredó un mapa con dos rutas incompatibles; una fue dibujada por una viajera que regresó sin recordar el trayecto.",
+      "reveal": "El camino cambia con pactos y decisiones, no con coordenadas solamente.",
+      "climax": "Compartir un mapa incompleto, acompañar a un testigo o explorar una ruta alternativa.",
+      "arc": "Aceptar que un mapa es una herramienta, no el mundo.",
+      "voice": "Rápida, comparaciones ingeniosas.",
+      "token": "Brújula sin norte fijo",
+      "illustrativeTraitVector": [
+        52,
+        51,
+        68,
+        48,
+        54
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "siven",
+      "name": "Siven",
+      "race": "hare",
+      "caste": "shaman",
+      "gender": "masculino",
+      "focus": "El sembrador de senderos",
+      "values": [
+        "pertenencia",
+        "generosidad",
+        "renovación"
+      ],
+      "motivation": "Recuperar semillas de un bosque que ha dejado de florecer.",
+      "contradiction": "Desea explorar sin dejar de sentir que pertenece a su hogar.",
+      "past": "Recibió una bolsa de semillas de varias comunidades; nadie recuerda cuál fue la primera en entregarlas.",
+      "reveal": "El bosque prosperaba gracias a intercambios entre pueblos; se debilitó cuando se cerraron los caminos.",
+      "climax": "Reabrir un intercambio, establecer un refugio nuevo o llevar semillas a quienes no pueden viajar.",
+      "arc": "Comprender que las raíces pueden sostener el movimiento.",
+      "voice": "Imaginativo, bromas con dichos populares.",
+      "token": "Bolsa de semillas remendada",
+      "illustrativeTraitVector": [
+        59,
+        47,
+        57,
+        69,
+        56
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    },
+    {
+      "id": "neris",
+      "name": "Neris",
+      "race": "hare",
+      "caste": "warrior",
+      "gender": "femenino",
+      "focus": "La guardiana de los caminos perdidos",
+      "values": [
+        "coraje",
+        "independencia",
+        "lealtad"
+      ],
+      "motivation": "Regresar de su primer viaje con una historia digna de contar.",
+      "contradiction": "Se apresura para demostrar capacidad y teme decepcionar.",
+      "past": "Prometió proteger una caravana. Su primera orden independiente fue aplazar una salida, decisión que otros criticaron.",
+      "reveal": "La demora evitó un peligro invisible, pero otro viajero se atribuyó el mérito.",
+      "climax": "Elegir proteger a otros aun sin reconocimiento, negociar apoyo o contar su versión con honestidad.",
+      "arc": "Descubrir que esperar, escuchar y pedir apoyo también requieren valor.",
+      "voice": "Atrevida, bromas rápidas.",
+      "token": "Cinta de la primera caravana",
+      "illustrativeTraitVector": [
+        46,
+        73,
+        60,
+        52,
+        37
+      ],
+      "traitOrder": [
+        "trust",
+        "courage",
+        "openness",
+        "cooperation",
+        "patience"
+      ],
+      "traitValuesStatus": "candidate_not_approved"
+    }
+  ]
+}

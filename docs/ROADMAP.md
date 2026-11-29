@@ -1,12 +1,13 @@
-# Roadmap v0.5 con puertas
+# Roadmap v0.6 con puertas
 
 - [x] Brief v0.3, jugabilidad, narrativa, catálogo candidato, cooperación, arte/animación, UX y criterios escritos.
 - [x] Conceptos vectoriales y demo de movimiento (no firmware).
 - [x] Dirección de arte B aprobada; requisitos de conectividad y evolución interna registrados.
 - [x] Tres razas, tres castas por raza, asignación de castas de oso, edad, composición y proporción aprobadas.
-- [ ] G0: dueño aprueba fantasía, nombres y castas propuestas de dracónicos/liebres, protagonistas, método de asignación de casta, armas, dones, subtítulo y reglas de agencia; aprobar ejes de personalidad y reglas propuestas (dirección artística B ya elegida). No iniciar agentes de implementación aún.
-- [ ] G1: prototipo narrativo de papel de 3–5 escenas con 2 rutas, feedback de diversión/emoción y agencia. Revisar 3 miembros y reglas de incorporación, coincidencia de raza, ausencias.
-- [ ] G2: hoja de modelo de un Raider y sprites definitivos de idle/walk/interact/reaction; marco/logo aprobados; storyboard 410×502 de onboarding, escena, decisión, encuentro, resultado, círculo.
+- [x] Elección raza y casta, nueve protagonistas y nombres/conceptos v0.5 aprobados; reutilización por raza como requisito.
+- [ ] G0: dueño aprueba fantasía, seis nombres nuevos, fichas profundas, valores/arcos, armas, dones, subtítulo y reglas de agencia; aprobar ejes de personalidad y reglas propuestas (dirección artística B ya elegida). No iniciar agentes de implementación aún.
+- [ ] G1: prototipo narrativo de papel de 3–5 escenas con 2 rutas y variantes de los nueve perfiles, feedback de diversión/emoción y agencia. Revisar 3 miembros y reglas de incorporación, coincidencia de raza, ausencias.
+- [ ] G2: hoja de modelo Ursak y variantes de tres castas; piloto compartido idle/walk/interact/reaction; luego otras dos razas; marco/logo aprobados; storyboard 410×502 de onboarding, escena, decisión, encuentro, resultado, círculo.
 - [ ] G3: placa disponible; spike BSP, touch, pantalla, audio, memoria, batería y rendimiento de sprites; validar física, Wi-Fi/TLS, BLE opcional y audio simultáneo.
 - [ ] G4: solo tras aprobación explícita, core modular y herramientas locales.
 - [ ] G5: motor determinista + piloto jugable clásico, persistencia y animación; probar antes de ampliar contenido.

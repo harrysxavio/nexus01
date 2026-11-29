@@ -3,7 +3,7 @@
 ## Requisitos expresos del propietario
 - Estética Pip-Boy + dark fantasy inspirada en fantasía épica y magia escolar, arte original y coherente, marco mágico y emblema.
 - Los usuarios son Guías Arcanos invisibles; el Raider no sabe que existen. No control directo ni avatar del usuario. Cada Raider actúa con personalidad propia.
-- Tres razas de humanoides con rasgos animales (Raiders); un personaje visual base fijo por raza. Seleccionar raza, habilidad única aleatoria y una de cuatro armas; historia y personalidad asignadas. No editor ni cambio de personaje, ni reparto inicial complejo.
+- Tres razas de humanoides con rasgos animales (Raiders); un personaje visual base fijo por combinación raza/casta (v0.6). Seleccionar raza y casta, habilidad única aleatoria y una de cuatro armas; historia y personalidad asignadas. No editor ni cambio de personaje, ni reparto inicial complejo.
 - Evolución visual y emocional mediante acontecimientos. Personaje visible y movimiento repetitivo y contextual. Sin batallas intensivas en taps; prioridad a decisiones, habilidades, resolución de situaciones y combates épicos narrados.
 - Historia entretenida, capaz de hacer reír, llorar y sorprender. Crecimiento personal del protagonista y aprendizaje orgánico del Guía, sin sermones ni gamificación obligatoria.
 - Círculo abierto a la hermana y otros miembros; no codificar límite de dos. Cooperación asíncrona.
@@ -25,4 +25,7 @@ Acción en tiempo real, joystick, pulsaciones rápidas, editor de avatar, combat
 Requisitos anteriores confirmados por el propietario; implementación bloqueada. Nombres de razas, armas, personaje, estética final, reglas concretas y alcance de campaña son propuestas a validar. El subtítulo del proyecto es provisional.
 
 ## Adenda confirmada v0.5
-Dracónico, Oso y Liebre reemplazan candidatos anteriores. Cada raza tiene castas erudita, chamánica y guerrera, parte de personalidad/cultura; oso polar erudito, panda chamánico, rojo guerrero. Género mixto, adultos jóvenes, proporción equilibrada animal/humanoide. Mantener un protagonista fijo por raza como requisito anterior hasta que dueño decida selección/asignación de casta. Ver RAIDERS y CASTE_ART_V05.
+Dracónico, Oso y Liebre reemplazan candidatos anteriores. Cada raza tiene castas erudita, chamánica y guerrera, parte de personalidad/cultura; oso polar erudito, panda chamánico, rojo guerrero. Género mixto, adultos jóvenes, proporción equilibrada animal/humanoide. Reemplazado por v0.6: elegir raza y casta; nueve protagonistas fijos. Ver RAIDERS y CASTE_ART_V05.
+
+## Adenda confirmada v0.6
+Elección de raza y casta (C); 9 protagonistas, sin editor. Nombres y conceptos v0.5 aprobados, nuevos nombres individuales pendientes. Cada protagonista tiene foco, valores y arco profundo revelado al progresar. Reutilizar movimiento por raza. Ver CHARACTERS_V06 y ANIMATION_REUSE_V06.

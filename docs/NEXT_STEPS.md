@@ -4,8 +4,8 @@ Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar 
 
 | Orden | Decisión / entrega | Aporta el propietario | Entrega de diseño |
 |---|---|---|---|
-| 1 | Tres linajes y carácter visual | Razas, castas de oso, edad y composición confirmadas; revisar los nueve conceptos, protagonistas y método de asignación de casta | fichas de concepto, comparar siluetas |
-| 2 | Hoja maestra | aprobar o ajustar una referencia inicial | modelo de un Raider, paleta, vistas, expresiones, clip idle; después restantes |
+| 1 | Tres linajes y carácter visual | Razas, castas de oso, edad y composición confirmadas; elección raza/casta y conceptos aprobados; revisar seis nombres nuevos y nueve arcos | fichas de concepto, comparar siluetas |
+| 2 | Hoja maestra | aprobar o ajustar una referencia inicial | base Ursak y tres variantes, paleta, vistas, expresiones, clip idle compartido; después Aethrakar y Lethari |
 | 3 | Origen de Eldrath y Guías | aprobar premisa y límites mágicos | biblia breve, reglas de mundo y Círculo |
 | 4 | Personalidad y magia | validar qué tipo de influencia, ritmo de crecimiento y dones/armas | reglas calculables y ejemplos narrativos |
 | 5 | Piloto | probar 3–5 escenas con al menos dos rutas | historia jugable de baja fidelidad, reacciones, recuerdos |
@@ -14,4 +14,4 @@ Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar 
 | 8 | Validar Waveshare | confirmar hardware recibido, permitir prueba técnica | benchmark memoria, touch, Wi-Fi/BLE, animación, audio, batería |
 | 9 | Implementar por fases | aprobación explícita | firmware modular, motor clásico, servidor, luego IA opcional |
 
-Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: aprobar o ajustar catálogo v0.5, especialmente si se mantienen tres protagonistas fijos por raza o se añade elección/asignación de casta. Después hoja modelo piloto.
+Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: revisar fichas profundas v0.6 y aprobar hoja maestra Ursak; después validar origen de Eldrath y los Guías. No contratar ni implementar todavía.

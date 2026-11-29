@@ -1,12 +1,14 @@
-# Índice de preproducción v0.5 (sobre base v0.3)
+# Índice de preproducción v0.6 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
 | [VISION_V03](VISION_V03.md) | Fuente maestra de alcance y pilares |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
-| [RAIDERS](RAIDERS.md) | Tres razas, personajes fijos y adquisición |
+| [RAIDERS](RAIDERS.md) | Tres razas, nueve personajes fijos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |
-| [Catálogo JSON](../design/v05/raider-catalog.json) | Datos de concepto, no contrato aprobado |
+| [Catálogo JSON v0.6](../design/v06/character-catalog.json) | Nueve fichas estructuradas candidatas |
+| [CHARACTERS_V06](CHARACTERS_V06.md) | Historias, valores, pistas y arcos |
+| [ANIMATION_REUSE_V06](ANIMATION_REUSE_V06.md) | Tres bases de movimiento, nueve variantes y piloto |
 | [NARRATIVE](NARRATIVE.md) | Voz narrativa, campaña piloto y muestra |
 | [CIRCLE](CIRCLE.md) | Cooperación asíncrona extensible |
 | [ART_ANIMATION](ART_ANIMATION.md) | Biblia artística y presupuestos técnicos |

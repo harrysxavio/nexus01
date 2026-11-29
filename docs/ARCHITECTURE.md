@@ -13,4 +13,6 @@ Presupuestos, pines, interfaces, tasas de refresco, consumo y versiones aún no 
 ## Adenda v0.4
 Ver [HARDWARE_CONNECTIVITY](HARDWARE_CONNECTIVITY.md) para firmware nativo, almacenamiento, Wi-Fi obligatorio en experiencia cooperativa, BLE opcional, hosting candidato y presupuesto. Ver [PERSONALITY_ENGINE](PERSONALITY_ENGINE.md) para fórmula candidata, persistencia y evidencia. El ESP32 no aloja backend ni LLM; el servidor es autoridad solo de campañas compartidas. No iniciar implementación.
 
-Adenda v0.5: catálogo versionado de raza, casta, perfil base y variantes culturales; identidad estable caste_id y base_profile_id, sin hardcodear nueve protagonistas. Ver RAIDERS y PERSONALITY_ENGINE. No implementar aún.
+Adenda v0.5: catálogo versionado de raza, casta, perfil base y variantes culturales; identidad estable caste_id y base_profile_id, nueve protagonistas elegibles vía catálogo versionado, sin hardcodear sus reglas. Ver RAIDERS y PERSONALITY_ENGINE. No implementar aún.
+
+Adenda v0.6: identity base_id por combinación raza/casta, race_rig_id para recursos de animación; catálogo candidato v0.6. Compartir motor y escenas, usar variantes de narración y cues. No multiplicar motores por personaje.

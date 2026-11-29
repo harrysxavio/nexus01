@@ -24,3 +24,6 @@ Primer piloto de 3–5 escenas para validar diversión y emoción antes de escri
 
 ## IA opcional
 Entrada mínima de estado autorizado y estilo. Salida estructurada: texto paginado, intención, opciones permitidas y cues de animación de catálogo. Validar tamaño, referencias, coherencia, límites y esquema; reintentar acotado y usar texto clásico en fallo. No permitir comandos, mutaciones directas ni acceso a notas personales. Mantener continuidad mediante resumen de hechos validado, no solo historial conversacional. No narrar daño explícito extremo; audiencia familiar configurable, por definir.
+
+## Adenda v0.6 — Nueve destinos
+[CHARACTERS_V06](CHARACTERS_V06.md) contiene nueve protagonistas, valores en tensión, pasados, revelaciones y arcos candidatos, trama común La memoria de los caminos. Prologar según raza/casta elegida; dosificar pistas y resolver en episodios comunes con variantes; no nueve campañas duplicadas. La IA recibe solo hechos revelados y contexto ficticio permitido, nunca datos privados del Guía. No revelar spoilers al jugador ni dirigir su conducta. Las historias tienen consecuencias y aprendizajes posibles, no moraleja forzada.

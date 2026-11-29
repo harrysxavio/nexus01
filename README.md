@@ -2,14 +2,14 @@
 
 Dos o más Guías Arcanos acompañan a protagonistas autónomos llamados Raiders en Eldrath, un mundo de fantasía original. Hardware objetivo: Waveshare ESP32-S3-Touch-AMOLED-2.06 (410 × 502 px).
 
-## Estado: v0.5 — preproducción, revisión humana
+## Estado: v0.6 — preproducción, revisión humana
 No implementar firmware, backend ni integración IA hasta aprobación explícita. Las decisiones expresadas por el dueño están recogidas en [brief maestro](docs/VISION_V03.md); las propuestas no aprobadas están identificadas. [Índice de entregables](docs/INDEX_V03.md).
 
 - [Jugabilidad](docs/GAMEPLAY.md) · [Raiders](docs/RAIDERS.md) · [Narrativa](docs/NARRATIVE.md) · [Círculo](docs/CIRCLE.md)
 - [Hardware, Wi-Fi, Bluetooth y hosting](docs/HARDWARE_CONNECTIVITY.md) · [Motor de personalidad](docs/PERSONALITY_ENGINE.md)
 - [Arte y animación](docs/ART_ANIMATION.md) · [UX vigente](docs/UX.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 - [Demostración animada v0.3](design/v03/scene-demo.html): abrir localmente en un navegador tras clonar. Usa personajes históricos (lobo/ciervo/cuervo), simula escenas y decisiones; no es juego, IA ni firmware.
-- [Emblema de referencia](design/v03/emblem.svg) · [Siluetas históricas](design/v03/raiders.svg) · [Catálogo vigente v0.5](docs/RAIDERS.md) · [Arte y castas](docs/CASTE_ART_V05.md) · [Escena y marco](design/v03/scene.svg)
+- [Emblema de referencia](design/v03/emblem.svg) · [Siluetas históricas](design/v03/raiders.svg) · [Catálogo vigente v0.6](docs/RAIDERS.md) · [Nueve historias](docs/CHARACTERS_V06.md) · [Animación por raza](docs/ANIMATION_REUSE_V06.md) · [Arte y castas](docs/CASTE_ART_V05.md) · [Escena y marco](design/v03/scene.svg)
 - [Pruebas de aceptación](docs/ACCEPTANCE.md) · [Registro de decisiones](docs/DECISIONS.md).
 
 La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No usar sus supuestos de dos jugadores, combate directo ni clases antiguas como requisitos actuales. Repositorio público: nunca almacenar secretos, grabaciones o información privada.

@@ -6,3 +6,6 @@ Regiones candidatas: Santuario de las Runas (antes Santuario de los Dos, sin lí
 
 ## Adenda v0.5
 Los Raiders se organizan en razas Dracónico, Oso y Liebre, cada una con tradiciones erudita, chamánica y guerrera. Osos: polar, panda y rojo según casta. La casta es pertenencia cultural, no jerarquía de valor ni clase rígida. Culturas, territorios y nombres candidatos en RAIDERS.md; los nombres anteriores son históricos. El origen de Eldrath sigue por definir.
+
+## Adenda v0.6
+Los nueve linajes tienen protagonistas elegibles, tres por raza. Trama candidata La memoria de los caminos conecta pactos, archivos, fuentes y refugios sin exigir los nueve simultáneos; ver CHARACTERS_V06. Origen de Eldrath y Guías aún por definir.
