@@ -26,3 +26,6 @@ RGB565 410×502 = 411,640 bytes (~402 KiB) por buffer completo; dos = ~804 KiB. 
 
 ## Demo
 [scene-demo.html](../design/v03/scene-demo.html) demuestra movimiento por capas con SVG/CSS y acciones simuladas, no reproduce las limitaciones exactas del ESP32. Arte de demo es provisional. Siguiente paso: producir y aprobar una sola hoja sprite definitiva de un Raider antes de escalar.
+
+## Adenda v0.5
+Razas anteriores de los SVG y demo v0.3 son históricas. Arte vigente en revisión: [CASTE_ART_V05](CASTE_ART_V05.md). Nueve conceptos, no nueve sets de animación autorizados. Producir primero una hoja modelo, luego dos restantes si se aprueba propuesta de tres protagonistas.

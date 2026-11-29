@@ -3,7 +3,7 @@
 | ID | Criterio | Evidencia requerida |
 |---|---|---|
 | D01 | Guía invisible; Raider autónomo, sin editor ni control directo | revisión de prólogo y decisiones |
-| D02 | 3 razas, 1 base por raza, 1 don aleatorio persistente, 4 armas | fichas y flujo onboarding aprobados |
+| D02 | Dracónico, Oso, Liebre; 3 castas por raza; 1 base por raza según alcance anterior; 1 don aleatorio persistente, 4 armas | fichas, asignación de casta y flujo onboarding aprobados |
 | D03 | decisiones con efectos reales y rechazo comprensible | jugar piloto por al menos dos rutas |
 | D04 | humor, tensión, sorpresa y consecuencia emocional sin sermón | lectura ciega y feedback de ambos/tercer Guía |
 | D05 | encuentro sin taps repetidos; 1–3 decisiones propuestas | storyboard y prueba piloto |
@@ -21,5 +21,7 @@
 | D16 | Evolución determinista de personalidad sin farmeo ni culpa | vectores de eventos, límites, persistencia y dos rutas narrativas |
 | D17 | BLE opcional no degrada Wi-Fi ni batería | prueba de aprovisionamiento/coexistencia; alternativa si falla |
 | D18 | Pixel art detallado coherente y eficaz | hoja modelo, clip piloto y revisión a tamaño real |
+
+| D19 | Casta cultural influye sin determinar moral ni bloquear armas; osos con correspondencias aprobadas | catálogo, pruebas de dos personajes con pasado distinto y revisión de UX |
 
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

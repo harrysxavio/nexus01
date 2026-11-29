@@ -23,3 +23,6 @@ Acción en tiempo real, joystick, pulsaciones rápidas, editor de avatar, combat
 
 ## Estado
 Requisitos anteriores confirmados por el propietario; implementación bloqueada. Nombres de razas, armas, personaje, estética final, reglas concretas y alcance de campaña son propuestas a validar. El subtítulo del proyecto es provisional.
+
+## Adenda confirmada v0.5
+Dracónico, Oso y Liebre reemplazan candidatos anteriores. Cada raza tiene castas erudita, chamánica y guerrera, parte de personalidad/cultura; oso polar erudito, panda chamánico, rojo guerrero. Género mixto, adultos jóvenes, proporción equilibrada animal/humanoide. Mantener un protagonista fijo por raza como requisito anterior hasta que dueño decida selección/asignación de casta. Ver RAIDERS y CASTE_ART_V05.

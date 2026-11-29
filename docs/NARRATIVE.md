@@ -6,7 +6,8 @@ Fantasía original con épica, magia, misterio, humor cotidiano, pérdida y espe
 ## Arquitectura de escenas
 Cada escena tiene ID, prerequisitos, lugar, intención del Raider, conflicto, 2–4 opciones paginadas, condiciones, transición, efectos autorizados, memoria, beats de animación y audio opcional. El estado registra hechos, quién sabe qué, relaciones, decisiones, don/arma, capítulos y versión. El narrador no contradice hechos ni revela secretos aún no descubiertos. Las escenas pueden fallar hacia delante. Los momentos tristes nunca se usan para manipular retorno al dispositivo.
 
-## Piloto: El puente que recordaba
+## Piloto histórico: El puente que recordaba (v0.3; reemplazar protagonistas)
+Los nombres Brann, Ilyra, Veyr del ejemplo son históricos. La estructura narrativa puede reutilizarse; reescribir con los tres protagonistas v0.5 después de aprobar sus fichas. No asumir trama definitiva.
 Acto 1: presentación y humor. Brann intenta cocinar sopa y una criatura roba la cuchara. Ilyra lee una inscripción al revés; Veyr podría encontrar la cuchara entre las raíces.
 Acto 2: conflicto. Un guardián de piedra custodia un puente en ruinas. Un viajero herido necesita cruzar. Brann quiere ayudar, pero desconfía.
 Acto 3: clímax. El Guía inspira una estrategia o usa un don. Los Raiders actúan; el guardián resulta ser un protector que confunde viajeros con invasores. Si una estrategia falla, queda una ruta alternativa, con coste.

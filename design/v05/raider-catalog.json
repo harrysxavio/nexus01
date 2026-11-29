@@ -1,0 +1,169 @@
+{
+  "version": "0.5",
+  "status": "design_candidates_not_implementation",
+  "confirmed": {
+    "species": "Raiders",
+    "races": [
+      "draconic",
+      "bear",
+      "hare"
+    ],
+    "castes": [
+      "scholar",
+      "shaman",
+      "warrior"
+    ],
+    "bearMapping": {
+      "scholar": "polar",
+      "shaman": "panda",
+      "warrior": "red"
+    },
+    "gender": "mixed",
+    "appearance": "balanced",
+    "age": "young_adult",
+    "style": "detailed_pixel_art"
+  },
+  "proposed": {
+    "initialPlayableCount": 3,
+    "casteSelection": "fixed_by_starter_pending_confirmation",
+    "races": [
+      {
+        "id": "draconic",
+        "name": "Dracónicos",
+        "candidate": "Aethrakar",
+        "culture": "Ciudades de piedra volcánica, archivos celestes y juramentos antiguos. Debate entre conservar la memoria y aceptar el cambio.",
+        "castes": [
+          {
+            "id": "scholar",
+            "name": "Argénteos",
+            "variant": "Dragón plateado",
+            "look": "Escamas plata fría, cuernos finos hacia atrás, ojos ámbar, manto azul pizarra; tablilla astral.",
+            "tradition": "Archivistas de estrellas y constructores de mapas; contrastan testimonios.",
+            "tension": "Perfeccionismo frente a incertidumbre.",
+            "cue": "Examinar una tablilla o trazar una constelación."
+          },
+          {
+            "id": "shaman",
+            "name": "Jade",
+            "variant": "Dragón esmeralda",
+            "look": "Escamas jade, cresta corta orgánica, manto musgo y cuentas de bronce; bastón ceremonial no arma obligatoria.",
+            "tradition": "Custodian fuentes termales y rituales de equilibrio; interpretan huellas.",
+            "tension": "Tradición frente a evidencia nueva.",
+            "cue": "Escuchar el viento o encender una runa."
+          },
+          {
+            "id": "warrior",
+            "name": "Obsidianos",
+            "variant": "Dragón negro volcánico",
+            "look": "Escamas carbón con reflejos cobre, cuernos robustos, capa vino oscuro; brazal ceremonial.",
+            "tradition": "Guardianes de pasos montañosos; entrenan estrategia y protección.",
+            "tension": "Deber frente a deseos propios.",
+            "cue": "Ajustar el brazal o vigilar un paso."
+          }
+        ]
+      },
+      {
+        "id": "bear",
+        "name": "Osos",
+        "candidate": "Ursak",
+        "culture": "Clanes de bosques, tundra y montañas; hospitalidad, memoria oral y pactos comunitarios.",
+        "castes": [
+          {
+            "id": "scholar",
+            "name": "Albos",
+            "variant": "Oso polar",
+            "look": "Pelaje marfil, hocico ancho, manto azul noche, broche dorado; códice.",
+            "tradition": "Conservan memoria de inviernos y estudian rutas, estrellas y medicina.",
+            "tension": "Certeza frente a la necesidad de improvisar.",
+            "cue": "Escribir en un códice o ajustar un mapa."
+          },
+          {
+            "id": "shaman",
+            "name": "Bambú",
+            "variant": "Panda gigante",
+            "look": "Pelaje blanco y negro, túnica jade apagado, cinturón de cuerda, cuentas de madera.",
+            "tradition": "Mediadores, cuidadores de arboledas y narradores de rituales comunitarios.",
+            "tension": "Cuidar a otros frente a expresar sus propias necesidades.",
+            "cue": "Preparar té, escuchar o meditar."
+          },
+          {
+            "id": "warrior",
+            "name": "Bermejos",
+            "variant": "Oso rojo ficticio",
+            "look": "Pelaje rojo cobrizo y oscuro, hombros robustos, capa burdeos, cuero y bronce.",
+            "tradition": "Guardianes de caravanas y refugios; practican resistencia y defensa.",
+            "tension": "Proteger frente a confiar la responsabilidad a otros.",
+            "cue": "Reparar equipo o montar guardia."
+          }
+        ]
+      },
+      {
+        "id": "hare",
+        "name": "Liebres",
+        "candidate": "Lethari",
+        "culture": "Comunidades de estepas, bosques y caminos; redes de mensajeros, inventiva y relatos viajeros.",
+        "castes": [
+          {
+            "id": "scholar",
+            "name": "Nivales",
+            "variant": "Liebre ártica blanca",
+            "look": "Pelaje blanco grisáceo, orejas altas de puntas oscuras, manto azul gris, lentes o estuche de mapas.",
+            "tradition": "Cartógrafos, cronistas y observadores de ciclos estacionales.",
+            "tension": "Prever todo frente a aceptar sorpresas.",
+            "cue": "Desplegar mapas o contar estrellas."
+          },
+          {
+            "id": "shaman",
+            "name": "Silvestres",
+            "variant": "Liebre parda de bosque",
+            "look": "Pelaje pardo moteado, orejas largas, manto verde musgo y amuleto vegetal.",
+            "tradition": "Escuchan la tierra, preservan senderos y ceremonias de cosecha.",
+            "tension": "Pertenecer frente a explorar lo desconocido.",
+            "cue": "Sembrar, escuchar el suelo o recoger hierbas."
+          },
+          {
+            "id": "warrior",
+            "name": "Duna",
+            "variant": "Liebre dorada de estepa/desierto",
+            "look": "Pelaje arena, orejas muy largas de punta oscura, capa óxido y armadura ligera.",
+            "tradition": "Exploradores de caravanas, protectores de viajeros y estrategas móviles.",
+            "tension": "Actuar pronto frente a pedir apoyo.",
+            "cue": "Revisar huellas, estirar piernas o ajustar correas."
+          }
+        ]
+      }
+    ],
+    "starters": [
+      {
+        "id": "saeryn",
+        "name": "Saeryn",
+        "race": "draconic",
+        "caste": "scholar",
+        "gender": "femenino",
+        "age": "adulta joven",
+        "hook": "Cartógrafa aprendiz. Su mentor desapareció al investigar una estrella que no figuraba en los mapas. Quiere encontrarlo, pero teme admitir que no entiende el fenómeno. Humor irónico.",
+        "arc": "Aprender que el conocimiento no exige tener todas las respuestas."
+      },
+      {
+        "id": "tovan",
+        "name": "Tovan",
+        "race": "bear",
+        "caste": "shaman",
+        "gender": "masculino",
+        "age": "adulto joven",
+        "hook": "Chamán aprendiz que salió de su arboleda para llevar una semilla ancestral a un refugio. Se preocupa por todos y oculta sus propias dudas; habla con humor tranquilo.",
+        "arc": "Aprender a cuidar de sí mismo sin abandonar a otros."
+      },
+      {
+        "id": "neris",
+        "name": "Neris",
+        "race": "hare",
+        "caste": "warrior",
+        "gender": "femenino",
+        "age": "adulta joven",
+        "hook": "Guardiana de caravana en su primer viaje independiente. Prometió regresar con una historia digna de contar. Es rápida, ingeniosa y teme decepcionar a sus compañeros.",
+        "arc": "Descubrir que valentía también significa esperar y pedir ayuda."
+      }
+    ]
+  }
+}

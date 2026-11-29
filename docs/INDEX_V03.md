@@ -1,10 +1,12 @@
-# Índice de preproducción v0.4 (sobre base v0.3)
+# Índice de preproducción v0.5 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
 | [VISION_V03](VISION_V03.md) | Fuente maestra de alcance y pilares |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, personajes fijos y adquisición |
+| [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |
+| [Catálogo JSON](../design/v05/raider-catalog.json) | Datos de concepto, no contrato aprobado |
 | [NARRATIVE](NARRATIVE.md) | Voz narrativa, campaña piloto y muestra |
 | [CIRCLE](CIRCLE.md) | Cooperación asíncrona extensible |
 | [ART_ANIMATION](ART_ANIMATION.md) | Biblia artística y presupuestos técnicos |
@@ -16,9 +18,9 @@
 | [ACCEPTANCE](ACCEPTANCE.md) | Validación de diseño y hardware |
 | [DECISIONS](DECISIONS.md) | Confirmado vs pendiente |
 | [ROADMAP](ROADMAP.md) | Puertas de aprobación y entregables |
-| [scene-demo](../design/v03/scene-demo.html) | Prototipo de movimiento y decisión, sin servicios |
+| [scene-demo](../design/v03/scene-demo.html) | Prototipo histórico de movimiento y decisión, sin servicios |
 | [emblem](../design/v03/emblem.svg) | Emblema candidato |
-| [raiders](../design/v03/raiders.svg) | Tres siluetas candidatas |
+| [raiders](../design/v03/raiders.svg) | Tres siluetas históricas reemplazadas |
 | [scene](../design/v03/scene.svg) | Composición y marco de referencia |
 | [pilot](../design/v03/pilot.json) | Ejemplo de contenido estructurado; no contrato aprobado |
 

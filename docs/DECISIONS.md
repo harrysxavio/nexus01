@@ -8,8 +8,13 @@ Guía Arcano invisible; Raiders no humanos animal-humanoides; 3 razas, 1 persona
 - Wi-Fi esencial para colaboración y beneficios de Internet; evaluar Bluetooth, recursos y eficiencia.
 - Debe existir un motor interno para evolución de personalidad y habilidades; fórmula, ejes y pesos candidatos aún por aprobar.
 
+## Confirmado v0.5
+- Dracónico, Oso, Liebre; tres castas por raza: erudita, chamánica, guerrera. Oso polar erudito, panda chamánico, rojo guerrero. Personajes mixtos, adultos jóvenes, apariencia equilibrada.
+- Casta influye en personalidad y cultura. Los anteriores lobo/ciervo/cuervo quedan reemplazados.
+- Pendiente: si casta fija, aleatoria o elegible; se propone mantener 3 protagonistas fijos (uno por raza) y 6 linajes de mundo/NPC, para no contradecir alcance anterior. Oso rojo entendido como oso fantástico cobrizo, no panda rojo, a validar. Nombres, castas de dracónicos/liebres, géneros individuales, pasados y arte son propuestas.
+
 ## Propuestas pendientes
-- Varkin/Brann, Sylren/Ilyra, Korvath/Veyr y especies, nombres, género, paleta exacta, paleta y hoja modelo definitiva (pixel art detallado ya aprobado).
+- Nombres candidatos de los nueve linajes y tres protagonistas; género individual, paleta y hojas modelo definitivas (pixel art detallado aprobado).
 - Círculo Rúnico y subtítulo Crónicas de los Raiders, emblema ojo/estrella, cuatro armas y seis dones.
 - Piloto El puente que recordaba, 3–5 escenas y arco de 3 actos; 1–3 decisiones por encuentro.
 - Persistencia del don, evolución por etapas, reglas de coincidencia de linaje en cooperativo, entrada/salida, resolución de ausencias.

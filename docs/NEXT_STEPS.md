@@ -4,7 +4,7 @@ Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar 
 
 | Orden | Decisión / entrega | Aporta el propietario | Entrega de diseño |
 |---|---|---|---|
-| 1 | Tres linajes y carácter visual | Elegir o corregir Varkin lupino, Sylren cérvido, Korvath corvino; tono y género si desea | fichas de concepto, comparar siluetas |
+| 1 | Tres linajes y carácter visual | Razas, castas de oso, edad y composición confirmadas; revisar los nueve conceptos, protagonistas y método de asignación de casta | fichas de concepto, comparar siluetas |
 | 2 | Hoja maestra | aprobar o ajustar una referencia inicial | modelo de un Raider, paleta, vistas, expresiones, clip idle; después restantes |
 | 3 | Origen de Eldrath y Guías | aprobar premisa y límites mágicos | biblia breve, reglas de mundo y Círculo |
 | 4 | Personalidad y magia | validar qué tipo de influencia, ritmo de crecimiento y dones/armas | reglas calculables y ejemplos narrativos |
@@ -14,4 +14,4 @@ Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar 
 | 8 | Validar Waveshare | confirmar hardware recibido, permitir prueba técnica | benchmark memoria, touch, Wi-Fi/BLE, animación, audio, batería |
 | 9 | Implementar por fases | aprobación explícita | firmware modular, motor clásico, servidor, luego IA opcional |
 
-Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: seleccionar/ajustar tres linajes, sin necesidad de definir todos los detalles a la vez.
+Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: aprobar o ajustar catálogo v0.5, especialmente si se mantienen tres protagonistas fijos por raza o se añade elección/asignación de casta. Después hoja modelo piloto.
