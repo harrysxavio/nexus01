@@ -1,0 +1,3 @@
+# Instrucciones para agentes de desarrollo
+
+Leer README.md y docs/ antes de modificar. Mantener la resolución lógica 410×502, arquitectura modular y funciones locales sin Internet. Documentar decisiones, comentar código y separar simulaciones de servicios reales. No asumir pines, drivers ni versiones de LVGL: validar ejemplos oficiales del modelo exacto. No incorporar claves, tokens, datos personales ni recursos sin derechos. No usar IA para decidir resultados autoritativos del juego. Añadir pruebas y registrar limitaciones. Preferir ramas feature/* y pull requests tras esta inicialización. No expandir alcance sin aprobación.

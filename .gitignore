@@ -1,0 +1,12 @@
+# Credenciales y archivos locales
+.env
+.env.*
+!.env.example
+**/secrets.*
+**/__pycache__/
+**/build/
+**/.pio/
+**/managed_components/
+sdkconfig
+sdkconfig.old
+node_modules/
