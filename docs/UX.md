@@ -23,3 +23,6 @@ Raíz no circular: Círculo ← Santuario → Aventura → Herramientas. Swipe i
 Sincronización no equivale a presencia. Etiquetar fallos y pendientes. No mostrar consejos morales como notificaciones obligatorias. Mantener voz de interfaz separada del mundo; los Raiders no saben de los Guías.
 
 Adenda v0.6: selector paginado de raza y casta aprobado, nueve protagonistas fijos. Botón grande confirmar; no selector de apariencia ni cambios de personaje posteriores. El códice puede mostrar los nueve linajes sin revelar pasados completos.
+
+## Adenda v0.7
+Raza → casta → tres preguntas de ficción (una por pantalla, opciones paginadas) → revelar identidad/nombre → forja con estado pendiente/validado → arma → prólogo. Alternativa texto para habilidad solo si implementada con consentimiento; no pedir datos personales. Sin reroll. Si falta red, mostrar don pendiente o preforjado IA (según decisión); herramientas siguen. Ver IDENTITY_V07.

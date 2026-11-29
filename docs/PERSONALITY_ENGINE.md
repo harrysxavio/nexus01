@@ -34,3 +34,6 @@ Casta confirmada como factor cultural. Añadir caste_id, culture_version y base_
 
 ## Adenda v0.6
 Base de identidad por combinación raza/casta, no por raza sola. Añadir value_ids (2–3 prioridades narrativas), personal_goal_id, memory_anchor_ids, revealed_fact_ids; identidad estable, valores expresados y conflictos pueden madurar por acontecimientos autorizados. Valores no son puntos morales; en una escena el motor valora tensiones entre valores y contexto (p. ej. verdad vs proteger un secreto), no una decisión universal correcta. Perfiles candidatos en design/v06/character-catalog.json; vectores ilustrativos no son coeficientes aprobados. Casta elegida, don aleatorio persistente. No perfilar al Guía ni usar datos privados, inferencias o vulnerabilidades reales para moldear narrativa encubiertamente. IA recibe solo hechos ficticios autorizados, escena y revelaciones permitidas.
+
+## Adenda v0.7 (prevalece)
+Inicialización incluye raza/casta, trasfondo, azar persistente y tres preguntas de ficción. Fórmula, límites candidatos y privacidad en IDENTITY_V07. Las preguntas no perfilan al Guía; se usan para configurar al Raider con transparencia. El don se forja por IA con reglas cerradas según DON_FORGE_V07. Evolución por evidencia v0.4 se mantiene.

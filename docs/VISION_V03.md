@@ -29,3 +29,6 @@ Dracónico, Oso y Liebre reemplazan candidatos anteriores. Cada raza tiene casta
 
 ## Adenda confirmada v0.6
 Elección de raza y casta (C); 9 protagonistas, sin editor. Nombres y conceptos v0.5 aprobados, nuevos nombres individuales pendientes. Cada protagonista tiene foco, valores y arco profundo revelado al progresar. Reutilizar movimiento por raza. Ver CHARACTERS_V06 y ANIMATION_REUSE_V06.
+
+## Adenda confirmada v0.7 (prevalece)
+Nueve arquetipos, no protagonistas fijos; cada instancia distinta. Nombre de biblioteca amplia, Tovan preferente panda. Personalidad compuesta por raza/casta, pasado, azar y tres preguntas de ficción. Don generado solo por IA según personalidad y habilidad declarada, motor cerrado. Variantes visuales baratas por validar, microSD >=32 GB prevista. No editor, modo clásico preservado; resolver forja offline explícitamente. Ver IDENTITY_V07, DON_FORGE_V07, STORAGE_VARIANTS_V07.

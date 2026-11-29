@@ -3,7 +3,7 @@
 | ID | Criterio | Evidencia requerida |
 |---|---|---|
 | D01 | Guía invisible; Raider autónomo, sin editor ni control directo | revisión de prólogo y decisiones |
-| D02 | Dracónico, Oso, Liebre; 3 castas por raza; 1 protagonista fijo por combinación, 9 elegibles por raza y casta; 1 don aleatorio persistente, 4 armas | fichas, elección raza/casta y flujo onboarding aprobados |
+| D02 | Dracónico, Oso, Liebre; 3 castas por raza; 9 arquetipos elegibles y múltiples instancias diferenciadas por combinación; 1 don forjado por IA y persistente, 4 armas | fichas, elección raza/casta y flujo onboarding aprobados |
 | D03 | decisiones con efectos reales y rechazo comprensible | jugar piloto por al menos dos rutas |
 | D04 | humor, tensión, sorpresa y consecuencia emocional sin sermón | lectura ciega y feedback de ambos/tercer Guía |
 | D05 | encuentro sin taps repetidos; 1–3 decisiones propuestas | storyboard y prueba piloto |
@@ -27,5 +27,9 @@
 | D20 | Nueve identidades y arcos, tres bases de movimiento, sin spoilers iniciales | fichas, piloto narrativo y comparación de variantes Ursak |
 | D21 | Reutilización no degrada legibilidad ni memoria | medición 1–3 personajes y comparación capas/precomposición |
 | D22 | IA recibe solo hechos ficticios autorizados | pruebas de privacidad, revelación y fallback clásico |
+
+| D23 | Tres preguntas, azar semillado, nombres variables y múltiples instancias mismo arquetipo | pruebas reproducibilidad, colisiones y 3 pandas en círculo |
+| D24 | Don creado exclusivamente por IA, validado y balanceado; modo offline explícito | pruebas esquema, whitelist, idempotencia, caída proveedor y oportunidades narrativas |
+| D25 | Variación visual sin multiplicar poses, SD 32 GB validada | prueba paleta/insignia, montaje, lectura/audio concurrentes, retirada y recuperación |
 
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

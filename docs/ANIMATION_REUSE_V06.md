@@ -17,3 +17,6 @@ Requisito del dueño: minimizar recursos compartiendo animaciones entre castas d
 4. Si se aprueba, replicar guía a Aethrakar y Lethari. No generar nueve hojas completas de clips antes del piloto. No declarar sprites definitivos hasta QA.
 
 Manifiesto candidato: race_rig_id, base_id, caste_id, clip_id, frame_count, fps, loop, width, height, pivot, anchors, palette_id, asset_version, checksum, source/license. Cada variante referencia clip y timing; pruebas verifican dimensiones, pivote, duración, recursos válidos y fallback estático. No código productivo en esta etapa.
+
+## Adenda v0.7
+Variantes individuales de color de acento y emblema sin geometría nueva; paleta por máscara o preexportación en microSD si más eficiente. Ver STORAGE_VARIANTS_V07. Tres bases de movimiento y nueve siluetas de casta se conservan. Identidades no implican sprites únicos completos.

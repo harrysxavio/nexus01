@@ -31,3 +31,7 @@ Guía Arcano invisible; Raiders no humanos animal-humanoides; 3 razas, 1 persona
 
 ## Nota de infraestructura y avance
 Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobación de proveedor, plan, región, presupuesto, dominio y puesta en marcha. No contratar todavía. Siguiente revisión: tres linajes y diseño visual, según NEXT_STEPS.md.
+
+## Confirmado v0.7 (2026-11-29)
+- Nueve arquetipos, no individuos fijos; misma raza/casta elegible por múltiples Guías, nombres variables de lista amplia y Tovan preferente para primer panda. Personalidad incorpora aleatoriedad y tres respuestas del Guía; don creado solo por IA a partir de personalidad y habilidad declarada, con límites de jugabilidad. MicroSD prevista >=32 GB; evaluar variaciones visuales de bajo coste.
+- Pendientes: preguntas y pesos exactos, biblioteca nombres ampliada, variantes de pasado, forja offline (previamente creada por IA vs esperar conexión), catálogo de efectos/costes, proveedor y QA visual/SD. IDENTITY_V07, DON_FORGE_V07 y STORAGE_VARIANTS_V07 prevalecen sobre referencias antiguas de personajes fijos y don aleatorio. No autoriza implementación.

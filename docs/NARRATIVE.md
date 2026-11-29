@@ -27,3 +27,5 @@ Entrada mínima de estado autorizado y estilo. Salida estructurada: texto pagina
 
 ## Adenda v0.6 — Nueve destinos
 [CHARACTERS_V06](CHARACTERS_V06.md) contiene nueve protagonistas, valores en tensión, pasados, revelaciones y arcos candidatos, trama común La memoria de los caminos. Prologar según raza/casta elegida; dosificar pistas y resolver en episodios comunes con variantes; no nueve campañas duplicadas. La IA recibe solo hechos revelados y contexto ficticio permitido, nunca datos privados del Guía. No revelar spoilers al jugador ni dirigir su conducta. Las historias tienen consecuencias y aprendizajes posibles, no moraleja forzada.
+
+Adenda v0.7: arcos de nueve perfiles son anclas reutilizables; variantes de nombres, recuerdos y pasado por instancia. No generar historias contradictorias ni revelar futuro. IA recibe solo hechos ficticios autorizados. Don forjado por IA bajo contrato DON_FORGE_V07; aplicar efecto por motor.

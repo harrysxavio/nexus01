@@ -1,10 +1,10 @@
-# Raiders — catálogo v0.6
+# Raiders — catálogo v0.7
 
 ## Confirmado por propietario
 Especie Raider: humanoides animales, tres razas iniciales Dracónico, Oso y Liebre. Castas erudita, chamánica y guerrera en cada raza, relevantes para identidad cultural y personalidad. Osos: polar erudito, panda chamánico, rojo guerrero. El oso rojo se interpreta como variedad fantástica cobriza (no panda rojo), a confirmar. Personajes mixtos, adultos jóvenes, apariencia equilibrada animal/humanoide, pixel art detallado. No editor ni avatar del Guía.
 
-## Alcance confirmado v0.6
-Elegir raza y casta (opción C). Nueve combinaciones jugables, un protagonista fijo por combinación, sin editor ni cambio posterior. Los nombres/conceptos v0.5 se conservan; seis nombres nuevos y arcos candidatos en CHARACTERS_V06. Casta elegida explícitamente, don aleatorio persistente y arma a elección. Tres bases de animación por raza, no nueve rigs. Coincidencia de personajes en Círculo pendiente.
+## Alcance confirmado v0.7
+Elegir raza y casta. Nueve arquetipos de origen, instancias diferenciadas con nombre generado, trasfondo variable, personalidad semillada y tres preguntas. Tovan preferente para primer panda. Don creado solo por IA según personalidad y habilidad declarada. Sin editor. Ver IDENTITY_V07 y DON_FORGE_V07; modo offline de forja pendiente. Tres bases de animación, no nueve rigs.
 
 ## Catálogo candidato
 ### Dracónicos — Aethrakar (nombre candidato)
@@ -37,16 +37,12 @@ Comunidades de estepas, bosques y caminos; redes de mensajeros, inventiva y rela
 ## Protagonistas
 Ver [CHARACTERS_V06](CHARACTERS_V06.md): Saeryn, Maelor, Kaedra, Orven, Tovan, Rhydan, Elira, Siven y Neris. Los seis nombres nuevos y fichas profundas son candidatos. El catálogo v0.6 es la referencia vigente.
 
-## Onboarding confirmado y propuesta UX
-1. Guía invisible; elegir una de tres razas paginadas.
-2. Elegir una de tres castas de esa raza; mostrar retrato y ficha sin spoilers del protagonista fijo. Confirmar raza y casta.
-3. Asignar semilla persistente y don aleatorio elegible; no reroll por reinicio.
-4. Elegir una de cuatro armas; confirmar. No editor de aspecto, género o nombre.
-5. Presentar prólogo personal y comenzar. No revelar arco completo.
+## Onboarding v0.7
+Elegir raza y casta → tres preguntas de ficción → identidad/trasfondo generado → don forjado por IA → arma → prólogo. Identidad única persistente; sin reroll ni editor. Ver IDENTITY_V07. Los nueve nombres y relatos v0.6 son referencias de arquetipo, no individuos fijos.
 
 ## Armas y dones (candidatos existentes)
 Espada de hierro (proteger/abrir paso), bastón rúnico (canalizar/descifrar), arco de fresno (distancia/señales), martillo de viajero (reparar/derribar).
-Dones: Eco del sendero, Luz velada, Mano serena, Pulso de piedra, Oído de tormenta, Memoria del fuego. Asignar uno, guardar, no rerollear al reiniciar. Todas las castas pueden usar las cuatro armas y dones compatibles con escena, no por raza. Sin ventajas obligatorias por productividad.
+Dones: Eco del sendero, Luz velada, Mano serena, Pulso de piedra, Oído de tormenta, Memoria del fuego. Estos dones son ejemplos históricos de efectos, no lista de asignación aleatoria vigente. Forja IA según DON_FORGE_V07. Todas las castas pueden usar las cuatro armas y dones compatibles con escena, no por raza. Sin ventajas obligatorias por productividad.
 
 ## Personalidad
 Casta aporta inclinaciones iniciales y contexto cultural; pasado e individualidad modulan. Usar motor determinista de PERSONALITY_ENGINE.md. No puntuación moral ni destino fijo. Identidad, raza y casta no cambian por una experiencia; madurez y conducta sí.

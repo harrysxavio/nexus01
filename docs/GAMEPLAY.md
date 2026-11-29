@@ -30,3 +30,5 @@ El crecimiento usa evidencia de resultados vividos, rasgos lentos y estados ráp
 Adenda v0.5: casta influye en intención, vocabulario y forma de resolver problemas; no bloquea armas/dones ni predetermina éxito. Cada raza tendrá 3 castas; método resuelto v0.6: elegir raza y casta. Ejemplos con Varkin/Brann son históricos, a adaptar a protagonistas aprobados.
 
 Adenda v0.6: cada protagonista tiene valores y objetivo propio, que modulan intención y compatibilidad contextual. Trama común con variantes, sin editor ni lección obligatoria. Ver CHARACTERS_V06.
+
+Adenda v0.7: nueve arquetipos generan individuos diferentes; don exclusivo de IA según perfil ficticio y habilidad declarada, efecto limitado por motor. Reglas de uso y equilibrio en DON_FORGE_V07; modo offline de creación pendiente, no confundir con aplicación offline del don.

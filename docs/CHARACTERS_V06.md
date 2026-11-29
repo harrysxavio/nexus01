@@ -117,3 +117,6 @@ Una antigua red de pactos, caminos y refugios de Eldrath comienza a perder recue
 
 ## Privacidad y agencia
 No usar expedientes, chats privados, nombres reales ni inferencias psicológicas del jugador en el juego o Git. Cualquier tema de crecimiento es una posibilidad universal, no una intervención encubierta. Personalidad evoluciona por experiencias del Raider, no evaluación del Guía; no mensajes de culpa ni adaptación a vulnerabilidades. Una eventual personalización del Guía exige transparencia y consentimiento independiente.
+
+## Adenda v0.7 (prevalece sobre protagonista fijo)
+Las nueve fichas son arquetipos de origen y anclas narrativas, no personas idénticas. Nombre, recuerdos/variantes de pasado, personalidad y don por instancia. Tovan preferente para primer panda. Mantener profundidad de arcos, no reemplazar por texto aleatorio incoherente. Ver IDENTITY_V07.

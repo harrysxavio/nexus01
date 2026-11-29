@@ -15,3 +15,6 @@ Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar 
 | 9 | Implementar por fases | aprobación explícita | firmware modular, motor clásico, servidor, luego IA opcional |
 
 Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: revisar fichas profundas v0.6 y aprobar hoja maestra Ursak; después validar origen de Eldrath y los Guías. No contratar ni implementar todavía.
+
+## Siguiente revisión v0.7
+Aprobar tres preguntas, offsets, biblioteca ampliada, primitivas de don y política offline. Después hoja Ursak piloto con dos pandas de diferente acento/insignia. Validar SD 32 GB y rendimiento en placa. No iniciar implementación.

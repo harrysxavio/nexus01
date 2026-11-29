@@ -16,3 +16,6 @@ Ver [HARDWARE_CONNECTIVITY](HARDWARE_CONNECTIVITY.md) para firmware nativo, alma
 Adenda v0.5: catálogo versionado de raza, casta, perfil base y variantes culturales; identidad estable caste_id y base_profile_id, nueve protagonistas elegibles vía catálogo versionado, sin hardcodear sus reglas. Ver RAIDERS y PERSONALITY_ENGINE. No implementar aún.
 
 Adenda v0.6: identity base_id por combinación raza/casta, race_rig_id para recursos de animación; catálogo candidato v0.6. Compartir motor y escenas, usar variantes de narración y cues. No multiplicar motores por personaje.
+
+## Adenda v0.7
+Instancia UUID separada de arquetipo. Identidad generada determinista con semilla persistente, tres preguntas y variantes; IA solo propone don en contrato validado por motor. Autoridad de círculo y colisiones en servidor. SD almacena assets versionados y audio, PSRAM cache, flash firmware/checkpoint. Ver tres documentos V07. No implementar.

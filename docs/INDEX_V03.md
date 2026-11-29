@@ -1,10 +1,14 @@
-# Índice de preproducción v0.6 (sobre base v0.3)
+# Índice de preproducción v0.7 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
 | [VISION_V03](VISION_V03.md) | Fuente maestra de alcance y pilares |
+| [IDENTITY_V07](IDENTITY_V07.md) | Nombres, azar, tres preguntas, instancia y generación |
+| [DON_FORGE_V07](DON_FORGE_V07.md) | Don IA validado, balance y offline |
+| [STORAGE_VARIANTS_V07](STORAGE_VARIANTS_V07.md) | SD y personalización gráfica barata |
+| [Biblioteca de nombres](../design/v07/name-pool.json) | 72 nombres iniciales candidatos |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
-| [RAIDERS](RAIDERS.md) | Tres razas, nueve personajes fijos y elección |
+| [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |
 | [Catálogo JSON v0.6](../design/v06/character-catalog.json) | Nueve fichas estructuradas candidatas |
 | [CHARACTERS_V06](CHARACTERS_V06.md) | Historias, valores, pistas y arcos |
