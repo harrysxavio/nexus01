@@ -35,3 +35,5 @@ Modo escena (arte dominante), lectura (arte reducido y texto), decisión (contex
 
 ## Adenda v0.11
 Perfil del Raider: identidad, evolución cualitativa, don y arma en páginas separadas; crónica y recuerdos; inventario paginado por categorías. No mostrar score de agencia ni moral numérica. Mostrar riesgos y disponibilidad antes de acción. Parámetros candidatos.
+
+Adenda v0.12: ficha necesidades e intuiciones, objetivo y ruta autónomos, códice de poderes separado de inventario (solo equipo, provisiones, objetos de historia). Encuentro por pulsos con amenaza/intención, estrategia o poder, resolución animada; dos acciones por página, sin QTE. Raider ambiental en reloj/Pomodoro/ideas; guardar batalla al salir, no penalizar herramientas. Ver COMPANION_V012.

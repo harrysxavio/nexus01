@@ -1,0 +1,100 @@
+{
+  "version": "0.12",
+  "status": "candidate_not_approved",
+  "inventoryCategories": [
+    "equipment",
+    "provisions",
+    "story_objects"
+  ],
+  "needs": {
+    "range": [
+      0,
+      100
+    ],
+    "hungerThreshold": 65,
+    "energyThreshold": 30,
+    "events": {
+      "travel": [
+        8,
+        -10
+      ],
+      "explore": [
+        5,
+        -5
+      ],
+      "battle": [
+        10,
+        -15
+      ],
+      "meal": [
+        -35,
+        0
+      ],
+      "rest": [
+        0,
+        40
+      ]
+    },
+    "offlineDecay": false
+  },
+  "encounter": {
+    "minorPulses": [
+      1,
+      2
+    ],
+    "majorPulses": [
+      3,
+      6
+    ],
+    "guideInterventionsPerPulse": 1,
+    "externalSupportPerPulse": 1,
+    "activePowerSlots": 3,
+    "initialResonance": 3,
+    "requiresExternalConsent": true,
+    "lateSupport": "expire_no_cost",
+    "resolutionOrder": [
+      "support",
+      "raider",
+      "threat",
+      "consequence"
+    ]
+  },
+  "powers": [
+    {
+      "id": "BARRIER",
+      "cost": 1,
+      "maxMagnitude": 20
+    },
+    {
+      "id": "HEAL",
+      "cost": 2,
+      "maxMagnitude": 15
+    },
+    {
+      "id": "SPIRIT_ASSIST",
+      "cost": 1,
+      "maxMagnitude": 10
+    },
+    {
+      "id": "REVEAL",
+      "cost": 1,
+      "maxTargets": 1
+    },
+    {
+      "id": "ANCHOR",
+      "cost": 1,
+      "durationPulses": 1
+    },
+    {
+      "id": "DISTRACT",
+      "cost": 1,
+      "maxMagnitude": 10
+    },
+    {
+      "id": "LINK",
+      "cost": "underlying_power",
+      "recursive": false
+    }
+  ],
+  "guideCustomPowersPerSagaCandidate": 2
+}

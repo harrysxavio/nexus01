@@ -21,3 +21,5 @@ Adenda v0.6: identity base_id por combinación raza/casta, race_rig_id para recu
 Instancia UUID separada de arquetipo. Identidad generada determinista con semilla persistente, tres preguntas y variantes; IA solo propone don en contrato validado por motor. Autoridad de círculo y colisiones en servidor. SD almacena assets versionados y audio, PSRAM cache, flash firmware/checkpoint. Ver tres documentos V07. No implementar.
 
 Adenda v0.11: simular rasgos con int64 y centésimas, versionar reglas y vectores; mismo resultado local/servidor. Persistir evento antes de animar; motor valida efectos y recuperación. No implementar todavía.
+
+Adenda v0.12: entidades GuideProfile/RaiderInstance; motor de necesidades y rutas en grafo, motor por pulsos, catálogo versionado de poderes y técnicas, soporte externo transaccional. No reloj de deterioro fuera de juego, LLM solo forja/narración validada. Herramientas y escena ambiental aisladas. Ver documentos V012.

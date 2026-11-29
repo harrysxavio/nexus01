@@ -15,3 +15,5 @@ Intentar forja personalizada online. Si falla o no existe proveedor/red, ofrecer
 
 ## Adenda v0.11
 Baseline de balance candidato: cooldown fijo de 2 escenas relevantes, no permitir que IA cambie este valor en MVP; validar o normalizar salida a regla fija antes de confirmar. Ver PROGRESSION_V011. Forja C se mantiene.
+
+Adenda v0.12: contrato vigente para don inicial del Raider; no confundir con técnicas aprendidas ni poderes personalizados del Guía, contrato separado en GUIDE_CODEX_V012. Forja C del don se conserva.

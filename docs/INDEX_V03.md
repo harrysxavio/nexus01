@@ -1,4 +1,4 @@
-# Índice de preproducción v0.11 (sobre base v0.3)
+# Índice de preproducción v0.12 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -18,6 +18,11 @@
 | [RULES_V011](RULES_V011.md) | Reglamento candidato de personalidad y agencia |
 | [PROGRESSION_V011](PROGRESSION_V011.md) | Armas, don, objetos y crecimiento |
 | [Vectores](../design/v011/rules.json) | Parámetros candidatos y resultados aritméticos |
+| [DUAL_AGENCY_V012](DUAL_AGENCY_V012.md) | Raider autónomo y Guía activo, necesidades y rutas |
+| [ENCOUNTERS_V012](ENCOUNTERS_V012.md) | Batalla por pulsos, jefes, cooperación |
+| [GUIDE_CODEX_V012](GUIDE_CODEX_V012.md) | Biblioteca y forja IA de poderes del Guía |
+| [COMPANION_V012](COMPANION_V012.md) | Presencia en herramientas |
+| [Reglas de encuentro](../design/v012/encounter-rules.json) | Parámetros candidatos |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |

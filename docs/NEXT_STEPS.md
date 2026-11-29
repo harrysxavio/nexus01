@@ -30,3 +30,6 @@ Leer PILOT_V010, evaluar voces, ritmo, riesgos y retorno futuro. Aprobar o ajust
 
 ## Siguiente revisión v0.11
 Revisar reglamento y progresión, validar tres preguntas y pesos, probar piloto narrativo con perfiles contrastantes y armas/dones. Después hoja maestra Ursak, animaciones y storyboard 410×502; no implementación ni contratación.
+
+## Siguiente revisión v0.12
+Aprobar/ajustar batalla por pulsos, poder directo vs intuición, costes y biblioteca, autonomía de necesidades, cooperación y herramientas. Probar piloto Centinela de las Cenizas en papel y prototipo visual 410×502; luego hoja Ursak y animaciones. No implementar ni desplegar.

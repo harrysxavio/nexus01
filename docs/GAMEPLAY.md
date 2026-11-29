@@ -36,3 +36,5 @@ Adenda v0.7: nueve arquetipos generan individuos diferentes; don exclusivo de IA
 Adenda v0.10: libertad por destinos, actividades opcionales y storylets elegibles; saga con hitos y arcos personales, vida cotidiana. Consecuencias persisten al reconverger; observar/no intervenir cuando proceda. Ver NARRATIVE_V010 y PILOT_V010. No introducir mundo abierto continuo ni farmeo obligatorio.
 
 Adenda v0.11: seis dimensiones de crecimiento, inventario narrativo, cuatro armas contextuales, score de agencia y maestría. Ver RULES_V011 y PROGRESSION_V011. Sin nivel obligatorio, farmeo ni estadísticas de combate intensivo.
+
+Adenda v0.12 (prevalece): dos entidades, Raider autónomo busca comida/descanso y actúa con arma/técnicas/don; Guía orienta y activa poderes propios, puede ayudar a otros con consentimiento. Encuentros por pulsos, jefes/hordas/laberintos/escape, inventario tres categorías. Ver DUAL_AGENCY_V012, ENCOUNTERS_V012, GUIDE_CODEX_V012, COMPANION_V012.

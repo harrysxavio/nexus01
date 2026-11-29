@@ -32,3 +32,5 @@ RGB565 completo 410×502×2 = 411640 bytes (~402 KiB); dos buffers ~804 KiB. Eje
 
 ## Adenda v0.7
 MicroSD prevista de al menos 32 GB; comenzar con microSDHC FAT32 como hipótesis de compatibilidad y validar placa. Ver STORAGE_VARIANTS_V07. No cambia RAM/PSRAM. Don IA por instancia, offline pendiente (ver DON_FORGE_V07); tras creación no necesita IA para aplicar reglas clásicas.
+
+Adenda v0.12: encuentros por pulsos, carga de una escena, horda como actor lógico, jefes por poses, sin física continua. Herramientas prioritarias y animaciones ambientales ligeras; medir audio, Wi-Fi, SD, latencia y batería simultáneos. Ver ENCOUNTERS_V012 y COMPANION_V012.

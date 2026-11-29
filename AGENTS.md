@@ -1,6 +1,6 @@
 # Instrucciones para agentes
 
-ESTADO: PREPRODUCCIÓN v0.11. No implementar firmware, backend, IA ni servicios hasta aprobación explícita del dueño. Se permiten documentación, storyboard, arte de referencia y prototipo visual no productivo. Leer docs/INDEX_V03.md, VISION_V03.md, DECISIONS.md y todos los documentos vigentes. Si existe conflicto, VISION_V03 y decisiones explícitas del dueño prevalecen. DESIGN_V02, design/screens y prototype/index.html son históricos.
+ESTADO: PREPRODUCCIÓN v0.12. No implementar firmware, backend, IA ni servicios hasta aprobación explícita del dueño. Se permiten documentación, storyboard, arte de referencia y prototipo visual no productivo. Leer docs/INDEX_V03.md, VISION_V03.md, DECISIONS.md y todos los documentos vigentes. Si existe conflicto, VISION_V03 y decisiones explícitas del dueño prevalecen. DESIGN_V02, design/screens y prototype/index.html son históricos.
 
 No convertir Guía en avatar ni Raider en personaje controlado directamente; no editor, no dos miembros hardcodeados, no taps intensivos ni recompensas obligatorias por productividad. Mantener coherencia narrativa, motor determinista separado de IA, UX 410×502, objetivos táctiles grandes, modo clásico local, privacidad y arquitectura modular. No asumir pines, versiones BSP o rendimiento. No almacenar secretos ni recursos sin derechos. Comentar código, pruebas, registrar decisiones, usar feature/* y PR en implementación. No iniciar agentes de implementación antes de G0–G2 aprobados; G3 es validación física autorizada posteriormente.
 
@@ -17,3 +17,5 @@ Leer ATLAS_V09, NARRATIVE_STYLE_V09 y PILOT_V09. Tres razas jugables; demás pue
 Leer NARRATIVE_V010, VOICE_V010 y PILOT_V010; prevalecen sobre muestras anteriores. Voz de instancia, prosa original, fantasía épica accesible, libertad mediante storylets y consecuencias persistentes. No copiar autores ni mostrar etiquetas de motor, no generar acciones o efectos no validados. Validar lectura física y rúbrica antes de ampliar campaña; no implementar aún.
 
 Leer RULES_V011 y PROGRESSION_V011; baseline candidato, no parámetros aprobados. No ejecutar IA como autoridad ni modificar estado por texto. Usar vectores de referencia cuando se autorice implementación; no iniciar firmware/backend aún.
+
+Leer DUAL_AGENCY_V012, ENCOUNTERS_V012, GUIDE_CODEX_V012 y COMPANION_V012; prevalecen sobre combate/don/inventario anteriores. Raider autónomo, Guía con poderes directos acotados e intuiciones, ayuda externa consentida. Inventario solo equipo/provisiones/historia; no crafting ni XP productividad, no deterioro por ausencia. Parámetros candidatos, sin implementación.

@@ -15,3 +15,5 @@ Todas las ocho primitivas requieren casos válidos e inválidos, alternativa sin
 
 ## Adenda v0.11
 PROGRESSION_V011 concreta recuperación, armas y maestría candidata; dos escenas significativas posteriores a uso, no contar la activación ni repeticiones. Sin maná ni daño multiplicativo. Pendiente validación.
+
+Adenda v0.12 (prevalece): distinguir don individual y técnicas del Raider, poderes del Guía activados desde Velo. Reserva/efectos de Guía candidatos independientes del cooldown del don. Ver GUIDE_CODEX_V012 y ENCOUNTERS_V012.

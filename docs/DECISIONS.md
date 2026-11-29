@@ -52,3 +52,9 @@ Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobaci�
 
 ## Propuesta v0.11
 Continuar preproducción: baseline fijo de personalidad, score de agencia, seis dimensiones, dominio de arma y don, objetos y encuentros. Vectores de cálculo de referencia evaluados; parámetros, reglas de equipo, muerte permanente y hitos todavía pendientes de revisión. No inferir aprobación de canon ni autorización de firmware.
+
+## Confirmado v0.12
+- Inventario de exactamente 3 categorías: equipo, provisiones, objetos de historia; recuerdos en crónica, poderes en códice. Sin foco en fabricación.
+- Raider gestiona necesidades, selecciona destino cercano viable, viaja y se alimenta/descansa autónomamente. Guía consulta e influye, no alimenta directamente. Decisiones propias según personalidad.
+- Raider tiene ataques, armas y habilidades propias; Guía aprende y activa poderes independientes, puede apoyar a otro Raider. Biblioteca amplia desbloqueable, algunos poderes forjados IA con límites; progreso por eventos significativos. Jefes, hordas, laberintos y escapes dinámicos. Raider acompaña reloj, Pomodoro e ideas.
+- Propuestas pendientes: pulsos y reserva, costes, 3 slots, 2 poderes IA por saga, consentimiento y plazos, simulación por eventos, catálogo piloto, estado de derrota y presupuesto gráfico. No inferir aprobación de implementación.

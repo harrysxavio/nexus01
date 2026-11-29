@@ -44,3 +44,6 @@ Sensación de novela de fantasía épica accesible, prosa bella y atractiva, per
 
 ## Adenda v0.11
 Reglamento y progresión candidatos en RULES_V011 y PROGRESSION_V011, con seis dimensiones, agencia y cuatro armas. No implica aprobación de coeficientes ni inicio de implementación.
+
+## Adenda confirmada v0.12 (prevalece)
+Raider autónomo en necesidades, rutas y decisiones, con ataques/técnicas/arma/don propios. Guía orienta y activa poderes propios adquiridos por eventos, ayuda a otros Raiders; parte de poderes personalizados por IA acotada. Inventario únicamente equipo, provisiones, objetos de historia. Jefes, hordas, laberintos y escapes animados, enfoque narrativo. Raider acompaña reloj/Pomodoro/ideas. Progreso significativo. Diseño candidato en cuatro documentos V012; números y método pendientes.

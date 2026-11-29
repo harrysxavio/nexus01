@@ -15,3 +15,5 @@ Cada evento muestra quién puede actuar, estado pendiente/enviado/resuelto y ver
 Autorización por pertenencia y campaña en servidor; no exponer notas, audio ni datos de otras campañas. Señales y mensajes entre Guías fuera de la ficción del Raider. No presencia 'en línea' inventada. Pruebas con 1, 2, 3 y un cuarto usuario sintético; incluir revocación, reintentos, caída de red y miembros ausentes.
 
 Adenda v0.5: casta pertenece a identidad del Raider; guardar caste_id y base_profile_id. No imponer una raza/casta por integrante. Método resuelto v0.6: elección de raza y casta; coincidencia de arquetipos permitida v0.7. No bloquear a otro Guía por elección sin política aprobada.
+
+Adenda v0.12: apoyo de Guía externo con consentimiento previo o por oferta, encuentro/fase y presupuesto autorizados, máximo 1 externo por pulso candidato. Confirmación transaccional antes de descontar coste; tarde/duplicado/conflicto sin coste, no retroceder fase. Continuar sin esperar, ningún control de Raider ajeno. Ver ENCOUNTERS_V012.
