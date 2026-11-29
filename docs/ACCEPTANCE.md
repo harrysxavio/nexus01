@@ -36,4 +36,7 @@
 | D27 | Forja C ofrece preforjado IA o espera sin sustituir don | prueba desconexión, confirmación y reconexión |
 | D28 | Mitología y magia coherentes en ambos modos; Guía invisible | piloto, revisión de secretos, alternativas sin don |
 
+| D29 | Regiones independientes y pueblos NPC sin ampliar selector de raza | atlas, grafo, prueba de rutas alternativas y revisión de mapa sin spoilers |
+| D30 | Piloto hermoso, épico y emocional sin moraleja impuesta | lectura y prueba de 3 rutas, observación, sin don y cooperación opcional |
+
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

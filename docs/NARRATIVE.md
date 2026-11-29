@@ -32,3 +32,6 @@ Adenda v0.7: arcos de nueve perfiles son anclas reutilizables; variantes de nomb
 
 ## Adenda v0.8
 Mitología candidata MYTHOLOGY_V08: Trama, Velo, Resonancia, Desvanecimiento, tres edades. Separar hechos de autor y revelados, no narrar que el Raider conoce al Guía. MAGIC_V08 define límites candidatos. No reemplazar historias profundas por generación libre; conservar modo clásico y variaciones. Causa del Desvanecimiento pendiente de aprobación.
+
+## Adenda v0.9
+[NARRATIVE_STYLE_V09](NARRATIVE_STYLE_V09.md): estándar de belleza, épica, humor y emoción. [PILOT_V09](PILOT_V09.md): cinco escenas, rutas A/B/C y observación, consecuencias y variantes cooperativas. Sustituye ejemplos históricos como piloto prioritario, pendiente revisión. No es campaña completa ni firmware. Atlas y pueblos secundarios en ATLAS_V09.

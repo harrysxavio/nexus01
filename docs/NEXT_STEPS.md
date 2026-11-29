@@ -21,3 +21,6 @@ Aprobar tres preguntas, offsets, biblioteca ampliada, primitivas de don y polít
 
 ## Siguiente revisión v0.8
 Forja C y variantes visuales aprobadas. Revisar redacción de preguntas sobre Guía y fórmula; aprobar mitología propuesta (Trama, Velo, Resonancia, Desvanecimiento) y reglas mágicas. Siguiente: diseñar piloto narrativo 3–5 escenas con alternativas y hoja Ursak de dos variantes panda. Hardware y proveedor pendientes.
+
+## Siguiente revisión v0.9
+Revisar atlas y piloto de cinco escenas (rutas A/B/C/observación), tono, claridad y agencia. Aprobar o ajustar mitología y magia pendientes; completar ocho variantes de arquetipo tras validar piloto. Después hoja maestra Ursak y prueba visual 410×502; no firmware ni hosting todavía.

@@ -12,3 +12,6 @@ Los nueve linajes tienen protagonistas elegibles, tres por raza. Trama candidata
 
 ## Adenda v0.8
 Origen candidato, no canon aprobado: [MYTHOLOGY_V08](MYTHOLOGY_V08.md). La Trama, el Velo, la Resonancia, tres edades, Desvanecimiento y geografía. Ver [MAGIC_V08](MAGIC_V08.md). Nueve arquetipos, no individuos fijos. Las afirmaciones previas de origen sin definir quedan sustituidas por propuesta pendiente.
+
+## Adenda v0.9 (vigente como propuesta geográfica)
+Confirmado: regiones independientes, comercio, peligro, misterio y tránsito, pueblos secundarios no jugables. [Atlas](ATLAS_V09.md), grafo y mapa de autor definen 12 regiones candidatas y cinco pueblos NPC. Mantener tres razas seleccionables; no generar mundo abierto continuo.

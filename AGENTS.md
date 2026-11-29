@@ -1,6 +1,6 @@
 # Instrucciones para agentes
 
-ESTADO: PREPRODUCCIÓN v0.8. No implementar firmware, backend, IA ni servicios hasta aprobación explícita del dueño. Se permiten documentación, storyboard, arte de referencia y prototipo visual no productivo. Leer docs/INDEX_V03.md, VISION_V03.md, DECISIONS.md y todos los documentos vigentes. Si existe conflicto, VISION_V03 y decisiones explícitas del dueño prevalecen. DESIGN_V02, design/screens y prototype/index.html son históricos.
+ESTADO: PREPRODUCCIÓN v0.9. No implementar firmware, backend, IA ni servicios hasta aprobación explícita del dueño. Se permiten documentación, storyboard, arte de referencia y prototipo visual no productivo. Leer docs/INDEX_V03.md, VISION_V03.md, DECISIONS.md y todos los documentos vigentes. Si existe conflicto, VISION_V03 y decisiones explícitas del dueño prevalecen. DESIGN_V02, design/screens y prototype/index.html son históricos.
 
 No convertir Guía en avatar ni Raider en personaje controlado directamente; no editor, no dos miembros hardcodeados, no taps intensivos ni recompensas obligatorias por productividad. Mantener coherencia narrativa, motor determinista separado de IA, UX 410×502, objetivos táctiles grandes, modo clásico local, privacidad y arquitectura modular. No asumir pines, versiones BSP o rendimiento. No almacenar secretos ni recursos sin derechos. Comentar código, pruebas, registrar decisiones, usar feature/* y PR en implementación. No iniciar agentes de implementación antes de G0–G2 aprobados; G3 es validación física autorizada posteriormente.
 
@@ -11,3 +11,5 @@ Razas confirmadas Dracónico, Oso, Liebre; 3 castas cada una, polar erudito/pand
 Leer IDENTITY_V07, DON_FORGE_V07 y STORAGE_VARIANTS_V07; prevalecen sobre personaje fijo/don aleatorio. Tres preguntas sobre preferencias autodeclaradas del Guía, azar persistente, nombre variable, don solo IA con whitelist y validación; no usar datos privados ni perfilar al Guía. Forja C aprobada: online personalizada o preforjada IA/esperar; no inventar proveedor ni compatibilidad SD. No desarrollar hasta aprobación.
 
 Leer MYTHOLOGY_V08.md y MAGIC_V08.md como propuestas para revisión, no canon aprobado. Preguntas transparentes, sin diagnóstico ni uso de datos privados; colores/arma/efectos aprobados como concepto. No sustituir don confirmado al reconectar.
+
+Leer ATLAS_V09, NARRATIVE_STYLE_V09 y PILOT_V09. Tres razas jugables; demás pueblos solo NPC. Mapa por nodos, no simulación mundo abierto. Separar mapa de autor/secretos de vista inicial. Tono hermoso y épico, sin moralejas obligatorias. Piloto en papel pendiente validación. No implementar sin aprobación.

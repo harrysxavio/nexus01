@@ -41,3 +41,7 @@ Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobaci�
 - Variaciones de color, armas visibles y efectos mágicos diferenciados aprobadas como concepto. Paleta, capas y rendimiento pendientes.
 - Forja opción C aprobada: online personalizada por IA, si falla ofrecer preforjado creado por IA o esperar. No fingir IA offline ni sustituir don confirmado automáticamente.
 - Mitología y magia propuestas en MYTHOLOGY_V08 y MAGIC_V08; nombres, edades, causa y reglas concretas pendientes de aprobación. No autoriza implementación.
+
+## Confirmado v0.9
+- Eldrath incluye regiones independientes y de libre comercio, peligro, misterio y tránsito; otras razas como NPC únicamente. Tono hermoso y épico, con continuidad emocional. Mantener tres razas jugables.
+- Propuestas pendientes: 12 regiones y 5 pueblos del ATLAS_V09, mapa esquemático, guion piloto y reglas de viaje/comercio. Avanzar en diseño no equivale a aprobar mitología, nombres o reglas previamente candidatas. No implementar todavía.

@@ -1,4 +1,4 @@
-# Índice de preproducción v0.8 (sobre base v0.3)
+# Índice de preproducción v0.9 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -9,6 +9,9 @@
 | [Biblioteca de nombres](../design/v07/name-pool.json) | 72 nombres iniciales candidatos |
 | [MYTHOLOGY_V08](MYTHOLOGY_V08.md) | Origen, Velo, Trama y Desvanecimiento (propuesta) |
 | [MAGIC_V08](MAGIC_V08.md) | Reglas de magia, dones, armas y límites (propuesta) |
+| [ATLAS_V09](ATLAS_V09.md) | Regiones, pueblos NPC, rutas y mapa de autor |
+| [NARRATIVE_STYLE_V09](NARRATIVE_STYLE_V09.md) | Estándar literario |
+| [PILOT_V09](PILOT_V09.md) | Cinco escenas y rutas alternativas |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |

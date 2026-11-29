@@ -35,3 +35,6 @@ Nueve arquetipos, no protagonistas fijos; cada instancia distinta. Nombre de bib
 
 ## Adenda confirmada v0.8 (prevalece)
 Preguntas del propio Guía, influencia limitada, voluntaria y transparente. Variantes de color, armas visibles y efectos mágicos aprobadas. Forja C híbrida (IA online, preforjado IA o esperar) aprobada. Mitología y magia candidatas en MYTHOLOGY_V08 y MAGIC_V08. Redacción, pesos, reglas y rendimiento pendientes.
+
+## Adenda confirmada v0.9
+Regiones independientes, comerciales, peligrosas, misteriosas y de tránsito; otros pueblos NPC no seleccionables. Tono hermoso y épico. Atlas, estilo y piloto candidatos en ATLAS_V09, NARRATIVE_STYLE_V09 y PILOT_V09.

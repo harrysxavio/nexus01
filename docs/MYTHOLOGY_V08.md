@@ -29,3 +29,6 @@ Acto II, pactos: distintos testimonios, vínculos, revelaciones personales; dile
 Acto III, legado: decisiones con consecuencias sobre comunidades y relaciones; múltiples desenlaces legítimos. No todos requieren nueve personajes ni cooperación. Arcos v0.6 son familias de historias variables por instancia; no imponer moraleja única. El mundo conserva memoria de decisiones; no castiga ausencia. Crecimiento no es obedecer al Guía.
 ## Validación
 Aprobar nombres, premisa, causa del Desvanecimiento, límites de influencia y reglas mágicas. Separar hechos públicos, secretos de autor y hechos revelados por campaña. No entregar secretos al modelo narrador antes de autorización. Revisar coherencia en modo clásico e IA, con dos pandas distintos y 1/3 participantes.
+
+## Adenda v0.9
+Geografía ampliada en ATLAS_V09: regiones independientes, neutrales y pueblos NPC. La mitología sigue propuesta; no inferir aprobación explícita de su causa o nombres. Piloto en PILOT_V09; la trama no depende de reunir las tres razas ni de ser una raza elegida.
