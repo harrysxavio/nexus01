@@ -34,3 +34,5 @@ Adenda v0.6: cada protagonista tiene valores y objetivo propio, que modulan inte
 Adenda v0.7: nueve arquetipos generan individuos diferentes; don exclusivo de IA según perfil ficticio y habilidad declarada, efecto limitado por motor. Reglas de uso y equilibrio en DON_FORGE_V07; modo offline de creación pendiente, no confundir con aplicación offline del don.
 
 Adenda v0.10: libertad por destinos, actividades opcionales y storylets elegibles; saga con hitos y arcos personales, vida cotidiana. Consecuencias persisten al reconverger; observar/no intervenir cuando proceda. Ver NARRATIVE_V010 y PILOT_V010. No introducir mundo abierto continuo ni farmeo obligatorio.
+
+Adenda v0.11: seis dimensiones de crecimiento, inventario narrativo, cuatro armas contextuales, score de agencia y maestría. Ver RULES_V011 y PROGRESSION_V011. Sin nivel obligatorio, farmeo ni estadísticas de combate intensivo.

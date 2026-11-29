@@ -1,0 +1,216 @@
+{
+  "version": "0.11",
+  "status": "candidate_not_approved",
+  "traits": [
+    "trust",
+    "courage",
+    "openness",
+    "cooperation",
+    "patience"
+  ],
+  "initial": {
+    "scale": 100,
+    "baseline": 5000,
+    "min": 1000,
+    "max": 9000,
+    "offsetLimits": {
+      "race": 4,
+      "caste": 8,
+      "backstory": 12,
+      "random": 10,
+      "guide": 8
+    },
+    "q1ValueOnly": true,
+    "q2Offsets": {
+      "analizar": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "experimentar": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "pedir_consejo": [
+        3,
+        0,
+        0,
+        5,
+        0
+      ],
+      "actuar": [
+        0,
+        6,
+        0,
+        0,
+        -2
+      ],
+      "reflexionar": [
+        0,
+        0,
+        2,
+        0,
+        5
+      ],
+      "omitir": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q3GiftAffinityOnly": true
+  },
+  "evolution": {
+    "ratePercent": 6,
+    "weightPercent": [
+      0,
+      25,
+      50,
+      100
+    ],
+    "evidenceRange": [
+      -100,
+      100
+    ],
+    "maxDelta": 600,
+    "rounding": "half_away_from_zero",
+    "cases": [
+      {
+        "id": "positive",
+        "p": 3000,
+        "e": 80,
+        "w": 100,
+        "expected": 3336
+      },
+      {
+        "id": "negative_after_positive",
+        "p": 3336,
+        "e": -60,
+        "w": 50,
+        "expected": 3276
+      },
+      {
+        "id": "zero_evidence",
+        "p": 4321,
+        "e": 0,
+        "w": 100,
+        "expected": 4321
+      },
+      {
+        "id": "zero_weight",
+        "p": 4321,
+        "e": 100,
+        "w": 0,
+        "expected": 4321
+      },
+      {
+        "id": "upper_saturation",
+        "p": 10000,
+        "e": 100,
+        "w": 100,
+        "expected": 10000
+      },
+      {
+        "id": "lower_saturation",
+        "p": 0,
+        "e": -100,
+        "w": 100,
+        "expected": 0
+      },
+      {
+        "id": "negative_max",
+        "p": 10000,
+        "e": -100,
+        "w": 100,
+        "expected": 9400
+      },
+      {
+        "id": "positive_max",
+        "p": 0,
+        "e": 100,
+        "w": 100,
+        "expected": 600
+      },
+      {
+        "id": "half_away_positive",
+        "p": 5000,
+        "e": 1,
+        "w": 50,
+        "expected": 5002
+      },
+      {
+        "id": "half_away_negative",
+        "p": 5000,
+        "e": -1,
+        "w": 50,
+        "expected": 4998
+      }
+    ],
+    "longSequence": {
+      "start": 3000,
+      "count": 100,
+      "evidencePattern": "index divisible by 3: -60; otherwise 80",
+      "weight": 50,
+      "expected": 6745
+    }
+  },
+  "agency": {
+    "base": [
+      0,
+      40
+    ],
+    "traitWeight": [
+      -8,
+      8
+    ],
+    "traitTotal": [
+      -20,
+      20
+    ],
+    "values": [
+      -10,
+      10
+    ],
+    "mood": [
+      -5,
+      5
+    ],
+    "relationshipMemory": [
+      -10,
+      10
+    ],
+    "guideBonus": 15,
+    "tieBreak": [
+      "prior_intent",
+      "stable_action_id"
+    ]
+  },
+  "mastery": {
+    "resonance": {
+      "uniqueUses": 2,
+      "requiresMilestone": true
+    },
+    "legacy": {
+      "uniqueUsesCumulative": 4,
+      "requiresMilestone": true,
+      "requiresPriorStage": true
+    }
+  },
+  "gift": {
+    "cooldownRelevantScenes": 2,
+    "maxUsesPerScene": 1
+  },
+  "weapons": [
+    "sword",
+    "staff",
+    "bow",
+    "hammer"
+  ]
+}

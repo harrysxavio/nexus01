@@ -27,3 +27,6 @@ Revisar atlas y piloto de cinco escenas (rutas A/B/C/observación), tono, clarid
 
 ## Siguiente revisión v0.10
 Leer PILOT_V010, evaluar voces, ritmo, riesgos y retorno futuro. Aprobar o ajustar canon, magia y reglas de personalidad; crear variantes para ocho arquetipos y probar lectura física. Hoja Ursak y storyboard siguen pendientes. No firmware ni hosting.
+
+## Siguiente revisión v0.11
+Revisar reglamento y progresión, validar tres preguntas y pesos, probar piloto narrativo con perfiles contrastantes y armas/dones. Después hoja maestra Ursak, animaciones y storyboard 410×502; no implementación ni contratación.

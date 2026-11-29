@@ -12,3 +12,6 @@ Magia resuelve posibilidades, no garantiza resultados. La Trama permite efectos 
 Panda con don Ecos entre las hojas (REVEAL_CLUE). En puente con raíces marcadas, el don revela una inscripción; no construye un puente ni obliga al guardián a ayudar. Puede abrir una conversación; arma martillo permite estabilizar una pieza si escena lo permite. Sin don disponible, observar, pedir ayuda o ruta alternativa. El Raider elige y vive consecuencia. Una escena compatible posterior recupera avance del contador solo una vez.
 ## QA
 Todas las ocho primitivas requieren casos válidos e inválidos, alternativa sin don, no duplicar efecto por reintento, no castigar desconexión. Comprobar oportunidades comparables por arco, tres instancias mismo arquetipo, color no altera reglas, efectos visibles/legibles y reducción de movimiento. Coeficientes, costes y etapas todavía candidatos.
+
+## Adenda v0.11
+PROGRESSION_V011 concreta recuperación, armas y maestría candidata; dos escenas significativas posteriores a uso, no contar la activación ni repeticiones. Sin maná ni daño multiplicativo. Pendiente validación.

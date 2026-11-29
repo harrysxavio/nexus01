@@ -32,3 +32,6 @@ Tres preguntas sobre Guía con aviso breve de finalidad; opciones grandes pagina
 
 ## Adenda v0.10
 Modo escena (arte dominante), lectura (arte reducido y texto), decisión (contexto y botones grandes), crónica consultable. Paginación provisional 20–35 palabras cuando espacio lo permita; corte natural y retomar. Menú de refugio ofrece continuar historia, explorar o descansar/conversar; rutas y riesgos visibles. Validar en hardware.
+
+## Adenda v0.11
+Perfil del Raider: identidad, evolución cualitativa, don y arma en páginas separadas; crónica y recuerdos; inventario paginado por categorías. No mostrar score de agencia ni moral numérica. Mostrar riesgos y disponibilidad antes de acción. Parámetros candidatos.

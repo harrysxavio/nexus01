@@ -40,3 +40,6 @@ Inicialización incluye raza/casta, trasfondo, azar persistente y tres preguntas
 
 ## Adenda v0.8
 Tres respuestas autodeclaradas del Guía (valores, reacción a problemas, habilidad), no preferencias sobre cómo desea que sea el Raider. Influencia acotada y explícita; no diagnóstico, no inferir rasgos sensibles. El vector del Raider se deriva de etiquetas, no enviar respuestas crudas a IA. Evolución sigue por consecuencias del Raider. Pesos candidatos.
+
+## Adenda v0.11 (baseline candidato)
+RULES_V011 especifica centésimas, int64, redondeo, evolución, agencia y pruebas de referencia. Reemplaza ejemplos históricos y propuestas de cálculo ambiguas; no es aprobación de parámetros. Q1 valores, Q2 disposición, Q3 afinidad del don. Ver design/v011/rules.json.

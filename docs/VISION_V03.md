@@ -41,3 +41,6 @@ Regiones independientes, comerciales, peligrosas, misteriosas y de tránsito; ot
 
 ## Adenda confirmada v0.10
 Sensación de novela de fantasía épica accesible, prosa bella y atractiva, personajes con voz según personalidad, libertad de aventura. NARRATIVE_V010, VOICE_V010 y PILOT_V010 contienen propuestas de diseño y escritura. No copia de franquicias.
+
+## Adenda v0.11
+Reglamento y progresión candidatos en RULES_V011 y PROGRESSION_V011, con seis dimensiones, agencia y cuatro armas. No implica aprobación de coeficientes ni inicio de implementación.

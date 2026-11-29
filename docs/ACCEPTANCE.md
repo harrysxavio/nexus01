@@ -43,4 +43,8 @@
 | D32 | Libertad y consecuencias persistentes, sin elecciones falsas | probar exploración opcional, rutas A/B/C/D y retorno posterior, modo clásico/IA |
 | D33 | Narración legible en pantalla, sin truncar ni ocultar decisiones | prototipo 410×502, retomar página y prueba física |
 
+| D34 | Aritmética idéntica local/servidor y evolución sin duplicados | vectores design/v011/rules.json y pruebas de persistencia |
+| D35 | Armas/dones aportan rutas sin bloquear saga; maestría sin farmeo | matriz 4 armas/8 efectos, recuperación, hitos y modo clásico |
+| D36 | Agencia comprensible, inventario y crecimiento cualitativo | perfiles contrastantes, opciones viables, UI y feedback humano |
+
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

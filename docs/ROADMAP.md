@@ -1,4 +1,4 @@
-# Roadmap v0.10 con puertas
+# Roadmap v0.11 con puertas
 
 - [x] Brief v0.3, jugabilidad, narrativa, catálogo candidato, cooperación, arte/animación, UX y criterios escritos.
 - [x] Conceptos vectoriales y demo de movimiento (no firmware).
@@ -9,7 +9,8 @@
 - [x] Preguntas sobre Guía, variantes visuales y forja híbrida C aprobadas; mitología y magia candidatas documentadas.
 - [x] Requisito de regiones independientes y NPC confirmado; atlas, dirección narrativa y piloto de cinco escenas escritos (no validados).
 - [x] Requisito literario y libertad confirmados; guía, voces y revisión del piloto documentadas.
-- [ ] G0: dueño aprueba fantasía, biblioteca nombres, variantes de origen, redacción de tres preguntas, pesos, mitología, magia, atlas, pueblos NPC, reglas de don, fichas profundas, valores/arcos, armas, dones, subtítulo y reglas de agencia; aprobar ejes de personalidad y reglas propuestas (dirección artística B ya elegida). No iniciar agentes de implementación aún.
+- [x] Baseline candidato de personalidad, agencia, magia, armas y progresión documentado; vectores aritméticos evaluados.
+- [ ] G0: dueño aprueba fantasía, biblioteca nombres, variantes de origen, redacción de tres preguntas, pesos, mitología, magia, atlas, pueblos NPC, reglas de don, RULES_V011 y PROGRESSION_V011, fichas profundas, valores/arcos, armas, dones, subtítulo y reglas de agencia; aprobar ejes de personalidad y reglas propuestas (dirección artística B ya elegida). No iniciar agentes de implementación aún.
 - [ ] G1: evaluar PILOT_V010 de 5 escenas con 3 rutas, observación y retorno posterior y variantes de los nueve perfiles, feedback de diversión/emoción y agencia. Revisar 3 miembros y reglas de incorporación, coincidencia de raza, ausencias.
 - [ ] G2: hoja de modelo Ursak y variantes de tres castas; piloto compartido idle/walk/interact/reaction; luego otras dos razas; marco/logo aprobados; storyboard 410×502 de onboarding, escena, decisión, encuentro, resultado, círculo.
 - [ ] G3: placa disponible; spike BSP, touch, pantalla, audio, memoria, batería y rendimiento de sprites; validar física, Wi-Fi/TLS, BLE opcional, microSD 32 GB y audio simultáneo.

@@ -2,7 +2,7 @@
 
 Dos o más Guías Arcanos acompañan a protagonistas autónomos llamados Raiders en Eldrath, un mundo de fantasía original. Hardware objetivo: Waveshare ESP32-S3-Touch-AMOLED-2.06 (410 × 502 px).
 
-## Estado: v0.10 — preproducción, revisión humana
+## Estado: v0.11 — preproducción, revisión humana
 No implementar firmware, backend ni integración IA hasta aprobación explícita. Las decisiones expresadas por el dueño están recogidas en [brief maestro](docs/VISION_V03.md); las propuestas no aprobadas están identificadas. [Índice de entregables](docs/INDEX_V03.md).
 
 - [Jugabilidad](docs/GAMEPLAY.md) · [Raiders](docs/RAIDERS.md) · [Narrativa](docs/NARRATIVE.md) · [Círculo](docs/CIRCLE.md)
@@ -29,3 +29,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Narrativa v0.10
 [Dirección literaria y libertad](docs/NARRATIVE_V010.md) · [Voces y rúbrica](docs/VOICE_V010.md) · [Piloto revisado](docs/PILOT_V010.md). Revisión humana pendiente; sin implementación.
+
+## Reglamento v0.11
+[Personalidad y agencia](docs/RULES_V011.md) · [Progresión, armas y objetos](docs/PROGRESSION_V011.md) · [Vectores de referencia](design/v011/rules.json). Baseline candidato, sin implementación.

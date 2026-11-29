@@ -1,4 +1,4 @@
-# Índice de preproducción v0.10 (sobre base v0.3)
+# Índice de preproducción v0.11 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -15,6 +15,9 @@
 | [NARRATIVE_V010](NARRATIVE_V010.md) | Dirección literaria, libertad y storylets |
 | [VOICE_V010](VOICE_V010.md) | Voces individuales, contrato IA y rúbrica |
 | [PILOT_V010](PILOT_V010.md) | Revisión literaria, rutas y retorno posterior |
+| [RULES_V011](RULES_V011.md) | Reglamento candidato de personalidad y agencia |
+| [PROGRESSION_V011](PROGRESSION_V011.md) | Armas, don, objetos y crecimiento |
+| [Vectores](../design/v011/rules.json) | Parámetros candidatos y resultados aritméticos |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |

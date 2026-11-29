@@ -49,3 +49,6 @@ Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobaci�
 ## Confirmado v0.10
 - Requisito de prosa evocadora y accesible, sensación de gran novela de fantasía épica; voces según personalidad y libertad de aventura. Referentes por cualidades generales, no imitación textual. Atlas v0.9 aceptado como dirección ("me parece bien"), no inferir aprobación individual de nombres, fronteras o canon.
 - Propuestas: cuatro niveles de contenido, storylets y ramificación persistente, rúbrica, perfiles de voz, paginación y revisión literaria del piloto; pendientes validación humana. No implementar aún.
+
+## Propuesta v0.11
+Continuar preproducción: baseline fijo de personalidad, score de agencia, seis dimensiones, dominio de arma y don, objetos y encuentros. Vectores de cálculo de referencia evaluados; parámetros, reglas de equipo, muerte permanente y hitos todavía pendientes de revisión. No inferir aprobación de canon ni autorización de firmware.
