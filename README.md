@@ -13,3 +13,7 @@ No implementar firmware, backend ni integración IA hasta aprobación explícita
 - [Pruebas de aceptación](docs/ACCEPTANCE.md) · [Registro de decisiones](docs/DECISIONS.md).
 
 La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No usar sus supuestos de dos jugadores, combate directo ni clases antiguas como requisitos actuales. Repositorio público: nunca almacenar secretos, grabaciones o información privada.
+
+## Próximo paso
+- [Ruta de decisiones y entregables](docs/NEXT_STEPS.md)
+- [Plan candidato de hosting Hostinger](docs/HOSTING_PLAN.md) (sin contratación ni despliegue)

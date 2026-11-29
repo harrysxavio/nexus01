@@ -1,0 +1,17 @@
+# Siguiente sesión de diseño — ruta guiada
+
+Estado: preproducción. Dirección B pixel art detallado aprobada. No contratar infraestructura ni implementar todavía.
+
+| Orden | Decisión / entrega | Aporta el propietario | Entrega de diseño |
+|---|---|---|---|
+| 1 | Tres linajes y carácter visual | Elegir o corregir Varkin lupino, Sylren cérvido, Korvath corvino; tono y género si desea | fichas de concepto, comparar siluetas |
+| 2 | Hoja maestra | aprobar o ajustar una referencia inicial | modelo de un Raider, paleta, vistas, expresiones, clip idle; después restantes |
+| 3 | Origen de Eldrath y Guías | aprobar premisa y límites mágicos | biblia breve, reglas de mundo y Círculo |
+| 4 | Personalidad y magia | validar qué tipo de influencia, ritmo de crecimiento y dones/armas | reglas calculables y ejemplos narrativos |
+| 5 | Piloto | probar 3–5 escenas con al menos dos rutas | historia jugable de baja fidelidad, reacciones, recuerdos |
+| 6 | Evaluar piloto | feedback sobre diversión, emoción, autonomía y claridad | ajustes de diseño y aceptación |
+| 7 | Escena animada definitiva | aprobar calidad y estilo | sprites y escenario 410×502, hoja de animación y storyboard |
+| 8 | Validar Waveshare | confirmar hardware recibido, permitir prueba técnica | benchmark memoria, touch, Wi-Fi/BLE, animación, audio, batería |
+| 9 | Implementar por fases | aprobación explícita | firmware modular, motor clásico, servidor, luego IA opcional |
+
+Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que API y piloto local estén listos y se autorice el gasto; ver HOSTING_PLAN. En cada etapa registrar decisiones en DECISIONS.md, actualizar documentos pertinentes y no tratar propuestas como aprobadas. Próxima acción: seleccionar/ajustar tres linajes, sin necesidad de definir todos los detalles a la vez.

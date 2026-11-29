@@ -18,3 +18,6 @@ Guía Arcano invisible; Raiders no humanos animal-humanoides; 3 razas, 1 persona
 
 ## Históricos reemplazados
 2 jugadores fijos → membresía extensible. Usuario = héroe → usuario = Guía. Clases antiguas/editor → linajes con base fija. Combate directo por turnos → escenas de estrategia e influencia. Recompensa por productividad → no condiciona juego.
+
+## Nota de infraestructura y avance
+Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobación de proveedor, plan, región, presupuesto, dominio y puesta en marcha. No contratar todavía. Siguiente revisión: tres linajes y diseño visual, según NEXT_STEPS.md.

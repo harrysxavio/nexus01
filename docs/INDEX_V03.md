@@ -23,3 +23,6 @@
 | [pilot](../design/v03/pilot.json) | Ejemplo de contenido estructurado; no contrato aprobado |
 
 No existe firmware funcional ni backend. Los artefactos v0.2 son históricos. Si una propuesta contradice una instrucción explícita del propietario, prevalece esta última.
+
+- [HOSTING_PLAN](HOSTING_PLAN.md): alternativa Hostinger VPS y pasos de despliegue futuro.
+- [NEXT_STEPS](NEXT_STEPS.md): secuencia de preproducción y responsabilidades.
