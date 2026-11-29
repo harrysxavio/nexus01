@@ -9,3 +9,6 @@ Backend candidato Python/FastAPI y base persistente; HTTPS o MQTT TLS a decidir.
 Modo clásico sin IA, motor local para historia individual. Modo IA proveedor autorizado y configurable, respuesta estructurada validada, fallback clásico cuando compatible; no asumir API gratis por suscripción de chat. Voz opcional, consentimiento antes de subir audio. No enviar notas al narrador. No bloquear herramientas por red o IA. No transmitir imágenes o vídeo para animaciones; catálogo local y cues de escena.
 
 Presupuestos, pines, interfaces, tasas de refresco, consumo y versiones aún no validados. Evaluar funcionamiento a 3 miembros reales y 4 sintéticos; capacidad final a determinar. No iniciar desarrollo hasta aprobación de preproducción.
+
+## Adenda v0.4
+Ver [HARDWARE_CONNECTIVITY](HARDWARE_CONNECTIVITY.md) para firmware nativo, almacenamiento, Wi-Fi obligatorio en experiencia cooperativa, BLE opcional, hosting candidato y presupuesto. Ver [PERSONALITY_ENGINE](PERSONALITY_ENGINE.md) para fórmula candidata, persistencia y evidencia. El ESP32 no aloja backend ni LLM; el servidor es autoridad solo de campañas compartidas. No iniciar implementación.

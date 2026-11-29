@@ -17,4 +17,9 @@
 | D13 | rendimiento de animación y consumo aceptables | medir fps, latencia, heap, batería, audio simultáneo en placa; umbrales finales después de baseline |
 | D14 | hermano puede extender app | plantilla documentada y prueba por tercero |
 
+| D15 | Wi-Fi prioritario, sincronización segura, modo offline y reanudación | prueba con tres dispositivos, red caída, reintentos y conflicto |
+| D16 | Evolución determinista de personalidad sin farmeo ni culpa | vectores de eventos, límites, persistencia y dos rutas narrativas |
+| D17 | BLE opcional no degrada Wi-Fi ni batería | prueba de aprovisionamiento/coexistencia; alternativa si falla |
+| D18 | Pixel art detallado coherente y eficaz | hoja modelo, clip piloto y revisión a tamaño real |
+
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

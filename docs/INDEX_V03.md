@@ -1,4 +1,4 @@
-# Índice de preproducción v0.3
+# Índice de preproducción v0.4 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -8,6 +8,8 @@
 | [NARRATIVE](NARRATIVE.md) | Voz narrativa, campaña piloto y muestra |
 | [CIRCLE](CIRCLE.md) | Cooperación asíncrona extensible |
 | [ART_ANIMATION](ART_ANIMATION.md) | Biblia artística y presupuestos técnicos |
+| [HARDWARE_CONNECTIVITY](HARDWARE_CONNECTIVITY.md) | Presupuesto, firmware, Wi-Fi, BLE y hosting |
+| [PERSONALITY_ENGINE](PERSONALITY_ENGINE.md) | Evolución calculable y reglas candidatas |
 | [UX](UX.md) | Pantallas, gestos y controles |
 | [ARCHITECTURE](ARCHITECTURE.md) | Contratos técnicos propuestos |
 | [WORLD](WORLD.md) | Universo y continuidad |

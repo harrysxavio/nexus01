@@ -26,3 +26,6 @@ Eco del sendero (detectar pista), Luz velada (revelar inscripción), Mano serena
 
 ## Personalidad
 Campos mínimos: motivación, temor, rasgo dominante, contradicción, tono y recuerdo fundacional. Ejemplo: Brann es protector, orgulloso y teme ser una carga porque una caravana lo abandonó; su humor encubre vulnerabilidad. El motor consume rasgos estructurados y la narrativa los expresa. Trasfondo clásico preescrito y compatible; IA opcional propone variación validada. No asignar diagnósticos psicológicos al usuario ni inferir su personalidad.
+
+## Adenda v0.4
+Separar identidad estable, rasgos lentos, estado rápido y relaciones. Ver [motor de personalidad](PERSONALITY_ENGINE.md) para cálculo candidato basado en consecuencias, no clics del Guía. La habilidad y personalidad evolucionan independientemente; no editor ni moral numérica.

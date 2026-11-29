@@ -23,3 +23,6 @@ Clásico: mismo núcleo y escenas escritas, disponible local. Con IA: lenguaje, 
 
 ## Herramientas
 Reloj, Pomodoro y notas no son requisitos para avanzar. No otorgar ventaja narrativa por productividad. Mantener privacidad de notas.
+
+## Adenda v0.4
+El crecimiento usa evidencia de resultados vividos, rasgos lentos y estados rápidos, con fórmula candidata en [PERSONALITY_ENGINE](PERSONALITY_ENGINE.md). El modo clásico y el compartido aplican las mismas reglas versionadas. Wi-Fi requerido para colaboración remota; BLE opcional para configuración/proximidad.

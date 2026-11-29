@@ -10,6 +10,11 @@
 - Modos con IA y sin IA; reloj, Pomodoro e ideas; botones grandes y gestos. Arquitectura modular para futuras apps del hermano.
 - Planificar y aprobar antes de desarrollar con agentes.
 
+## Adenda aprobada v0.4 (2026-11-28)
+- Dirección artística B: pixel art detallado, no diseño de personaje definitivo.
+- Wi-Fi es esencial; evaluar BLE y beneficios conectados sin degradar modo local.
+- Motor de crecimiento interno de personalidad y habilidades; reglas propuestas en PERSONALITY_ENGINE.md.
+
 ## Propuesta de experiencia
 El artefacto muestra una ventana a Eldrath. Observar, intervenir cuando tenga sentido, presenciar consecuencias y recordar. El mundo no exige vigilancia permanente; no castiga ausencias. La IA es narradora opcional, nunca autoridad sobre reglas o inventario. El modo clásico recibe una campaña escrita completa.
 
