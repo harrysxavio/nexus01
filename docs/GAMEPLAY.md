@@ -1,0 +1,25 @@
+# Diseño de jugabilidad v0.3 — propuesta
+
+## Bucle
+Observar escena → aparece conflicto → leer intención del Raider → decidir intuición/usar habilidad → resolver con reglas → mostrar acción animada y narración → consecuencias y memoria → descanso o siguiente escena. El Guía puede no intervenir cuando exista esa opción. El Raider nunca oye la voz explícita del usuario ni reconoce su existencia.
+
+## Influencia y agencia
+Mostrar qué quiere hacer el Raider antes de intervenir. Ofrecer 2 opciones legibles por página; si hay más, deslizar, sin límite de tiempo. Opciones como inspirar valor, advertir peligro, sembrar duda o activar un don. El motor cruza intención, personalidad, relación, estado y requisitos de escena. Resultado posible: sigue, adapta o rechaza la intuición; mostrar razón narrativa concreta, nunca rechazo arbitrario. Ninguna opción debe ser falsa: cada una cambia un hecho, coste, relación, camino o perspectiva. No hay barra de obediencia, ni moral universal, ni opción 'correcta' oculta. No forzar acciones perjudiciales ni culpar al Guía por ausentarse.
+
+## Ejemplo
+Un puente se derrumba y una criatura asustada bloquea el paso. Varkin quiere proteger al herido, pero teme perder el tiempo. El Guía puede sugerir acercarse con calma o encontrar otra ruta. La habilidad de rastreo puede descubrir un cable antiguo. El resultado puede rescatar al herido, hallar una alternativa o perder un objeto; no requiere atacar. La escena siguiente recuerda la elección.
+
+## Enfrentamientos
+Tres tiempos sugeridos: preparación (intención y estrategia) → clímax (1 decisión táctica o don, 1 animación secuencial, narración) → consecuencia (heridas, hallazgo, relación, aprendizaje). Normalmente 1–3 decisiones significativas por encuentro, sin spam de taps ni QTE. Batallas épicas por dirección de escena, música/sonido opcional, pausas y revelaciones; permitir resolución no violenta cuando tenga sentido. Ejemplo: distraer guardián con reliquia o proteger compañero; si el Raider actúa de forma distinta, explicar el motivo y respetar el resultado. Fallos abren rutas, no bloquean la campaña. Sin IA el resultado es escrito y validado; con IA se narra el mismo estado autorizado.
+
+## Progreso
+No reducir crecimiento a XP. Guardar hitos narrativos, vínculos con NPC, recuerdos, heridas/recuperación, habilidad y equipo, cambios de actitud. La apariencia cambia por equipo o fase narrativa previamente diseñada, no editor. La personalidad base persiste y sus cambios requieren eventos con causa. Propuesta: tres etapas de madurez por campaña, una mejora visual significativa por etapa; no generar imágenes en tiempo real. La habilidad única inicial no se rerrolea por reiniciar. Arma no restringe raza; puede evolucionar más adelante sin requerir editor.
+
+## Ritmo
+Sesiones breves de 1–5 min (objetivo de diseño, no obligación). Una escena puede resolverse ahora o quedar en espera. El Raider descansa, mira alrededor, escribe o conversa en animaciones ambientales sin alterar resultados. No perder salud, objetos o capítulos por ausencia. Mundo persistente con acontecimientos mayores solo tras interacción o un evento cooperativo consentido. No simular mientras el dispositivo duerme; actualizar estado seguro al despertar.
+
+## Modos
+Clásico: mismo núcleo y escenas escritas, disponible local. Con IA: lenguaje, diálogo y variaciones de escena autorizadas. Sin conexión, conservar partida y ofrecer continuar escenas clásicas compatibles o esperar; no mezclar ramas sin validación. Cooperación no necesita IA, sí transporte para distancia. Evitar sincronizar partidas locales en campañas compartidas sin decisión explícita.
+
+## Herramientas
+Reloj, Pomodoro y notas no son requisitos para avanzar. No otorgar ventaja narrativa por productividad. Mantener privacidad de notas.

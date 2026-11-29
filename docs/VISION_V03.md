@@ -1,0 +1,20 @@
+# Brief maestro v0.3 — preproducción
+
+## Requisitos expresos del propietario
+- Estética Pip-Boy + dark fantasy inspirada en fantasía épica y magia escolar, arte original y coherente, marco mágico y emblema.
+- Los usuarios son Guías Arcanos invisibles; el Raider no sabe que existen. No control directo ni avatar del usuario. Cada Raider actúa con personalidad propia.
+- Tres razas de humanoides con rasgos animales (Raiders); un personaje visual base fijo por raza. Seleccionar raza, habilidad única aleatoria y una de cuatro armas; historia y personalidad asignadas. No editor ni cambio de personaje, ni reparto inicial complejo.
+- Evolución visual y emocional mediante acontecimientos. Personaje visible y movimiento repetitivo y contextual. Sin batallas intensivas en taps; prioridad a decisiones, habilidades, resolución de situaciones y combates épicos narrados.
+- Historia entretenida, capaz de hacer reír, llorar y sorprender. Crecimiento personal del protagonista y aprendizaje orgánico del Guía, sin sermones ni gamificación obligatoria.
+- Círculo abierto a la hermana y otros miembros; no codificar límite de dos. Cooperación asíncrona.
+- Modos con IA y sin IA; reloj, Pomodoro e ideas; botones grandes y gestos. Arquitectura modular para futuras apps del hermano.
+- Planificar y aprobar antes de desarrollar con agentes.
+
+## Propuesta de experiencia
+El artefacto muestra una ventana a Eldrath. Observar, intervenir cuando tenga sentido, presenciar consecuencias y recordar. El mundo no exige vigilancia permanente; no castiga ausencias. La IA es narradora opcional, nunca autoridad sobre reglas o inventario. El modo clásico recibe una campaña escrita completa.
+
+## No objetivos del MVP
+Acción en tiempo real, joystick, pulsaciones rápidas, editor de avatar, combate estadístico exhaustivo, mundo masivo procedural, PvP, monetización, recompensas de productividad obligatorias, conversaciones ilimitadas con todos los NPC, simulación continua costosa.
+
+## Estado
+Requisitos anteriores confirmados por el propietario; implementación bloqueada. Nombres de razas, armas, personaje, estética final, reglas concretas y alcance de campaña son propuestas a validar. El subtítulo del proyecto es provisional.

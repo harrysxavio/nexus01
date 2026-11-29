@@ -1,20 +1,5 @@
-# Eldrath — Crónicas de la Hermandad
+# Eldrath — Crónicas de los Raiders (propuesta)
 
-Dos portadores de runas vinculadas descubren un mundo antiguo. La estética combina terminal retro y fantasía oscura, inspirada en la exploración épica, la magia y la camaradería, sin reproducir personajes, lugares ni arte de franquicias existentes.
+Eldrath es un mundo original de Raiders, especie de humanoides animales con linajes propios. Los Guías Arcanos observan e influyen desde fuera; los Raiders ignoran su existencia. No son avatares. El Círculo permite que varios destinos se crucen. La magia y las relaciones transforman la historia, no solo la fuerza.
 
-## Regiones
-Santuario de los Dos (base compartida), Bosque de los Susurros, Montañas de Khardum, Academia de Aetherion, Tierras de la Ceniza y Ruinas de Eldrath.
-
-## Campaña inicial
-1. El despertar de las runas.
-2. El sendero de los susurros.
-3. El puente de los dos guardianes.
-4. La biblioteca sellada.
-5. La prueba de Aetherion.
-6. El eco de las minas.
-7. El artefacto dividido.
-8. La torre negra.
-9. La sombra bajo Eldrath.
-10. El juramento de los portadores.
-
-Clases propuestas: guerrero, mago, explorador y alquimista. Combates por turnos. Cooperación asíncrona: un hermano desbloquea una pista y el otro continúa después. Recompensas de productividad opcionales, no obligatorias. El modo Oráculo amplía narrativa sin cambiar las reglas del juego.
+Regiones candidatas: Santuario de las Runas (antes Santuario de los Dos, sin límite de miembros), Bosque de los Susurros, Montañas de Khardum, Academia de Aetherion, Tierras de la Ceniza, Ruinas de Eldrath. No replicar mapas ni elementos protegidos de franquicias. Ver RAIDERS y NARRATIVE para linajes, personalidades y piloto. La campaña de diez misiones v0.2 queda como lluvia de ideas; no es compromiso MVP. El subtítulo final y nombres se revisarán con el dueño.

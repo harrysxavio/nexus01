@@ -1,0 +1,20 @@
+# Matriz de aceptación v0.3
+
+| ID | Criterio | Evidencia requerida |
+|---|---|---|
+| D01 | Guía invisible; Raider autónomo, sin editor ni control directo | revisión de prólogo y decisiones |
+| D02 | 3 razas, 1 base por raza, 1 don aleatorio persistente, 4 armas | fichas y flujo onboarding aprobados |
+| D03 | decisiones con efectos reales y rechazo comprensible | jugar piloto por al menos dos rutas |
+| D04 | humor, tensión, sorpresa y consecuencia emocional sin sermón | lectura ciega y feedback de ambos/tercer Guía |
+| D05 | encuentro sin taps repetidos; 1–3 decisiones propuestas | storyboard y prueba piloto |
+| D06 | marco, logo, retrato, sprite y escena coherentes | aprobar hoja maestra de una raza y paleta |
+| D07 | movimiento ambiental y contextual, saltar/reducir | demo + prueba placa |
+| D08 | círculo sin restricción estructural a 2 | diseño de datos y escenarios 1/2/3/4 miembros |
+| D09 | modo clásico completo y herramientas sin IA | prueba sin red y sin proveedor |
+| D10 | ergonomía 88×88 min, 12 px separación, alternativas gesto | medir y probar 10 intentos por control/usuario, objetivo ≥95%, 0 acciones críticas involuntarias |
+| D11 | ninguna pérdida por ausencia, reinicio o reproducción animada | pruebas recuperación y persistencia |
+| D12 | secretos fuera de repo, audio opt-in y aislamiento por membresía | revisión seguridad y pruebas negativas |
+| D13 | rendimiento de animación y consumo aceptables | medir fps, latencia, heap, batería, audio simultáneo en placa; umbrales finales después de baseline |
+| D14 | hermano puede extender app | plantilla documentada y prueba por tercero |
+
+Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

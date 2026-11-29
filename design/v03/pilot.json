@@ -1,0 +1,42 @@
+{
+  "status": "illustrative_not_approved",
+  "scene_id": "bridge_01",
+  "location": "Puente de la memoria",
+  "raider_intent": "Ayudar al viajero sin poner a otros en riesgo",
+  "narration": "El guardián de piedra se interpone. Brann baja la voz: «No me gustan los puentes que respiran».",
+  "choices": [
+    {
+      "id": "trust",
+      "label": "Inspirar confianza",
+      "effect": "guardian_dialogue",
+      "cue": "interact"
+    },
+    {
+      "id": "caution",
+      "label": "Advertir del peligro",
+      "effect": "alternate_path",
+      "cue": "walk"
+    },
+    {
+      "id": "gift",
+      "label": "Usar don",
+      "requires": "eligible_gift",
+      "effect": "reveal_inscription",
+      "cue": "cast"
+    }
+  ],
+  "outcomes": {
+    "guardian_dialogue": {
+      "text": "Brann baja el arma. El guardián escucha.",
+      "memory": "La fuerza no abre todas las puertas."
+    },
+    "alternate_path": {
+      "text": "Brann encuentra una senda, pero debe dejar parte de su carga.",
+      "memory": "A veces, avanzar significa soltar algo."
+    },
+    "reveal_inscription": {
+      "text": "La runa brilla. Brann reconoce el juramento del guardián.",
+      "memory": "Comprender cambia el camino."
+    }
+  }
+}

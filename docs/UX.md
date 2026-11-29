@@ -1,30 +1,23 @@
-# Especificación UX v0.1
+# UX vigente v0.3 — propuesta
 
-Pantalla 410×502 px, diagonal 2,06 pulgadas. Área teórica aproximada 33×40,5 mm; verificar área útil y esquinas al recibir hardware. Un objetivo de 7–9 mm equivale aproximadamente a 87–112 px. Estos tamaños son hipótesis de diseño, no pruebas de usabilidad.
+Mantener 410×502, área teórica 33×40.5 mm. 88×88 px mínimos (~7 mm), preferir 100–120, separación 12, margen 24, revisar esquinas. Texto 24–28, títulos 30–36, reloj 72–84. Una o dos decisiones visibles y tres zonas de navegación (88×88) cuando proceda. Cabecera informativa, no interactiva. Marco mágico fino fuera de hitboxes. No hacer botones pequeños de don o arma.
 
-## Sistema visual
-- Negro #050806; verde #A3EF79; bosque #18281B; runas #507D46; oro #C4A46B.
-- Tipografía monoespaciada clara para interfaz; pixel art original para escenas. Evitar scanlines intensas sobre texto.
-- Margen de 16–20 px; separación 12 px; objetivos principales de al menos 88×88 px.
-- Texto habitual 24–28 px; títulos 30–36 px; reloj 72–84 px. Validar contraste y legibilidad en el dispositivo.
-- No más de tres acciones importantes por vista; iconos con etiqueta.
+Raíz no circular: Círculo ← Santuario → Aventura → Herramientas. Swipe izquierda avanza, derecha retrocede; arriba desde Santuario abre Raider, abajo panel rápido. Flechas y botón Inicio equivalentes; acceso a Raider/panel también mediante páginas secundarias visibles. Dentro de módulo, horizontal cambia páginas, vertical desplaza texto/lista; no interceptar scroll. Umbrales iniciales 55/70 px y eje 1.3. Nunca ejecutar una decisión por gesto; bloquear navegación durante confirmación/grabación salvo salida explícita. No usar tiempos de reacción.
 
-## Navegación
-Carrusel raíz: Hermandad ← Inicio → Aventura → Herramientas.
-Swipe izquierda avanza; swipe derecha retrocede. Flechas táctiles equivalentes.
-Swipe arriba en raíz abre panel contextual (personaje); swipe abajo vuelve a inicio. En listas y narrativas el gesto vertical se reserva al desplazamiento; evitar conflictos. Los diálogos y grabaciones bloquean gestos destructivos. No iniciar compras, envíos ni combates accidentalmente.
-La implementación debe distinguir tap de swipe (umbral inicial 55 px, eje dominante, probar en hardware) y evitar activaciones duplicadas.
+| Vista | Contenido y acción |
+|---|---|
+| Santuario | Hora, Raider animado pequeño, estado del círculo; continuar historia |
+| Selección | Una raza fija por página; elegir; luego don asignado, arma una por página, prólogo |
+| Aventura | Escena viva, intención del Raider, observar |
+| Decisión | Narración breve, 1–2 influencias por página, opción de habilidad cuando aplicable |
+| Encuentro | Escena animada, estrategia, una decisión de clímax; sin barra de ataque repetitivo |
+| Resultado | Acción animada saltables, consecuencia narrada, continuar |
+| Raider | Retrato, nombre, rasgo, estado; páginas de don, arma, recuerdos |
+| Círculo | Miembros paginados/lista, estado real, invitar, misión conjunta |
+| Campamento | Descanso, interacción ambiental, recuerdos |
+| Oráculo | Estado de modo narrativo opcional; selección clásico/IA, no identidad dentro de historia obligatoria |
+| Herramientas | Reloj, Pomodoro e ideas, ajustes |
+| Memorias | Grabación, detener, guardar/descartar, biblioteca, IA opt-in |
+| Panel rápido | Wi-Fi, brillo, audio, reducir movimiento |
 
-| Vista | Contenido | Acción principal |
-|---|---|---|
-| Inicio | Hora, estado del vínculo | Continuar aventura |
-| Aventura | Escena, misión, página narrativa | Explorar |
-| Combate | Enemigo, vida, acciones paginadas | Atacar |
-| Hermandad | Estado del vínculo, bandeja | Enviar señal |
-| Oráculo | Narrativa breve, decisiones paginadas | Elegir |
-| Herramientas | Pomodoro, Ideas, Ajustes en páginas | Abrir módulo |
-| Pomodoro | Tiempo, estado | Iniciar/pausar |
-| Ideas | Grabar, lista en vista separada | Grabar |
-| Personaje | Nivel, vida y equipo | Ver inventario |
-
-El prototipo web reproduce proporciones y navegación, no simula precisión física del dedo a menos que se calibre su tamaño. No confundir artes conceptuales con archivos de firmware.
+Sincronización no equivale a presencia. Etiquetar fallos y pendientes. No mostrar consejos morales como notificaciones obligatorias. Mantener voz de interfaz separada del mundo; los Raiders no saben de los Guías.

@@ -1,0 +1,23 @@
+# Índice de preproducción v0.3
+
+| Archivo | Uso |
+|---|---|
+| [VISION_V03](VISION_V03.md) | Fuente maestra de alcance y pilares |
+| [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
+| [RAIDERS](RAIDERS.md) | Tres razas, personajes fijos y adquisición |
+| [NARRATIVE](NARRATIVE.md) | Voz narrativa, campaña piloto y muestra |
+| [CIRCLE](CIRCLE.md) | Cooperación asíncrona extensible |
+| [ART_ANIMATION](ART_ANIMATION.md) | Biblia artística y presupuestos técnicos |
+| [UX](UX.md) | Pantallas, gestos y controles |
+| [ARCHITECTURE](ARCHITECTURE.md) | Contratos técnicos propuestos |
+| [WORLD](WORLD.md) | Universo y continuidad |
+| [ACCEPTANCE](ACCEPTANCE.md) | Validación de diseño y hardware |
+| [DECISIONS](DECISIONS.md) | Confirmado vs pendiente |
+| [ROADMAP](ROADMAP.md) | Puertas de aprobación y entregables |
+| [scene-demo](../design/v03/scene-demo.html) | Prototipo de movimiento y decisión, sin servicios |
+| [emblem](../design/v03/emblem.svg) | Emblema candidato |
+| [raiders](../design/v03/raiders.svg) | Tres siluetas candidatas |
+| [scene](../design/v03/scene.svg) | Composición y marco de referencia |
+| [pilot](../design/v03/pilot.json) | Ejemplo de contenido estructurado; no contrato aprobado |
+
+No existe firmware funcional ni backend. Los artefactos v0.2 son históricos. Si una propuesta contradice una instrucción explícita del propietario, prevalece esta última.
