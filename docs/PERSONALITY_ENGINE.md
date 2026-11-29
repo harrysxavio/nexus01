@@ -37,3 +37,6 @@ Base de identidad por combinación raza/casta, no por raza sola. Añadir value_i
 
 ## Adenda v0.7 (prevalece)
 Inicialización incluye raza/casta, trasfondo, azar persistente y tres preguntas de ficción. Fórmula, límites candidatos y privacidad en IDENTITY_V07. Las preguntas no perfilan al Guía; se usan para configurar al Raider con transparencia. El don se forja por IA con reglas cerradas según DON_FORGE_V07. Evolución por evidencia v0.4 se mantiene.
+
+## Adenda v0.8
+Tres respuestas autodeclaradas del Guía (valores, reacción a problemas, habilidad), no preferencias sobre cómo desea que sea el Raider. Influencia acotada y explícita; no diagnóstico, no inferir rasgos sensibles. El vector del Raider se deriva de etiquetas, no enviar respuestas crudas a IA. Evolución sigue por consecuencias del Raider. Pesos candidatos.

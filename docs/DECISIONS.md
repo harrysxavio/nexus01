@@ -35,3 +35,9 @@ Preferencia expresada: si se utiliza VPS, evaluar Hostinger. Pendiente aprobaci�
 ## Confirmado v0.7 (2026-11-29)
 - Nueve arquetipos, no individuos fijos; misma raza/casta elegible por múltiples Guías, nombres variables de lista amplia y Tovan preferente para primer panda. Personalidad incorpora aleatoriedad y tres respuestas del Guía; don creado solo por IA a partir de personalidad y habilidad declarada, con límites de jugabilidad. MicroSD prevista >=32 GB; evaluar variaciones visuales de bajo coste.
 - Pendientes: preguntas y pesos exactos, biblioteca nombres ampliada, variantes de pasado, forja offline (previamente creada por IA vs esperar conexión), catálogo de efectos/costes, proveedor y QA visual/SD. IDENTITY_V07, DON_FORGE_V07 y STORAGE_VARIANTS_V07 prevalecen sobre referencias antiguas de personajes fijos y don aleatorio. No autoriza implementación.
+
+## Confirmado v0.8
+- Las tres preguntas se refieren al propio Guía: valores, forma de afrontar problemas y habilidad/fortaleza declarada; influencia acotada en Raider. Redacción exacta y pesos candidatos. Uso transparente, sin diagnóstico, sin importar chats ni datos privados.
+- Variaciones de color, armas visibles y efectos mágicos diferenciados aprobadas como concepto. Paleta, capas y rendimiento pendientes.
+- Forja opción C aprobada: online personalizada por IA, si falla ofrecer preforjado creado por IA o esperar. No fingir IA offline ni sustituir don confirmado automáticamente.
+- Mitología y magia propuestas en MYTHOLOGY_V08 y MAGIC_V08; nombres, edades, causa y reglas concretas pendientes de aprobación. No autoriza implementación.

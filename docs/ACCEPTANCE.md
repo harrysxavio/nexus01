@@ -32,4 +32,8 @@
 | D24 | Don creado exclusivamente por IA, validado y balanceado; modo offline explícito | pruebas esquema, whitelist, idempotencia, caída proveedor y oportunidades narrativas |
 | D25 | Variación visual sin multiplicar poses, SD 32 GB validada | prueba paleta/insignia, montaje, lectura/audio concurrentes, retirada y recuperación |
 
+| D26 | Preguntas autodeclaradas, influencia acotada y transparente | revisar textos, casos omisión, datos minimizados |
+| D27 | Forja C ofrece preforjado IA o espera sin sustituir don | prueba desconexión, confirmación y reconexión |
+| D28 | Mitología y magia coherentes en ambos modos; Guía invisible | piloto, revisión de secretos, alternativas sin don |
+
 Estado: todos pendientes de validación; documentación y demo no equivalen a aprobación. Puerta de desarrollo: propietario aprueba D01–D08 conceptualmente, UX y alcance; D10/D13 se completan en spike físico previo a producción.

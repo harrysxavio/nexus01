@@ -1,4 +1,4 @@
-# Índice de preproducción v0.7 (sobre base v0.3)
+# Índice de preproducción v0.8 (sobre base v0.3)
 
 | Archivo | Uso |
 |---|---|
@@ -7,6 +7,8 @@
 | [DON_FORGE_V07](DON_FORGE_V07.md) | Don IA validado, balance y offline |
 | [STORAGE_VARIANTS_V07](STORAGE_VARIANTS_V07.md) | SD y personalización gráfica barata |
 | [Biblioteca de nombres](../design/v07/name-pool.json) | 72 nombres iniciales candidatos |
+| [MYTHOLOGY_V08](MYTHOLOGY_V08.md) | Origen, Velo, Trama y Desvanecimiento (propuesta) |
+| [MAGIC_V08](MAGIC_V08.md) | Reglas de magia, dones, armas y límites (propuesta) |
 | [GAMEPLAY](GAMEPLAY.md) | Ciclo, influencia, resolución y progreso |
 | [RAIDERS](RAIDERS.md) | Tres razas, nueve arquetipos y elección |
 | [CASTE_ART_V05](CASTE_ART_V05.md) | Nueve linajes y guía de arte candidata |

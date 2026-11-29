@@ -29,3 +29,6 @@ Entrada mínima de estado autorizado y estilo. Salida estructurada: texto pagina
 [CHARACTERS_V06](CHARACTERS_V06.md) contiene nueve protagonistas, valores en tensión, pasados, revelaciones y arcos candidatos, trama común La memoria de los caminos. Prologar según raza/casta elegida; dosificar pistas y resolver en episodios comunes con variantes; no nueve campañas duplicadas. La IA recibe solo hechos revelados y contexto ficticio permitido, nunca datos privados del Guía. No revelar spoilers al jugador ni dirigir su conducta. Las historias tienen consecuencias y aprendizajes posibles, no moraleja forzada.
 
 Adenda v0.7: arcos de nueve perfiles son anclas reutilizables; variantes de nombres, recuerdos y pasado por instancia. No generar historias contradictorias ni revelar futuro. IA recibe solo hechos ficticios autorizados. Don forjado por IA bajo contrato DON_FORGE_V07; aplicar efecto por motor.
+
+## Adenda v0.8
+Mitología candidata MYTHOLOGY_V08: Trama, Velo, Resonancia, Desvanecimiento, tres edades. Separar hechos de autor y revelados, no narrar que el Raider conoce al Guía. MAGIC_V08 define límites candidatos. No reemplazar historias profundas por generación libre; conservar modo clásico y variaciones. Causa del Desvanecimiento pendiente de aprobación.

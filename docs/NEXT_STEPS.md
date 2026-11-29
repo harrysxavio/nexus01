@@ -18,3 +18,6 @@ Ruta paralela de infraestructura: Hostinger VPS candidato, no adquirir hasta que
 
 ## Siguiente revisión v0.7
 Aprobar tres preguntas, offsets, biblioteca ampliada, primitivas de don y política offline. Después hoja Ursak piloto con dos pandas de diferente acento/insignia. Validar SD 32 GB y rendimiento en placa. No iniciar implementación.
+
+## Siguiente revisión v0.8
+Forja C y variantes visuales aprobadas. Revisar redacción de preguntas sobre Guía y fórmula; aprobar mitología propuesta (Trama, Velo, Resonancia, Desvanecimiento) y reglas mágicas. Siguiente: diseñar piloto narrativo 3–5 escenas con alternativas y hoja Ursak de dos variantes panda. Hardware y proveedor pendientes.

@@ -2,7 +2,7 @@
 
 Dos o más Guías Arcanos acompañan a protagonistas autónomos llamados Raiders en Eldrath, un mundo de fantasía original. Hardware objetivo: Waveshare ESP32-S3-Touch-AMOLED-2.06 (410 × 502 px).
 
-## Estado: v0.7 — preproducción, revisión humana
+## Estado: v0.8 — preproducción, revisión humana
 No implementar firmware, backend ni integración IA hasta aprobación explícita. Las decisiones expresadas por el dueño están recogidas en [brief maestro](docs/VISION_V03.md); las propuestas no aprobadas están identificadas. [Índice de entregables](docs/INDEX_V03.md).
 
 - [Jugabilidad](docs/GAMEPLAY.md) · [Raiders](docs/RAIDERS.md) · [Narrativa](docs/NARRATIVE.md) · [Círculo](docs/CIRCLE.md)
@@ -19,4 +19,7 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 - [Plan candidato de hosting Hostinger](docs/HOSTING_PLAN.md) (sin contratación ni despliegue)
 
 ## Identidad v0.7 (vigente)
-[Nueve arquetipos, identidad variable y tres preguntas](docs/IDENTITY_V07.md) · [Forja IA del don](docs/DON_FORGE_V07.md) · [MicroSD y variantes](docs/STORAGE_VARIANTS_V07.md). Las referencias v0.6 a individuos fijos y don aleatorio quedan reemplazadas. Forja offline y pesos pendientes de aprobación.
+[Nueve arquetipos, identidad variable y tres preguntas](docs/IDENTITY_V07.md) · [Forja IA del don](docs/DON_FORGE_V07.md) · [MicroSD y variantes](docs/STORAGE_VARIANTS_V07.md). Las referencias v0.6 a individuos fijos y don aleatorio quedan reemplazadas. Forja híbrida C aprobada; pesos pendientes.
+
+## Mitología y magia v0.8
+[Origen de Eldrath y Guías](docs/MYTHOLOGY_V08.md) · [Reglas de magia](docs/MAGIC_V08.md). Propuestas para aprobación humana. Preguntas sobre el Guía y variantes visuales aprobadas; formulación y pruebas pendientes.

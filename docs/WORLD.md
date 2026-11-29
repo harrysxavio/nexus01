@@ -9,3 +9,6 @@ Los Raiders se organizan en razas Dracónico, Oso y Liebre, cada una con tradici
 
 ## Adenda v0.6
 Los nueve linajes tienen protagonistas elegibles, tres por raza. Trama candidata La memoria de los caminos conecta pactos, archivos, fuentes y refugios sin exigir los nueve simultáneos; ver CHARACTERS_V06. Origen de Eldrath y Guías aún por definir.
+
+## Adenda v0.8
+Origen candidato, no canon aprobado: [MYTHOLOGY_V08](MYTHOLOGY_V08.md). La Trama, el Velo, la Resonancia, tres edades, Desvanecimiento y geografía. Ver [MAGIC_V08](MAGIC_V08.md). Nueve arquetipos, no individuos fijos. Las afirmaciones previas de origen sin definir quedan sustituidas por propuesta pendiente.

@@ -32,3 +32,6 @@ Elección de raza y casta (C); 9 protagonistas, sin editor. Nombres y conceptos 
 
 ## Adenda confirmada v0.7 (prevalece)
 Nueve arquetipos, no protagonistas fijos; cada instancia distinta. Nombre de biblioteca amplia, Tovan preferente panda. Personalidad compuesta por raza/casta, pasado, azar y tres preguntas de ficción. Don generado solo por IA según personalidad y habilidad declarada, motor cerrado. Variantes visuales baratas por validar, microSD >=32 GB prevista. No editor, modo clásico preservado; resolver forja offline explícitamente. Ver IDENTITY_V07, DON_FORGE_V07, STORAGE_VARIANTS_V07.
+
+## Adenda confirmada v0.8 (prevalece)
+Preguntas del propio Guía, influencia limitada, voluntaria y transparente. Variantes de color, armas visibles y efectos mágicos aprobadas. Forja C híbrida (IA online, preforjado IA o esperar) aprobada. Mitología y magia candidatas en MYTHOLOGY_V08 y MAGIC_V08. Redacción, pesos, reglas y rendimiento pendientes.

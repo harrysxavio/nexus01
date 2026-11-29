@@ -26,3 +26,6 @@ Adenda v0.6: selector paginado de raza y casta aprobado, nueve protagonistas fij
 
 ## Adenda v0.7
 Raza → casta → tres preguntas de ficción (una por pantalla, opciones paginadas) → revelar identidad/nombre → forja con estado pendiente/validado → arma → prólogo. Alternativa texto para habilidad solo si implementada con consentimiento; no pedir datos personales. Sin reroll. Si falta red, mostrar don pendiente o preforjado IA (según decisión); herramientas siguen. Ver IDENTITY_V07.
+
+## Adenda v0.8
+Tres preguntas sobre Guía con aviso breve de finalidad; opciones grandes paginadas. Si forja falla ofrecer Pre-forjado IA / Esperar; explicar diferencia y permanencia antes de confirmar. Herramientas disponibles. Mostrar estado don Disponible / En recuperación / No aplicable (candidato). Colores de efectos no únicos indicadores de estado.
