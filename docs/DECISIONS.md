@@ -64,3 +64,6 @@ El propietario acepta combinar atmósfera de A, color/expresión de B y vestimen
 
 ## Dirección visual aprobada v0.13
 A2 complexión equilibrada, B2 amable con carácter, C3 sin arma visible en Santuario, D2 UI equilibrada. Biblia visual ART_BIBLE_V013 y ancla design/v013/tovan_anchor.png son referencia para todos los personajes/ambientes. Paquete piloto local; animación y hardware pendientes de QA.
+
+## Organización de producción gráfica
+GitHub fuente oficial; conversación para feedback. Carpetas por UI, UX, marca, Raiders, NPC, enemigos, ambientes, mapas, equipo, efectos, audio, previews. Producir recursos estáticos y animados según rol, reutilizando por raza. Conservar histórico. Se verificó ancla exacta, pero el resto del ZIP local no puede transferirse automáticamente mediante conector disponible; manifiesto e importador documentados. No considerar todo publicado.

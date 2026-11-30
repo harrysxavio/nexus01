@@ -22,3 +22,6 @@ Leer DUAL_AGENCY_V012, ENCOUNTERS_V012, GUIDE_CODEX_V012 y COMPANION_V012; preva
 
 ## Dirección artística v0.13
 Leer docs/ART_BIBLE_V013.md y usar design/v013/tovan_anchor.png como ancla visual. No cambiar estilo arbitrariamente. Mantener coherencia de personajes, regiones, UI; revisar en tamaño 410×502. Arte piloto no equivale a firmware ni autorización de implementación.
+
+## Protocolo de entrega visual
+Toda entrega de arte se publica por disciplina en design/README.md; mantener originales, exportaciones, metadatos y previews. No afirmar publicado sin verificar rutas. No usar chat como única fuente. No producir variantes innecesarias; seguir ASSET_CATALOG.md y ART_BIBLE_V013.md. Los assets locales v0.13 pendientes no son archivos publicados. Sin firmware hasta aprobación.

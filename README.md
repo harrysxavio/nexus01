@@ -38,3 +38,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Producción artística v0.13
 [Biblia visual](docs/ART_BIBLE_V013.md) · [Ancla de Tovan](design/v013/tovan_anchor.png) · [Metadatos de animación](design/v013/animations.json). Piloto gráfico; ZIP completo entregado en chat.
+
+## Revisión gráfica por disciplinas
+[Centro de diseño](design/README.md) · [Catálogo de producción](design/ASSET_CATALOG.md). GitHub es fuente oficial. El paquete binario v0.13 está parcialmente publicado; ver manifiesto exacto y transferencia pendiente. Las versiones históricas se conservan.

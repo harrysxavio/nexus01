@@ -1,20 +1,21 @@
-# Artes de referencia v0.2 (pendientes de aprobación)
+# Rune-Boy — centro de revisión visual
+GitHub es la fuente oficial. El chat se usa para decisiones y feedback, no para distribuir imágenes sueltas como entrega final. Mantener enlaces históricos; los directorios por disciplina son el punto de entrada actual.
 
-[Ver lámina de 12 pantallas](overview.svg). Cada SVG en screens/ tiene un lienzo exacto de 410×502 y arte vectorial original simplificado; no son capturas del firmware ni arte pixel art definitivo. Los estados y cifras son ficticios. El prototipo v0.1 en prototype/ es histórico, no una especificación aprobada.
+| Disciplina | Carpeta | Estado |
+|---|---|---|
+| UI | [ui/](ui/README.md) | wireframes históricos; diseño final pendiente |
+| UX | [ux/](ux/README.md) | flujos históricos + especificación |
+| Marca | [branding/](branding/README.md) | dirección aprobada; emblema candidato |
+| Raiders | [characters/](characters/README.md) | ancla Tovan publicada; sprites piloto pendientes de transferencia |
+| NPC | [npcs/](npcs/README.md) | planificados |
+| Enemigos | [enemies/](enemies/README.md) | planificados |
+| Ambientes | [environments/](environments/README.md) | planificados |
+| Mapas | [maps/](maps/README.md) | atlas esquemático |
+| Equipo | [equipment/](equipment/README.md) | conceptos |
+| Efectos | [effects/](effects/README.md) | conceptos |
+| Audio | [audio/](audio/README.md) | planificado |
+| Previews | [previews/](previews/README.md) | históricos; Santuario v0.13 local pendiente |
 
-| Pantalla | Objetivo |
-|---|---|
-| [SANTUARIO](screens/home.svg) | Inicio: hora, vínculo, continuar |
-| [ELDRATH](screens/adventure.svg) | Aventura: deslizar para misión y modo |
-| [MISIÓN](screens/mission.svg) | Misión: cooperación asíncrona |
-| [COMBATE](screens/combat.svg) | Combate: otras acciones en siguiente página |
-| [HERMANDAD](screens/brother.svg) | Hermandad: estados reales del servidor |
-| [HERRAMIENTAS](screens/tools.svg) | Herramientas: acceso a utilidades |
-| [POMODORO](screens/pomodoro.svg) | Pomodoro: deslizar a configuración |
-| [MEMORIAS](screens/ideas.svg) | Ideas: IA opcional, no automática |
-| [EL ORÁCULO](screens/oracle.svg) | Oráculo: ejemplo narrativo, no IA real |
-| [PERSONAJE](screens/character.svg) | Personaje: acceso desde inicio |
-| [PANEL RÁPIDO](screens/quick.svg) | Panel rápido: Wi-Fi, brillo, sonido |
-| [MODO AVENTURA](screens/mode.svg) | Modo: elección explícita |
+[Inventario y producción](ASSET_CATALOG.md) · [Manifiesto de transferencia v0.13](asset-import-v013.json) · [Biblia visual](../docs/ART_BIBLE_V013.md).
 
-Usar estos archivos para discutir composición, jerarquía y tamaños. Los controles de navegación miden 88×88 y las acciones de ancho completo 362×88. Revisar esquinas inferiores y separación real en hardware; la hoja de diseño no sustituye una prueba táctil. No rasterizar texto de interfaz como parte del arte.
+Estados: pendiente → piloto → revisión → aprobado visual → validado en placa. Estado de transferencia separado: local/published. No declarar publicado sin verificar el archivo en GitHub ni aprobado sin decisión del propietario. Para feedback indicar ruta exacta + revisión + cambio solicitado. Cada lote incluye recursos fuente, exportaciones, metadatos y preview, cuando corresponda. Las carpetas vXX y prototype son históricas; no borrarlas. No iniciar firmware ni backend.

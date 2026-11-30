@@ -1,0 +1,289 @@
+{
+  "version": "0.9",
+  "status": "author_concept_not_approved",
+  "regions": [
+    {
+      "id": "khardum",
+      "name": "Khardum",
+      "type": "reino",
+      "presence": "Aethrakar",
+      "description": "Fortalezas y archivos de piedra volcánica; juramentos y memoria.",
+      "x": 155,
+      "y": 86,
+      "initiallyKnown": true
+    },
+    {
+      "id": "whispers",
+      "name": "Bosque de los Susurros",
+      "type": "territorio",
+      "presence": "Ursak",
+      "description": "Arboledas, tundras y refugios; cuidado y memoria oral.",
+      "x": 94,
+      "y": 226,
+      "initiallyKnown": true
+    },
+    {
+      "id": "wander",
+      "name": "Caminos Errantes",
+      "type": "territorio",
+      "presence": "Lethari",
+      "description": "Caravanas, estepas y mapas cambiantes.",
+      "x": 316,
+      "y": 231,
+      "initiallyKnown": true
+    },
+    {
+      "id": "aetherion",
+      "name": "Aetherion",
+      "type": "independiente",
+      "presence": "mixto",
+      "description": "Academia autónoma; investigación y discusión de la Trama.",
+      "x": 284,
+      "y": 108,
+      "initiallyKnown": true
+    },
+    {
+      "id": "veylund",
+      "name": "Puerto de Veylund",
+      "type": "comercio",
+      "presence": "mixto",
+      "description": "Puerto libre; mercados, rumores, artesanos y navegación.",
+      "x": 347,
+      "y": 340,
+      "initiallyKnown": true
+    },
+    {
+      "id": "mist",
+      "name": "Marcas de Bruma",
+      "type": "transito",
+      "presence": "mixto",
+      "description": "Refugios fronterizos, viajeros y caminos alternativos.",
+      "x": 74,
+      "y": 145,
+      "initiallyKnown": true
+    },
+    {
+      "id": "lantern",
+      "name": "Valle de las Mil Linternas",
+      "type": "neutral",
+      "presence": "mixto",
+      "description": "Hospitalidad, festivales y acuerdos; descanso.",
+      "x": 155,
+      "y": 324,
+      "initiallyKnown": true
+    },
+    {
+      "id": "ash",
+      "name": "Tierras de la Ceniza",
+      "type": "peligro",
+      "presence": "mixto",
+      "description": "Ruinas y expediciones; riesgos señalizados.",
+      "x": 240,
+      "y": 426,
+      "initiallyKnown": true
+    },
+    {
+      "id": "nym",
+      "name": "Archipiélago de Nym",
+      "type": "independiente",
+      "presence": "mixto",
+      "description": "Comunidades marítimas, faros y memoria de mareas.",
+      "x": 415,
+      "y": 413,
+      "initiallyKnown": true
+    },
+    {
+      "id": "silence",
+      "name": "Bosque del Silencio",
+      "type": "misterio",
+      "presence": "mixto",
+      "description": "Ausencia de ecos, magia extraña; exploración gradual.",
+      "x": 62,
+      "y": 403,
+      "initiallyKnown": true
+    },
+    {
+      "id": "bridge",
+      "name": "Puente de la Memoria",
+      "type": "transito",
+      "presence": "mixto",
+      "description": "Cruce de pueblos, encuentro común de campaña.",
+      "x": 211,
+      "y": 244,
+      "initiallyKnown": true
+    },
+    {
+      "id": "aurora",
+      "name": "La Última Aurora",
+      "type": "desconocido",
+      "presence": "desconocido",
+      "description": "Región tardía, acceso y naturaleza no revelados.",
+      "x": 342,
+      "y": 43,
+      "initiallyKnown": false
+    }
+  ],
+  "routes": [
+    {
+      "from": "khardum",
+      "to": "mist",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "khardum",
+      "to": "aetherion",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "mist",
+      "to": "whispers",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "mist",
+      "to": "bridge",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "whispers",
+      "to": "bridge",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "whispers",
+      "to": "lantern",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "aetherion",
+      "to": "bridge",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "aetherion",
+      "to": "wander",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "wander",
+      "to": "bridge",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "wander",
+      "to": "veylund",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "bridge",
+      "to": "lantern",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "lantern",
+      "to": "veylund",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "lantern",
+      "to": "silence",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "lantern",
+      "to": "ash",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "veylund",
+      "to": "nym",
+      "kind": "sea",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "ash",
+      "to": "veylund",
+      "kind": "land",
+      "status": "candidate",
+      "requirements": []
+    },
+    {
+      "from": "aetherion",
+      "to": "aurora",
+      "kind": "land",
+      "status": "hidden_author_only",
+      "requirements": []
+    }
+  ],
+  "npcPeoples": [
+    {
+      "name": "Nácaris",
+      "appearance": "Nutrias antropomorfas",
+      "presence": "Nym y Veylund",
+      "traditions": "Navegantes, astilleros, estudios de corrientes; individuos diversos.",
+      "example": "Mira, capitana que conserva cartas de pasajeros; humor por su aversión a los discursos largos.",
+      "playable": false
+    },
+    {
+      "name": "Vesperi",
+      "appearance": "Murciélagos antropomorfos",
+      "presence": "Aetherion y cavernas de Khardum",
+      "traditions": "Astronomía acústica, archivos de ecos y exploración nocturna.",
+      "example": "Sorel, archivista que teme las alturas; contradice expectativas.",
+      "playable": false
+    },
+    {
+      "name": "Talmeri",
+      "appearance": "Tortugas antropomorfas",
+      "presence": "Veylund y Valle de las Mil Linternas",
+      "traditions": "Artesanía, mediación y memoria de rutas.",
+      "example": "Basto, reparador de faroles y competidor entusiasta de carreras de barcos de papel.",
+      "playable": false
+    },
+    {
+      "name": "Ruvani",
+      "appearance": "Zorros antropomorfos",
+      "presence": "Marcas de Bruma y Caminos Errantes",
+      "traditions": "Mensajería, posadas, comercio y relatos.",
+      "example": "Ressa, comerciante de mapas que se niega a vender información peligrosa sin advertir a viajeros.",
+      "playable": false
+    },
+    {
+      "name": "Cervari",
+      "appearance": "Cérvidos antropomorfos",
+      "presence": "Bosques y Valle de las Mil Linternas",
+      "traditions": "Cuidado de arboledas, música, historia oral.",
+      "example": "Elen, músico y custodio de canciones que recuerdan nombres olvidados.",
+      "playable": false
+    }
+  ]
+}

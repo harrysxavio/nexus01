@@ -1,0 +1,30 @@
+# Inventario maestro de producción visual
+## Alcance confirmado
+Todo recurso se guarda en GitHub por disciplina; discusión por chat referenciando rutas/commits. Publicar los assets originales, los exportados, preview y metadatos cuando existan. No limitar producción a Tovan. No generar todas las combinaciones de todas las animaciones si no aportan al juego.
+## Lotes
+| Lote | Contenido | Estado |
+|---|---|---|
+| 01 | Tovan ancla, idle, walk, retrato, Santuario | Ancla publicada; resto piloto local |
+| 02 | Tovan: sentarse/descansar, comer, leer, meditar, escribir/escuchar, interactuar, reaccionar | Pendiente |
+| 03 | Tovan: ataque con arma, defensa/esquiva, magia, impacto, recuperación, victoria | Pendiente |
+| 04 | Oso polar y rojo: hoja maestra, retratos, variantes y clips reutilizados | Pendiente |
+| 05 | Tres castas Aethrakar y tres Lethari: bases, variantes, retratos y clips | Pendiente |
+| 06 | Ressa, niña Ruvani, Basto; guardián del puente, Centinela de las Cenizas | Pendiente |
+| 07 | Hordas, criaturas, otros NPC, encuentros de laberinto y escape | Pendiente |
+| 08 | Fondos y capas ambientales del piloto, mapa y recursos de exploración | Pendiente |
+| 09 | Armas, objetos, iconos de habilidades, efectos arcanos y audio | Pendiente |
+| 10 | UI/UX completa, previews, QA de pantalla física y rendimiento | Pendiente |
+## Matriz de recursos
+| Grupo | Estáticos | Animados |
+|---|---|---|
+| Raiders (9 arquetipos) | hoja maestra, base, retrato neutral/emociones, paletas | idle, walk, sentarse/descansar, comer, leer, meditar, escuchar/escribir, interactuar, reacción, ataque, defensa, magia, impacto, recuperación, celebración |
+| NPC recurrentes | retrato, poses y variantes | idle/hablar, caminar, interacción/reacción; combate solo si participa |
+| NPC ocasionales | retrato o pose | loop opcional |
+| Jefes | concepto, poses, fase y silueta | idle, amenaza anticipada, ataque, impacto, transición, resolución |
+| Hordas y criaturas | siluetas, grupo, retrato si relevante | loop, avance, ataque/retirada según función |
+| Ambientes | fondo, primer/medio plano, objetos interactivos | fuego, agua, lluvia, bruma, luz, puertas y eventos selectivos |
+| Mapas | atlas, regiones, rutas, laberintos | transiciones/posición, no mapa completo animado |
+| Equipo y magia | icono y overlay de arma/objeto | barrera, curación, invocación, revelación y otros cues reutilizables |
+| UI | componentes y pantallas | transiciones y feedback no bloqueantes |
+## Contrato y control
+Por recurso: ID estable, ruta, versión, estado visual, estado de transferencia, resolución, alfa, pivote, clips/fps, fuente/licencia, dependencia, SHA256, estado QA. 80×96 piloto, 128×128 retrato piloto, escala 2×, 410×502 pantalla. Tres bases anatómicas, nueve variantes; reutilización de poses y efectos no garantiza ahorro de almacenamiento. Priorizar miniSD 32 GB como biblioteca, no RAM. Ver [biblia](../docs/ART_BIBLE_V013.md). QA: coherencia, silueta, movimiento, continuidad, botones, rendimiento, consumo, fuente. No publicar arte no producido como si existiera. Revisión con ruta + commit + feedback. El importador de v0.13 conserva bytes exactos y no realiza commit/push automáticamente.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rune-Boy | prototipo</title>
+<style>
+/* Lienzo lógico fijo; escala visual sin alterar el tamaño relativo de los controles. */
+*{box-sizing:border-box}body{margin:0;background:#111913;color:#a3ef79;font:16px system-ui;display:grid;justify-items:center;gap:10px;padding:12px}h1,p{margin:0}#frame{width:410px;height:502px;transform-origin:top center}#screen{width:410px;height:502px;border:2px solid #507d46;border-radius:28px;background:#050806;color:#a3ef79;padding:16px;display:flex;flex-direction:column;gap:12px;font:26px monospace;touch-action:none;overflow:hidden}header{height:38px;font-size:22px;display:flex;justify-content:space-between;border-bottom:1px solid #507d46}main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}h2{font-size:32px;margin:0}.clock{font-size:80px;font-weight:bold}.art{font-size:68px;color:#c4a46b;line-height:1.15}.hint{font-size:22px;color:#a3ef79}.gold{color:#c4a46b}button{font: bold 25px monospace;min-height:88px;border:2px solid #507d46;background:#18281b;color:#a3ef79;border-radius:9px;cursor:pointer;flex:1}button.primary{color:#050806;background:#a3ef79}button:focus-visible{outline:3px solid #c4a46b}nav,.row{display:flex;gap:12px}nav button{font-size:24px;min-width:88px}nav{margin-top:auto}textarea{width:100%;font:24px monospace;min-height:100px;background:#18281b;color:#a3ef79;border:1px solid #507d46;padding:8px;resize:none;touch-action:auto}.label{font-size:22px;text-align:center;max-width:460px}.story{font-size:25px;text-align:left;line-height:1.3}
+</style></head><body><h1>RUNE-BOY</h1><p class="label">Prototipo web · desliza o usa las flechas. Sin conexión real ni IA.</p><div id="wrap"><div id="frame"><div id="screen"><header><span>RUNE-BOY</span><span>◆ LOCAL</span></header><main id="view"></main><nav><button id="prev" aria-label="Anterior">‹</button><button id="home" aria-label="Inicio">⌂</button><button id="next" aria-label="Siguiente">›</button></nav></div></div></div>
+<script>
+// Estado de demostración. No representa un servicio remoto.
+const pages=['Hermandad','Inicio','Aventura','Herramientas','Pomodoro','Ideas'];
+let page=1, stage=0, hp=100, seconds=1500, end=0, timer=null, note='';
+const view=document.querySelector('#view'), screen=document.querySelector('#screen');
+const readNotes=()=>{try{return JSON.parse(localStorage.getItem('rune.notes')||'[]')}catch{return []}};
+function setPage(i){page=(i+pages.length)%pages.length;render()}
+function action(label,fn,primary=true){const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;view.append(b)}
+function content(html){view.innerHTML=html}
+function format(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function render(){
+if(page===1){content('<div class="art">⚔</div><div class="clock" id="clock"></div><div class="hint">Santuario de los Dos</div>');tickClock();action('Continuar aventura',()=>setPage(2))}
+if(page===0){content('<h2>HERMANDAD</h2><div class="art">◇ ⋈ ◇</div><div class="hint">Vínculo remoto pendiente</div>');action('Ver misión compartida',()=>{setPage(2)}); }
+if(page===2){if(stage===0){content('<h2>ELDRATH</h2><div class="art">♜ ⛰ ♜</div><div class="story">Dos runas brillan frente a las ruinas. Un guardián vigila la entrada.</div>');action('Explorar',()=>{stage=1;render()})}else if(stage===1){content('<h2>GUARDIÁN</h2><div class="art">⚔ ◆</div><div>Vida: '+hp+'/100</div>');action('Atacar',()=>{hp-=15;stage=2;render()});action('Defender',()=>{stage=2;render()},false)}else{content('<h2>RUNA RECUPERADA</h2><div class="art">◇</div><div class="story">El guardián se retira. Has desbloqueado una pista para tu hermano.</div>');action('Reiniciar demo',()=>{hp=100;stage=0;render()})}}
+if(page===3){content('<h2>HERRAMIENTAS</h2>');action('Pomodoro',()=>setPage(4));action('Ideas',()=>setPage(5),false)}
+if(page===4){content('<h2>POMODORO</h2><div class="art">⌛</div><div class="clock" id="remaining">'+format(seconds)+'</div>');action(timer?'Pausar':'Iniciar',toggle);action('Reiniciar',()=>{clearInterval(timer);timer=null;seconds=1500;render()},false)}
+if(page===5){content('<h2>GRIMORIO</h2><textarea id="idea" aria-label="Idea" placeholder="Escribe una idea"></textarea><div class="hint">Notas locales: '+readNotes().length+'</div>');const t=document.querySelector('#idea');t.value=note;t.oninput=()=>note=t.value;action('Guardar idea',()=>{if(!note.trim())return;try{localStorage.setItem('rune.notes',JSON.stringify([...readNotes(),{text:note,date:new Date().toISOString()}]));note='';render()}catch{alert('No se pudo guardar')}});action('Ver última',()=>{const a=readNotes();alert(a.length?a[a.length-1].text:'Sin notas')},false)}
+}
+function tickClock(){const c=document.querySelector('#clock');if(c)c.textContent=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}
+setInterval(tickClock,1000);
+// Usar un instante final para no acumular retrasos del temporizador del navegador.
+function toggle(){if(timer){clearInterval(timer);timer=null;seconds=Math.max(0,Math.ceil((end-Date.now())/1000));render();return}if(seconds===0)seconds=1500;end=Date.now()+seconds*1000;timer=setInterval(()=>{seconds=Math.max(0,Math.ceil((end-Date.now())/1000));const r=document.querySelector('#remaining');if(r)r.textContent=format(seconds);if(!seconds){clearInterval(timer);timer=null;if(page===4)render()}},200);render()}
+document.querySelector('#prev').onclick=()=>setPage(page-1);document.querySelector('#next').onclick=()=>setPage(page+1);document.querySelector('#home').onclick=()=>setPage(1);
+// Gestos horizontales; no interceptar la escritura. Suprimir click posterior al swipe.
+let start=null, lastSwipe=0;
+screen.addEventListener('pointerdown',e=>{if(e.target.closest('textarea'))return;start={x:e.clientX,y:e.clientY}});
+screen.addEventListener('pointercancel',()=>start=null);
+screen.addEventListener('pointerup',e=>{if(!start)return;const scale=screen.getBoundingClientRect().width/410,dx=(e.clientX-start.x)/scale,dy=(e.clientY-start.y)/scale;start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3){lastSwipe=Date.now();setPage(page+(dx<0?1:-1))}else if(dy>70&&Math.abs(dy)>Math.abs(dx)*1.3){lastSwipe=Date.now();setPage(1)}});
+screen.addEventListener('click',e=>{if(Date.now()-lastSwipe<350){e.preventDefault();e.stopImmediatePropagation()}},true);
+// Ajustar la escala a la ventana; no implica calibración en milímetros.
+function resize(){const s=Math.min(1,(innerWidth-28)/410);document.querySelector('#frame').style.transform='scale('+s+')';const w=document.querySelector('#wrap');w.style.width=410*s+'px';w.style.height=502*s+'px';document.querySelector('#frame').style.transformOrigin='top left'}
+addEventListener('resize',resize);resize();render();
+</script></body></html>
