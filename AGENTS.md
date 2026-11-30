@@ -25,3 +25,6 @@ Leer docs/ART_BIBLE_V013.md y usar design/v013/tovan_anchor.png como ancla visua
 
 ## Protocolo de entrega visual
 Toda entrega de arte se publica por disciplina en design/README.md; mantener originales, exportaciones, metadatos y previews. No afirmar publicado sin verificar rutas. No usar chat como única fuente. No producir variantes innecesarias; seguir ASSET_CATALOG.md y ART_BIBLE_V013.md. Los assets locales v0.13 pendientes no son archivos publicados. Sin firmware hasta aprobación.
+
+## Entregas gráficas con limitación de transferencia
+Aplicar design/DELIVERY_PROTOCOL.md. Cuando no sea posible subir binarios, entregar ZIP organizado con rutas relativas y hashes; actualizar documentación y estado en GitHub, distinguir local de publicado, usar previews en chat solo según necesidad. No asumir que el usuario ya importó el ZIP.

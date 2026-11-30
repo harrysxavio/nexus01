@@ -28,3 +28,6 @@ Todo recurso se guarda en GitHub por disciplina; discusión por chat referencian
 | UI | componentes y pantallas | transiciones y feedback no bloqueantes |
 ## Contrato y control
 Por recurso: ID estable, ruta, versión, estado visual, estado de transferencia, resolución, alfa, pivote, clips/fps, fuente/licencia, dependencia, SHA256, estado QA. 80×96 piloto, 128×128 retrato piloto, escala 2×, 410×502 pantalla. Tres bases anatómicas, nueve variantes; reutilización de poses y efectos no garantiza ahorro de almacenamiento. Priorizar miniSD 32 GB como biblioteca, no RAM. Ver [biblia](../docs/ART_BIBLE_V013.md). QA: coherencia, silueta, movimiento, continuidad, botones, rendimiento, consumo, fuente. No publicar arte no producido como si existiera. Revisión con ruta + commit + feedback. El importador de v0.13 conserva bytes exactos y no realiza commit/push automáticamente.
+
+## QA y transferencia v0.13
+Lote 01: validaciones locales de tamaño, alfa, cuadros, duración y alineación vertical completadas; QA de movimiento y placa pendientes. Ver [QA](characters/ursak/bambu/tovan/QA_V013.md), [protocolo](DELIVERY_PROTOCOL.md). No cambiar estado de 16 binarios pendientes hasta verificar subida. Priorizar sentarse/descansar, leer/meditar y retratos en lote 02, luego restantes.

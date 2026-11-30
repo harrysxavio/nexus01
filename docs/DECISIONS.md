@@ -67,3 +67,6 @@ A2 complexión equilibrada, B2 amable con carácter, C3 sin arma visible en Sant
 
 ## Organización de producción gráfica
 GitHub fuente oficial; conversación para feedback. Carpetas por UI, UX, marca, Raiders, NPC, enemigos, ambientes, mapas, equipo, efectos, audio, previews. Producir recursos estáticos y animados según rol, reutilizando por raza. Conservar histórico. Se verificó ancla exacta, pero el resto del ZIP local no puede transferirse automáticamente mediante conector disponible; manifiesto e importador documentados. No considerar todo publicado.
+
+## Modalidad de entrega gráfica confirmada
+Si no se pueden transferir los binarios, entregar paquete descargable organizado y rutas exactas; GitHub mantiene documentación y estados, previews en chat según necesidad. v0.13 recuperado y validado localmente, ZIP organizado disponible; publicación restante pendiente. Próximo lote propuesto: actividades de compañía y expresiones de Tovan antes de combate y otras castas.

@@ -1,0 +1,29 @@
+{
+  "version": "0.13",
+  "status": "local_verified_pending_binary_upload",
+  "cell": [
+    80,
+    96
+  ],
+  "pivot": [
+    40,
+    92
+  ],
+  "scale": 2,
+  "alpha": "binary",
+  "clips": {
+    "idle": {
+      "file": "sprites/idle.png",
+      "frames": 6,
+      "ms_per_frame": 180
+    },
+    "walk": {
+      "file": "sprites/walk.png",
+      "frames": 8,
+      "ms_per_frame": 120
+    }
+  },
+  "portrait": "portraits/neutral.png",
+  "anchor": "reference/anchor.png",
+  "note": "Paths relative to this directory; clip and portrait files become available after importing and pushing ZIP. Anchor already published."
+}
