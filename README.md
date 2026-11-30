@@ -35,3 +35,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Dos voluntades v0.12
 [Autonomía](docs/DUAL_AGENCY_V012.md) · [Encuentros](docs/ENCOUNTERS_V012.md) · [Códice Guía](docs/GUIDE_CODEX_V012.md) · [Compañía y herramientas](docs/COMPANION_V012.md). Diseño candidato, no firmware.
+
+## Producción artística v0.13
+[Biblia visual](docs/ART_BIBLE_V013.md) · [Ancla de Tovan](design/v013/tovan_anchor.png) · [Metadatos de animación](design/v013/animations.json). Piloto gráfico; ZIP completo entregado en chat.

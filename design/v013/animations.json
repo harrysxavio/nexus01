@@ -1,0 +1,30 @@
+{
+  "version": "0.13-art-pilot",
+  "status": "reviewable_prototype_not_hardware_validated",
+  "cell": [
+    80,
+    96
+  ],
+  "pivot": [
+    40,
+    92
+  ],
+  "scale": 2,
+  "portrait": [
+    128,
+    128
+  ],
+  "clips": {
+    "idle": {
+      "file": "tovan_idle.png",
+      "frames": 6,
+      "ms_per_frame": 180
+    },
+    "walk": {
+      "file": "tovan_walk.png",
+      "frames": 8,
+      "ms_per_frame": 120
+    }
+  },
+  "note": "Full sprites in ZIP delivered in chat; only indexed reference anchor committed."
+}

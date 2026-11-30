@@ -61,3 +61,6 @@ Continuar preproducción: baseline fijo de personalidad, score de agencia, seis 
 
 ## Aprobación artística — prueba de producción
 El propietario acepta combinar atmósfera de A, color/expresión de B y vestimenta épica de C; Tovan de la última lámina como referencia artística. Las próximas revisiones deben mostrar recursos reales y vistas del producto final a 410×502, no solo láminas conceptuales. Prueba local creada: sprite base 80×96 RGBA, idle 6 celdas horizontales (3 poses distintas por compresión vertical, 170 ms/celda, pivote 40,92), escala 2× sin suavizado, vista Santuario 410×502 y HTML de revisión. No son animaciones definitivas ni firmware; archivos binarios entregados en chat, no incluidos en este commit. Verificar arte, proporciones, lectura y placa antes de escalar producción.
+
+## Dirección visual aprobada v0.13
+A2 complexión equilibrada, B2 amable con carácter, C3 sin arma visible en Santuario, D2 UI equilibrada. Biblia visual ART_BIBLE_V013 y ancla design/v013/tovan_anchor.png son referencia para todos los personajes/ambientes. Paquete piloto local; animación y hardware pendientes de QA.

@@ -19,3 +19,6 @@ Leer NARRATIVE_V010, VOICE_V010 y PILOT_V010; prevalecen sobre muestras anterior
 Leer RULES_V011 y PROGRESSION_V011; baseline candidato, no parámetros aprobados. No ejecutar IA como autoridad ni modificar estado por texto. Usar vectores de referencia cuando se autorice implementación; no iniciar firmware/backend aún.
 
 Leer DUAL_AGENCY_V012, ENCOUNTERS_V012, GUIDE_CODEX_V012 y COMPANION_V012; prevalecen sobre combate/don/inventario anteriores. Raider autónomo, Guía con poderes directos acotados e intuiciones, ayuda externa consentida. Inventario solo equipo/provisiones/historia; no crafting ni XP productividad, no deterioro por ausencia. Parámetros candidatos, sin implementación.
+
+## Dirección artística v0.13
+Leer docs/ART_BIBLE_V013.md y usar design/v013/tovan_anchor.png como ancla visual. No cambiar estilo arbitrariamente. Mantener coherencia de personajes, regiones, UI; revisar en tamaño 410×502. Arte piloto no equivale a firmware ni autorización de implementación.

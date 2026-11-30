@@ -29,3 +29,6 @@ RGB565 410×502 = 411,640 bytes (~402 KiB) por buffer completo; dos = ~804 KiB. 
 
 ## Adenda v0.5
 Razas anteriores de los SVG y demo v0.3 son históricas. Arte vigente en revisión: [CASTE_ART_V05](CASTE_ART_V05.md). Nueve protagonistas confirmados en v0.6; tres bases de movimiento por raza. Piloto de las tres castas Ursak antes de escalar. Ver ANIMATION_REUSE_V06.md.
+
+## Adenda visual v0.13
+Dirección aprobada y referencia obligatoria: ART_BIBLE_V013.md. Primer piloto de 6 idle / 8 walk, retrato y composición 410×502, pendientes QA; no confundir ancla indexada del repo con paquete completo.
