@@ -1,0 +1,187 @@
+# RB-P03 · La cartógrafa de estrellas olvidadas
+Revisión 001 · Tres capítulos de papel, canon candidato. Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v004, CONTINUIDAD_NARRATIVA, WORLD_ATLAS_RB_MAP_V001, ELDRATH_LOCATION_CATALOG_V001, RB-A04, RB-A05, RB-A18, DUAL_AGENCY_V012.
+Arquetipo Aethrakar erudita (Argéntea, Saeryn de referencia), [R] nombre variable femenino según configuración vigente. Familia de origen: atlas de página en blanco, estrella ausente de atlas, mentor desaparecido tras seguir rastro, última carta corregida con su propia letra sin recordar haberlo hecho. Objeto atlas de identidad, sin duplicar; carta como recuerdo/registro, no nuevo objeto físico sin autorización. NPC candidatos: mentor Eiren, observador de estrellas, paciente con las preguntas e impaciente con las respuestas sin evidencia; Sena, artesana de instrumentos de observación, cuidadosa con la intimidad de viajeros; reutilizar Irmel del Santuario y Lume del valle si presentes. Geografía presente: santuario, linternas, atalaya; el observatorio natal en Aethor es recuerdo candidato, no destino desbloqueado. No exigir A04/A05/A18, IA, don, arma, red ni compañero. No revelar palabra del puente ni relación causal con Vestigios. Tema: distinguir lo desconocido de lo imposible, defender rigor sin exigir certeza absoluta.
+ 
+# Capítulo I · El cielo incompleto
+## P03.C1.S01 · La página en blanco
+En el Santuario de los Ecos, [R] había encontrado una mesa junto a una ventana. Desde allí se veía el cielo, si las nubes lo permitían. En un día cubierto, la ventana solo ofrecía una buena ocasión para examinar el estado de sus marcos.
+Abrió el atlas por la página en blanco.
+Tenía varias páginas corregidas, algunas con más tinta que cielo. Aquella era la única que no había conseguido empezar.
+Pasó el dedo por el margen. Recordó la noche en que Eiren le había pedido que volviera a contar las estrellas.
+
+## P03.C1.S02 · La observación que sobraba (recuerdo)
+El observatorio de su juventud se levantaba sobre una ladera de las Cumbres de Aethor. Las noches claras, el viento hacía vibrar las antiguas piezas de metal que sobresalían de la piedra. Eiren decía que la montaña tenía la mala costumbre de acompañar sus explicaciones.
+—Hay una más —dijo [R].
+Su mentor no levantó la vista del atlas.
+—¿Una más que qué?
+—Que las que están aquí.
+Eiren acercó una lámpara al dibujo.
+—Eso es un problema del atlas o de la observación. No del cielo.
+[R] volvió a mirar por el instrumento. Entre dos estrellas conocidas había una luz débil. La había visto otras noches y no conseguía encontrarla en ningún registro accesible.
+—¿Y si el atlas está equivocado?
+—Entonces tendremos que corregirlo.
+—¿Así de fácil?
+—No he dicho que fuera fácil. He dicho lo que tendremos que hacer.
+
+### P03.C1.S02.A · Variante de origen: los puntos de tinta
+La joven erudita dibujó tres observaciones separadas. La luz no permanecía exactamente en el mismo lugar del dibujo.
+Eiren colocó los papeles uno junto a otro. —No borres ninguno. Todavía no sabemos cuál es el error.
+[R] conservó los tres, incluso el que menos le gustaba.
+p03_memory_three_observations solo si identidad seleccionada.
+### P03.C1.S02.B · Variante de origen: la mirada prestada
+Eiren llamó a otra aprendiz y le pidió que observara sin mostrarle los dibujos de [R].
+La aprendiz señaló una luz próxima, pero no exactamente en el mismo sitio. [R] protestó; luego volvió a examinar el instrumento.
+—¿Puedo ver tu dibujo?
+—Cuando termines el tuyo —respondió la otra, sonriendo.
+p03_memory_independent_witness solo si variante seleccionada. No acumular las dos memorias.
+ 
+## P03.C1.S03 · La carta (recuerdo)
+Eiren emprendió un viaje para consultar otros registros del cielo. [R] no lo acompañó. Durante un tiempo llegaron mensajes suyos. El último tenía una pequeña corrección junto al dibujo de la estrella.
+La tinta y la forma de la letra eran las suyas. [R] no recordaba haberla escrito.
+Buscó las notas del observatorio. Comparó la inclinación de los trazos. Después volvió a leer la carta, esta vez desde el principio, como si una frase pudiera explicar lo que la escritura no explicaba.
+Eiren no regresó cuando estaba previsto. No había confirmación de su muerte ni de su destino. Los compañeros del observatorio enviaron consultas por vías autorizadas. Ninguna respuesta que [R] conociera aclaró la desaparición.
+Decidió emprender su búsqueda cuando tuvo un itinerario válido.
+No explicar corrección como amnesia, máquina, profecía o falsificación confirmada. Guardar p03_mentor_missing y p03_letter_correction_known como recuerdos de origen existentes, no nuevas pruebas.
+
+## P03.C1.S04 · La mesa del Santuario
+De vuelta al presente, [R] cerró la página en blanco con cuidado.
+A consultar los registros públicos si Irmel está disponible y autoriza. Texto «[R] llevó el atlas cerrado hasta la mesa de la conservadora. —Busco un registro de observación, no una explicación todavía». p03_archive_request.
+B revisar la anotación propia antes de pedir ayuda. Texto «[R] trazó una línea bajo las palabras que podía confirmar. El resto quedó sin subrayar». p03_notes_reviewed.
+O resolver por intención. Si falta permiso, conservar consulta pendiente: «La puerta del archivo estaba cerrada. [R] anotó qué quería preguntar cuando pudiera entrar». No teletransportar ni leer libros cerrados.
+END p03_ch1_seen, capítulo II cuando condiciones válidas. No alterar piloto.
+
+# Capítulo II · La estrella sin testigos
+## P03.C2.S01 · El instrumento de Sena
+Entrada: p03_ch1_seen, santuario descubierto/accesible, Sena e Irmel presentes y consentimiento de consulta. Si Irmel ocupada en A18 o área restringida, consulta en zona pública autorizada o aplazamiento; no abrir torre. Si Sena ausente, aplazar. 
+Sena había dispuesto una serie de discos de metal sobre la mesa del Santuario. Cada uno tenía un pequeño agujero en el centro.
+—¿Son instrumentos de observación? —preguntó [R].
+—Son piezas que todavía estoy intentando convertir en instrumentos.
+Irmel acercó un registro de consultas públicas.
+—Eiren aparece aquí. Preguntó por las constelaciones que se observan desde la colina del valle.
+[R] buscó la fecha.
+—¿Y después?
+Irmel señaló el espacio siguiente.
+—Después, el papel no dice nada.
+Guardar p03_public_visit_record solo con registro autorizado. No declarar ubicación actual ni visita a cripta.
+A preguntar a Irmel por registros disponibles: «—¿Hay otra copia? —Puede haberla. No en este armario». p03_archive_scope_known.
+B consultar instrumento de Sena: «Sena giró uno de los discos. —Sirve para comparar posiciones. No para hacer aparecer estrellas que no están». p03_observation_method_known.
+O resolver opción válida.
+ 
+## P03.C2.S02 · Desde el valle
+Irmel explicó que la Atalaya del Susurro estaba en una colina junto al Valle de las Mil Linternas. Solo revelar rumor si el motor autoriza descubrimiento. No confundir la torre interior A18 con atalaya. Para viajar desde santuario: calcular ruta real; ejemplo santuario-mercado-cruce-bosque-vado-linternas si todos los nodos y aristas conocidos/abiertos; alternativa por puente solo si estado permite. No viajar directo santuario-atalaya. Si no hay ruta, S05C o investigación local de archivo S03B. Viaje en escenas de transición, llegada solo tras validación.
+A viajar a linternas y, si arista linternas-atalaya habilitada, subir con Sena cuando acepte. S03A. Si valle accesible pero atalaya no, observación desde valle S03V.
+B investigar desde santuario con registro público autorizado. S03B.
+C aplazar por clima, acceso o intención. S05C.
+ 
+## P03.C2.S03A · La aguja y el cielo
+La Atalaya del Susurro se recortaba sobre la colina. En la corona de la estructura circular, los hilos de metal se perdían entre las enredaderas. No añadir escaleras interiores, conforme A04.
+Sena colocó el instrumento en una posición firme autorizada.
+—Cuando aparezca, dime dónde la ves.
+La observación se realiza de noche ficticia despejada, con ruta y lugar seguros. Si condiciones no permiten ver cielo, texto «Las nubes cubrían la colina. Sena guardó el instrumento. —Hoy el cielo no está de nuestro lado». S03B si retorno válido o S05C; no esperar tiempo real ni inventar estrella.
+En cielo visible, [R] comparó una constelación conocida con el dibujo de Eiren. La luz que buscaba no estaba donde la había visto de joven.
+—No está —dijo.
+Sena no apartó el instrumento.
+—No está ahí.
+Guardar p03_star_not_seen_at_position, observación negativa local, no inexistencia.
+Si song_tower u open_circle_clue conocido: [R] puede recordar figura observada; no asumir que la estrella, la melodía y símbolo son mismo fenómeno. No copiar símbolo nuevo si no se observó realmente.
+S04.
+## P03.C2.S03V · Las luces del valle
+Desde el valle, [R] pudo observar una parte del cielo solo si visibilidad autorizada. Lume, si presente y acepta conversación, habló de viajeros que miraban las estrellas desde los huertos; no confirmar Eiren sin testimonio.
+—Desde aquí vemos menos —dijo Sena, si acompaña—. Pero lo que vemos sigue siendo útil.
+Guardar p03_valley_observation si válida; si no, guardar p03_observation_deferred. Atalaya no visitada. S04.
+## P03.C2.S03B · Los márgenes del registro
+En el Santuario, Irmel mostró dos dibujos de una misma constelación, con una fecha distinta en cada uno. Uno tenía una anotación: «La ruta de observación no se publica». [R] comprobó que no estaba firmada.
+—¿Por qué alguien ocultaría una ruta?
+Irmel cerró el segundo registro.
+—No lo sé. Hay razones para guardar silencio. También hay razones para desconfiar de él.
+Guardar p03_route_note_seen solo si consulta autorizada, no revelar lugar oculto. Si permiso denegado: «Irmel señaló la cubierta. —Ese registro no es público. Puedo mostrarte el índice». p03_archive_limit_known; no conceder nota. S04.
+
+## P03.C2.S04 · Lo que cambió de sitio
+En el lugar seguro realmente alcanzado, [R] abrió el atlas.
+A registrar la observación o falta de observación con fecha ficticia y lugar. Texto «Escribió el lugar y lo que había visto. Debajo dejó una línea para lo que no había podido comprobar». p03_field_record_saved. S05A.
+B contrastar con Sena o Irmel, solo si presente y consentimiento. Texto «[R] dejó sus dibujos boca abajo hasta que su interlocutor terminó los suyos». Si no hay dibujos de cielo, comparar alcance documental. p03_evidence_compared. S05B.
+C conservar evidencia y aplazar. S05C.
+## P03.C2.S05A · Una estrella menos
+[R] repasó la página. Si observación negativa real: «Aquella noche no había encontrado la luz. El atlas, al menos, contenía ahora una observación nueva». Si evidencia de archivo: «No había visto el cielo que buscaba, pero conocía un poco mejor los límites del registro». No declarar fracaso universal. Memoria «una estrella menos».
+## P03.C2.S05B · Dos dibujos
+Si Sena presente, «Sena señaló una diferencia entre ambos dibujos. —Aquí tenemos trabajo». Si Irmel presente, «Irmel señaló la fecha y la firma. —No son el mismo tipo de evidencia». [R] guardó ambas versiones autorizadas. Memoria «dos dibujos».
+## P03.C2.S05C · La página que espera
+[R] guardó el atlas. La búsqueda continuaría cuando pudiera comprobar algo más. Si Sena presente: —Al menos mis instrumentos no se ofenden cuando no los uso.
+p03_inquiry_pending, memoria «la página que espera».
+END p03_ch2_seen, evidencia y localización reales, sin determinar destino de Eiren. Retorno R01: verificar ruta, permiso y cielo; conservar observaciones anteriores. No repetir registro como nuevo evento.
+
+# Capítulo III · Los caminos que el cielo no dibuja
+## P03.C3.S01 · La viajera del papel gris
+Entrada: p03_ch2_seen, santuario accesible y autorizado; Sena/Irmel disponibles, nueva NPC candidata Ysel, viajera que consiente hablar. Si no hay evidencia de C2, permitir recapitulación de registro de visita S01 con Irmel sin atribuir observaciones ausentes; si no hay permiso, pausa. No exigir atalaya visitada.
+Irmel dejó una carta gris sobre la mesa.
+—Ysel pidió que te la mostráramos.
+La viajera estaba sentada cerca de la ventana. Llevaba una bolsa sin insignias.
+—Conocí a Eiren —dijo—. Me pidió que no dibujara un camino en un mapa que pudiera llegar a manos de cualquiera.
+[R] miró la carta. No contenía coordenadas, solo una frase: «Hay viajeros que necesitan que su destino no sea fácil de encontrar».
+—¿Dónde está?
+Ysel negó con la cabeza.
+—No lo sé. Lo vi antes de que partiera hacia otra región. No puedo decirte dónde está ahora.
+Guardar p03_ysel_testimony, p03_mentor_route_protection_claim solo testimonio; no fijar región exacta, revelar refugio ni confirmar destino.
+Si a17_public_testimony_limited o letters_consent/guarded conocidos, [R] puede recordar límites de testimonios; no copiar contenido privado. Si no, omitir.
+ 
+## P03.C3.S02 · La página que no era un destino
+Ysel señaló una marca en el margen del atlas, si la variante de identidad contiene dicha marca. Si no, mostró un dibujo propio autorizado con marca semejante.
+—Eiren decía que algunos mapas guardan la memoria de caminos que ya no conviene recorrer. No sé si hablaba de este atlas.
+[R] volvió a examinar la última carta, si custodia y acceso están autorizados; si solo recuerdo, recordó la forma de la corrección.
+—Esa letra es mía.
+—¿Estás segura?
+[R] abrió la boca para responder. Después volvió a mirar el trazo.
+—Se parece a la mía.
+Guardar p03_atlas_memory_hypothesis, p03_letter_reconsidered solo si conversación ocurrió. No confirmar memoria mágica del atlas, mecanismo de corrección ni historia absoluta de Trama. La revelación de ficha es de autor; se presenta evidencia parcial, no explicación definitiva.
+
+## P03.C3.S03 · La carta sin coordenadas
+Ysel permitió conservar el testimonio limitado, pero no identificar a viajeros protegidos. [R] puede elegir qué registrar de su propia investigación, no obligar divulgación.
+A compartir descubrimiento público limitado a observaciones propias, sin ruta ni identidades. Requiere autorización de Irmel para publicación y consentimiento de Ysel sobre cualquier cita. S04A.
+B proteger el testimonio, conservar notas privadas autorizadas y seguir buscando evidencia. S04B.
+C proponer una consulta futura con custodios y afectados que consientan, sin revelar ruta. S04C.
+Si falta consentimiento, ofrecer versión personal sin datos de terceros o pausa. No crear acuerdo ficticio.
+
+## P03.C3.S04A · Un atlas para otros
+[R] entregó a Irmel una página que describía los registros consultados, las observaciones comprobadas y las preguntas abiertas. Si publicación autorizada, Irmel añadió una nota de alcance.
+—¿Y el camino? —preguntó.
+—No está aquí.
+Irmel revisó el papel.
+—Bien. Entonces no lo llamaremos un mapa del camino.
+Resultado p03_public_observations_saved, publicación solo si efectiva; si pendiente p03_public_request_pending. Memoria «un atlas para otros». No divulgar ruta.
+## P03.C3.S04B · El margen cerrado
+[R] guardó sus notas bajo la cubierta del atlas, si lo conserva.
+Ysel dejó la carta gris sobre la mesa o la recuperó, según custodia autorizada.
+—No puedo prometerte que vuelvas a verlo.
+—No te he pedido que lo prometas.
+Resultado p03_private_inquiry_kept, custodia y conocimiento limitados, memoria «el margen cerrado». No convertir secreto en solución moral única.
+## P03.C3.S04C · Un espacio para la respuesta
+Irmel preparó una lista de preguntas que no incluía nombres de viajeros protegidos. Ysel señaló las que podía contestar y dejó las demás en blanco.
+[R] añadió una última pregunta: «¿A quién podemos pedir permiso?».
+Si acuerdo futuro aceptado p03_consultation_agreed; si no, p03_consultation_pending. Memoria «un espacio para la respuesta». No fijar destino ni desbloquear nodo secreto.
+ 
+## P03.C3.END · La página del cielo
+Antes de salir, [R] abrió el atlas por la página en blanco. En el margen escribió la fecha de la última observación comprobada, si existía; si no, la fecha ficticia de la consulta. Debajo anotó el nombre de Eiren únicamente en su crónica privada autorizada, no en documento público.
+Todavía quería encontrarlo. Todavía quería saber por qué había aparecido aquella letra.
+Si intención de continuar: «Por primera vez en mucho tiempo, no intentó llenar la página antes de emprender el viaje».
+Si intención de seguir estudiando: «Acercó la lámpara y volvió a examinar los dibujos. Había aprendido a formular algunas preguntas con mayor precisión».
+Si intención de descansar: «Cerró el atlas. Mañana, cuando volviera a abrirlo, la página seguiría allí». Mañana ficticio, no espera real.
+Guardar p03_arc1_closed para A/B/C resueltos o p03_arc1_checkpoint si pendiente. No hallar mentor ni interpretar la Trama por cierre emocional.
+R01: Irmel consulta registros nuevos solo si evento escrito y disponible; Ysel no reaparece sin presencia. «No tenemos una respuesta todavía», si no hay evidencia nueva. Reanudar pregunta autorizada. Nunca repetir entrega ni desbloqueo por relectura.
+ 
+## Grafo y coordinación
+| Origen | Acción/condición | Destino | Hecho |
+|---|---|---|---|
+| C1.S01 | origen compatible | C1.S02.A/B | memoria seleccionada |
+| C1.S02 | recuerdo | C1.S03 → S04 | mentor y carta |
+| C1.S04 | consulta/revisión/pausa | C1.END | intención |
+| C1.END | archivo y NPC disponibles | C2.S01 → S02 | visita histórica |
+| C2.S02 | viaje / archivo / aplazar | S03A/V/B o S05C | ruta real |
+| C2.S03 | observación/registro | S04 | evidencia limitada |
+| C2.S04 | registrar/contrastar/pausar | S05A/B/C | memoria |
+| C2.S05 | cierre | C2.END | p03_ch2_seen |
+| C2.END | testimonio autorizado | C3.S01 → S02 | hipótesis |
+| C3.S02 | conversación | S03 | conocimiento |
+| C3.S03 | publicación limitada/privado/consulta | S04A/B/C | alcance |
+| C3.S04 | cierre | C3.END | arco abierto |
+| C3.END | regreso | R01 | hechos vigentes |
+Autor reservado: Eiren desapareció tras seguir el rastro, ocultó una ruta para proteger a otros como ancla de CHARACTERS_V06; ni lugar ni motivo completo confirmados al Raider. El atlas podría conservar caminos olvidados, no destinos: hipótesis no regla implementada. No confirmar que la luz es astronómica, tecnológica o mágica. No vincular con Veyran sin evidencia. RB02: santuario, linternas, atalaya existentes; observatorio natal solo memoria candidata; escenas de observación en día/noche con misma geometría; visibilidad por estado lógico. RB01: Aethrakar erudita, Eiren/Sena/Ysel candidatos, Irmel reutilizable, atlas; RB04 sin poder obligatorio. QA papel: rutas por puente cerrado, atalaya desconocida, nubes, observación negativa, permiso negado, evidencia previa ausente, testimonio limitado, nombre variable, sin IA/don/red, no secretos, retorno. No pruebas de motor o placa.
