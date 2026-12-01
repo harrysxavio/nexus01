@@ -50,3 +50,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Arcos personales RB03 — origen y crecimiento
 [Biblioteca de arcos](docs/adventures/RB03/arcos/README.md). RB-P01, El guardián de la última semilla: tres capítulos de papel del Ursak chamánico, variantes de origen y cierre abierto. Estándar narrativo v005: crecimiento emocional orgánico y segunda pasada literaria obligatoria. Cinco arcos existentes revisados a v002. P02 Neris, P03 Saeryn, P04 Rhydan, P05 Maelor, P06 Kaedra, P07 Orven, P08 Elira y P09 Siven escritos: nueve arcos de muestra, veintisiete capítulos personales, nueve arquetipos cubiertos; sin implementación, sin modificar catálogo general ni mapa.
+
+### RB03 — Acción épica y convergencia
+[Volumen IV](docs/adventures/RB03/VOLUMEN_IV.md) incorpora A20 (araña gigante) y A21 (defensa urbana), 22 aventuras generales incluido piloto, 60 familias de desenlace y 27 capítulos personales. [Estándar v006](docs/adventures/RB03/ESTANDAR_NARRATIVO.md) añade acción épica sin cambiar reglas. [Matriz de saga](docs/adventures/RB03/SAGA_MEMORIA_CAMINOS_V001.md) conecta evidencias opcionales; 19 IDs cotejados. Guiones de papel, QA de mapa interior, ejecución, arte y placa pendientes.
