@@ -115,3 +115,6 @@ Por continuidad de autoría solicitada, se publican los arcos de muestra de Rhyd
 
 ## RB03 — segunda pasada literaria v005
 El propietario señala que falta mejorar la narrativa. Se revisan P04 y P05 (v002, seis capítulos, 11 pasajes por manuscrito), manteniendo estructura y ramas. Se incorpora estándar v005 sección 12 y puerta en AGENTS: atmósfera, tensión, interioridad, subtexto, motivos propios, lectura de manuscrito visible y separación de control técnico; revisar catálogo anterior gradualmente. Detalles de memoria/cultura candidatos. No se modifican mapa, reglas, recuentos ni firmware. Revisión humana y técnica pendientes.
+
+## RB03 — revisión literaria de los primeros tres arcos
+Por aprobación de continuar con el estándar v005, se revisan P01–P03 a v002 (44 pasajes, nueve capítulos, cinco archivos), preservando sus historias, IDs, variantes y desenlaces. Cinco arcos personales existentes revisados; no nuevas aventuras ni implementación. Pendientes cuatro arcos y revisión gradual del catálogo general, separación de controles y pruebas físicas.
