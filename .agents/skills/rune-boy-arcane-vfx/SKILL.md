@@ -1,0 +1,27 @@
+---
+name: rune-boy-arcane-vfx
+description: Procedimiento obligatorio para crear, revisar, exportar y registrar poderes, dones, técnicas y efectos visuales de Rune-Boy (RB04).
+---
+# Rune-Boy — dirección y producción arcana
+## 1. Leer antes de producir
+Leer AGENTS.md, design/effects/README.md, design/effects/RB04_V002.md, docs/ART_BIBLE_V013.md, docs/CHARACTER_RIG_STANDARD.md, docs/GUIDE_CODEX_V012.md, docs/MAGIC_V08.md, docs/DON_FORGE_V07.md, docs/DUAL_AGENCY_V012.md, design/maps/README.md y docs/adventures/RB03/ESTANDAR_NARRATIVO.md. Verificar versiones activas y decisiones explícitas. No inventar canon ni asignaciones. Tomar G01 v002 (Drive RuneBoy/design/effects/v002/G01/) como ancla aprobada de dirección artística por el propietario; no como validación técnica en placa.
+## 2. Reglas no negociables
+- Calidad antes que cantidad: 1–2 poderes por iteración; no publicar recursos inferiores para cumplir volumen.
+- Fantasía épica original, magia antigua, belleza, potencia y elegancia; materiales, filigrana, iluminación y partículas intencionales. No círculos RPG genéricos, estética arcade, saturación neón, UI futurista ni destellos agresivos. Los vestigios de máquinas son misterio mítico, no explicar su origen al Raider.
+- Diferenciar las siluetas y movimiento según función: protección envuelve; restauración asciende y reanima; revelación descubre; ataque direcciona; anclaje se arraiga. Color no es único diferenciador. G01 no es plantilla de geometría para todos.
+- Diseñar anticipación, desarrollo, clímax, resolución y disipación. No saltos de escala, posición o perspectiva entre cuadros. Mantener centro, pivote, profundidad y contactos. Reusar capas y geometría maestra; no redibujar el Raider. El Guía es invisible; no control directo del Raider.
+- Integrar arte con RB01, RB02, RB03, conservar escala real, rostro visible, lectura del escenario y luz día/noche. No convertir la demostración en canon o asignación.
+## 3. Flujo
+1. Fijar ID estable, primitiva mecánica y contexto; describir lore, emoción, objetivo, límites y alternativas. Separar skill_id, effect_id, cue_id, reglas y asignación; usar Códice o lista de primitivas autorizada. Costes/magnitudes candidatos; no IA ejecutable ni nuevas reglas arbitrarias.
+2. Escribir storyboard cuadro a cuadro; preparar fuente visual. Generar hoja de celdas iguales con márgenes suficientes, sin texto, personaje, fondo ni marcos. Preferir diseño maestro con transformaciones coherentes; descartar hojas inválidas.
+3. Exportar PNG RGBA independiente y GIF individual; documentar ancho, alto, filas, columnas, orden, duración, pivote, capas, anclaje, evento, movimiento reducido. Primer y último cuadro vacíos si efecto transitorio. No forzar G01 160×160 o 18 cuadros a todas las familias; justificar cambios.
+4. Probar a 410×502 con sprite vigente sin redibujarlo, fondos oficiales día y noche, misma escala/pivote; PNG y GIF de contexto. Revisar continuidad, brillo, recorte, transparencia, compresión GIF, sentido narrativo y legibilidad. Medir memoria decodificada y mantener runtime bajo demanda; no afirmar FPS/QA física sin placa.
+5. Guardar ficha Markdown, manifest JSON, fuente, atlas PNG, GIF aislado, PNG/GIF día/noche, QA y scripts en Drive por versión e ID. Actualizar registro maestro en GitHub y CSV/JSON de Drive, links relativos y estado de transferencia. Verificar nombres y tamaños, hashes si accesibles. No publicar identificadores privados.
+6. Solo después de QA estructural y visual, entregar candidato para revisión. Aprobación del dueño es independiente de QA en placa, balance y asignación. No continuar por volumen. Si falla, corregir o no publicar. No usar propuestas rechazadas como anclas.
+## 4. Checklist de salida (PASS/FAIL/PENDIENTE + evidencia)
+- Canon y agencia; identidad narrativa y función legible; estilo comparable a G01; diferencia funcional; no ocultar rostro ni efecto genérico.
+- Continuidad de cuadros, anclaje, márgenes, orden y dimensiones; alfa real; GIF coincide con atlas; tiempo y pivote medidos; vista día/noche a 410×502; estado de movimiento reducido.
+- Ficha completa, IDs y mapping sin asignación arbitraria; archivos individuales y fuente; verificación Drive/GitHub; decisiones y pendientes registrados.
+- Si hay FAIL artístico/técnico corregir antes de publicar; si una prueba requiere placa, declarar pendiente y limitar alcance. No iniciar firmware/backend.
+## 5. Aprendizajes permanentes
+v001: 13 efectos demasiado básicos; no referencia artística. v002 G01: aprobado como dirección por el propietario; filigrana dorada, materialidad, progresión, integración y transparencia; contraste diurno sigue siendo aspecto a vigilar. Una generación de R01 produjo infografía en vez de atlas: nunca confundir concepto con exportación. Una prueba de contexto no equivale a asignación. Revisar esta sección y añadir cada corrección aprobada antes de cerrar una iteración. No hacer repetir al propietario las mismas observaciones.
