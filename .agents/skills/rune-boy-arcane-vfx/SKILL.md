@@ -46,3 +46,6 @@ G07 v008 Ancla del Umbral aprobado artísticamente; siete referencias de Guía a
 
 ### v010
 R01 v009 Garra de Brasa aprobado artísticamente por propietario. R02 candidato: proyección elemental con origen fijo, expansión y volumen, diferenciada del corte; evitar recorte recto del extremo distal mediante margen y atenuación de alfa. Mantener escala común, alfa nativa y anclaje candidato separado de rig real. Emisor compatible con clip, no fijar raza, arma ni daño/área por geometría. G01–G07 y R01 referencias aprobadas; sincronización real, orientación y placa pendientes.
+
+### v011
+R02 v010 Aliento de la Montaña aprobado artísticamente por propietario. R03 candidato: control vegetal con corteza, tensión y línea de suelo común, no repetir HEAL; contraste contra follaje diurno, no inferir colisión o inmovilización de geometría. Conservar materiales oscuros, alfa nativa, escala y pivote. G01–G07 y R01–R02 referencias aprobadas. No asignar raza ni casta; sincronización con lanzamiento, balance y placa pendientes.
