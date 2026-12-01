@@ -6,7 +6,7 @@ Arquetipo Ursak guerrero, Bermejo, Rhydan como nombre de referencia. [R] nombre 
 # Capítulo I · Las llaves del invierno
 
 ## P04.C1.S01 · Una habitación demasiado grande
-Maela había dejado una llave sobre el mostrador de la Posada del Farol Torcido, si está disponible y el servicio es válido. [R] la vio junto al farol inclinado y, por un instante, creyó reconocerla.
+Entrada C1: posada descubierta y accesible, Maela presente y conversación autorizada. Si no, aplazar sin coste: «[R] recordó el diente torcido de su llave». Maela había dejado una llave sobre el mostrador de la Posada del Farol Torcido. [R] la vio junto al farol inclinado y, por un instante, creyó reconocerla.
 
 No era la suya. La suya tenía un diente torcido.
 
@@ -18,7 +18,7 @@ No era la suya. La suya tenía un diente torcido.
 
 —Entonces una que sepa guardar silencio.
 
-Maela señaló la escalera, o la habitación autorizada según geometría del escenario. Si no hay servicio, ofrece conversación en el espacio público. No cobrar ni conceder descanso sin reglas.
+Maela señaló el lugar de descanso autorizado según geometría del escenario. Si no hay servicio, ofrece conversación en el espacio público. No exigir escalera ni interior no aprobado. No cobrar ni conceder descanso sin reglas.
 
 [R] recordó otra puerta, más pesada que las de aquella posada, y una hoguera que siempre parecía demasiado pequeña para todos los que llegaban.
 
@@ -127,7 +127,7 @@ La rama atravesaba el paso a la altura de las rodillas. Detrás de ella, el suel
 
 [R] examinó el paso. Podía intentar despejarlo con ayuda, o mantener el grupo en el tramo firme mientras Telmo comprobaba un desvío autorizado. No había razón para convertir una lámpara en un motivo para perder un viajero.
 
-A. Despejar paso ordinario, solo si evaluación, posición, herramientas y colaboración compatibles. Éxito: «Entre los dos apartaron la rama del sendero firme. [R] esperó a que Telmo comprobara el suelo antes de levantar la lámpara». p04_path_cleared; S04. Fallo: «La rama no cedió. [R] soltó el extremo antes de perder apoyo». S03B o S05C.
+A. Despejar paso ordinario, solo si evaluación, posición, herramientas y colaboración compatibles. Éxito: «Entre los dos apartaron la rama del sendero firme. [R] esperó a que Telmo comprobara el suelo antes de levantar la lámpara». p04_path_cleared; S04. Fallo: «La rama no cedió. [R] soltó el extremo antes de perder apoyo». S03.B o S05C.
 B. Sostener paso o mantener vigilancia desde zona estable; Telmo o explorador disponible comprueba ruta autorizada. «[R] permaneció junto a los bultos. Telmo regresó con una descripción del tramo que había comprobado». p04_scout_report si comprobado, S04 si válido. Si no: «—No hay paso firme —dijo Telmo». S05C.
 C. Regresar al último refugio válido. «[R] recogió la lámpara cuando pudo hacerlo sin riesgo. —No hoy». S05C.
 O resolver una válida; don o poder de Guía solo si efecto vigente y confirmado. No levantar peso imposible por raza. Si ocurre amenaza adicional no escrita, no introducirla.
@@ -191,7 +191,8 @@ Branna dejó el martillo. Lo abrazó si ambos consienten; si no, le ofreció una
 
 —Os busqué.
 
-—Lo sé. Telmo me lo ha dicho, si Telmo comunicó ese hecho; de lo contrario: —Me alegra que hayas venido.
+Si Telmo comunicó ese hecho: —Lo sé. Telmo me lo ha dicho.
+Si no: —Me alegra que hayas venido.
 
 Le contó cómo los viajeros habían organizado su evacuación, repartido lo que podían cargar y tomado un camino que conocían. Algunos se habían separado después para ayudar a otros refugios. Branna solo puede confirmar personas sobre las que tiene noticia autorizada.
 —Dejamos el mensaje porque pensábamos que volverías. No queríamos que encontraras la puerta abierta.
@@ -234,7 +235,7 @@ Branna guardó la lista.
 p04_travelers_plan_acknowledged; intención de viaje/descanso, sin promesa de comunicación automática.
  
 ## P04.C3.END · El sitio junto al fuego
-Si conserva llave, [R] la guardó. Ya no necesitaba girarla en la cerradura para recordar lo que había prometido.
+Si conserva llave, [R] la guardó. Miró un instante el diente torcido, como había hecho tantas veces antes.
 Si ayuda en refugio confirmada, «El banco nuevo tenía sitio para dos viajeros». Si no, «Branna continuó trabajando en el banco». Si no hay Branna presente tras encuentro, «El banco seguía junto a la mesa».
 [R] eligió quedarse un rato o partir por ruta válida. Si había preguntas sin respuesta, las conservó.
 p04_arc1_closed para resolución efectiva de intención; p04_arc1_checkpoint para acuerdos pendientes. No fijar evolución moral ni puntos. R01 «Branna dejó sitio en el banco. —¿Qué noticias traes?». Solo novedades reales; si ausencia de Branna, libre o pausa. Relectura sin efectos.
