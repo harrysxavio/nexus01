@@ -1,0 +1,986 @@
+{
+  "revision": "v015",
+  "status": "design_candidate_not_runtime",
+  "art_approval": {
+    "approved_ids": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "basis": "owner approval RB04; art only"
+  },
+  "sources": [
+    "docs/RAIDERS.md",
+    "docs/IDENTITY_V07.md",
+    "docs/DUAL_AGENCY_V012.md",
+    "docs/DON_FORGE_V07.md",
+    "docs/GUIDE_CODEX_V012.md",
+    "docs/MAGIC_V08.md",
+    "docs/PROGRESSION_V011.md",
+    "docs/ENCOUNTERS_V012.md",
+    "docs/adventures/RB03/README.md",
+    "design/effects/RB04_V014.md"
+  ],
+  "rules": {
+    "racial_exclusion": false,
+    "caste_exclusion": false,
+    "affinity_grants_power": false,
+    "initial_techniques_assigned": false,
+    "guide_independent_of_raider": true,
+    "unique_gift_per_instance": true,
+    "scene_authorization_required": true,
+    "implementation_authorized": false
+  },
+  "archetypes": [
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "reference_values": "verdad, curiosidad, rigor",
+      "priority_candidates": [
+        "R06",
+        "R02"
+      ],
+      "rationale": "precisión elemental y observación"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "reference_values": "equilibrio, compasión, tradición",
+      "priority_candidates": [
+        "R03",
+        "R02"
+      ],
+      "rationale": "equilibrio natural y canalización"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "reference_values": "honor, protección, responsabilidad",
+      "priority_candidates": [
+        "R01",
+        "R04"
+      ],
+      "rationale": "control de corte y contacto"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "reference_values": "memoria, precisión, justicia",
+      "priority_candidates": [
+        "R06",
+        "R04"
+      ],
+      "rationale": "control y trabajo metódico"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "reference_values": "cuidado, curiosidad, constancia",
+      "priority_candidates": [
+        "R03",
+        "R06"
+      ],
+      "rationale": "paciencia y control del entorno"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "reference_values": "lealtad, fortaleza, hospitalidad",
+      "priority_candidates": [
+        "R04",
+        "R01"
+      ],
+      "rationale": "firmeza y precisión física"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "reference_values": "libertad, exactitud, descubrimiento",
+      "priority_candidates": [
+        "R05",
+        "R06"
+      ],
+      "rationale": "movilidad precisa y templanza"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "reference_values": "pertenencia, generosidad, renovación",
+      "priority_candidates": [
+        "R03",
+        "R05"
+      ],
+      "rationale": "naturaleza y desplazamiento"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "reference_values": "coraje, independencia, lealtad",
+      "priority_candidates": [
+        "R05",
+        "R01"
+      ],
+      "rationale": "evasión y corte preciso"
+    }
+  ],
+  "raider_compatibility": [
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R02",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "scholar",
+      "lineage": "Argénteos",
+      "reference_name": "Saeryn",
+      "skill_id": "R06",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R02",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R03",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "shaman",
+      "lineage": "Jade",
+      "reference_name": "Maelor",
+      "skill_id": "R06",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R01",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R04",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "draconic",
+      "caste_id": "warrior",
+      "lineage": "Obsidianos",
+      "reference_name": "Kaedra",
+      "skill_id": "R06",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R04",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "scholar",
+      "lineage": "Albos",
+      "reference_name": "Orven",
+      "skill_id": "R06",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R03",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "shaman",
+      "lineage": "Bambú",
+      "reference_name": "Tovan",
+      "skill_id": "R06",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R01",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R04",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R05",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "bear",
+      "caste_id": "warrior",
+      "lineage": "Bermejos",
+      "reference_name": "Rhydan",
+      "skill_id": "R06",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R05",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "scholar",
+      "lineage": "Nivales",
+      "reference_name": "Elira",
+      "skill_id": "R06",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R01",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R03",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R05",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "shaman",
+      "lineage": "Silvestres",
+      "reference_name": "Siven",
+      "skill_id": "R06",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R01",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R02",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R03",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R04",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R05",
+      "affinity": "priority_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    },
+    {
+      "race_id": "hare",
+      "caste_id": "warrior",
+      "lineage": "Duna",
+      "reference_name": "Neris",
+      "skill_id": "R06",
+      "affinity": "open_candidate",
+      "assignment_status": "unassigned",
+      "mechanical_eligibility": "requires_learned_technique_and_authorized_scene",
+      "rig_qa": "pending"
+    }
+  ],
+  "raider_techniques": [
+    {
+      "skill_id": "R01",
+      "name": "Garra de Brasa",
+      "family": "corte",
+      "anchor_contract": "mano/arma; clip de corte compatible",
+      "opportunity_candidates": [
+        "RB-A15: junta expuesta",
+        "RB-A14: defensa/ataque no letal solo si técnica autorizada"
+      ],
+      "fallback": "cobertura/retirada/acción ordinaria",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "R02",
+      "name": "Aliento de la Montaña",
+      "family": "proyección elemental",
+      "anchor_contract": "mano/arma/boca si clip compatible",
+      "opportunity_candidates": [
+        "RB-A15: dispersión de oleada",
+        "RB-A08: protección/cobertura, únicamente si se autoriza proyección"
+      ],
+      "fallback": "cobertura/retirada",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "R03",
+      "name": "Raíces del Juramento",
+      "family": "control natural",
+      "anchor_contract": "suelo/objetivo marcado",
+      "opportunity_candidates": [
+        "RB-A02: maniobra de rescate",
+        "RB-A07: protección y avance seguro; requiere autorización nueva explícita"
+      ],
+      "fallback": "palanca/retirada/cobertura",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "R04",
+      "name": "Golpe del Coloso",
+      "family": "impacto físico",
+      "anchor_contract": "punto de contacto; clip corporal o arma compatible",
+      "opportunity_candidates": [
+        "RB-A15: junta expuesta",
+        "RB-A08: centinela, solo si acción de impacto autorizada"
+      ],
+      "fallback": "defensa/cobertura/retirada",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "R05",
+      "name": "Paso de la Liebre",
+      "family": "movilidad",
+      "anchor_contract": "trayectoria válida y estela tras actor",
+      "opportunity_candidates": [
+        "RB-A14: desplazamiento seguro para proteger/evacuar",
+        "RB-A16: alcanzar cobertura"
+      ],
+      "fallback": "ruta ordinaria/espera/retirada",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "R06",
+      "name": "Velo de Escarcha",
+      "family": "control elemental",
+      "anchor_contract": "suelo/objetivo marcado",
+      "opportunity_candidates": [
+        "RB-A15: contención o dispersión solo si autorizada",
+        "RB-A07: protección de Nima solo si autor autoriza efecto sin riesgo a nidos"
+      ],
+      "fallback": "cobertura/retirada",
+      "status": "needs_author_and_balance_validation"
+    }
+  ],
+  "guide_powers": [
+    {
+      "skill_id": "G01",
+      "name": "Sello del Guardián",
+      "primitive": "BARRIER",
+      "target": "amenaza/aliado elegibles",
+      "candidate_cost": "1",
+      "candidate_limit": "hasta 20 daño interno mitigado",
+      "opportunity_candidates": "RB-A14 defensa; RB-A15 impacto",
+      "fallback": "cobertura/defensa",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G02",
+      "name": "Hilo de Vida",
+      "primitive": "HEAL",
+      "target": "aliado elegible con resistencia faltante",
+      "candidate_cost": "2",
+      "candidate_limit": "hasta 15 resistencia",
+      "opportunity_candidates": "RB-A06 rescate; RB-A15 tras daño, si fase autoriza",
+      "fallback": "descanso/refugio",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G03",
+      "name": "Ojo del Vestigio",
+      "primitive": "REVEAL",
+      "target": "pista autorada y accesible",
+      "candidate_cost": "1",
+      "candidate_limit": "una pista",
+      "opportunity_candidates": "RB-A01 misterio; RB-A04 patrón autorizado",
+      "fallback": "investigación ordinaria",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G04",
+      "name": "Eco del Destino",
+      "primitive": "SPIRIT_ASSIST",
+      "target": "objetivo marcado",
+      "candidate_cost": "1",
+      "candidate_limit": "+10 progreso O mitigación alternativa",
+      "opportunity_candidates": "RB-A02 rescate; RB-A03 transporte",
+      "fallback": "herramienta/ayuda local",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G05",
+      "name": "Ruptura del Velo",
+      "primitive": "DISTRACT",
+      "target": "amenaza marcada",
+      "candidate_cost": "1",
+      "candidate_limit": "hasta 10 reducción amenaza",
+      "opportunity_candidates": "RB-A14 oleada; RB-A15 oleada",
+      "fallback": "cobertura/retirada",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G06",
+      "name": "Juramento de la Hermandad",
+      "primitive": "LINK",
+      "target": "otro Guía consentido y ayuda elegible",
+      "candidate_cost": "según poder enlazado",
+      "candidate_limit": "transferir sin duplicar",
+      "opportunity_candidates": "RB-A16 soporte externo; RB-A03 si evento vinculado permite",
+      "fallback": "apoyo NPC/alternativa local",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    },
+    {
+      "skill_id": "G07",
+      "name": "Ancla del Umbral",
+      "primitive": "ANCHOR",
+      "target": "elemento marcado",
+      "candidate_cost": "1",
+      "candidate_limit": "una fase de estabilidad",
+      "opportunity_candidates": "RB-A02 arco; RB-A05 marco salida",
+      "fallback": "herramienta/retirada",
+      "assignment_status": "unassigned",
+      "status": "needs_author_and_balance_validation"
+    }
+  ],
+  "gift_cue_review": [
+    {
+      "primitive": "REVEAL_CLUE",
+      "candidate_visual_reuse": [
+        "VFX_G03"
+      ],
+      "notes": "revelación; requiere adaptación estética Raider y pista autorada",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "CALM_CREATURE",
+      "candidate_visual_reuse": [],
+      "notes": "no usar DISTRACT como calma; falta cue específico",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "STABILIZE_OBJECT",
+      "candidate_visual_reuse": [
+        "VFX_G07",
+        "VFX_R03"
+      ],
+      "notes": "solo adaptación Raider y objetivo marcado; no crear colisión",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "FIND_ROUTE",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de ruta; no usar R05 para descubrir o abrir caminos",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "PROTECT_ALLY",
+      "candidate_visual_reuse": [
+        "VFX_G01"
+      ],
+      "notes": "solo adaptación Raider y mitigación autorizada",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "RECALL_LORE",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de memoria; no confundir con revelación",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "REPAIR_OBJECT",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de reparación; ANCHOR no repara",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "SIGNAL_ALLY",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de señal; LINK no equivale a comunicación",
+      "runtime_whitelist_approved": false
+    }
+  ],
+  "validation": {
+    "archetypes": 9,
+    "raider_pairs": 54,
+    "priority_pairs": 18,
+    "open_pairs": 36,
+    "priority_counts": {
+      "R01": 3,
+      "R02": 2,
+      "R03": 3,
+      "R04": 3,
+      "R05": 3,
+      "R06": 4
+    },
+    "guide_powers": 7,
+    "gift_primitives": 8,
+    "definitive_assignments": 0,
+    "actual_scene_coverage": "pending explicit scene-level authorization",
+    "hardware": "pending"
+  }
+}
