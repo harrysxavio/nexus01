@@ -64,3 +64,6 @@ Antes de generar o modificar arte de personajes, leer [CHARACTER_CREATION_STANDA
 
 ## Limpieza activa de recursos RB01
 Aplicar design/characters/ursak/ACTIVE_ASSETS.md. Mantener una sola hoja maestra oficial por personaje; no reintroducir turnarounds sustituidos ni paquetes obsoletos. Las hojas vigentes Ursak tienen ocho orientaciones. Preservar únicamente fuentes necesarias, clips vigentes y dependencias técnicas verificadas; no borrar rig en uso sin reemplazo reproducible. Distinguir arte aprobado de QA técnica. El paquete v0.13 está retirado, no ejecutar su importación.
+
+## Entrada de Rig Lab
+Leer [RIG_LAB_HANDOFF.md](design/characters/RIG_LAB_HANDOFF.md) antes de construir o modificar rigs y clips. Resolver fuentes vigentes, comprobar dependencias y presentar GIF por movimiento antes de publicar como recurso válido.

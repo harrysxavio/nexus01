@@ -3,3 +3,6 @@
 
 ## RB01 — Referencias maestras
 [Ursak](ursak/README.md) · [Estándar obligatorio](../../docs/CHARACTER_CREATION_STANDARD.md). Binarios en Drive bajo rutas equivalentes. No usar arte rechazado.
+
+## Entrada obligatoria de Rig Lab
+Leer [RIG_LAB_HANDOFF.md](RIG_LAB_HANDOFF.md) para localizar referencias, dependencias, metadatos y controles antes de crear rigs o clips.
