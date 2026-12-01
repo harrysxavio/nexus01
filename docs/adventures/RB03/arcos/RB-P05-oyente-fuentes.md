@@ -1,25 +1,34 @@
 # RB-P05 · El oyente de las fuentes
-Revisión 001 · Tres capítulos de papel · Canon candidato.
+Revisión 002 · Revisión literaria · Tres capítulos de papel · Canon candidato.
 Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v004, CONTINUIDAD_NARRATIVA, WORLD_ATLAS_RB_MAP_V001, MYTHOLOGY_V08, DUAL_AGENCY_V012, ENCOUNTERS_V012, RB-A04 y RB-A13.
 Arquetipo Aethrakar chamánico, Jade, Maelor de referencia; [R] nombre de instancia, masculino según configuración vigente. Familia de origen: custodio que interrumpió un ritual para salvar a un desconocido, debate del consejo, cuenco de piedra agrietado. Solo identidad compatible; no duplicar objeto, no cambiar pasado. NPC candidatos: Serel, antiguo custodio y mentor; Mirna, representante del consejo y conservadora de cánticos; Ivala, alfarera de un pequeño asentamiento no recogido en los registros consultados, con oficio y vida propios; Nelo, aprendiz de mantenimiento de conducciones. Amara, Doren y Fenn de A13 solo si presentes y no comprometidos con su emergencia. Región de origen recordada: Cumbres de Aethor, fuente de montaña candidata sin ID navegable. Presente: Valle de Lunareth, Casa de las Acequias y Huertos del Alba candidatos de A13. No confundir con Valle de las Mil Linternas. Sala de fuente ceremonial interior de Casa de las Acequias, candidato nuevo, no nodo. No crear rutas entre macroregiones; acceso a Lunareth y escenas internas requieren validación RB02. No entrar en canales ni maquinaria. Narrativa sin IA, don, arma, audio, red ni compañero. La fuente ritual es ramal local distinto de la falla del molino A13; no atribuir causalidad entre ambas sin evidencia aprobada. Priorizar emergencia A13 si vigente; no resolverla fuera de pantalla.
  
 # Capítulo I · El cuenco que perdió su voz
 
 ## P05.C1.S01 · Una gota en la piedra
-Entrada C1: Casa de las Acequias descubierta y accesible, sala de fuente ceremonial aprobada para visita. Si no, esperar acceso narrativo sin coste, no crear destino por texto. En la Casa de las Acequias, [R] encontró una pila de piedra casi oculta bajo una repisa. El agua dejaba una marca oscura en el borde y caía, gota a gota, sobre el fondo.
+Entrada C1: Casa de las Acequias descubierta y accesible, sala de fuente ceremonial aprobada para visita. Si no, esperar acceso narrativo sin coste, no crear destino por texto. 
+**Manuscrito.**
 
-Cuando era niño, había conocido una fuente cuyo sonido podía oírse desde el otro extremo de un patio.
+En la Casa de las Acequias, las voces de los trabajadores llegaban amortiguadas por la piedra. Cerca de una repisa, [R] encontró una pila antigua. El borde conservaba una marca oscura, como si el agua hubiera dibujado allí su propia medida.
 
-Sacó su cuenco, si lo conservaba, y pasó un dedo por la grieta. A veces le parecía extraño haberlo llevado tan lejos sin conseguir arreglarlo.
+Si hay goteo confirmado: «Una gota cayó sobre el fondo. Después otra. [R] se quedó escuchando el espacio que las separaba».
 
-Pero no había olvidado la tarde en que se rompió.
+Si está seca: «Se quedó junto a la pila, esperando un sonido que no llegó».
+
+En las Cumbres de Aethor había conocido una fuente que se oía desde el otro extremo de un patio. Recordaba su sonido al abrir los ojos por las mañanas, cuando todavía no sabía si quería levantarse o seguir escuchando.
+
+Si conserva el cuenco: «Sacó el cuenco de piedra. La grieta le cabía bajo la punta de un dedo. Había aprendido a sostenerlo de tal manera que no se viera, aunque nunca había conseguido olvidarla».
+
+La tarde en que se rompió había empezado con un canto.
 
 Si cuenco ausente: «Recordó la grieta del cuenco que había llevado durante tantos viajes». No inventar pérdida. La pila es elemento de escena candidato, no fuente curativa ni nuevo vestigio.
 
 ## P05.C1.S02 · La ceremonia de las primeras aguas (recuerdo)
-Serel, su antiguo maestro, había preparado los cuencos para la ceremonia en una fuente de las Cumbres de Aethor. Los habitantes se reunían para escuchar las palabras que, según sus costumbres, acompañaban el primer reparto de agua tras el invierno.
+**Manuscrito.**
 
-El aprendiz conocía cada una de las frases. Había ensayado tantas veces que podía recitarlas mientras barría el patio, una habilidad que Serel consideraba impresionante y bastante inútil.
+En las Cumbres de Aethor, el primer reparto de agua tras el invierno era motivo de reunión. Aquella mañana, los vecinos habían llegado al patio con sus recipientes vacíos. Algunos traían los mismos cuencos que habían utilizado sus abuelos; otros habían tenido que pedir uno prestado. El aire olía a piedra húmeda y a lana guardada durante los meses fríos.
+
+Serel había dispuesto los cuencos de la ceremonia cerca de la fuente. Le pidió a su aprendiz que comprobara el suyo. [R] lo había pulido hasta que le dolían los dedos. Conocía cada frase del canto, incluso aquellas que nunca había comprendido del todo. Había ensayado tantas veces que podía recitarlas mientras barría el patio, una habilidad que Serel consideraba impresionante y bastante inútil.
 
 —¿Qué hago si alguien se equivoca? —preguntó [R].
 
@@ -34,17 +43,35 @@ El agua empezó a correr sobre la piedra. Serel levantó el cuenco. Mirna abrió
 Entonces alguien gritó al otro lado del patio.
 
 ### P05.C1.S02.A · Variante de origen: las escaleras
-Un desconocido había resbalado en las escaleras exteriores, lejos del borde del agua. Serel dejó su cuenco y acudió a ayudarlo. El aprendiz lo siguió llevando un paño, si variante elegida; en el movimiento, su cuenco golpeó la piedra y se agrietó. No narrar detalle de lesión innecesario.
+En las escaleras exteriores, lejos del agua, un desconocido había caído. La gente se apartó sin saber todavía a quién llamar. Serel dejó su cuenco sobre la piedra y atravesó el patio.
+
+[R] tardó en seguirlo. Aún tenía en la boca la mitad de una frase del canto.
+
+—El paño —pidió Serel.
+
+El aprendiz acudió con él. Al apresurarse, su cuenco golpeó la piedra. Oyó el chasquido, pero Serel ya estaba llamando a los cuidadores y no volvió a buscarlo hasta que el desconocido estuvo atendido.
+
+**Control.** No narrar detalle de lesión innecesario.
 p05_memory_stairs. Serel prestó ayuda y llamó a los cuidadores disponibles; el desconocido sobrevivió al episodio según testimonio de origen.
 ### P05.C1.S02.B · Variante de origen: el umbral
-Un viajero exhausto llegó al umbral pidiendo ayuda. Serel interrumpió la ceremonia para llamar al cuidador y asistir al viajero. [R] dejó su cuenco junto a la puerta para traer una manta; cayó y se agrietó. El desconocido recibió asistencia y se recuperó lo suficiente para hablar, según recuerdo.
+Un viajero exhausto había llegado al umbral. Intentó decir algo, pero solo alcanzó a pedir ayuda. Serel se apartó de la fuente y llamó al cuidador.
+
+[R] miró el libro abierto de Mirna. Luego vio que su maestro necesitaba una manta. Dejó el cuenco junto a la puerta y corrió a buscarla. Al volver, el cuenco estaba en el suelo, atravesado por una grieta fina.
+
+Mucho después, cuando el desconocido pudo hablar, [R] oyó su voz desde el patio. Ya no recordaba en qué palabra habían dejado el canto.
 p05_memory_threshold. Excluyente de A. No inferir lesión, causa ni identidad del viajero.
 En ambas variantes: Serel interrumpe el ritual para salvar al desconocido, conforme ficha. No es decisión actual ni acción del Guía. El cuenco agrietado es el objeto de identidad, no crear dos.
 
 ## P05.C1.S03 · El consejo de la tarde (recuerdo)
-Mirna llevó el libro al consejo. Algunos custodios temían que la ceremonia incompleta trajera un mal invierno. Otros recordaban ocasiones en que la habían interrumpido por tormentas o enfermedades.
+**Manuscrito.**
 
-[R] se quedó cerca de la puerta. Esperaba que Serel explicara qué parte de la tradición permitía lo que había hecho.
+En el consejo, Mirna sostuvo el libro con ambas manos. No levantó la voz. Le preocupaba que los vecinos volvieran a sus casas creyendo que algo había quedado sin hacer, precisamente cuando necesitaban confiar en el agua del año siguiente.
+
+—Había familias que llevaban meses esperando esta mañana —dijo.
+
+Otro custodio recordó un invierno en que una tormenta había obligado a suspender la ceremonia. Alguien respondió que no era lo mismo. Las voces se cruzaron sobre la mesa.
+
+[R] permaneció cerca de la puerta. Conocía las palabras del libro de memoria y buscaba entre ellas alguna que pudiera ofrecerle a Serel. No encontró ninguna que resolviera la discusión.
 
 —¿No terminaremos el canto? —preguntó cuando estuvieron solos.
 
@@ -89,8 +116,17 @@ Si Mirna presente, abrió una copia de un cántico antiguo.
 Si ausente, el responsable dijo: —Los registros antiguos describen un sonido distinto, si consta en copia autorizada. Si no hay copia, omitir comparación.
 [R] señaló la pila.
 —Ahora no canta.
-Nelo acercó las tablillas.
-Nelo dejó tres tablillas sobre la mesa. Una describía el nivel de agua de la pila, otra un registro de mantenimiento y otra el reparto del ramal ceremonial. No son los registros de A13 ni prueba de la causa de aquella falla.
+Nelo dejó tres tablillas sobre la mesa. Había escrito en una las medidas de la pila, en otra las referencias de mantenimiento y en la tercera lo que conocían del reparto de aquel ramal.
+
+—No están completas —advirtió.
+
+[R] miró la tercera. Las líneas terminaban en un margen vacío.
+
+—¿El agua acaba aquí?
+
+—El dibujo acaba ahí.
+
+**Control.** No son los registros de A13 ni prueba de la causa de aquella falla.
 Tres observaciones opcionales, se pueden reunir en cualquier orden; terminar tras al menos una, o aplazar si ninguna es accesible. No revelar datos privados del asentamiento.
  
 ## P05.C2.S02 · Tres huellas
@@ -105,11 +141,21 @@ Nelo señaló una frase en un registro público: «Se reduce el caudal del ramal
 —El documento no lleva firma.
 Guardar p05_maintenance_note_seen. Si permiso negado: «Nelo cerró la carpeta. —Puedo mostrarte el índice, no las notas». p05_archive_permission_pending. No revelar frase.
 ### P05.C2.S02.C · La alfarera y la jarra
-Ivala acudió a la Casa de las Acequias con una jarra de barro y permiso para hablar de su propio abastecimiento. No requiere descubrir su vivienda.
+**Manuscrito.**
+
+Ivala llegó con una jarra de barro envuelta en tela. La dejó sobre la mesa con un cuidado que hizo que [R] apartara las tablillas para dejarle sitio. Bajo la tela aparecieron pequeñas líneas onduladas, grabadas en la arcilla.
+
 —En mi pueblo el agua empezó a llegar con más regularidad hace algunos años —dijo—. No sabía que aquí habían dejado de oírla.
-[R] miró la jarra. Tenía una decoración de pequeñas líneas onduladas.
+
+[R] observó las líneas de la jarra. En los cánticos de su infancia, las corrientes tenían nombres. En las tablillas de Lunareth, eran trazos.
+
 —¿Tu pueblo aparece en el registro de usuarios?
-—No en el que me enseñaron la última vez. Supongo que no nos preguntaron.
+
+Ivala se acercó a la lista pública que estaba autorizada a consultar. Buscó durante un rato.
+
+—En la última que me enseñaron, no. Si queréis preguntar cuánta agua usamos, será mejor que vengáis a hablar con quienes la llevan a casa.
+
+**Control.** Ivala consiente hablar de su abastecimiento; no requiere descubrir su vivienda. No habilitar viaje a su pueblo.
 Guardar p05_ivalas_water_testimony. No identificar asentamiento fuera de su consentimiento ni asumir causalidad de la coincidencia temporal.
 Si Ivala ausente: «Nelo no sabía quién podía confirmar el otro suministro». p05_testimony_pending.
 ### P05.C2.S02.O · Cerrar observaciones
@@ -127,9 +173,20 @@ No entrar en conducciones, tocar válvulas ni ordenar cambios en suministro; el 
 ## P05.C2.S04 · La jarra sobre la mesa
 Si Ivala presente, colocó la jarra cerca del cuenco del Raider, si este existe.
 —La hice para una vecina. Tiene dificultades para levantar las jarras grandes.
-[R] observó el asa, ancha y baja.
+
+Ivala colocó dos dedos dentro del asa, ancha y baja. Había dejado una pequeña imperfección en el barro para que se pudiera reconocer al tacto.
+
+—Está un poco torcida —observó [R].
+
+—A ella le resulta más fácil sujetarla así.
+
+[R] recordó los cuencos que había pulido de niño. Ninguno tenía un asa como aquella.
+
 —¿El agua os llega todos los días?
+
 —Cuando llega, la repartimos. Cuando no, también tenemos que repartir lo que queda.
+
+Ivala volvió a envolver la jarra. No había venido hasta allí para hablar de una fuente antigua: quería que alguien incluyera a su pueblo en la próxima conversación sobre el agua.
 Si Ivala ausente, Nelo registra únicamente evidencia autorizada y deja pendiente consultar a usuarios; no inventar diálogo.
 Si revisión solicitada, el responsable conserva petición, no promete resultado invisible. Si esquema contrastado, registrar hipótesis y límites. Si aplazado, texto «La jarra permaneció sobre la mesa hasta que Ivala se la llevó». Solo si presente.
 END p05_ch2_seen; p05_evidence_complete solo si nota, testimonio y contraste autorizados. No confirmar comunidad olvidada ni cambio de cauce todavía.
@@ -150,8 +207,13 @@ Si se verifica: p05_flow_link_confirmed, p05_community_supply_confirmed. La reve
 Mirna, si presente, leyó el comienzo del canto. El responsable local tenía otra copia si Mirna no estaba; si ninguno dispone de ella, describir silencio sin ritual.
 —«Que el agua encuentre a quien la espera».
 Ivala miró la pila.
-—En mi casa decimos algo parecido cuando llenamos la primera jarra. No sabía que era un canto.
-[R] pensó en Serel y en el cuenco que había caído sobre la piedra. Recordó que el maestro no había querido discutir con el libro aquella tarde. Solo había acudido al grito.
+—En mi casa decimos algo parecido cuando llenamos la primera jarra. Mi abuela lo decía. No sabía que era un canto.
+
+Si el cántico se leyó, [R] reconoció las palabras con una claridad que le resultó incómoda. Había viajado hasta Lunareth para devolverle un sonido a la fuente. Hasta entonces nunca se había preguntado qué oían las personas al otro extremo de aquel ramal.
+
+Si no se leyó el cántico, sustituir el intercambio por: «Ivala habló de cómo su abuela repartía la primera jarra del día. [R] escuchó sin interrumpirla».
+
+Recordó a Serel cruzando el patio, dejando atrás el libro y el cuenco. En aquel recuerdo aún podía oír el grito.
 Si p05_ritual_interrupted_memory, recuerdo permitido; si no, omitir.
 El responsable explicó que modificar el ramal requería conocer caudales, necesidades, consentimiento y condiciones de seguridad. No todos los deseos eran compatibles: recuperar el sonido no podía significar dejar sin suministro a quienes dependían de él.
 Tres propuestas, no ejecución directa:
@@ -167,7 +229,9 @@ Mirna, si presente, preguntó si aquel sonido bastaba.
 Memoria «un sonido más pequeño». Mantener suministro verificado, no cantar victoria universal.
 ## P05.C3.S03B · El cuenco vacío
 Si custodios y participantes consienten, la ceremonia se realiza en la sala sin alterar agua. Mirna leyó la primera frase, o responsable autorizado lo hizo. Ivala respondió con las palabras que usaba en su casa, si desea participar.
-[R] dejó el cuenco vacío sobre la piedra, si lo conserva. La grieta quedó a la vista. No intentó ocultarla con el manto.
+**Manuscrito (ceremonia consentida).** Si conserva cuenco: «[R] dejó el cuenco vacío sobre la piedra. Por costumbre giró la grieta hacia sí. Después volvió a girarlo hasta dejarla frente a todos».
+
+No esperó que la fuente respondiera. Escuchó las palabras de los demás, cuando las pronunciaron, y dejó que el silencio ocupara los lugares en que antes habría intervenido el agua.
 Si participantes no consienten: «El custodio disponible dobló la hoja. —No estamos todos de acuerdo». [R] guardó su propuesta para otra ocasión. p05_ritual_proposal_pending.
 Si se realizó: p05_current_pact_acknowledged y memoria «el cuenco vacío»; cambio de ceremonia solo local, no canon mundial ni magia. Si no cuenco, variante «[R] escuchó las palabras desde su sitio junto a la pila». No inventar efecto de fuente.
 ## P05.C3.S03C · Las dos jarras
@@ -183,8 +247,11 @@ Ivala se despidió cuando decidió regresar por recorrido autorizado. [R] no sup
 Si Mirna presente, guardó el cántico en su bolsa.
 —Serel habría tenido mucho que preguntar —dijo.
 —Él siempre tenía mucho que preguntar.
-[R] examinó la grieta del cuenco, si lo conservaba. No había dejado de apreciar las palabras que aprendió de niño. Algunas le parecían ahora más difíciles de pronunciar que antes.
-Guardó el cuenco y continuó por ruta válida, o descansó.
+**Manuscrito.** Si conserva cuenco: «[R] examinó la grieta. Aún apreciaba las palabras que había aprendido en aquel patio de Aethor. Podía recitarlas sin equivocarse. Sin embargo, cuando trató de repetirlas en voz baja, se detuvo en la primera frase y miró el lugar donde había estado la jarra de Ivala. Volvió a empezar».
+
+Si cuenco ausente: «Repitió en voz baja una de las frases aprendidas en Aethor. Se detuvo, pensando en la jarra de Ivala».
+
+Guardó sus pertenencias según estado real y continuó por ruta válida, o descansó.
 p05_arc1_closed para resolución de intención efectiva A/B/C; p05_arc1_checkpoint si sin acuerdo. No cambiar rasgos ni exigir aceptación de enseñanza. No resolver origen del agua, Trama, desaparición de canto de otras fuentes ni viaje de Serel.
 R01: «Nelo abrió el registro. —¿Recuerdas las preguntas que dejamos aquí?». Revisar cambios reales y permisos. Si prueba confirmada, mostrar estado actual, no repetir efecto ni modificar suministro. Si Ivala no consiente otra consulta, respetarlo. Relectura sin efectos.
  
@@ -205,3 +272,6 @@ R01: «Nelo abrió el registro. —¿Recuerdas las preguntas que dejamos aquí?�
 | C3.END | regreso válido | R01 | continuación |
 Guardar variante de origen, custodia de cuenco, fuentes, observaciones negativas/positivas, estado de ramal, consentimiento de Ivala y custodios, alcance de publicación, intención y hecho material si existe. No usar reputación de otro Raider ni voz del Guía. Si [C] está presente y consentido, puede observar o compartir testimonio propio autorizado; ningún efecto adicional por mera presencia. Modo clásico completo sin compañía.
 Autor reservado: ficha v0.6 propone que fuente desvió agua para sostener comunidad olvidada. La verificación del ramal y la omisión de registros locales son evidencia parcial compatible, no revelar propósito de Vestigio ni fuente universal. El ramal ceremonial, comunidad sin nombre público y custodios son propuestas; no cambiar mapa ni historia A13. RB02: Lunareth, Casa de Acequias/Huertos del Alba candidatos de A13, sala ceremonial candidata, acceso solo aprobado; Aethor recuerdo. Día/noche obligatorios, misma geometría, agua/sonido por capa y texto, sin depender de audio ni color. RB01: Maelor, Serel/Mirna/Ivala/Nelo, cuenco y jarras, poses ordinarias; no exigir rig nuevo. RB04: sin poder obligatorio; no inventar manipulación de agua. QA documental: dos recuerdos, cuenco ausente, A13 urgente, permisos negados, evidencia parcial, NPC ausentes, estudio no aprobado, ceremonia rechazada, suministro intacto, sin IA/don/arma/red, pausa. No pruebas de ejecución/placa.
+
+## Nota editorial v002
+Segunda pasada literaria de los tres capítulos: paisaje y costumbres, conflicto legítimo de Mirna, recuerdo de Serel, contraste entre cuenco ritual y jarra de Ivala, tensión entre lo recordado y lo observado. Mantener condiciones de sonido/agua, consentimiento y evidencia. No alterar IDs, ramas, efectos, geografía ni revelación reservada. Detalles culturales son propuestas, no leyes universales. Separación Manuscrito/Control iniciada; extracción completa a páginas y revisión humana pendientes. Sin QA de motor o placa.
