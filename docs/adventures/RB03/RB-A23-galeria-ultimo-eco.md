@@ -23,7 +23,7 @@ Varek levantó la lámpara.
 
 —Desde que empezamos a revisar esta galería.
 
-La restauradora le mostró al Raider una copia de las marcas que habían encontrado junto a las conducciones. No se parecían a las de la espada de A08 de manera demostrada. Algunas indicaban lugares de paso; otras seguían sin interpretación.
+La restauradora le mostró al Raider una copia de las marcas que habían encontrado junto a las conducciones. Algunas indicaban lugares de paso; otras seguían sin interpretación.
 
 —Quiero comprobar de dónde sale ese ruido —dijo Neria.
 
@@ -31,7 +31,7 @@ Varek examinó el umbral antes de responder.
 
 —Desde donde podamos volver.
 
-**Control:** NPC presentes; acceso interior candidato solo autorizado; A08 no requisito. Si no es seguro o falta permiso, S09C. Sin familiaridad previa, introducir Varek como encargado; si A08 conocido, eco solo de hechos reales.
+**Control:** NPC presentes; no vincular marcas con la espada de A08 sin evidencia; acceso interior candidato solo autorizado; A08 no requisito. Si no es seguro o falta permiso, S09C. Sin familiaridad previa, introducir Varek como encargado; si A08 conocido, eco solo de hechos reales.
 A. Consultar plano público de servicio. «Varek señaló los accesos comprobados. —Estos podemos utilizarlos. Lo demás no está en mi lista». a23_return_plan_known solo información válida.
 B. Preguntar a Neria por golpes y registros. «Neria marcó el ritmo en el borde de su cuaderno. —No siempre responde de la misma manera». a23_echo_pattern_account; no afirmar mecanismo.
 O. Resolver acción elegible. Si no acepta entrar, S09C con defer.
@@ -89,7 +89,7 @@ Neria, si acompaña, señaló el pasillo de vigas.
 
 —¡Ese lado!
 
-[R] vio dos referencias: el borde firme de un apoyo y una pieza que empezaba a inclinarse. No tenía tiempo narrativo para inspeccionar cada inscripción, pero sí para escoger desde qué lugar continuar.
+[R] vio dos referencias: el borde firme de un apoyo y una pieza que empezaba a inclinarse. No podía detenerse a inspeccionar cada inscripción. Todavía podía escoger desde qué lugar continuar.
 A. Sugerir comprobar acceso a P desde G/D según posición. Éxito: «[R] alcanzó el punto desde el que podía distinguir el tramo transitable». a23_service_corridor_checked. Fallo: «La pieza inclinada ocultaba el paso. [R] no avanzó».
 B. Sugerir proteger y reagrupar a Neria/trabajadores presentes, o asegurar propia posición si solo. Éxito: «[R] indicó el punto firme. Los compañeros que podían alcanzarlo se reunieron allí». a23_group_regrouped con recuento, o a23_self_position_ready. Fallo: «Todavía faltaba comprobar dónde estaban los demás», si grupo pendiente; solo «[R] conservó su cobertura» sin grupo.
 C. Retorno por G-U-E si sigue habilitado: S09A/B según objetivo y llegada. 
@@ -182,6 +182,6 @@ Varek, si presente y autorizado, registró el estado real de los accesos.
 | S08 | salida válida | S09A/B | resultado |
 | S10 | recuperación real | S09A/B/C o pausa | no reset |
 | S09 | cierre seguro | END → R01 | memoria |
-Tres familias de desenlace terminal: escape completo, salida parcial con objetivo de grupo pendiente, retirada/aplazamiento/derrota con cierre seguro. Checkpoint no cuenta como final. Custodia de copia, recuento, amenaza, posición, rutas y recursos independientes. Un pulso: amenaza anunciada, intervención local opcional, acción Raider/motor, persistir, animar, narrar. Ayuda externa según CIRCLE y presupuesto/confirmación; tarde o sin conexión no efecto/coste; modo clásico completo.
+Regla transversal: Neria, Varek y trabajadores solo hablan o actúan con presencia y posición comprobadas. La salida personal se registra por separado del recuento; si se sale temprano sin objetivo colectivo pendiente, S09A. Si la salida es imposible, conservar checkpoint sin adjudicar desenlace. El documento solo se recupera si la acción y custodia están confirmadas; su lectura puede ocurrir en retorno posterior autorizado. Tres familias de desenlace terminal: escape completo, salida parcial con objetivo de grupo pendiente, retirada/aplazamiento/derrota con cierre seguro. Checkpoint no cuenta como final. Custodia de copia, recuento, amenaza, posición, rutas y recursos independientes. Un pulso: amenaza anunciada, intervención local opcional, acción Raider/motor, persistir, animar, narrar. Ayuda externa según CIRCLE y presupuesto/confirmación; tarde o sin conexión no efecto/coste; modo clásico completo.
 ## Producción y QA
 RB05: Neria (candidata, ID narrativo A23.npc.neria), restauradora, cuaderno independiente, poses idle/observar/señalar/andar/retroceder/correr si clip aprobado; Varek reutilizado, trabajadores genéricos solo bases compatibles con identidad y oficio. No criatura nueva. Rig Lab: vistas y pivotes según estándares vigentes, accesorios separados, prueba GIF por movimiento y vista 410×502, no animación producida. RB02: corredor de servicio candidato separado del centinela A08, plano interior y anclas E/U/G/D/P/S; versiones día/noche coherentes y luz interior por capas. RB04: polvo, cierre móvil, golpe, destellos y temblor visual moderado; sin nuevos poderes ni simulación de derrumbe física. UI: señal de amenaza y salida por texto+forma, no depender audio/color; dos acciones grandes por página, sin cronómetro. Segunda pasada editorial: ritmo musical al inicio, cambio a urgencia, acciones concisas, cierre de alivio. QA documental: sin NPC/arma/don/IA, A08 vigente, única salida, ruta alternativa, recuperación, documento ausente, recuento parcial, ayuda tardía y pausa. Pendiente QA de mapa, motor, rig, arte, balance, hardware y aprobación humana.
