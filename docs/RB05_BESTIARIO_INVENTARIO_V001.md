@@ -1,4 +1,5 @@
 # RB05 — Inventario maestro inicial v001
+**Histórico:** consultar [registro operativo v002](RB05_BESTIARIO_INVENTARIO_V002.md) para fechas, estado y entrega a Rig Lab.
 Fecha: 2026-12-01. Estado: inventario de preproducción, propuesta para revisión; no canon nuevo, ni aprobación visual o técnica. Fuente congelada: main f79846c132867d099df200614f0496b1ef50555f.
 
 ## Cobertura y límites
