@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "revision": "RB-MAP-02-v001",
+  "status": "candidate",
+  "region": "Encrucijada de Eldrath",
+  "coordinate_system": "normalized 0..100; not physical distance",
+  "cost_unit": "logical",
+  "risk_scale": "ordinal 0..3",
+  "nodes": [
+    {
+      "id": "bruma",
+      "name": "Marcas de Bruma",
+      "x": 12,
+      "y": 18,
+      "services": [
+        "rest",
+        "food"
+      ],
+      "initial_discovery": "discovered"
+    },
+    {
+      "id": "posada",
+      "name": "Posada del Farol Torcido",
+      "x": 34,
+      "y": 15,
+      "services": [
+        "rest",
+        "food",
+        "trade"
+      ],
+      "initial_discovery": "discovered"
+    },
+    {
+      "id": "cruce",
+      "name": "Cruce de los Tres Caminos",
+      "x": 48,
+      "y": 33,
+      "services": [],
+      "initial_discovery": "discovered"
+    },
+    {
+      "id": "mercado",
+      "name": "Mercado de la Encrucijada",
+      "x": 75,
+      "y": 15,
+      "services": [
+        "trade",
+        "food"
+      ],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "puente",
+      "name": "Puente de la Memoria",
+      "x": 48,
+      "y": 51,
+      "services": [],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "vado",
+      "name": "Vado de las Piedras Blancas",
+      "x": 22,
+      "y": 55,
+      "services": [],
+      "initial_discovery": "unknown"
+    },
+    {
+      "id": "bosque",
+      "name": "Arboleda de las Costillas",
+      "x": 12,
+      "y": 36,
+      "services": [
+        "gather"
+      ],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "linternas",
+      "name": "Valle de las Mil Linternas",
+      "x": 46,
+      "y": 82,
+      "services": [
+        "rest",
+        "food",
+        "heal"
+      ],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "santuario",
+      "name": "Santuario de los Ecos",
+      "x": 80,
+      "y": 49,
+      "services": [
+        "study"
+      ],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "campamento",
+      "name": "Campamento de los Viajeros",
+      "x": 22,
+      "y": 82,
+      "services": [
+        "rest"
+      ],
+      "initial_discovery": "rumored"
+    },
+    {
+      "id": "cripta",
+      "name": "Cripta de los Ancestrales",
+      "x": 88,
+      "y": 75,
+      "services": [
+        "explore"
+      ],
+      "initial_discovery": "unknown"
+    },
+    {
+      "id": "atalaya",
+      "name": "Atalaya del Susurro",
+      "x": 65,
+      "y": 92,
+      "services": [
+        "study"
+      ],
+      "initial_discovery": "unknown"
+    }
+  ],
+  "edges": [
+    {
+      "id": "bruma-posada",
+      "from": "bruma",
+      "to": "posada",
+      "bidirectional": true,
+      "cost": 2,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "bruma-bosque",
+      "from": "bruma",
+      "to": "bosque",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "posada-cruce",
+      "from": "posada",
+      "to": "cruce",
+      "bidirectional": true,
+      "cost": 2,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "posada-mercado",
+      "from": "posada",
+      "to": "mercado",
+      "bidirectional": true,
+      "cost": 4,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "cruce-mercado",
+      "from": "cruce",
+      "to": "mercado",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "cruce-puente",
+      "from": "cruce",
+      "to": "puente",
+      "bidirectional": true,
+      "cost": 2,
+      "risk": 1,
+      "initial_state": "open",
+      "condition": "bridge_state"
+    },
+    {
+      "id": "cruce-bosque",
+      "from": "cruce",
+      "to": "bosque",
+      "bidirectional": true,
+      "cost": 4,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "bosque-vado",
+      "from": "bosque",
+      "to": "vado",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "puente-linternas",
+      "from": "puente",
+      "to": "linternas",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 1,
+      "initial_state": "open",
+      "condition": "bridge_state"
+    },
+    {
+      "id": "vado-campamento",
+      "from": "vado",
+      "to": "campamento",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "campamento-linternas",
+      "from": "campamento",
+      "to": "linternas",
+      "bidirectional": true,
+      "cost": 2,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "vado-linternas",
+      "from": "vado",
+      "to": "linternas",
+      "bidirectional": true,
+      "cost": 5,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "mercado-santuario",
+      "from": "mercado",
+      "to": "santuario",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 0,
+      "initial_state": "open"
+    },
+    {
+      "id": "santuario-cripta",
+      "from": "santuario",
+      "to": "cripta",
+      "bidirectional": true,
+      "cost": 4,
+      "risk": 3,
+      "initial_state": "open"
+    },
+    {
+      "id": "santuario-puente",
+      "from": "santuario",
+      "to": "puente",
+      "bidirectional": true,
+      "cost": 4,
+      "risk": 1,
+      "initial_state": "open",
+      "condition": "bridge_state"
+    },
+    {
+      "id": "linternas-atalaya",
+      "from": "linternas",
+      "to": "atalaya",
+      "bidirectional": true,
+      "cost": 3,
+      "risk": 1,
+      "initial_state": "open"
+    },
+    {
+      "id": "atalaya-cripta",
+      "from": "atalaya",
+      "to": "cripta",
+      "bidirectional": true,
+      "cost": 4,
+      "risk": 2,
+      "initial_state": "open"
+    },
+    {
+      "id": "linternas-cripta",
+      "from": "linternas",
+      "to": "cripta",
+      "bidirectional": true,
+      "cost": 6,
+      "risk": 2,
+      "initial_state": "open"
+    }
+  ],
+  "rules": {
+    "unknown_routes_require_discovery": true,
+    "no_real_time_penalty": true,
+    "major_events_require_visible_adventure": true
+  }
+}
