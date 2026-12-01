@@ -1,5 +1,5 @@
 # RB03 — Biblioteca de arcos personales
-Revisión 001 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
+Revisión 002 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
 
 ## RB-P01 · El guardián de la última semilla
 Ursak chamánico (Bambú, Tovan como referencia). Primer arco de muestra: tres capítulos de papel, dos variantes de recuerdo de origen, decisiones y cierre emocional abierto. No se cuenta como tres aventuras comunes nuevas: el catálogo general sigue en 19 guiones + piloto.
@@ -11,10 +11,16 @@ Ursak chamánico (Bambú, Tovan como referencia). Primer arco de muestra: tres c
 
 Entrada por variante de identidad compatible y hechos de instancia; conservar nombre, don, objeto y recuerdos persistidos. No reroll por relectura. El capítulo I no reemplaza piloto. II y III se desarrollan en linternas; no confundir con Lunareth. La palabra del puente queda reservada, la semilla no germina necesariamente, el refugio final de la mentora no se fija. Nara/Oren y arboleda de origen son candidatos. No imponer una historia de infancia a otra variante no escrita: se mantiene pendiente.
 
-## Progresión de arcos (anclas existentes; no nuevos guiones)
+## RB-P02 · La guardiana de los caminos perdidos
+Lethari guerrera (Duna, Neris de referencia). [Guion de tres capítulos](RB-P02-guardiana-caminos-perdidos.md): La cinta y el polvo; La carrera que nadie ganó; El nombre en la lista. Dos recuerdos de origen excluyentes, encuentro de tres pulsos, desenlaces de defensa/desvío/retirada y resolución personal de autoría, reconocimiento privado o relato propio. No imponer perdón ni necesidad de victoria. Cruce, campamento, vado y linternas; Yara, Dema y Talven candidatos.
+
+## RB-P03 · La cartógrafa de estrellas olvidadas
+Aethrakar erudita (Argéntea, Saeryn de referencia). [Guion de tres capítulos](RB-P03-cartografa-estrellas-olvidadas.md): El cielo incompleto; La estrella sin testigos; Los caminos que el cielo no dibuja. Dos memorias de origen excluyentes, investigación documental y observación astral, resolución de alcance público, privado o consulta consentida. No resolver desaparición ni naturaleza de luz/atlas. Santuario, linternas y atalaya; Eiren, Sena e Ysel candidatos, Irmel reutilizada si presente.
+
+## Progresión de arcos (anclas y estado)
 | Arquetipo de referencia | Título de origen | Tensión literaria |
 |---|---|---|
-| Saeryn | La cartógrafa de estrellas olvidadas | rigor frente a incertidumbre |
+| Saeryn | [La cartógrafa de estrellas olvidadas](RB-P03-cartografa-estrellas-olvidadas.md) | rigor frente a incertidumbre |
 | Maelor | El oyente de las fuentes | tradición frente a necesidades presentes |
 | Kaedra | La guardiana del juramento roto | obediencia frente a responsabilidad |
 | Orven | El cronista del invierno sin nombre | documentos frente a testimonios |
@@ -22,11 +28,13 @@ Entrada por variante de identidad compatible y hechos de instancia; conservar no
 | Rhydan | El protector de la hoguera vacía | protección frente a autonomía ajena |
 | Elira | La cartógrafa de caminos imposibles | planificación frente a lo imprevisto |
 | Siven | El sembrador de senderos | pertenencia y libertad |
-| Neris | La guardiana de los caminos perdidos | reconocimiento frente a responsabilidad |
-Los ocho restantes son anclas de diseño, pendientes de escritura de capítulos y validación de P01. No producir nueve campañas completas antes de comprobar el modelo.
+| Neris | [La guardiana de los caminos perdidos](RB-P02-guardiana-caminos-perdidos.md) | reconocimiento frente a responsabilidad |
+Tres arcos de muestra escritos (P01–P03, nueve capítulos); seis arquetipos conservan anclas de diseño sin guiones completos. La ampliación se limita a autoría de papel por solicitud de continuar, no significa validación del modelo ni producción de nueve campañas completas. Antes de implementación revisar modelo de identidad, voces y QA física.
 
 ## Contrato de crecimiento literario
 Cada capítulo expresa un cambio posible por una acción, relación, detalle recurrente o diálogo breve. No sermones, moralejas, diagnósticos, culpa, puntuación de virtud ni interpretación de la vida real. La lección no es una condición de victoria. El Raider puede disentir, repetir un error, descansar, seguir investigando o aprender gradualmente. No atribuir cambio de rasgo por una frase. Profundidad emocional y claridad de lectura compatibles: párrafos breves cuando la escena lo pide, sin limitar riqueza del manuscrito; dividir en páginas manuales. Una metáfora o silencio a menudo basta. Mantener voz individual, no repetir máximas entre NPC. Revisión humana de calidad y prueba física separadas.
 
 ## QA
 Revisión documental: cotejo de CHARACTERS_V06, IDENTITY_V07, PILOT_V010, atlas, continuidad y mitología; veinte años de semilla dormida no equivalen a edad del Raider; rutas de bruma/linternas existentes, origen solo en memoria; variantes condicionadas a piloto, palabra, custodia, clima, presencia y permisos. Sin pruebas ejecutadas de motor, compilador o placa. Efecto material de semilla, ubicación definitiva de refugio y revelación futura requieren aprobación y diseño. No producir assets nuevos por esta publicación.
+
+Revisión 002: P02/P03 publicados, nueve nodos y diez aristas cotejados con grafo y condiciones del puente. Diferenciar hechos de origen, observaciones y testimonios; no imponer cierre moral. QA de papel, sin pruebas de motor ni placa.
