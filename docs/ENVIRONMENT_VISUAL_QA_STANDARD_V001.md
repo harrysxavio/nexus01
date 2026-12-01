@@ -15,3 +15,6 @@ GitHub es fuente documental y lógica, Drive almacén de binarios con ruta relat
 
 ## Procedimiento operativo
 [Guía operativa de validaciones](ENVIRONMENT_QA_PROCEDURE_V001.md). El productor ejecuta y documenta QA digital; el propietario revisa arte y participa en prueba física guiada. No exigirle terminal ni Python para revisión artística.
+
+## Diversidad visual obligatoria
+Coherencia de estilo no significa repetir el paisaje. Cada localización debe poseer silueta, composición, relieve, punto focal y fondo distintivos según geografía y uso narrativo. No repetir aros gigantes, cascadas lejanas, montañas, faroles, engranajes ni encuadres como plantilla universal. Compartir motivos solo con justificación geográfica o cultural; diferenciar lugares incluso dentro de una región. Comparar con el catálogo anterior antes de publicar. La Arboleda v002 elimina aro y cascada distantes; no reutilizar su versión inicial. Mantener día/noche de cada lugar geométricamente coherentes.
