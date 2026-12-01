@@ -71,7 +71,7 @@ Amara colocó una semilla junto a cada nombre de la lista. Iri desplazó dos de 
 —Puedo aplazar estas entregas —dijo—. Pero necesito saber qué prometemos realmente.
 Guardar a13_water_priorities_known; consentimientos y recursos aún sujetos a acuerdo.
 ### A13.S03.X · Un ruido bajo el molino
-Al resolver una observación relevante, se dispara una emergencia visible: la rueda se sacude y una tabla se desprende. El agua rebosa hacia un camino bajo. Fenn se encuentra junto a la salida de la pasarela, si la escena y posición lo permiten; de lo contrario está en zona segura.
+Después de al menos una observación relevante, cuando el Raider elige finalizar la inspección (acción siempre visible desde un punto seguro), se dispara una emergencia visible: la rueda se sacude y una tabla se desprende. El agua rebosa hacia un camino bajo. Fenn se encuentra junto a la salida de la pasarela, si la escena y posición lo permiten; de lo contrario está en zona segura.
 —¡Apartaos del canal! —gritó Doren.
 No suponer atrapamiento si Fenn no está allí. S04.
 
@@ -152,7 +152,7 @@ Evento opcional único tras cosecha confirmada, acuerdo de participantes y ruta 
 | S01 | A/B/O | S02 | evidencia |
 | S02 | entrada / reparto / usuarios | S03.I/D/U | pista |
 | S03 | otra observación válida | S03.I/D/U | pista única |
-| S03 | evento visible | S04 | emergencia |
+| S03 | finalizar inspección tras una observación | S04 | emergencia visible |
 | S04 | evacuación/protección validada | S05 | seguridad comprobada |
 | S04 | no salida válida | pausa segura | pendiente |
 | S05 | reparación parcial | S06A | a13_partial_flow_restored |
