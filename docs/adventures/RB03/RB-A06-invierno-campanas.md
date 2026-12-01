@@ -41,7 +41,7 @@ El campanero cogió la carta, la volvió a dejar y pidió a Sorel que buscara el
 
 Todas las vías llegan a S02.
 
-## A06.S02 · Los hombres y las montañas
+## A06.S02 · Los viajeros y las montañas
 Sobre el mapa, Edran marcó dos refugios con semillas de manzana. Uno quedaba junto a la aldea. El otro, al otro lado de una ladera que el invierno había vuelto blanca y lisa.
 
 —El camino alto está cerrado —dijo Sorel—. Vi caer la nieve desde el puesto de guardia.
