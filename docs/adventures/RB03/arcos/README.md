@@ -1,5 +1,5 @@
 # RB03 — Biblioteca de arcos personales
-Revisión 004 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
+Revisión 005 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
 
 ## RB-P01 · El guardián de la última semilla
 Ursak chamánico (Bambú, Tovan como referencia). Primer arco de muestra: tres capítulos de papel, dos variantes de recuerdo de origen, decisiones y cierre emocional abierto. No se cuenta como tres aventuras comunes nuevas: el catálogo general sigue en 19 guiones + piloto.
@@ -48,3 +48,5 @@ Revisión 002: P02/P03 publicados, nueve nodos y diez aristas cotejados con graf
 Revisión 003: P04/P05 publicados. Cuatro nodos y tres aristas de Encrucijada cotejados, Lunareth y localidades de A13 contrastadas con atlas y guion. No se validaron aristas regionales nuevas. Pendiente aprobación de sala ceremonial, efecto sobre caudal, refugio original, NPC, estados y validación física.
 
 Revisión 004: segunda pasada literaria de P04 y P05, manuscritos v002. Se revisaron los tres capítulos de cada arco (11 pasajes por guion), atmósfera, motivaciones, subtexto, ritmo y símbolos propios. Se conservan historias, ramas, IDs y estado candidato. Estándar v005 exige revisión literaria separada y gradual del catálogo previo. No se han reescrito todavía P01–P03 ni aventuras generales por esta revisión; QA humana y técnica pendientes.
+
+Revisión 005: segunda pasada literaria de P01–P03 (nueve capítulos, cinco archivos, 44 pasajes editados). Tovan: sexto cuenco, observación, humor y colaboración; Neris: ritmo de acción, agravio y reparación sin perdón obligatorio; Saeryn: atmósfera astral, carta y desaparición, tensión de evidencia. Correcciones de variantes de custodia, presencia, observación y posición. Los cinco arcos publicados tienen revisión literaria v002 bajo v005; no cambia el recuento (15 capítulos). Pendientes: aventuras generales, otros cuatro arquetipos, separación exhaustiva del texto visible y QA humana y técnica.
