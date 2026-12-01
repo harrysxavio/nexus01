@@ -75,13 +75,14 @@ C aplazar por clima, acceso o intención. S05C.
  
 ## P03.C2.S03A · La aguja y el cielo
 La Atalaya del Susurro se recortaba sobre la colina. En la corona de la estructura circular, los hilos de metal se perdían entre las enredaderas. No añadir escaleras interiores, conforme A04.
-Sena colocó el instrumento en una posición firme autorizada.
+Sena, si acompaña, colocó el instrumento en una posición firme autorizada. Si deja de acompañar antes de llegar, solo continuar si [R] dispone de instrumento autorizado y conoce su uso; de lo contrario, observar a simple vista con método válido o aplazar.
 —Cuando aparezca, dime dónde la ves.
 La observación se realiza de noche ficticia despejada, con ruta y lugar seguros. Si condiciones no permiten ver cielo, texto «Las nubes cubrían la colina. Sena guardó el instrumento. —Hoy el cielo no está de nuestro lado». S03B si retorno válido o S05C; no esperar tiempo real ni inventar estrella.
 En cielo visible, [R] comparó una constelación conocida con el dibujo de Eiren. La luz que buscaba no estaba donde la había visto de joven.
 —No está —dijo.
-Sena no apartó el instrumento.
+Si Sena acompaña, no apartó el instrumento.
 —No está ahí.
+Si ausente: «[R] volvió a examinar el dibujo. No podía decir más que aquello: no estaba allí».
 Guardar p03_star_not_seen_at_position, observación negativa local, no inexistencia.
 Si song_tower u open_circle_clue conocido: [R] puede recordar figura observada; no asumir que la estrella, la melodía y símbolo son mismo fenómeno. No copiar símbolo nuevo si no se observó realmente.
 S04.
@@ -104,7 +105,7 @@ C conservar evidencia y aplazar. S05C.
 ## P03.C2.S05A · Una estrella menos
 [R] repasó la página. Si observación negativa real: «Aquella noche no había encontrado la luz. El atlas, al menos, contenía ahora una observación nueva». Si evidencia de archivo: «No había visto el cielo que buscaba, pero conocía un poco mejor los límites del registro». No declarar fracaso universal. Memoria «una estrella menos».
 ## P03.C2.S05B · Dos dibujos
-Si Sena presente, «Sena señaló una diferencia entre ambos dibujos. —Aquí tenemos trabajo». Si Irmel presente, «Irmel señaló la fecha y la firma. —No son el mismo tipo de evidencia». [R] guardó ambas versiones autorizadas. Memoria «dos dibujos».
+Si Sena presente y hay dos dibujos autorizados, «Sena señaló una diferencia entre ambos dibujos. —Aquí tenemos trabajo». Si Irmel presente y registros comparables disponibles, «Irmel señaló la fecha y la firma. —No son el mismo tipo de evidencia». Si falta interlocutor o evidencia comparable, usar S05A o S05C, no inventar comparación. [R] guardó ambas versiones autorizadas. Memoria «dos dibujos».
 ## P03.C2.S05C · La página que espera
 [R] guardó el atlas. La búsqueda continuaría cuando pudiera comprobar algo más. Si Sena presente: —Al menos mis instrumentos no se ofenden cuando no los uso.
 p03_inquiry_pending, memoria «la página que espera».
