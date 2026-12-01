@@ -112,3 +112,6 @@ El propietario aprueba continuar la autoría. Se publican dos arcos de muestra c
 
 ## RB03 — arcos personales P04 y P05
 Por continuidad de autoría solicitada, se publican los arcos de muestra de Rhydan y Maelor, tres capítulos cada uno, con dos recuerdos de origen por arco y alternativas de resolución. Total cinco arcos, quince capítulos personales, catálogo general intacto. Se mantiene estándar v004. P04 reutiliza Encrucijada, su refugio original es solo recuerdo. P05 usa Lunareth y localidades candidatas A13, ramal ceremonial distinto del fallo previo; no modificar mapa ni caudal por narración. NPC, escenas y verificaciones materiales candidatos. Cuatro nodos, tres aristas y referencias regionales cotejados. Sin motor, firmware, backend ni pruebas de placa. Validación humana y técnica pendiente.
+
+## RB03 — segunda pasada literaria v005
+El propietario señala que falta mejorar la narrativa. Se revisan P04 y P05 (v002, seis capítulos, 11 pasajes por manuscrito), manteniendo estructura y ramas. Se incorpora estándar v005 sección 12 y puerta en AGENTS: atmósfera, tensión, interioridad, subtexto, motivos propios, lectura de manuscrito visible y separación de control técnico; revisar catálogo anterior gradualmente. Detalles de memoria/cultura candidatos. No se modifican mapa, reglas, recuentos ni firmware. Revisión humana y técnica pendientes.
