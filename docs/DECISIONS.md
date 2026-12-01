@@ -91,3 +91,6 @@ El propietario aprueba la dirección de las historias y solicita guardar todas l
 
 ## RB03 — expansión narrativa y almacenamiento selectivo
 El propietario aprueba continuar creando aventuras y autoriza usar Drive solo cuando aporte valor o sea necesario; los archivos en Drive podrán migrar posteriormente a GitHub. Mantener GitHub como fuente de guiones y documentación. Se registra Volumen II con A06–A09, doce familias de desenlace nuevas y variantes, escenas de retorno e integración candidata con RB01/RB02/RB04. A10–A13 son conceptos pendientes. No se modifican rutas, reglas ni firmware. Las localidades propuestas requieren validación RB02 y los guiones revisión de canon, técnica y hardware.
+
+## RB03 — requisitos narrativos permanentes y cierre del catálogo inicial
+El propietario aprueba continuar y solicita conservar en un lugar clave de GitHub los requisitos de escritura de aventuras, narrativa y guiones. Se establece ESTANDAR_NARRATIVO v002 sección 9 como referencia editorial obligatoria, enlazada desde AGENTS.md, README raíz y NARRATIVE_V010. Incluye calidad literaria, variedad, voces, ramas escritas, agencia, memoria, modo clásico, plantilla, publicación y QA. A10–A13 publicados en Volumen II; total trece nuevos guiones y piloto. No implica aprobación de nuevos detalles de canon ni autorización de firmware, backend o IA. Drive solo si aporta valor.
