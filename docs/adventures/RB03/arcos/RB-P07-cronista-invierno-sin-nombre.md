@@ -79,19 +79,19 @@ El aprendiz conservó ambos dibujos en sus notas.
 
 **Control:** p07_memory_bread_mark. Testimonio de oficio, no prueba de ubicación ni símbolo ancestral.
 
-### P07.C1.S02.B · El nombre de los domingos
+### P07.C1.S02.B · La pieza junto al horno
 
 **Manuscrito**
 
 Hald recordó una costumbre de su aldea: los viajeros que llegaban al caer la tarde podían dejar una pequeña pieza de madera junto al horno para que los vecinos supieran que había una boca más que alimentar.
 
-—¿Qué día de la semana lo hacían?
+—¿Había un día concreto para hacerlo?
 
 —Los días en que llegaba alguien.
 
 [R] había preparado una tabla de festividades. La dejó a un lado y anotó la costumbre en un espacio sin encabezado.
 
-**Control:** p07_memory_guest_custom. Título de variante es editorial; no introducir calendario semanal de Eldrath ni domingo como día de canon. Excluyente de A.
+**Control:** p07_memory_guest_custom. No introducir calendario semanal de Eldrath ni festivo fijo. Excluyente de A.
 
 ### P07.C1.S03 · La hoja sin número (recuerdo)
 
@@ -168,7 +168,8 @@ Si p07_memory_guest_custom: Belka contó que su familia reservaba pan para viaje
 
 Belka volvió a mostrar el molde. [R] dibujó los cortes desde el lugar autorizado.
 
-—Esta línea es distinta de la que me enseñaron —dijo.
+Si p07_memory_bread_mark: —Esta línea es distinta de la que me enseñaron —dijo.
+Si p07_memory_guest_custom: —¿Todas las marcas son de la misma época?
 
 —Mi abuela lo arregló varias veces. No puedo decirte cuál de las marcas estaba antes.
 
@@ -192,7 +193,7 @@ En el Santuario de los Ecos, Irmel le permitió comparar dos registros públicos
 
 Irmel miró la columna donde deberían haber estado las procedencias.
 
-—Los nombres, no.
+—Las procedencias, no.
 
 **Control:** p07_record_difference_seen y p07_supply_entry_seen solo si registros y coincidencias comparables autorizados. Si falta copia: «Irmel señaló el índice. —Puedo mostrarte que existió otra versión. No puedo mostrarte lo que decía». p07_record_comparison_pending. No fijar cifras ni autoría. No confundir con A18 cuaderno o A17 expediente.
 
@@ -257,7 +258,7 @@ Si la referencia está cotejada y autorizada:
 
 «Los registros de procedencia se incorporan al recuento general de desplazados».
 
-[R] leyó las dos copias de nuevo, solo si estaban disponibles. En la anterior, las procedencias se anotaban por separado; en la posterior, parte de ellas habían quedado agrupadas. El registro familiar no ofrecía el nombre que Hald había pronunciado.
+[R] leyó las dos copias de nuevo, solo si estaban disponibles. Si la comparación está acreditada, en la anterior las procedencias se anotaban por separado; en la posterior, parte de ellas habían quedado agrupadas. El registro familiar no ofrecía el nombre que Hald había pronunciado.
 
 —¿Por qué lo hicieron? —preguntó.
 
@@ -273,7 +274,7 @@ Belka observó los libros.
 
 Si falta evidencia: «Irmel dejó el libro cerrado. —Encontramos una referencia, pero no la copia que necesitaríamos para comprobarla». Belka, si presente, no recibe identificación falsa.
 
-**Control:** p07_evacuation_record_seen y p07_archive_revision_confirmed solo si dos versiones y referencia cotejadas acreditan reorganización posterior a evacuación. No confirmar la aldea exacta ni qué persona modificó archivos. p07_archive_revision_pending si parcial. Ficha de autor: modificación tras evacuación, no se revela culpabilidad ni motivo.
+**Control:** p07_evacuation_record_seen solo si referencia de evacuación autorizada; p07_archive_revision_confirmed solo si además dos versiones y referencia cotejadas acreditan reorganización posterior a evacuación. No confirmar la aldea exacta ni qué persona modificó archivos. p07_archive_revision_pending si parcial. Ficha de autor: modificación tras evacuación, no se revela culpabilidad ni motivo.
 
 ### P07.C3.S02 · Las cosas que no figuran
 
@@ -291,7 +292,7 @@ Ahora tenía, además, cosas que no quería perder.
 
 Belka asintió.
 
-—Eso ya es más que una casilla vacía.
+Belka miró el molde, si presente, o las notas. —Mi abuela habría querido que escribieran también cómo olía el pan.
 
 **Variante sin molde:** Belka señaló las notas autorizadas, no colocar objeto ausente. Si evacuación no acreditada, sustituir frase por «Que hay una referencia que falta comprobar».
 
