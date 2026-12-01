@@ -34,3 +34,6 @@ G03 v004 Ojo del Vestigio aprobado artísticamente por propietario: iris de azul
 
 ### v006
 G04 v005 Eco del Destino aprobado artísticamente por propietario: corriente horizontal plateada, violeta y oro. G05 candidato: DISTRACT anclado a punto separado, fisura y fragmentos de luz lunar; no repetir aro basal. Atenuar bruma, conservar lectura del escenario, evitar interpretar grieta como portal o control de voluntad. Mantener G01–G04 como referencias aprobadas, no moldes de geometría. Registrar variante reducida y hoja de contacto.
+
+### v007
+G05 v006 Ruptura del Velo aprobado artísticamente por propietario: fisura y fragmentos de luz lunar, sin portal funcional. G06 candidato: LINK distingue dos extremos, punto medio y transferencia autorizada, sin duplicación ni avatar; motivos dracónicos y árbol son metáforas, no raza ni emblema canónico. Registrar offsets, escala y distancia visual; validar GIF y manifest con tiempos en múltiplos de 10 ms. No simular segundo participante ni consentimiento. G01–G05 son referencias aprobadas. Mantener variedad visual y pruebas día/noche, hoja de contacto y movimiento reducido.
