@@ -2,7 +2,7 @@
 ## Capítulo III — El jardín de otras manos
 Revisión 001 · Guion personal de papel, canon candidato. Cierre del primer arco, no fin de campaña.
 Fuentes: P01.C1/C2, CHARACTERS_V06, IDENTITY_V07, PILOT_V010, MYTHOLOGY_V08, MAGIC_V08, DUAL_AGENCY_V012, ESTANDAR_NARRATIVO v003, CONTINUIDAD_NARRATIVA.
-Entrada: instancia de semilla compatible, p01_ch2_seen, custodia legítima, linternas accesible, huerto seguro y Oren o custodio autorizado disponible. Sin piloto previo, no atribuir palabra ni acontecimientos del puente. La semilla no está germinada según estado; si otro capítulo aprobado alteró estado, revisar antes de habilitar. No depende de A19, otros jugadores, IA, arma o don. La revelación de respuesta a cuidado compartido procede de ficha v0.6 como propuesta de autor; no definir ley universal de magia ni palabra del piloto. El efecto material de la semilla requiere validación de canon y reglas antes de ejecutar. Tres familias: investigación compartida, señal observada sin intervención y cuidado del refugio con investigación pendiente. La semilla puede seguir dormida en las tres. [R] nombre variable.
+Entrada: instancia de semilla compatible, p01_ch2_seen, custodia legítima, linternas accesible, huerto seguro y Oren disponible al inicio; si no, aplazar sin coste. Sin piloto previo, no atribuir palabra ni acontecimientos del puente. La semilla no está germinada según estado; si otro capítulo aprobado alteró estado, revisar antes de habilitar. No depende de A19, otros jugadores, IA, arma o don. La revelación de respuesta a cuidado compartido procede de ficha v0.6 como propuesta de autor; no definir ley universal de magia ni palabra del piloto. El efecto material de la semilla requiere validación de canon y reglas antes de ejecutar. Tres familias: investigación compartida, señal observada sin intervención y cuidado del refugio con investigación pendiente. La semilla puede seguir dormida en las tres. [R] nombre variable.
 
 ## P01.C3.S01 · El viento entre las tablas
 Al volver al huerto, [R] encontró a Oren apoyado contra la puerta. El hortelano tenía una tablilla entre las manos y miraba las nubes con expresión de quien sospecha que el cielo ha cambiado de opinión sin avisarle.
@@ -59,20 +59,21 @@ Hasta entonces la había tomado por una corrección.
 Oren acercó la lámpara.
 —¿Qué quieres decir?
 —Que tal vez no había una sola persona intentando comprender esto.
+Si Oren ausente, sustituir diálogo completo por «[R] anotó una pregunta: ¿y si eran observaciones de personas distintas?». No atribuir respuesta.
 
-Si se obtuvo testimonio de cuidadores, Oren señala que los nombres del huerto pertenecen a personas distintas. Si no, solo dice «No lo sé. Tendrías que encontrar más anotaciones».
+Si Oren presente y se obtuvo testimonio de cuidadores, Oren señala que los nombres del huerto pertenecen a personas distintas. Si Oren presente y falta testimonio, solo dice «No lo sé. Tendrías que encontrar más anotaciones». Si ausente, no hay respuesta.
 No confirmar aún el pacto antiguo. Evidencia autorizada: p01_multi_hand_note_seen si anotaciones de identidad incluyen dos escrituras; si falta esa variante, usar texto «Las páginas terminaban antes de lo que esperaba. Quizá faltaban otras anotaciones» y p01_missing_notes_question. No crear diario físico adicional.
 Si palabra del piloto conocida, [R] la observa sin pronunciarla ni interpretarla. Si no, omitir.
 
 ## P01.C3.S04 · El jardín de otras manos
 En la mesa había espacio para la caja y para las dos lámparas. Oren acercó una silla, si presente.
 
-—¿Qué quieres probar?
+Si Oren presente: —¿Qué quieres probar? Si ausente, omitir pregunta.
 
 [R] miró las notas. Llevaba mucho tiempo intentando hallar una respuesta que pudiera escribir al pie de una página. Ahora tenía varias preguntas, algunas que no se le habrían ocurrido sin viajar.
 
 Decisión de intención, no orden del Guía:
-A. Proponer observación compartida, sin sembrar. Requiere Oren u otro cuidador autorizado presente, consentimiento, custodia y condiciones de prueba aprobadas; la ayuda de otro Raider es opcional y confirmada. S05A.
+A. Proponer observación compartida, sin sembrar. Requiere Oren presente, consentimiento, custodia y condiciones de prueba aprobadas; la ayuda de otro Raider es opcional y confirmada. S05A.
 B. Conservar la semilla y observar la señal sin intervenir. Requiere objeto presente, condiciones seguras; no necesita ayuda. S05B.
 C. Priorizar el cuidado del huerto/refugio y posponer investigación. Requiere zona segura; si tarea no disponible, puede elegir descanso o volver luego. S05C.
 Si no hay autorización para efecto mágico, todas son válidas con semilla dormida. No convertir elección A en final superior. El resultado material depende de regla aún candidata, no de moralidad ni de haber elegido palabras correctas.
