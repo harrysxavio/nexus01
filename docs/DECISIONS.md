@@ -118,3 +118,6 @@ El propietario señala que falta mejorar la narrativa. Se revisan P04 y P05 (v00
 
 ## RB03 — revisión literaria de los primeros tres arcos
 Por aprobación de continuar con el estándar v005, se revisan P01–P03 a v002 (44 pasajes, nueve capítulos, cinco archivos), preservando sus historias, IDs, variantes y desenlaces. Cinco arcos personales existentes revisados; no nuevas aventuras ni implementación. Pendientes cuatro arcos y revisión gradual del catálogo general, separación de controles y pruebas físicas.
+
+## RB03 — arcos P06/P07 con estándar v005
+El propietario solicita continuar. Se publican Kaedra (juramento, caravana, medalla) y Orven (archivo, memoria, códice), tres capítulos por arco, con variantes de origen y decisiones. Siete arcos, 21 capítulos personales; 20 guiones generales incluido piloto sin cambio. Revisados nueve nodos, once aristas y tres condiciones de puente. No asociar orden de escoltas a Veyran ni investigación de archivo a A17 sin evidencia. Nuevos NPC, lugares de memoria, escenas y documentos candidatos. No modificar mapa, motor, firmware ni canon definitivo. Revisión humana y técnica pendientes.
