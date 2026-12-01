@@ -1,0 +1,27 @@
+# RB03 — Registro de continuidad narrativa v001
+Fecha: 2026-12-01. Documento rector de control editorial, complementario a ESTANDAR_NARRATIVO. No canon nuevo, ni firmware.
+El propietario requiere coherencia permanente del estilo, guion, ambiente, configuración, mapa e historia general. Antes de incorporar cada lote, revisar esta matriz y las fuentes vigentes; agregar filas por aventura, no inventar canon para llenar vacíos.
+
+## Fuentes de verdad
+- Historia, mitología y lenguaje: [atlas](../../WORLD_ATLAS_RB_MAP_V001.md), [mitología](../../MYTHOLOGY_V08.md), [narrativa](../../NARRATIVE_V010.md), [voces](../../VOICE_V010.md), [decisiones](../../DECISIONS.md).
+- Geografía: [grafo regional](../../../design/maps/eldrath-graph-v001.json), [catálogo de localizaciones](../../ELDRATH_LOCATION_CATALOG_V001.md), [norma visual](../../ENVIRONMENT_VISUAL_QA_STANDARD_V001.md). Revisar versiones posteriores si existen. No modificar grafo por conveniencia del guion. Las localidades candidatas permanecen pendientes de RB02.
+- Identidad y agencia: [IDENTITY_V07](../../IDENTITY_V07.md), [DUAL_AGENCY_V012](../../DUAL_AGENCY_V012.md), [ENCOUNTERS_V012](../../ENCOUNTERS_V012.md), [CIRCLE](../../CIRCLE.md); no atribuir capacidades ni decisiones por raza/casta.
+- Narrativa publicada: [biblioteca RB03](README.md), [Volumen II](VOLUMEN_II.md), [Volumen III](VOLUMEN_III.md), [piloto](../../PILOT_V010.md). Contrastar estados reales de cada escena, no solo resumen del capítulo.
+
+## Puerta de consistencia obligatoria por lote
+1. Lugar y ruta: ID, nombre exacto, región, bioma, servicios, aristas, acceso condicionado, escena interior vs nodo regional. Si no existe, marcar propuesta; no teletransportar.
+2. Ambiente: arquitectura, materiales, paisaje, cultura y vestigios del catálogo. Estado de luz y clima de escena; versión día/noche obligatoria con misma geometría según RB02, incluso interiores. Si trama exige noche, programar evento ficticio, no alterar reloj real ni obligar espera real.
+3. Personaje: identidad, oficio, voz, relaciones, estado, presencia, conocimiento y permisos. Diálogo y acción tienen variante si no conoció al personaje o si está ausente. No fijar nombre del Raider por arquetipo.
+4. Cronología: precondiciones y consecuencias de aventuras previas; separar hechos históricos, estado presente, rumores y secretos. Registrar qué se revela, a quién y con qué evidencia. No borrar derrotas, cambios de rutas, custodias ni objetos.
+5. Configuración y reglas: poderes, técnicas, don, inventario, modo clásico, consentimiento y cooperación de versiones vigentes. No inventar efecto ni coste. IA opcional no decide hechos. Diferenciar propuesta de requisito aprobado.
+6. Guion y estilo: verificar ramas completas, tensión, variedad, voces, cierre emocional, continuidad sensorial y legibilidad. No repetir esquema de conflicto/negociación/retirada por rutina. Mantener voz propia y revisar calidad con rúbrica, sin proclamar nota aprobada sin revisión.
+7. Publicación: comprobar archivos remotos, enlaces y referencias; identificar QA documental, técnico y humano por separado. No dar por producidos los assets ni por probadas las aventuras.
+
+## Matriz del lote A17–A19
+| Aventura | Región / nodo / ruta | Vínculos condicionados | Hechos nuevos y restricciones | Estado de continuidad |
+|---|---|---|---|---|
+| A17 | Cumbres de Aethor; Tres Campanas/refugio de la Ladera reutilizados de A06, candidatos; archivo interior candidato | A06 búsqueda pendiente prioriza rescate; A14 a14_vey_met permite reconocer persona; A16 emblema solo si coincidencia observada | Mirea ofrece testimonio limitado, no causalidad; a17_public_testimony_limited, a17_private_testimony_guarded, a17_inquiry_pending | Región cotejada; rutas RB02 pendientes |
+| A18 | Encrucijada, santuario; mercado-santuario o santuario-puente si acceso válido; torre anexo interior candidato | A04 song_tower/valley o patrón observado permite eco, no identidad de vestigios | a18_return_known, a18_service_exit_used, a18_exploration_deferred; no altera Atalaya, Cripta ni grafo; cuaderno y permiso independientes | Nodos y aristas comprobados en JSON; laberinto interior pendiente RB02 |
+| A19 | Encrucijada, linternas; campamento-linternas, vado-linternas, puente-linternas condicional | A03 entrega solo si real; A04 vínculo Lume; piloto y A16 memorias de Ressa/Basto y compañero solo si ocurrieron; A01/A15 recuerdos autorizados | a19_story_shared/listened/quiet_evening, a19_evening_seen; no recompensa obligatoria, no festival por reloj real | Nodos y aristas comprobados; plaza candidata, nueve voces de muestra, variaciones pendientes |
+
+Pruebas documentales ejecutadas en este lote: lectura del grafo regional, pertenencia de los seis IDs santuario, mercado, puente, linternas, campamento, vado; existencia de las cinco aristas indicadas; condición bridge_state de santuario-puente y puente-linternas. Las tres comprobaciones pasaron. Se revisó manualmente la correspondencia con catálogo y dossier de Veyran y se corrigieron variantes de presencia/ausencia de Laro, emblema y recuerdos A16. No equivale a validación exhaustiva de grafo de escenas, canon definitivo, puntuación de rúbrica, motor o hardware. No se modificó el mapa. Faltan rutas regionales de Aethor, geometría interior, assets día/noche y QA de instancias.
