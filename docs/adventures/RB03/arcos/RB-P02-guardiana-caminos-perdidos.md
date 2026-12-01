@@ -148,7 +148,7 @@ END p02_ch2_seen; no premio moral. R01: Yara verifica ruta, recuento y capacidad
 
 # Capítulo III · El nombre en la lista
 ## P02.C3.S01 · La visita inesperada
-Entrada: p02_ch2_seen, refugio actual en campamento o linternas, Yara disponible y reunión permitida; si destino no coincide, viaje validado antes de mostrar. Talven debe estar realmente presente; si no, aplazar conversación o consultar documento autorizado con Yara. No simular presencia. No resolver objetivos pendientes del capítulo II fuera de pantalla.
+Entrada: p02_ch2_seen, refugio actual en campamento o linternas, Yara disponible y reunión permitida; si destino no coincide, viaje validado antes de mostrar. Talven debe estar realmente presente; si no, aplazar conversación o consultar documento autorizado con Yara. Variante sin Talven: «Yara abrió la bolsa de correspondencia. —Encontré el aviso del primer viaje. Talven no ha venido». Mostrar registro solo si autorizado y guardar p02_delay_record_seen; no guardar p02_talven_admission ni ofrecer reconocimiento privado. Pasar S02 con A únicamente si autoridad y evidencia suficientes, o C. No simular presencia. No resolver objetivos pendientes del capítulo II fuera de pantalla.
 Talven llegó con una bolsa de correspondencia. Cuando vio a [R], se detuvo.
 —La de la cinta.
 [R] se volvió.
@@ -162,16 +162,17 @@ Guardar p02_delay_record_seen y p02_talven_admission solo hechos observados. El 
 
 ## P02.C3.S02 · Tres formas de contar un viaje
 Yara dejó una pluma junto al documento.
-—Podemos corregir el registro. También podemos conservar el testimonio sin hacer un anuncio. Tú decides qué quieres pedir.
+—Podemos solicitar que revisen el registro. También podemos conservar tu testimonio sin hacer un anuncio. Tú decides qué quieres pedir.
 La respuesta del Raider depende de su intención, no se fuerza perdón.
 A solicitar corrección pública limitada, con autoridad y testimonios autorizados. S03A.
 B pedir reconocimiento privado y acordar apoyo futuro sin renunciar a su versión, si Talven acepta. S03B.
 C dejar constancia de su propia versión sin exigir reconocimiento, o aplazar. S03C. Si falta evidencia, solo relato atribuido, no acusación pública.
  
 ## P02.C3.S03A · Una línea nueva
-Yara escribió la corrección que los testimonios sostenían: [R] había solicitado la demora. Talven leyó el texto.
+Yara escribió la corrección que los testimonios sostenían: [R] había solicitado la demora. Si Talven presente, leyó el texto.
 —No sabía que te importaba tanto.
 —No quería que me dieran las gracias por todo. Quería que no me las quitaran por lo que hice.
+Si ausente: «[R] leyó la corrección. Su nombre aparecía junto a la decisión que recordaba haber tomado».
 Si autoridad no acepta, variante «Yara conservó la solicitud. —No puedo prometer cuándo la revisarán». Guardar p02_correction_requested, no éxito.
 Si aceptada, p02_record_corrected. Recuerdo «una línea nueva». No borrar registro histórico.
 ## P02.C3.S03B · La cinta entre dos manos
