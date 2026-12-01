@@ -23,4 +23,4 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 [Vado de las Piedras Blancas v001](VADO_V001.md). Másters día/noche aprobados y respaldados en Drive; exportaciones y QA geométrico pendientes.
 
 ## RB-MAP-03.09
-[Campamento de los Viajeros v001](CAMPAMENTO_V001.md). Piloto día/noche en revisión; PNG, RGB565 y ZIP verificados. Noche mediante iluminación localizada; QA visual y físico pendientes.
+[Campamento de los Viajeros v001](CAMPAMENTO_V001.md). Dirección artística aprobada; PNG, RGB565 y ZIP verificados. Noche mediante iluminación localizada; QA visual y físico pendientes.
