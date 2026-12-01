@@ -1,5 +1,5 @@
 # RB03 — Biblioteca de arcos personales
-Revisión 006 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
+Revisión 007 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
 
 ## RB-P01 · El guardián de la última semilla
 Ursak chamánico (Bambú, Tovan como referencia). Primer arco de muestra: tres capítulos de papel, dos variantes de recuerdo de origen, decisiones y cierre emocional abierto. No se cuenta como tres aventuras comunes nuevas: el catálogo general sigue en 19 guiones + piloto.
@@ -29,6 +29,12 @@ Aethrakar guerrera (Obsidiana, Kaedra de referencia). [Guion de tres capítulos]
 ## RB-P07 · El cronista del invierno sin nombre
 Ursak erudito (Albo, Orven de referencia). [Guion de tres capítulos](RB-P07-cronista-invierno-sin-nombre.md): El invierno que no cabía en el libro; Las pruebas que no se parecen; Un sitio en la memoria. Dos recuerdos de origen excluyentes, investigación de objeto, registros y testimonios; expediente, nota de incertidumbre o memorial propuesto. Archivo familiar/aldea en Aethor solo recuerdos candidatos. Hald, Ilwen y Belka candidatos; Ossa e Irmel según presencia. No identificar aldea ni autor de modificación, no confundir A17.
 
+## RB-P08 · La cartógrafa de caminos imposibles
+Lethari erudita (Nival, Elira de referencia). [Guion de tres capítulos](RB-P08-cartografa-caminos-imposibles.md): Dos líneas para un mismo regreso; El camino que no estaba en el dibujo; La promesa de un camino. Dos recuerdos excluyentes, puzzle de referencias, recorrido, desvío o consulta local, publicación parcial, acompañamiento o exploración. Posada, cruce, bosque, vado, campamento y linternas; puente solo en recorrido posterior válido. Vessa/Iren/Darel candidatos; no crear ruta secreta ni poder de brújula.
+
+## RB-P09 · El sembrador de senderos
+Lethari chamánico (Silvestre, Siven de referencia). [Guion de tres capítulos](RB-P09-sembrador-senderos.md): Una bolsa con demasiados hogares; El mercado de las cosas pequeñas; Las raíces que caminan. Dos recuerdos excluyentes, traslado material o documental, puzzle de etiquetas y custodia, intercambio, propuesta de refugio o entrega local. Posada, mercado y rutas válidas al valle; Sylvar en recuerdo, no nodo. Eda/Jorel/Mavi candidatos; semillas ordinarias distintas de P01; no germinación ni restauración automática.
+
 ## Progresión de arcos (anclas y estado)
 | Arquetipo de referencia | Título de origen | Tensión literaria |
 |---|---|---|
@@ -38,10 +44,10 @@ Ursak erudito (Albo, Orven de referencia). [Guion de tres capítulos](RB-P07-cro
 | Orven | [El cronista del invierno sin nombre](RB-P07-cronista-invierno-sin-nombre.md) | documentos frente a testimonios |
 | Tovan | El guardián de la última semilla | constancia, tiempo y otras manos |
 | Rhydan | [El protector de la hoguera vacía](RB-P04-protector-hoguera-vacia.md) | protección frente a autonomía ajena |
-| Elira | La cartógrafa de caminos imposibles | planificación frente a lo imprevisto |
-| Siven | El sembrador de senderos | pertenencia y libertad |
+| Elira | [La cartógrafa de caminos imposibles](RB-P08-cartografa-caminos-imposibles.md) | planificación frente a lo imprevisto |
+| Siven | [El sembrador de senderos](RB-P09-sembrador-senderos.md) | pertenencia y libertad |
 | Neris | [La guardiana de los caminos perdidos](RB-P02-guardiana-caminos-perdidos.md) | reconocimiento frente a responsabilidad |
-Siete arcos de muestra escritos (P01–P07, veintiún capítulos); dos arquetipos conservan anclas de diseño sin guiones completos. La ampliación se limita a autoría de papel por solicitud de continuar, no significa validación del modelo ni producción de nueve campañas completas. Antes de implementación revisar modelo de identidad, voces y QA física.
+Nueve arcos de muestra escritos (P01–P09, veintisiete capítulos), cobertura de las nueve familias de origen. No equivalen a nueve campañas completas ni a todas las variantes de identidad posibles. La ampliación se limita a autoría de papel por solicitud de continuar, no significa validación del modelo ni producción de nueve campañas completas. Antes de implementación revisar modelo de identidad, voces y QA física.
 
 ## Contrato de crecimiento literario
 Cada capítulo expresa un cambio posible por una acción, relación, detalle recurrente o diálogo breve. No sermones, moralejas, diagnósticos, culpa, puntuación de virtud ni interpretación de la vida real. La lección no es una condición de victoria. El Raider puede disentir, repetir un error, descansar, seguir investigando o aprender gradualmente. No atribuir cambio de rasgo por una frase. Profundidad emocional y claridad de lectura compatibles: párrafos breves cuando la escena lo pide, sin limitar riqueza del manuscrito; dividir en páginas manuales. Una metáfora o silencio a menudo basta. Mantener voz individual, no repetir máximas entre NPC. Revisión humana de calidad y prueba física separadas.
@@ -58,3 +64,5 @@ Revisión 004: segunda pasada literaria de P04 y P05, manuscritos v002. Se revis
 Revisión 005: segunda pasada literaria de P01–P03 (nueve capítulos, cinco archivos, 44 pasajes editados). Tovan: sexto cuenco, observación, humor y colaboración; Neris: ritmo de acción, agravio y reparación sin perdón obligatorio; Saeryn: atmósfera astral, carta y desaparición, tensión de evidencia. Correcciones de variantes de custodia, presencia, observación y posición. Los cinco arcos publicados tienen revisión literaria v002 bajo v005; no cambia el recuento (15 capítulos). Pendientes: aventuras generales, otros cuatro arquetipos, separación exhaustiva del texto visible y QA humana y técnica.
 
 Revisión 006: P06/P07 publicados con estándar v005 y segunda pasada editorial durante autoría. Nueve nodos, once aristas y tres condiciones de puente cotejados. Total 7 arcos, 21 capítulos; 19 aventuras generales más piloto sin cambio. Elira y Siven pendientes. No constituye revisión humana aprobada ni pruebas de ejecución; separación completa a datos pendiente.
+
+Revisión 007: P08/P09 publicados según v005. Nueve nodos, doce aristas referenciadas y tres condiciones de puente comprobadas; linajes y voces cotejados. Total nueve arcos y 27 capítulos de papel; 20 guiones generales incluido piloto sin cambio. Próximo hito propuesto: matriz de conexiones de saga La memoria de los caminos, sin exigir los nueve Raiders ni revelar secretos por asociación. Antes de campaña ejecutable, revisar paginación, estados, canon, QA humana y hardware. No alterar mapa ni reglas por texto.
