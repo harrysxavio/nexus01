@@ -8,7 +8,11 @@ Arquetipo: Ursak chamánico (Bambú). [R] nombre de instancia, Tovan solo nombre
 Si llueve: La lluvia sobre Marcas de Bruma tenía una paciencia que [R] envidiaba. Caía sobre las hojas, sobre las piedras y sobre la caja que llevaba bajo el manto, como si no tuviera otro lugar al que llegar.
 Si no llueve: La humedad de Marcas de Bruma se detenía en las hojas y en las piedras. [R] vio una gota deslizarse lentamente por el borde de una rama. Parecía tener todo el día para llegar al suelo.
 
-Buscó un sitio resguardado del camino, si existía en su posición, y examinó el cierre de madera. La caja había sobrevivido a más viajes que él. En una esquina conservaba una pequeña mancha de tinta.
+**Control.** Buscar sitio resguardado solo si existe; usar el texto siguiente si conserva la caja.
+
+[R] examinó el cierre de madera. La caja había sobrevivido a más viajes que él. En una esquina conservaba una pequeña mancha de tinta.
+
+**Variante sin caja bajo custodia.** [R] recordó el cierre de madera y aquella mancha de tinta que había visto tantas veces. No afirmar pérdida ni posesión.
 
 Recordó la primera vez que había intentado borrarla.
 
@@ -59,11 +63,11 @@ Había olvidado observarlos.
 
 ### P01.C1.S02.A · Recuerdo de la paciencia
 Si backstory_variant_id corresponde al aprendizaje observacional, usar la escena anterior y añadir:
-Aquella tarde [R] dibujó los seis cuencos. Al pie del último escribió «todavía no». Nara añadió un punto de tinta al margen.
+Aquella tarde [R] dibujó los seis cuencos. Debajo del cuenco vacío escribió «todavía no». Nara añadió un punto de tinta al margen.
 —No es una mala respuesta —dijo—. A veces es la única que tenemos.
 Registrar p01_memory_observation solo como recuerdo seleccionado al crear identidad, no como resultado de una decisión retrospectiva.
 ### P01.C1.S02.B · Recuerdo de la cooperación
-Variante alternativa, no acumulable salvo diseño posterior: sustituir el tramo desde «Durante días» por:
+Variante alternativa, no acumulable salvo diseño posterior: sustituir el tramo desde «Durante días» hasta «Había olvidado observarlos» inclusive por:
 A la mañana siguiente encontró los cuencos ordenados de otra forma. Una vecina había cambiado los que recibían menos luz. [R] se enfadó. Había dedicado toda la tarde a colocarlos.
 Nara le mostró una hoja de papel.
 —Ha anotado lo que hizo. Puedes preguntarle por qué.
