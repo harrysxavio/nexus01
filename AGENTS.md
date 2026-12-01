@@ -58,3 +58,6 @@ Aplicar [estándar narrativo vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md
 
 ## Segunda pasada literaria obligatoria RB03
 Consultar ESTANDAR_NARRATIVO vigente, sección 12 (v005). El propietario solicita elevar la calidad narrativa: manuscrito autónomo, atmósfera funcional, tensión y subtexto, voz individual y evolución mediante acciones, sin sermones ni saturación. Revisar prosa visible antes de publicar y después validar continuidad y ramas. No confundir prosa con metadatos. Aplicar gradualmente a guiones anteriores sin alterar hechos ni IDs aprobados. No declarar revisión exhaustiva, canon o hardware aprobado por una publicación.
+
+## Puerta de creación de personajes RB01
+Antes de generar o modificar arte de personajes, leer [CHARACTER_CREATION_STANDARD.md](docs/CHARACTER_CREATION_STANDARD.md), biblia y skill rune-boy-character-rig. Aplicar comparativa contra fuentes Ursak aceptadas, identidad cultural y formato limpio de giro; cinco vistas reales mínimas, completar cobertura de ocho vistas por dibujo o reflejo validado según simetría. No presentar candidatos con deriva ni afirmar rig listo por concepto. Guardar aprobados en Drive por rutas y actualizar GitHub con estados y QA. Ver [catálogo Ursak](design/characters/ursak/README.md).

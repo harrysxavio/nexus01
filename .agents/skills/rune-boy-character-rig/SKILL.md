@@ -17,3 +17,6 @@ Read AGENTS.md, docs/ART_BIBLE_V013.md and docs/CHARACTER_RIG_STANDARD.md first.
 
 ## First pilot
 See design/characters/ursak/bambu/tovan/rig/v019/README.md. The ZIP in the matching Drive folder contains 15 raster pieces, rig.json, build_rig.py, pose_rig.py, two pose examples and a test gesture. Hidden surfaces and alternate grips are incomplete; do not use it as a finished seated/combat rig. No firmware work authorized.
+
+## Mandatory RB01 intake gate
+Read docs/CHARACTER_CREATION_STANDARD.md before any new character art or rig intake. Use actual approved master files, not generated comparison art as measurement. Check five actual turnaround views, full eight-direction coverage when required, and asymmetric details. Verify neutral pose, landmarks, scale, costume and props; record view provenance and gaps. Do not promote a concept to rig-ready solely from its appearance. Reject and repair inconsistent art before review. The three Ursak turnarounds are art-approved, not technical rigs; Orven has four views and needs rear three-quarter. Tovan v0.14 remains the technical reference.

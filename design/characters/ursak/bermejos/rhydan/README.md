@@ -1,0 +1,2 @@
+# Rhydan · Ursak Bermejos
+Oso rojo guerrero adulto joven. Pelaje cobrizo, armadura de placas predominante sobre tela, bronce, motivos vegetales, cuello de piel; hacha independiente como concepto no arma obligatoria. Diseño de armadura aceptado por propietario. PNG en Drive: `reference/rhydan-turnaround.png`. Cinco vistas observadas de frontal a posterior; tres opuestas pendientes. Rig no construido, comprobar articulación de placas y agarres.

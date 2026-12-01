@@ -52,3 +52,6 @@ Dormir, escuchar y escribir: fuentes corregidas aceptadas, 15 archivos exportado
 
 ## Rig técnico v0.19
 Piloto de Tovan: 15 piezas, jerarquía, herramientas offline, prueba de brazo. [Registro](characters/ursak/bambu/tovan/rig/v019/README.md) · [Manifiesto](asset-manifest-v019-rig.json). No aumenta el conteo de actividades terminadas. Completar piezas ocultas y poses sentadas, comer/beber antes de producción de combate. Los recursos rechazados no se incorporan.
+
+## Hojas maestras Ursak — RB01
+Tovan y Rhydan (5 vistas) y Orven (4) aprobados visualmente y almacenados en Drive; comparación ilustrativa también almacenada. [Registro](characters/ursak/README.md) · [Manifiesto](asset-manifest-ursak-turnarounds.json). Pendientes cobertura opuesta, vista 135° de Orven, medición y rig. No contar como clips terminados. Estándar obligatorio docs/CHARACTER_CREATION_STANDARD.md.

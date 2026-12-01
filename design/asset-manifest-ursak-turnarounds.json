@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-01",
+  "status": "owner_approved_art_reference_not_technical_master",
+  "storage": "google_drive",
+  "verified": "remote_listing_name_parent_size_not_hash",
+  "characters": [
+    {
+      "id": "tovan",
+      "path": "design/characters/ursak/bambu/tovan/reference/tovan-turnaround.png",
+      "bytes": 1961494,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "pending": [
+        225,
+        270,
+        315
+      ],
+      "rig": "pilot_v019_not_validated_against_turnaround",
+      "angles": "approximate_visual_inspection_not_measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "githubBinary": false
+    },
+    {
+      "id": "orven",
+      "path": "design/characters/ursak/albos/orven/reference/orven-turnaround.png",
+      "bytes": 2301702,
+      "views": [
+        0,
+        45,
+        90,
+        180
+      ],
+      "pending": [
+        135,
+        225,
+        270,
+        315
+      ],
+      "rig": "not_started",
+      "angles": "approximate_visual_inspection_not_measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "githubBinary": false
+    },
+    {
+      "id": "rhydan",
+      "path": "design/characters/ursak/bermejos/rhydan/reference/rhydan-turnaround.png",
+      "bytes": 2186024,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "pending": [
+        225,
+        270,
+        315
+      ],
+      "rig": "not_started",
+      "angles": "approximate_visual_inspection_not_measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "githubBinary": false
+    }
+  ],
+  "styleComparison": {
+    "path": "design/characters/ursak/reference/tovan-orven-style-comparison.png",
+    "bytes": 2185724,
+    "status": "approved_illustrative_style_reference_not_measurement",
+    "githubBinary": false
+  }
+}

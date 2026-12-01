@@ -16,3 +16,5 @@ Fijar medidas comparables y tolerancias antes de generar (por defecto objetivo �
 
 ## Estado v0.19
 Piloto técnico real: 15 capas extraídas del sprite v0.14, 14 conexiones, pivotes manuales, reconstrucción neutral exacta en píxeles visibles; 100 conjuntos de rotaciones, 1400 comprobaciones matemáticas de longitud; prueba de un brazo. No se ha validado movimiento completo, posturas sentadas, contacto con comida/taza, otras vistas ni hardware. No se considera un rig final. Ver rig/v019 de Tovan.
+## Recepción de modelos maestros RB01
+Consultar [CHARACTER_CREATION_STANDARD.md](CHARACTER_CREATION_STANDARD.md) y catálogo Ursak antes de G-R1. Confirmar vistas y asimetrías, landmarks y escala contra originales. No confundir aprobación visual con anatomía medida ni animación validada. Tovan v0.14 sigue siendo maestro técnico.

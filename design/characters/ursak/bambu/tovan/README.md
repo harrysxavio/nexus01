@@ -25,3 +25,6 @@ Fuentes corregidas aprobadas; dormir, escuchar y escribir exportados como clips 
 
 ## Rig técnico v0.19
 [Modelo articulado piloto](rig/v019/README.md) en Drive; base v0.14 intacta. Piezas y herramientas en ZIP, prueba de brazo y QA matemático. No son clips finales. Falta validar posturas sentadas y props.
+
+## Hoja maestra de giro aceptada
+En Drive `reference/tovan-turnaround.png`, cinco vistas observadas. Tres vistas opuestas pendientes; comparar antes de adaptar a rig. La hoja no reemplaza el sprite maestro v0.14 ni valida el rig existente. Consultar estándar RB01.

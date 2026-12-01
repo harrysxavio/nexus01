@@ -18,3 +18,6 @@ Antes de publicar cualquier lote de personajes, comparar cada pose y cuadro con 
 
 ## Rig como método de producción
 Prevalece [CHARACTER_RIG_STANDARD.md](CHARACTER_RIG_STANDARD.md) y skill rune-boy-character-rig. Mantener Tovan v0.14 como anatomía maestra. Rig offline y sprites exportados. Validar piezas ocultas, contactos y coherencia antes de aprobación; no generar libremente cada cuadro.
+
+## Estándar de hojas maestras RB01
+Aplicar [CHARACTER_CREATION_STANDARD.md](CHARACTER_CREATION_STANDARD.md). Separar lenguaje visual común de identidad cultural; Ursak orgánico, Aethrakar astral y serio, Lethari ligero y viajero. Hojas limpias como Rhydan, cinco vistas mínimas y ocho según simetría, accesorios separados. Aprobación artística no sustituye QA de rig.

@@ -1,0 +1,2 @@
+# Orven · Ursak Albos
+Oso polar erudito adulto joven. Pelaje marfil, manto azul noche, oro envejecido y códice separado. Diseño aceptado por propietario. PNG en Drive: `reference/orven-turnaround.png`. Cuatro vistas reales observadas: frontal, tres cuartos delantero, lateral y posterior. Falta tres cuartos posterior y lado opuesto según estándar. Rig no construido ni medido. No confundir aprobación visual y cobertura 360°. Nombre de referencia, pool de nombres vigente.
