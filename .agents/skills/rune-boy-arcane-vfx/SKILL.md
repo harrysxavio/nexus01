@@ -31,3 +31,6 @@ G02 v003 Hilo de Vida: dirección artística aprobada por propietario; hebras as
 
 ### v005
 G03 v004 Ojo del Vestigio aprobado artísticamente por propietario: iris de azul mineral y oro, anclaje al objetivo. G04 candidato: SPIRIT_ASSIST usa corriente direccional no avatar; revisar secuencia completa en hoja de contacto y suavizar extremos del ornamento persistente. Exportar GIF de movimiento reducido cuando viable. G01, G02 y G03 son referencias aprobadas de calidad, no geometría universal. No confundir QA de fotogramas con revisión física.
+
+### v006
+G04 v005 Eco del Destino aprobado artísticamente por propietario: corriente horizontal plateada, violeta y oro. G05 candidato: DISTRACT anclado a punto separado, fisura y fragmentos de luz lunar; no repetir aro basal. Atenuar bruma, conservar lectura del escenario, evitar interpretar grieta como portal o control de voluntad. Mantener G01–G04 como referencias aprobadas, no moldes de geometría. Registrar variante reducida y hoja de contacto.
