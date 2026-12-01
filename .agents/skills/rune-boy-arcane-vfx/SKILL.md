@@ -64,3 +64,6 @@ R06 v014 Velo de Escarcha aprobado artísticamente por propietario; 13/13 direcc
 
 ### v016 — familias visuales del don
 D01 Susurro del Bosque candidato para CALM_CREATURE; familia visual separada del don único, no don fijo ni nueva técnica. Abrir oportunidad de diálogo autorizada sin control mental ni equivalencia con DISTRACT/HEAL. Conservar arco abierto, hojas y luz tranquila, no envolver al objetivo como jaula. No simular criatura sin sprite aprobado; declarar demostración estática. Leer gift-cues-v016.json junto a compatibility-v015.json; distinguir cue candidato, aprobación de arte y whitelist de ejecución. Mantener cuatro brechas específicas y tres adaptaciones por revisar; no asignar ni ampliar por volumen.
+
+### v017
+D01 v016 Susurro del Bosque aprobado artísticamente. D02 candidato FIND_ROUTE: estrellas y filamentos sobre el suelo, no movimiento/teletransporte ni apertura de ruta. Proyección fija solo banco de arte; alinear con trayectorias realmente autorizadas por escena y grafo, comprobar obstáculos y orientación. Conservar perspectiva uniforme y legibilidad día/noche. Leer gift-cues-v017.json, quedan tres brechas específicas; no asignar don ni aprobar whitelist por arte.
