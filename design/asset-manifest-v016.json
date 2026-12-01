@@ -1,0 +1,127 @@
+{
+  "version": "0.16",
+  "status": "technical_pilot_visual_review_pending",
+  "reference": "Tovan v0.14",
+  "files": [
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/rest-original-v016.png",
+      "bytes": 1368065,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/rest-v016.png",
+      "bytes": 47389,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/rest-v016.gif",
+      "bytes": 80423,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-rest-v016.png",
+      "bytes": 160537,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-rest-v016.gif",
+      "bytes": 363200,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/read-original-v016.png",
+      "bytes": 1367089,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/read-v016.png",
+      "bytes": 26293,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/read-v016.gif",
+      "bytes": 56545,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-read-v016.png",
+      "bytes": 167065,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-read-v016.gif",
+      "bytes": 466570,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/meditate-original-v016.png",
+      "bytes": 1164793,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/meditate-v016.png",
+      "bytes": 32418,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/meditate-v016.gif",
+      "bytes": 82981,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-meditate-v016.png",
+      "bytes": 165415,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/santuario-meditate-v016.gif",
+      "bytes": 553354,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v016/comparison-scale-v016.png",
+      "bytes": 56638,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/clip-manifest-v016.json",
+      "bytes": 7469,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    }
+  ],
+  "notes": "Drive clip-manifest includes hashes calculated locally; remote hashes not checked. No rejected assets active."
+}

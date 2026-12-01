@@ -16,3 +16,6 @@ Sprite 96×112, idle 8 cuadros, walk 12 cuadros y GIF en Drive bajo sprites/ y p
 
 ## Base vigente
 Tovan v0.14 aceptado para continuar. Usar `sprites/base-v014.png` de Drive como referencia anatómica, escala 96×112, pivote (48,108). Actividades cotidianas pendientes de aprobación. Ver [control de consistencia](../../../../../docs/ART_BIBLE_V013.md).
+
+## Actividades v0.16
+Descanso, lectura y meditación: 4 poses por clip, escala anatómica aproximada anclada a v0.14. 17 archivos en Drive. [QA](QA_V016.md) · [metadatos](clip-manifest-v016.json). Exportaciones pendientes de revisión final; no rig compartido ni validación física.

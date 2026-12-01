@@ -1,0 +1,149 @@
+{
+  "version": "0.16",
+  "cell": [
+    96,
+    112
+  ],
+  "pivot": [
+    48,
+    108
+  ],
+  "scale": 2,
+  "alpha": "binary",
+  "clips": {
+    "rest": {
+      "file": "sprites/rest-v016.png",
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "duration_ms": [
+        1200,
+        220,
+        200,
+        1300
+      ],
+      "bounds": [
+        [
+          12,
+          18,
+          85,
+          108
+        ],
+        [
+          11,
+          19,
+          86,
+          108
+        ],
+        [
+          11,
+          18,
+          86,
+          108
+        ],
+        [
+          11,
+          17,
+          86,
+          108
+        ]
+      ]
+    },
+    "read": {
+      "file": "sprites/read-v016.png",
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        0,
+        2,
+        3
+      ],
+      "duration_ms": [
+        1400,
+        280,
+        900,
+        150,
+        1000
+      ],
+      "bounds": [
+        [
+          22,
+          44,
+          75,
+          108
+        ],
+        [
+          22,
+          44,
+          75,
+          108
+        ],
+        [
+          22,
+          43,
+          75,
+          108
+        ],
+        [
+          22,
+          43,
+          75,
+          108
+        ]
+      ]
+    },
+    "meditate": {
+      "file": "sprites/meditate-v016.png",
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "duration_ms": [
+        650,
+        450,
+        700,
+        1000,
+        700,
+        450
+      ],
+      "bounds": [
+        [
+          15,
+          38,
+          81,
+          108
+        ],
+        [
+          16,
+          38,
+          81,
+          108
+        ],
+        [
+          15,
+          36,
+          81,
+          108
+        ],
+        [
+          16,
+          37,
+          81,
+          108
+        ]
+      ]
+    }
+  },
+  "status": "pilot_visual_review_pending",
+  "note": "Compact runtime metadata; extended Drive copy includes hashes and bounds."
+}

@@ -43,3 +43,6 @@ Lote 01 de corrección: 10 nuevos archivos en Drive verificados por nombre/tama�
 
 ## Producción vigente
 Tovan v0.14 aceptado como referencia. Lote 02: descanso, lectura y meditación pendientes de aprobación; no contabilizar pruebas rechazadas. Aplicar control de proporciones y coherencia en todas las poses.
+
+## Lote 02 — v0.16
+Tres actividades corregidas exportadas (descanso, lectura, meditación), 17 archivos Drive verificados por nombre/tamaño. [Manifiesto](asset-manifest-v016.json). QA visual de exportaciones pendiente. Siguiente lote dormir, escuchar/escribir, comer/beber; usar escala fija y reutilizar capas maestras cuando sea viable.

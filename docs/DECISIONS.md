@@ -79,3 +79,6 @@ Aprobada corrección de Tovan para acercarlo al concepto artístico y suavizar r
 
 ## Política de arte vigente
 Tovan v0.14 aceptado como referencia de producción. El propietario exige conservar identidad anatómica, escala de cabeza, cara, cuerpo, vestuario y paleta en todas las poses y para todos los personajes. No conservar recursos rechazados en el árbol activo ni en las carpetas de entrega de Drive. Subir únicamente correcciones revisadas; no reescribir historial Git sin instrucción específica.
+
+## Actividades v0.16
+Propietario acepta las tres fuentes corregidas y pide continuar. Exportación de tres clips piloto y comparación de escala; Drive verificado. No declarar aprobadas las exportaciones por la aceptación de fuentes. Sin modificación de la base v0.14 ni historial de recursos rechazados en árbol activo.
