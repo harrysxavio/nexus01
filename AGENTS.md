@@ -55,3 +55,6 @@ Antes de redactar o publicar cada lote, consultar [CONTINUIDAD_NARRATIVA.md](doc
 
 ## Crecimiento literario de los Raiders
 Aplicar [estándar narrativo vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md), sección 11, y [biblioteca de arcos](docs/adventures/RB03/arcos/README.md). Historias ricas, con crecimiento orgánico mediante experiencias y diálogos, sin sermones ni abrumar. No evaluar ni manipular al Guía, no imponer moraleja o puntuación moral, no modificar personalidad por texto. Respetar identidad persistida, variantes de origen, canon, clima, mapa y recuerdos reales. Validar el arco de muestra antes de multiplicar campañas. No iniciar implementación ni declarar QA física inexistente.
+
+## Segunda pasada literaria obligatoria RB03
+Consultar ESTANDAR_NARRATIVO vigente, sección 12 (v005). El propietario solicita elevar la calidad narrativa: manuscrito autónomo, atmósfera funcional, tensión y subtexto, voz individual y evolución mediante acciones, sin sermones ni saturación. Revisar prosa visible antes de publicar y después validar continuidad y ramas. No confundir prosa con metadatos. Aplicar gradualmente a guiones anteriores sin alterar hechos ni IDs aprobados. No declarar revisión exhaustiva, canon o hardware aprobado por una publicación.
