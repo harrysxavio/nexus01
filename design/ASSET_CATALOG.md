@@ -64,3 +64,6 @@ Hoja oficial de ocho vistas con códice separado en Drive, verificada por nombre
 
 ## RB01 — Maelor aprobado
 Hoja oficial de ocho orientaciones, bastón separado, cuernos diferenciados y bolsillo lateral único previsto en muslo izquierdo. Drive verificado por nombre, ubicación y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). QA de asimetría y rig pendientes. Siguiente: Kaedra.
+
+## RB01 — Kaedra aprobada / cierre artístico Aethrakar
+Hoja oficial de ocho orientaciones, espada separada, cuatro cuernos en dos pares, rostro rudo y torso robusto. Drive verificado por nombre, ubicación y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). Las tres castas Aethrakar tienen hoja aprobada; QA anatómica y rig pendientes. Siguiente raza: Lethari, empezando por Elira.

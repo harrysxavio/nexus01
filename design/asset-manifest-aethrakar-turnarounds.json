@@ -46,9 +46,35 @@
       "verified": "remote_listing_name_parent_size_not_hash",
       "githubBinary": false,
       "asymmetry": "one pocket intended on anatomical left lateral thigh; verify view continuity before rigging"
+    },
+    {
+      "id": "kaedra",
+      "path": "design/characters/aethrakar/obsidianos/kaedra/reference/kaedra-turnaround-360.png",
+      "bytes": 2307573,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "approximate_visual_classification",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "separateProp": "sword",
+      "verified": "remote_listing_name_parent_size_not_hash",
+      "githubBinary": false,
+      "horns": {
+        "count": 4,
+        "arrangement": "two fixed pairs, upper and lower",
+        "occlusionQA": "pending"
+      },
+      "build": "broad shoulders, muscular torso and arms"
     }
   ],
-  "pending": [
-    "kaedra"
-  ]
+  "pending": []
 }
