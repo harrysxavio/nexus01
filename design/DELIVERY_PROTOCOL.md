@@ -7,3 +7,6 @@ Confirmado por el propietario: GitHub es la fuente oficial de documentación, de
 - [QA local](characters/ursak/bambu/tovan/QA_V013.md).
 - [Metadatos de clips con rutas organizadas](characters/ursak/bambu/tovan/clip-manifest.json); conservar animations.json original al importar.
 Después de subir, verificar archivos y hashes en rama, actualizar manifest/status y enlazar previews. No cambiar estado por anticipado. La revisión en placa sigue pendiente.
+
+## Actualización 2026-11-30 — almacenamiento gráfico en Drive
+El propietario confirma Google Drive (carpeta RuneBoy compartida en chat) como almacén de transferencia de binarios. Se subieron los 17 archivos originales v0.13 individualmente bajo sus rutas exactas design/... y el ZIP organizado en la raíz. Listado de Drive verifica 17/17 nombres, ubicaciones y tamaños, sin duplicados de este lote; SHA-256 remoto no comprobado. Se crearon las 12 carpetas por disciplina. El manifiesto conserva estado GitHub separado: transferencia a Drive no equivale a commit de binarios. Los identificadores de carpeta privada no se publican en el repositorio público. En cada lote futuro, guardar fuentes, exportaciones y previews en Drive con rutas idénticas, actualizar manifiestos/documentación GitHub y verificar subida. No cambiar estado artístico ni de hardware por esta transferencia.

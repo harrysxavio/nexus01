@@ -7,119 +7,161 @@
       "destination": "design/branding/references/art-bible-local-v013.md",
       "bytes": 2812,
       "sha256": "421e7f342d9c5d1577f3fc7b03374845478557ecc0b3ff2c57bac51495a31917",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 2812
     },
     {
       "source": "animations.json",
       "destination": "design/characters/ursak/bambu/tovan/animations.json",
       "bytes": 591,
       "sha256": "d9a407232345ccdb6bd65c803f681977e4834d35fdfb16f97bf324c3f59a524c",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 591
     },
     {
       "source": "preview.html",
       "destination": "design/previews/santuario/v013/preview.html",
       "bytes": 1671203,
       "sha256": "30c98e21d405f2ec1873fd3d5aa0a0fdad486bb2b5f91730d0139a998029f1ea",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 1671203
     },
     {
       "source": "reference_idle_original.png",
       "destination": "design/characters/ursak/bambu/tovan/sources/idle-original.png",
       "bytes": 1467173,
       "sha256": "9a390261b89547204bd4dcceb1f2384a0da1296458786e918374be7e0aef938b",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 1467173
     },
     {
       "source": "reference_santuario_original.png",
       "destination": "design/ui/santuario/concepts/original.png",
       "bytes": 2400400,
       "sha256": "e8856049616e89e629e086cbf8ba553a358f2b22f2e52b3ed724f5ced1456520",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 2400400
     },
     {
       "source": "reference_walk_original.png",
       "destination": "design/characters/ursak/bambu/tovan/sources/walk-original.png",
       "bytes": 2350891,
       "sha256": "9863ba20c55a32cb99fc1d7134fdf9ca4b2dabda0711b6d73cfd2dc6604900bb",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 2350891
     },
     {
       "source": "santuario_410x502.png",
       "destination": "design/previews/santuario/v013/screen.png",
       "bytes": 165322,
       "sha256": "c57033b0ddbb43ce750514dce95ad9fc0ba98dcb6aa9ba2f4c2b38a64f9f32b2",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 165322
     },
     {
       "source": "santuario_idle.gif",
       "destination": "design/previews/santuario/v013/idle.gif",
       "bytes": 536606,
       "sha256": "5fd55b9b19304f6762034970202fd4bc7bbccd08eadb199d4327784f906e0f28",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 536606
     },
     {
       "source": "santuario_referencia.png",
       "destination": "design/ui/santuario/concepts/reference-410x502.png",
       "bytes": 390005,
       "sha256": "7c27a0640ad0b9e297d8fc547c88778dc4e8fd487fc25bb86e2e2c01a5868896",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 390005
     },
     {
       "source": "santuario_walk.gif",
       "destination": "design/previews/santuario/v013/walk.gif",
       "bytes": 716159,
       "sha256": "819f2f3683ea323af8fe620cfdc24b8e12ff5c6f44c955f58d25aac20806c6d3",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 716159
     },
     {
       "source": "tovan_anchor_indexed.png",
       "destination": "design/characters/ursak/bambu/tovan/reference/anchor.png",
       "bytes": 2294,
       "sha256": "97fddab7ce323145c00b14818f664bdd779d45105483e63fd979e0db83c75965",
-      "status": "published_exact"
+      "status": "published_exact",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 2294
     },
     {
       "source": "tovan_base.png",
       "destination": "design/characters/ursak/bambu/tovan/sprites/base.png",
       "bytes": 8906,
       "sha256": "33abdee324dbe6d4d1bfc146918a62aecd7b07858de37b4f4e4d297af6b3762f",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 8906
     },
     {
       "source": "tovan_idle.png",
       "destination": "design/characters/ursak/bambu/tovan/sprites/idle.png",
       "bytes": 52418,
       "sha256": "46fc8f77d7fd8e94e03225dad326b6d4daf0ad0b33269dbbd8a7ae7a68e84282",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 52418
     },
     {
       "source": "tovan_idle_preview.gif",
       "destination": "design/characters/ursak/bambu/tovan/previews/idle.gif",
       "bytes": 90433,
       "sha256": "1baf222f4fc3d6aa3bf40ac8efc8e95f9d29fbbe834fbeaa6b0777149d11dd25",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 90433
     },
     {
       "source": "tovan_portrait.png",
       "destination": "design/characters/ursak/bambu/tovan/portraits/neutral.png",
       "bytes": 19579,
       "sha256": "a92cb382a00a39ea847c71c18e6236afba2f6ec6396dd39f9d4d84e4c7f995a1",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 19579
     },
     {
       "source": "tovan_walk.png",
       "destination": "design/characters/ursak/bambu/tovan/sprites/walk.png",
       "bytes": 73836,
       "sha256": "60e785dcacbcea356eea694a70655700ff2b609d55e53f39e4d57844491612c4",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 73836
     },
     {
       "source": "tovan_walk_preview.gif",
       "destination": "design/characters/ursak/bambu/tovan/previews/walk.gif",
       "bytes": 123025,
       "sha256": "282781b37204600aad01a1bdd0801b1b9eef4b31ad6318dde47142aa458ef5c3",
-      "status": "local_pending_transfer"
+      "status": "local_pending_transfer",
+      "drive_status": "uploaded_name_path_size_verified",
+      "drive_verified_bytes": 123025
     }
-  ]
+  ],
+  "drive_staging": {
+    "verified_on": "2026-11-30",
+    "files": 17,
+    "archive_bytes": 9559072,
+    "verification": "Drive directory listing: all 17 filenames, paths and sizes match manifest. Remote SHA-256 not independently read back.",
+    "github_status": "Only reference anchor confirmed previously; remaining binaries not committed by this transfer.",
+    "privacy": "Drive folder identifiers not published in public Git repository."
+  }
 }

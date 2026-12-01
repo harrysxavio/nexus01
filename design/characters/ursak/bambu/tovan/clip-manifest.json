@@ -25,5 +25,6 @@
   },
   "portrait": "portraits/neutral.png",
   "anchor": "reference/anchor.png",
-  "note": "Paths relative to this directory; clip and portrait files become available after importing and pushing ZIP. Anchor already published."
+  "note": "Rutas relativas a esta carpeta. Recursos en Drive con estructura idéntica; 16 binarios/documentos del paquete pendientes de publicación en GitHub, salvo ancla ya publicada. No validado en hardware.",
+  "drive_status": "uploaded_name_path_size_verified"
 }
