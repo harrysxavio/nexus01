@@ -7,3 +7,6 @@ Mapa mundial artístico aceptado como dirección visual, binario world-atlas-rb-
 
 ## RB-MAP-03 — carta regional y estándar de escenarios v001
 [Estándar y manifiesto](../../docs/REGIONAL_ART_RB_MAP_03_V001.md). Carta de autor SVG/PNG en Drive design/maps/, verificada por nombre y tamaño. 12 nodos y 18 rutas; boceto funcional, no pintura final ni mapa sin spoilers. Próximo lote: fondos locales, anclas y validación visual con sprites aprobados.
+
+## Catálogo regional
+[Descripción de las 12 localizaciones y contrato de documentación](../../docs/ELDRATH_LOCATION_CATALOG_V001.md). Las fichas se vinculan por ID al grafo regional y a los recursos de ambientes; no confundir mapa de autor con mapa visible del Raider.
