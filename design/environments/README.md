@@ -9,3 +9,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 ## RB-MAP-03.03 y norma vigente
 [Marcas de Bruma v001](BRUMA_V001.md) — día/noche aprobados visualmente, exportación piloto en Drive. [Norma obligatoria de producción y QA visual](../../docs/ENVIRONMENT_VISUAL_QA_STANDARD_V001.md): aplicar antes de cada nuevo escenario o mapa; validación física pendiente.
+
+## RB-MAP-03.04
+[Valle de las Mil Linternas](LINTERNAS_V001.md) — arte en revisión; exportación y geometría por construcción verificadas; ZIP en Drive. [Procedimiento de validación](../../docs/ENVIRONMENT_QA_PROCEDURE_V001.md): QA digital a cargo del productor, revisión estética y prueba física guiada del propietario.
