@@ -49,3 +49,6 @@ R01 v009 Garra de Brasa aprobado artísticamente por propietario. R02 candidato:
 
 ### v011
 R02 v010 Aliento de la Montaña aprobado artísticamente por propietario. R03 candidato: control vegetal con corteza, tensión y línea de suelo común, no repetir HEAL; contraste contra follaje diurno, no inferir colisión o inmovilización de geometría. Conservar materiales oscuros, alfa nativa, escala y pivote. G01–G07 y R01–R02 referencias aprobadas. No asignar raza ni casta; sincronización con lanzamiento, balance y placa pendientes.
+
+### v012
+R03 v011 Raíces del Juramento aprobado artísticamente. R04 candidato: impacto físico con masa, aceleración y contacto fijo; no sello ni daño deducido de geometría. Revisar disipación final sin saltos, polvo sobre fondo diurno y sincronización con clip de contacto real. Mantener deuda de hoja de contacto y movimiento reducido G01–G03 explícita hasta completarla.
