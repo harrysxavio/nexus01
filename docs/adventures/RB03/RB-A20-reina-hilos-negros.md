@@ -2,7 +2,7 @@
 Revisión 001 · Volumen IV: Donde la oscuridad tiene dientes · Guion de papel, canon candidato, segunda pasada literaria.
 Fuentes: ESTANDAR_NARRATIVO v005 + suplemento de acción de Volumen IV, CONTINUIDAD_NARRATIVA, ENCOUNTERS_V012, GUIDE_CODEX_V012, DUAL_AGENCY_V012, CIRCLE, MYTHOLOGY_V08, catálogo de Encrucijada, A02/A05/A18.
 ## Ficha y contrato
-Exploración subterránea, horror fantástico moderado, rescate opcional, jefe de cinco pulsos con victoria efectiva, expulsión, escape o retirada/derrota. [R] nombre de instancia, adaptar concordancia. Bosque: Arboleda de las Costillas (bosque); grieta y cueva de los Hilos Negros son escenario interior candidato, NO nodo, NO la Cripta de los Ancestrales. Entrada solo tras validación de RB02 de anclas, acceso, retorno, zonas seguras y estados. Rutas regionales existentes: cruce-bosque, bruma-bosque, bosque-vado. A02 activa en el área impide entrada; no modificar su bestia ni arcos. NPC candidatos: Vela no se utiliza (A07); Edris, recolectora de tintes que busca a su compañero; Fen, explorador joven (distinto de Fenn A13). Fen presente solo si su instancia de evento lo confirma. Jefe: la Hilandera Negra, araña gigante (no fijar especie biológica, origen antiguo ni inteligencia por texto). La denominación «reina» es apodo, no prueba de colonia. Motivo: recuperar a Fen y/o asegurar la salida, descubrir una señal de viajeros; derrota del jefe opcional. No obliga a matar criaturas inocuas. Don, arma, IA, red y segundo Raider no necesarios para escape; victoria ofensiva solo con acciones compatibles. Ningún NPC ni [C] recibe acciones no consentidas. Sin daño o coste inventado. Los IDs y efectos son propuestas editoriales.
+Exploración subterránea, horror fantástico moderado, rescate opcional, jefe de cinco pulsos con victoria efectiva, expulsión, escape o retirada/derrota. [R] nombre de instancia, adaptar concordancia. Bosque: Arboleda de las Costillas (bosque); grieta y cueva de los Hilos Negros son escenario interior candidato, NO nodo, NO la Cripta de los Ancestrales. Entrada solo tras validación de RB02 de anclas, acceso, retorno, zonas seguras y estados. Rutas regionales existentes: cruce-bosque, bruma-bosque, bosque-vado. A02 activa en el área impide entrada; no modificar su bestia ni arcos. NPC candidatos: Vela no se utiliza (A07); Edris, recolectora de tintes que busca a su compañero; Fen, explorador joven (distinto de Fenn A13). Fen presente solo si su instancia de evento lo confirma. Jefe: la Hilandera Negra, araña gigante (no fijar especie biológica, origen antiguo ni inteligencia por texto). La denominación «reina» es apodo, no prueba de colonia. Motivo: recuperar a Fen y/o asegurar la salida, descubrir una señal de viajeros; derrota del jefe opcional. La criatura constituye amenaza visible; no exigir matarla para continuar. Don, arma, IA, red y segundo Raider no necesarios para escape; victoria ofensiva solo con acciones compatibles. Ningún NPC ni [C] recibe acciones no consentidas. Sin daño o coste inventado. Los IDs y efectos son propuestas editoriales.
 Mapa interior candidato (no ejecutable): E entrada exterior segura; U umbral; G galería; C cámara con cámara de refugio lateral R; S repisa de salida que retorna a G; enlaces E-U, U-G, G-C, C-R, C-S, S-G, todos bidireccionales si estado permite. No habilitar sin comprobación de retorno y escape ordinario. No simular dimensiones físicas del mundo. Si falta mapa interior, aventura pendiente, no teletransportar. Día/noche misma geometría; luz interior por capas según estado, contraste suficiente y señales textuales.
 
 ## A20.S01 · El bosque que no devolvía el ruido
@@ -75,9 +75,9 @@ La Hilandera se encogió. Por un instante, el cuerpo quedó casi inmóvil.
 
 [R] vio cómo cambiaba el peso de sus patas.
 
-Después se lanzó.
+Estaba a punto de lanzarse.
 
-**Control:** el último movimiento se anima solo tras resolver; antes de intervención mostrar «Estaba a punto de lanzarse».
+**Control:** embestida solo tras resolución, nunca antes de intervención.
 A. Sugerir esquivar hacia cobertura. Si éxito: «[R] se apartó. Las patas golpearon el suelo, levantando fragmentos de piedra. La columna quedó entre ambos». a20_cover_established. Si fallo: «El salto cerró el espacio. [R] buscó apoyo antes de que la criatura volviera a girarse». Motor determina condición.
 B. Sugerir defensa/contraataque compatible. Éxito: «[R] desvió el ataque y respondió cuando quedó espacio. La Hilandera se replegó un instante». a20_first_counter_confirmed, efecto ofensivo solo si real. Fallo: «La criatura resistió la acción y recuperó su posición». No daño inventado.
 O. Observar: motor elige viable. Poder del Guía opcional sustituye intervención local: BARRIER si objetivo y reserva válida. Texto confirmado «El impacto perdió fuerza antes de alcanzar a [R]». Si no, texto ordinario. S05 si viable; retirada S09D.
@@ -125,7 +125,7 @@ C. Sugerir expulsar mediante defensa sostenida y corredor lateral comprobado, si
 O resolver elegible. HEAL solo condición y coste válidos; no garantizar curación total. S08 o retirada.
 
 ## A20.S08 · El último hilo (pulso 5)
-**Anuncio:** ataque final de jefe si activo; mostrar posición, condición y objetivo alcanzable. Si jefe ya neutralizado por motor antes, no reactivarlo para cumplir cinco pulsos; ir a S09A/B según resultado.
+**Anuncio:** ataque final de jefe si activo; mostrar posición, condición y objetivo alcanzable. Si jefe ya neutralizado por motor antes, no reactivarlo para cumplir cinco pulsos; ir a S09A/B según resultado. Si Fen sigue en la cámara y es accesible, ofrecer rescate ordinario tras neutralización, antes de epílogo; no darlo por efectuado.
 **Manuscrito**
 La Hilandera se incorporó. Las patas arañaron la piedra, y el cuerpo volvió a elevarse entre los velos.
 
@@ -150,7 +150,7 @@ Si Fen no localizado o sigue pendiente: «Edris escuchó el recuento. —Entonce
 ## A20.S09B · La sombra que se alejó
 **Manuscrito**
 En el último lugar seguro, [R] miró hacia la abertura. Los hilos seguían allí. No se veía a la criatura.
-Edris aguardó su explicación.
+Si Edris presente, aguardó su explicación. Si no, [R] conservó el estado de la criatura para comunicarlo más adelante.
 —Se ha apartado. No significa que no vaya a volver.
 
 **Control:** a20_boss_driven_off, criatura viva y retirada confirmada, acceso sujeto a revisión; Fen según estado real. No duplicar victoria ofensiva.
@@ -166,13 +166,13 @@ Si no: Edris miró detrás de [R]. «—Volveremos cuando tengamos un camino seg
 
 ## A20.S09D · La entrada marcada
 **Manuscrito**
-Desde el último lugar seguro alcanzado, [R] señaló a Edris los tramos que había podido comprobar. Si no entró: «La abertura seguía allí. No había razón para fingir que conocían su interior».
+Desde el último lugar seguro alcanzado, [R] conservó los tramos que había podido comprobar; si Edris presente, se los señaló. Si no entró: «La abertura seguía allí. No había razón para fingir que conocían su interior».
 Si combate interrumpido: «El polvo aún se desprendía de las raíces. [R] guardó las fuerzas que le quedaban para regresar».
 Si derrota: narrar condición y atención autorizadas, sin describir muerte ni curación gratuita.
 **Control:** a20_retreat_or_defer, motivo defer/retreat/defeat, estado real. No declarar retorno si no llegó; S10.
 
 ## A20.S10 · El lugar donde todavía se puede respirar
-**Manuscrito:** «[R] permaneció en la última posición que el motor había confirmado segura. La salida seguía siendo una pregunta pendiente». En versión visible sustituir «que el motor había confirmado segura» por «en el tramo firme».
+**Manuscrito:** «[R] permaneció en el tramo firme. La salida seguía siendo una pregunta pendiente».
 **Control:** checkpoint persistido, sin avance por reloj real. Rescate/retorno únicamente por escena y reglas aprobadas. Si no existe esta recuperación, no habilitar encuentro. No declarar final de aventura. Continuar con intención ordinaria segura o recuperación autorada sin reset.
 
 ## A20.END · Una señal para el regreso
@@ -197,6 +197,6 @@ Si derrota: narrar condición y atención autorizadas, sin describir muerte ni c
 | S09 | cierre seguro | END | memoria |
 | S10 | recuperación confirmada | S09D/C | sin reset |
 | END | visita posterior válida | R01 | estado |
-Cuatro familias principales, con estado de Fen independiente. No contar apoyo, pista, pausa ni diferencia de arma como final. Cada pulso: amenaza → intención del Raider → una intervención opcional → resolución determinista → persistir → animar 1–3s candidatas/saltables → texto → siguiente fase. Si intervención tardía/duplicada/rechazada no aplica ni consume. Ayuda externa max 1 candidato y consentimiento, continuar solo. Sin IA el texto preescrito cubre todas las ramas. Narrador puede variar léxico, no hechos/daño/costes/secretos.
+Regla transversal de presentación: Edris aparece solo si presente en el lugar alcanzado; Fen solo si estado/posición confirmados. Tras neutralizar o ahuyentar al jefe, si existe corredor seguro y Fen localizado, se ofrece el traslado ordinario validado: éxito «Fen alcanzó la entrada junto a [R]», a20_fen_safe; interrupción «El camino aún no era transitable», conservar posición y rescate pendiente, S10 si no hay salida. Si se opta por salir primero, no declarar rescate. Cuatro familias principales, con estado de Fen independiente. No contar apoyo, pista, pausa ni diferencia de arma como final. Cada pulso: amenaza → intención del Raider → una intervención opcional → resolución determinista → persistir → animar 1–3s candidatas/saltables → texto → siguiente fase. Si intervención tardía/duplicada/rechazada no aplica ni consume. Ayuda externa max 1 candidato y consentimiento, continuar solo. Sin IA el texto preescrito cubre todas las ramas. Narrador puede variar léxico, no hechos/daño/costes/secretos.
 ## Producción y QA
 RB02: cueva interior candidata, entrada en bosque, cámara/galería/repisa, mapa escénico y retorno, día/noche misma geometría; no modificar grafo regional. RB01: jefe araña gigante, poses idle/amenaza/embestida/retroceso/derrota; Edris/Fen candidatos, reutilizar bases. RB04: hilos, polvo, golpe, defensa, destello según catálogo, sin poder nuevo. Cámara legible en 410×502; mostrar amenaza con silueta + texto, no solo color/audio. Dos acciones grandes por página, opciones secundarias paginadas, observación y retirada siempre evaluadas. Evitar animación larga, cámara brusca o gore; audio opcional. Reutilizar capas/sprites; no producir imágenes por guion. QA de papel: entrada inválida, sin Fen, sin luz, sin armas, sin don, victoria, expulsión, escape, derrota, interrupción, sin red, apoyo tardío, recompensa idempotente. Segunda pasada literaria: silencio/sonido, escala de espacio, revelación gradual, frases cortas en acción y diálogos urgentes, cierre sin sermón. No se ejecutaron motor, compilador, arte, balance ni hardware. Secretos: no fijar naturaleza de hilos, Vestigio, marca o vínculo con saga.
