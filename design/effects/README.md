@@ -2,6 +2,6 @@
 
 **Obligatorio:** [Skill de producción rune-boy-arcane-vfx](../../.agents/skills/rune-boy-arcane-vfx/SKILL.md). Leer antes de cada entrega y aplicar checklist.
 
-**Vigente:** [Registro v008 y ficha Ancla del Umbral](RB04_V008.md) · [Juramento de la Hermandad v007](RB04_V007.md) · [Ruptura del Velo v006](RB04_V006.md) · [Eco del Destino v005](RB04_V005.md) · [Ojo del Vestigio v004](RB04_V004.md) · [Hilo de Vida v003](RB04_V003.md) · [Norma y registro base v002](RB04_V002.md). G01–G06 dirección artística aprobada; G07 v008 candidato. Seis IDs Raider en rediseño. Asignación, balance y placa pendientes. Binarios y CSV/JSON en Drive RuneBoy/design/effects/v008 (G01 en v002 hasta G07 en v008). 13 PNG y 13 GIF anteriores en v001_provisional, no aptos como referencia final.
+**Vigente:** [Registro v009 y ficha Garra de Brasa](RB04_V009.md) · [Ancla del Umbral v008](RB04_V008.md) · [Juramento de la Hermandad v007](RB04_V007.md) · [Ruptura del Velo v006](RB04_V006.md) · [Eco del Destino v005](RB04_V005.md) · [Ojo del Vestigio v004](RB04_V004.md) · [Hilo de Vida v003](RB04_V003.md) · [Norma y registro base v002](RB04_V002.md). G01–G07 dirección artística aprobada; R01 v009 candidato; R02–R06 en rediseño. Asignación, balance, sincronización de ataques y placa pendientes. Binarios y CSV/JSON en Drive RuneBoy/design/effects/v009 (G01 en v002 hasta G07 en v008). 13 PNG y 13 GIF anteriores en v001_provisional, no aptos como referencia final.
 
 [Exploración v001](RB04_V001.md) — referencia histórica. No iniciar firmware.
