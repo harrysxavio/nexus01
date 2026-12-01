@@ -1,7 +1,7 @@
 # RB-P01 · El guardián de la última semilla
 ## Capítulo III — El jardín de otras manos
-Revisión 001 · Guion personal de papel, canon candidato. Cierre del primer arco, no fin de campaña.
-Fuentes: P01.C1/C2, CHARACTERS_V06, IDENTITY_V07, PILOT_V010, MYTHOLOGY_V08, MAGIC_V08, DUAL_AGENCY_V012, ESTANDAR_NARRATIVO v003, CONTINUIDAD_NARRATIVA.
+Revisión 002 · Revisión literaria · Guion personal de papel, canon candidato. Cierre del primer arco, no fin de campaña.
+Fuentes: P01.C1/C2, CHARACTERS_V06, IDENTITY_V07, PILOT_V010, MYTHOLOGY_V08, MAGIC_V08, DUAL_AGENCY_V012, ESTANDAR_NARRATIVO v005, CONTINUIDAD_NARRATIVA.
 Entrada: instancia de semilla compatible, p01_ch2_seen, custodia legítima, linternas accesible, huerto seguro y Oren disponible al inicio; si no, aplazar sin coste. Sin piloto previo, no atribuir palabra ni acontecimientos del puente. La semilla no está germinada según estado; si otro capítulo aprobado alteró estado, revisar antes de habilitar. No depende de A19, otros jugadores, IA, arma o don. La revelación de respuesta a cuidado compartido procede de ficha v0.6 como propuesta de autor; no definir ley universal de magia ni palabra del piloto. El efecto material de la semilla requiere validación de canon y reglas antes de ejecutar. Tres familias: investigación compartida, señal observada sin intervención y cuidado del refugio con investigación pendiente. La semilla puede seguir dormida en las tres. [R] nombre variable.
 
 ## P01.C3.S01 · El viento entre las tablas
@@ -13,13 +13,21 @@ Si se acordó observación conjunta en C2: Oren señaló el cuaderno. —He guar
 Si siguió investigación individual: —Me he acordado de tus papeles. Encontré algo que quizá quieras mirar.
 Si pausó: —No te preocupes. No he puesto nada en tu caja mientras estabas fuera.
 
-Le mostró una tabla más pequeña que la antigua puerta. En ella había un dibujo de varios círculos alrededor de un brote. El dibujo no era idéntico al círculo abierto de A04 ni prueba de conexión. Si [R] conoce aquel símbolo, solo puede señalar semejanza parcial, sin concluir identidad.
+**Manuscrito.** Oren le tendió una tabla más pequeña que la antigua puerta. A primera vista, las líneas parecían los restos de un dibujo que alguien había comenzado y dejado a medias. [R] distinguió un brote rodeado de varios círculos. Acercó la tabla a la luz. El dibujo le interesó lo suficiente para que olvidara por un momento el viento.
+
+**Control.** No es idéntico al círculo abierto de A04 ni prueba de conexión. Si [R] conoce aquel símbolo, solo puede señalar semejanza parcial.
 
 —Estaba entre las cosas que dejaron los cuidadores anteriores —dijo Oren—. No sé quién lo hizo. Pero quizá no todos los círculos sean semillas.
 
 [R] miró la tabla.
 
-En uno había una marca semejante a la que Nara dibujaba en el margen de sus observaciones. Solo si p01_mentor_instruction/recuerdo de origen existe, puede reconocer semejanza, no atribuir autoría.
+**Variante con recuerdo de Nara.** En uno de los círculos había una marca pequeña, semejante a la que Nara trazaba en los márgenes. [R] la había visto tantas veces que casi podía recordar el movimiento de su mano. Se inclinó sobre la tabla, pero el trazo no era exactamente el mismo.
+
+—¿Sabes quién dibujó esto?
+
+Oren negó con la cabeza.
+
+**Control.** Solo con p01_mentor_instruction/recuerdo de origen. Sin ese recuerdo, no atribuir semejanza personal ni autoría.
 
 ### P01.C3.S01.A · Pedir permiso para comparar anotaciones
 Oren acercó la tabla. —Cópiala si te sirve. La tabla se queda aquí.
@@ -33,9 +41,9 @@ Guardar p01_caretaker_testimony. No afirmar que cuidaron específicamente la sem
 S02.
 
 ## P01.C3.S02 · Una tarde sin agua
-El viento trajo un olor seco desde los huertos. Una vecina llegó con una jarra vacía: el depósito pequeño del huerto no estaba recibiendo agua por su conducto ordinario.
+El viento levantó polvo del camino entre los huertos. Una vecina llegó con una jarra vacía y llamó a Oren antes de alcanzar la mesa. El depósito pequeño no estaba recibiendo agua por su conducto ordinario.
 
-Oren dejó la tabla.
+Oren miró la tabla que acababa de mostrar a [R]. La dejó a un lado y se levantó.
 —Las plantas de la parte alta pueden esperar. Las recién trasplantadas, no tanto.
 
 No es una falla de los canales de Lunareth de A13. Es un problema local menor, sin nuevo sistema hidráulico ni conexión causal. La urgencia se resuelve mediante acontecimientos visibles, no reloj real.
@@ -50,16 +58,16 @@ No obligar a ayudar como prueba moral ni condicionar valía del Raider. Si una a
 
 ## P01.C3.S03 · Las dos escrituras
 Al caer la tarde ficticia, Oren regresó con la tabla, si su presencia está confirmada. Si no, usar la variante de observación autorizada sin diálogo y dejar la conversación pendiente.
-[R] abrió sus anotaciones. Junto a una de las marcas de Nara había otra más pequeña, de una mano distinta.
+**Manuscrito con dos escrituras en las anotaciones.** [R] abrió las notas por una página que había consultado muchas veces. Junto a una marca de Nara había otra, más pequeña. Siempre la había leído como una corrección de la primera. Esta vez observó el espacio entre ambas, la inclinación de las líneas y el punto en que cada trazo terminaba.
 
-Hasta entonces la había tomado por una corrección.
+No parecían obra de la misma mano.
 
 —¿Y si no eran correcciones? —preguntó.
 
 Oren acercó la lámpara.
 —¿Qué quieres decir?
 —Que tal vez no había una sola persona intentando comprender esto.
-Si Oren ausente, sustituir diálogo completo por «[R] anotó una pregunta: ¿y si eran observaciones de personas distintas?». No atribuir respuesta.
+Si Oren ausente, sustituir diálogo completo (incluida la pregunta inicial) por «[R] anotó una pregunta: ¿y si eran observaciones de personas distintas?». No atribuir respuesta.
 
 Si Oren presente y se obtuvo testimonio de cuidadores, Oren señala que los nombres del huerto pertenecen a personas distintas. Si Oren presente y falta testimonio, solo dice «No lo sé. Tendrías que encontrar más anotaciones». Si ausente, no hay respuesta.
 No confirmar aún el pacto antiguo. Evidencia autorizada: p01_multi_hand_note_seen si anotaciones de identidad incluyen dos escrituras; si falta esa variante, usar texto «Las páginas terminaban antes de lo que esperaba. Quizá faltaban otras anotaciones» y p01_missing_notes_question. No crear diario físico adicional.
@@ -70,7 +78,9 @@ En la mesa había espacio para la caja y para las dos lámparas. Oren acercó un
 
 Si Oren presente: —¿Qué quieres probar? Si ausente, omitir pregunta.
 
-[R] miró las notas. Llevaba mucho tiempo intentando hallar una respuesta que pudiera escribir al pie de una página. Ahora tenía varias preguntas, algunas que no se le habrían ocurrido sin viajar.
+[R] miró las notas. Había dejado una línea al final de cada página para escribir una conclusión, tal como le habían enseñado. En muchas había terminado añadiendo preguntas. En otras, había tenido que utilizar el margen porque ya no cabían.
+
+Se quedó un momento mirando el lugar vacío junto a la caja.
 
 Decisión de intención, no orden del Guía:
 A. Proponer observación compartida, sin sembrar. Requiere Oren presente, consentimiento, custodia y condiciones de prueba aprobadas; la ayuda de otro Raider es opcional y confirmada. S05A.
@@ -79,11 +89,13 @@ C. Priorizar el cuidado del huerto/refugio y posponer investigación. Requiere z
 Si no hay autorización para efecto mágico, todas son válidas con semilla dormida. No convertir elección A en final superior. El resultado material depende de regla aún candidata, no de moralidad ni de haber elegido palabras correctas.
 
 ## P01.C3.S05A · La segunda letra
-Oren acercó una hoja limpia. [R] describió lo que veía en la semilla; Oren hizo su propia observación desde el lugar acordado, sin tocarla salvo autorización.
+Oren acercó una hoja limpia. [R] empezó a describir la semilla y, cuando se dio cuenta de que estaba señalando el lugar exacto donde quería que el hortelano mirara, retiró la mano.
 
-—Escribe lo que tú ves —dijo [R]—. No lo que te he contado que deberías ver.
+—Espera. Mira primero tú.
 
-Durante un rato, se oyó únicamente el ruido de las plumas sobre el papel.
+Oren inclinó la cabeza desde el lugar acordado. [R] hizo su propio dibujo. Durante un rato, ambos trabajaron en silencio. El Raider resistió la tentación de mirar por encima del papel de Oren.
+
+**Control.** Observación independiente desde posición autorizada, sin tocar la semilla salvo permiso. No introducir una señal por narración.
 
 Variante si otro Raider realmente participa y consiente: [C] añadió una tercera observación de lo que efectivamente vio. [R] le ofreció espacio en el papel, no le atribuyó poderes, recuerdos ni acciones no confirmados.
 Variante material aprobada solo si el futuro motor valida condición de respuesta del objeto: «Una línea nueva apareció junto a la antigua. No era un brote. Los dos volvieron a dibujarla antes de aventurar una explicación». Guardar p01_seed_signal_observed con evidencia, no germinación automática.
@@ -121,11 +133,14 @@ Resultado p01_refuge_priority, investigación pendiente, memoria «el lugar bajo
 ## P01.C3.END · La última página no era la última
 Si objeto bajo custodia: Antes de continuar el viaje, [R] comprobó el cierre de la caja.
 Si p01_seed_signal_observed: Había algo nuevo que estudiar.
-Si no: La semilla seguía exactamente como la recordaba.
-En las notas, sin embargo, había cosas que Nara no habría podido escribir antes de que partiera: lugares, conversaciones y preguntas que no tenían respuesta todavía.
+Si no hubo señal aprobada y la caja está bajo custodia: La semilla seguía exactamente como la recordaba. Si caja ausente, omitir observación.
+En las notas había ahora lugares que Nara no conocía por sus observaciones, conversaciones que no habían tenido lugar junto a los seis cuencos y preguntas que el aprendiz de entonces no habría sabido formular.
 
-[R] pensó en el sexto cuenco del invernadero, si recuerdo correspondiente existe. Si no, recordó únicamente la instrucción de la mentora.
-No quiso añadir una conclusión. Dejó espacio para la próxima observación.
+Si recuerda el sexto cuenco: «Durante años había querido encontrar una pregunta que mereciera aquel cuenco vacío. Al cerrar las notas, se le ocurrió que quizá ya tenía unas cuantas».
+
+Si no: «Recordó la instrucción de Nara y dejó la última línea sin completar».
+
+No escribió una conclusión.
 
 Al marcharse por ruta válida, Oren se despidió si estaba presente. —Si ves una bisagra que no chirría, tráeme noticias.
 [R] sonrió, si emoción compatible. El camino continuaba.
@@ -151,3 +166,6 @@ No repetir recompensa, señal, prueba ni hito por relectura. No reiniciar otras 
 | S05A/B/C | cierre | END | memoria |
 | END | regreso válido | R01 | estado actual |
 Autor reservado: la ficha v0.6 propone un pacto de cuidado compartido y omisión de otros guardianes en registros. Este capítulo introduce evidencia compatible sin confirmar origen, causalidad ni una solución completa. El cuidado no es moneda moral ni trigger de recompensa; no se ajustan rasgos por texto. Pacto, efecto material, palabra perdida y refugio definitivo requieren revisión posterior. RB02 linternas/huerto interior candidato, día/noche; RB01 Oren, caja como objeto, anotaciones y gestos, sin nuevo rig; RB04 señal visual opcional solo si aprobada, no poder del Guía. QA documental: variantes C2, sin piloto, don incompatible, otro jugador ausente, no señal, consentimiento negado, tarea no disponible, pausa y caja ausente. Pruebas de motor/hardware pendientes.
+
+## Nota editorial v002
+Segunda pasada de prosa según v005: motivos de cuencos, escritura y observación, atmósfera, humor propio y subtexto; conservar IDs, hechos, ramas, palabra reservada y estado candidato. Las nuevas imágenes y detalles son propuestas literarias. Revisión humana, separación completa de texto/control y QA física pendientes.

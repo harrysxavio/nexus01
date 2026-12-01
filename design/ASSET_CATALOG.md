@@ -52,3 +52,15 @@ Dormir, escuchar y escribir: fuentes corregidas aceptadas, 15 archivos exportado
 
 ## Rig técnico v0.19
 Piloto de Tovan: 15 piezas, jerarquía, herramientas offline, prueba de brazo. [Registro](characters/ursak/bambu/tovan/rig/v019/README.md) · [Manifiesto](asset-manifest-v019-rig.json). No aumenta el conteo de actividades terminadas. Completar piezas ocultas y poses sentadas, comer/beber antes de producción de combate. Los recursos rechazados no se incorporan.
+
+## Hojas maestras Ursak — RB01
+Tovan y Rhydan (5 vistas) y Orven (4) aprobados visualmente y almacenados en Drive; comparación ilustrativa también almacenada. [Registro](characters/ursak/README.md) · [Manifiesto](asset-manifest-ursak-turnarounds.json). Pendientes cobertura opuesta, vista 135° de Orven, medición y rig. No contar como clips terminados. Estándar obligatorio docs/CHARACTER_CREATION_STANDARD.md.
+
+## Ursak — hojas oficiales vigentes
+Tovan, Orven y Rhydan: ocho vistas aprobadas y verificadas en Drive por nombre, tamaño y ubicación. Sustituyen hojas incompletas. [Inventario activo](characters/ursak/ACTIVE_ASSETS.md) y [manifiesto](asset-manifest-ursak-turnarounds.json) prevalecen sobre entradas históricas. 16 archivos obsoletos retirados; conservar rig v0.19 y base v0.14, pilotos v0.16/v0.17 hasta sustitución aprobada. No reimportar ZIP v0.13. No se ha validado rig ni hardware.
+
+## RB01 — Saeryn aprobada
+Hoja oficial de ocho vistas con códice separado en Drive, verificada por nombre, ruta y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). QA anatómica y rig pendientes; no contar como clip. Siguiente Maelor, luego Kaedra, uno a uno.
+
+## RB01 — Maelor aprobado
+Hoja oficial de ocho orientaciones, bastón separado, cuernos diferenciados y bolsillo lateral único previsto en muslo izquierdo. Drive verificado por nombre, ubicación y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). QA de asimetría y rig pendientes. Siguiente: Kaedra.

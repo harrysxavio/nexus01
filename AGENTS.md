@@ -55,3 +55,18 @@ Antes de redactar o publicar cada lote, consultar [CONTINUIDAD_NARRATIVA.md](doc
 
 ## Crecimiento literario de los Raiders
 Aplicar [estándar narrativo vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md), sección 11, y [biblioteca de arcos](docs/adventures/RB03/arcos/README.md). Historias ricas, con crecimiento orgánico mediante experiencias y diálogos, sin sermones ni abrumar. No evaluar ni manipular al Guía, no imponer moraleja o puntuación moral, no modificar personalidad por texto. Respetar identidad persistida, variantes de origen, canon, clima, mapa y recuerdos reales. Validar el arco de muestra antes de multiplicar campañas. No iniciar implementación ni declarar QA física inexistente.
+
+## Segunda pasada literaria obligatoria RB03
+Consultar ESTANDAR_NARRATIVO vigente, sección 12 (v005). El propietario solicita elevar la calidad narrativa: manuscrito autónomo, atmósfera funcional, tensión y subtexto, voz individual y evolución mediante acciones, sin sermones ni saturación. Revisar prosa visible antes de publicar y después validar continuidad y ramas. No confundir prosa con metadatos. Aplicar gradualmente a guiones anteriores sin alterar hechos ni IDs aprobados. No declarar revisión exhaustiva, canon o hardware aprobado por una publicación.
+
+## Puerta de creación de personajes RB01
+Antes de generar o modificar arte de personajes, leer [CHARACTER_CREATION_STANDARD.md](docs/CHARACTER_CREATION_STANDARD.md), biblia y skill rune-boy-character-rig. Aplicar comparativa contra fuentes Ursak aceptadas, identidad cultural y formato limpio de giro; cinco vistas reales mínimas, completar cobertura de ocho vistas por dibujo o reflejo validado según simetría. No presentar candidatos con deriva ni afirmar rig listo por concepto. Guardar aprobados en Drive por rutas y actualizar GitHub con estados y QA. Ver [catálogo Ursak](design/characters/ursak/README.md).
+
+## Limpieza activa de recursos RB01
+Aplicar design/characters/ursak/ACTIVE_ASSETS.md. Mantener una sola hoja maestra oficial por personaje; no reintroducir turnarounds sustituidos ni paquetes obsoletos. Las hojas vigentes Ursak tienen ocho orientaciones. Preservar únicamente fuentes necesarias, clips vigentes y dependencias técnicas verificadas; no borrar rig en uso sin reemplazo reproducible. Distinguir arte aprobado de QA técnica. El paquete v0.13 está retirado, no ejecutar su importación.
+
+## Entrada de Rig Lab
+Leer [RIG_LAB_HANDOFF.md](design/characters/RIG_LAB_HANDOFF.md) antes de construir o modificar rigs y clips. Resolver fuentes vigentes, comprobar dependencias y presentar GIF por movimiento antes de publicar como recurso válido.
+
+## Narrativa de acción RB03 — v006
+Consultar ESTANDAR_NARRATIVO §13 y Volumen IV. Mantener aventura literaria, mayor acción e interactividad: amenaza visible, objetivo, intervención opcional del Guía, resolución del Raider autónomo y motor, guardar, animar, narrar. No exigir reacción rápida ni cambiar ENCOUNTERS_V012. Escribir combate, victoria, derrota, rescate, retirada y reanudación según estado. No inventar mapas, poderes, recursos ni efectos. No imponer moralización. La matriz SAGA_MEMORIA_CAMINOS_V001 es documento de autor; no revelar secretos por asociación ni requerir todos los arquetipos.

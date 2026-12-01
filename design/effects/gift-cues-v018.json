@@ -1,0 +1,72 @@
+{
+  "revision": "v018",
+  "source": "gift-cues-v017.json",
+  "status": "candidate_not_runtime",
+  "gift_cue_review": [
+    {
+      "primitive": "REVEAL_CLUE",
+      "candidate_visual_reuse": [
+        "VFX_G03"
+      ],
+      "notes": "revelación; requiere adaptación estética Raider y pista autorada",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "CALM_CREATURE",
+      "candidate_visual_reuse": [],
+      "notes": "D01 art approved; scene authorization and whitelist pending; no mind control",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D01",
+      "art_approval": "approved"
+    },
+    {
+      "primitive": "STABILIZE_OBJECT",
+      "candidate_visual_reuse": [
+        "VFX_G07",
+        "VFX_R03"
+      ],
+      "notes": "solo adaptación Raider y objetivo marcado; no crear colisión",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "FIND_ROUTE",
+      "candidate_visual_reuse": [],
+      "notes": "Transient ancient wayfinding beacons; candidate review only. Valid route authorized by scene and graph; no physical objects, collision or unlocking.",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D02",
+      "art_approval": "pending",
+      "visual_revision": "v018",
+      "rejected_revision": "v017"
+    },
+    {
+      "primitive": "PROTECT_ALLY",
+      "candidate_visual_reuse": [
+        "VFX_G01"
+      ],
+      "notes": "solo adaptación Raider y mitigación autorizada",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "RECALL_LORE",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de memoria; no confundir con revelación",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "REPAIR_OBJECT",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de reparación; ANCHOR no repara",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "SIGNAL_ALLY",
+      "candidate_visual_reuse": [],
+      "notes": "falta cue de señal; LINK no equivale a comunicación",
+      "runtime_whitelist_approved": false
+    }
+  ],
+  "founder_art_approved": 13,
+  "new_cue_candidates": 2,
+  "uncovered_specific_cues": 3,
+  "definitive_assignments": 0
+}

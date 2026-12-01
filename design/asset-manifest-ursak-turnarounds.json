@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "status": "official_owner_approved_art_reference_technical_QA_pending",
+  "storage": "google_drive",
+  "verified": "remote_listing_name_parent_size_not_hash",
+  "characters": [
+    {
+      "id": "tovan",
+      "path": "design/characters/ursak/bambu/tovan/reference/tovan-turnaround-360.png",
+      "bytes": 2083791,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "eight visible orientations, approximate visual classification; exact angles not measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "pilot_v019",
+      "githubBinary": false
+    },
+    {
+      "id": "orven",
+      "path": "design/characters/ursak/albos/orven/reference/orven-turnaround-360.png",
+      "bytes": 2053799,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "eight visible orientations, approximate visual classification; exact angles not measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "githubBinary": false
+    },
+    {
+      "id": "rhydan",
+      "path": "design/characters/ursak/bermejos/rhydan/reference/rhydan-turnaround-360.png",
+      "bytes": 2238191,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "eight visible orientations, approximate visual classification; exact angles not measured",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "githubBinary": false
+    }
+  ],
+  "active_reference_only": true
+}

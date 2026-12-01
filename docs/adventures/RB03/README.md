@@ -81,7 +81,7 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 | RB-A18 | [La torre de los nueve ecos](RB-A18-torre-nueve-ecos.md) | 3 |
 | RB-A19 | [La noche de las mesas largas](RB-A19-noche-mesas-largas.md) | 3 variantes cotidianas (no familias de desenlace) |
 
-Total acumulado: 19 guiones nuevos y piloto previo, 52 familias de desenlace de aventuras nuevas y tres variantes cotidianas. [Control de continuidad obligatorio](CONTINUIDAD_NARRATIVA.md). Canon y QA pendientes; no son aventuras ejecutables todavía.
+Total hasta Volumen III: 19 guiones nuevos y piloto previo, 52 familias de desenlace de aventuras nuevas y tres variantes cotidianas. [Control de continuidad obligatorio](CONTINUIDAD_NARRATIVA.md). Canon y QA pendientes; no son aventuras ejecutables todavía.
 
 ## QA de preproducción
 
@@ -100,4 +100,24 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 - v005: A17–A19 publicados; estándar rector v003 y registro de continuidad, nodos/aristas comprobados en JSON para el lote. A17 reutiliza A06 y profundiza Veyran por testimonios; A18 anexo interior candidato; A19 convivencia, nueve voces de muestra. Sin cambios en mapa, reglas ni firmware.
 
 ## Arcos personales — orígenes y crecimiento
-[RB-P01: El guardián de la última semilla](arcos/README.md), arco de muestra de Ursak chamánico, tres capítulos publicados con variantes de origen y cierres abiertos. P02 (Lethari guerrera) y P03 (Aethrakar erudita) publicados en tres capítulos cada uno; los otros seis arquetipos conservan anclas de CHARACTERS_V06. Total nueve capítulos personales de papel. El catálogo general sigue en 19 guiones más piloto; capítulos personales se cuentan aparte. [Estándar v004](ESTANDAR_NARRATIVO.md) incorpora riqueza emocional y crecimiento sin sermones. [Continuidad](CONTINUIDAD_NARRATIVA.md) registra el lote.
+[RB-P01: El guardián de la última semilla](arcos/README.md), arco de muestra de Ursak chamánico, tres capítulos publicados con variantes de origen y cierres abiertos. P02 (Lethari guerrera), P03 (Aethrakar erudita), P04 (Ursak guerrero) y P05 (Aethrakar chamánico) publicados en tres capítulos cada uno; P06 (Aethrakar guerrera) y P07 (Ursak erudito) publicados en tres capítulos cada uno; P08 (Lethari erudita) y P09 (Lethari chamánico) completan la primera colección de nueve arcos y veintisiete capítulos personales de papel. El catálogo general se amplía en Volumen IV; capítulos personales se cuentan aparte. [Estándar v006](ESTANDAR_NARRATIVO.md) conserva crecimiento orgánico y segunda revisión literaria, y añade acción épica e interactividad. [Continuidad](CONTINUIDAD_NARRATIVA.md) registra el lote.
+
+P04/P05: [biblioteca de arcos, revisión 003](arcos/README.md). Se conservan los 19 guiones generales más piloto. Validación documental de continuidad registrada; sin implementación.
+
+Revisión literaria: P01–P05 v002, quince capítulos personales; [biblioteca rev005](arcos/README.md). Los 20 guiones generales permanecen sin segunda revisión integral. No se modifica el mapa ni el motor.
+
+P06/P07: [biblioteca rev006](arcos/README.md), seis nuevos capítulos según estándar v005. 7 arcos y 21 capítulos personales; catálogo general intacto. QA documental, no implementación.
+
+P08/P09: [biblioteca rev007](arcos/README.md), seis capítulos nuevos con estándar v005. Cobertura de los nueve arquetipos; 27 capítulos personales, 20 guiones generales incluido piloto, sin implementación ni cambio de mapa. Propuesta siguiente: matriz de convergencia de saga, revisión previa a ejecución.
+
+## Volumen IV — Donde la oscuridad tiene dientes
+[Índice de acción, criterios de ritmo y coordinación](VOLUMEN_IV.md).
+| ID | Guion | Familias de desenlace |
+|---|---|---|
+| RB-A20 | [La reina de los hilos negros](RB-A20-reina-hilos-negros.md) | 4 |
+| RB-A21 | [La campana sobre los tejados](RB-A21-campana-tejados.md) | 4 |
+| RB-A22 | [La cacería del Quebravientos](RB-A22-caceria-quebravientos.md) | 4 |
+| RB-A23 | [La galería del último eco](RB-A23-galeria-ultimo-eco.md) | 3 |
+Total vigente: **23 guiones nuevos + piloto (24), 67 familias generales, tres variantes cotidianas A19, 27 capítulos personales en nueve arcos**. Cinco pulsos máximos por encuentro del Volumen IV; no ejecución. [Matriz de convergencia de saga](SAGA_MEMORIA_CAMINOS_V001.md): evidencia y límites de los nueve arcos y acontecimientos comunes, 19 IDs cotejados con guiones. Próximo capítulo común todavía concepto. Estándar rector v006 sección 13 acción épica. No mapa, arte, reglas ni firmware modificados.
+
+A22/A23 publicados con estándar v006: cacería y escape ambiental, 7 familias nuevas. [Demandas incrementales RB05](RB05_DEMANDAS_NARRATIVAS.md) documenta nuevos NPC/criatura, referencias y requisitos de rig sin modificar su inventario maestro. Geografía candidata de A10/A08 cotejada; ningún cambio al mapa regional ni al motor.

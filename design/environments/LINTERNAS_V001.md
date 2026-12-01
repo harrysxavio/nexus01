@@ -1,5 +1,5 @@
 # RB-MAP-03.04 — Valle de las Mil Linternas v001
-Estado: piloto visual en revisión humana, QA digital parcial aprobado, sin validación física. Nodo estable linternas.
+Estado: dirección artística aprobada por propietario, QA digital parcial aprobado, sin validación física. Nodo estable linternas.
 ## Identidad y geografía
 Refugio neutral de la Encrucijada de Eldrath. Aldea ribereña con casas de piedra y madera, huertos, terrazas y plaza transitable. Conexiones directas según el grafo: Puente de la Memoria, Campamento de los Viajeros, Vado de las Piedras Blancas, Atalaya del Susurro y Cripta de los Ancestrales. Atalaya y cripta no se revelan antes de su descubrimiento. El puente local de la imagen es un puente de la aldea, no el nodo Puente de la Memoria. Los canales antiguos y estructuras erosionadas integran la vida diaria, sin que los Raiders conozcan el origen tecnológico.
 ## Historia, cultura y juego
@@ -12,7 +12,7 @@ Máster diurno independiente 1132×1389, pixel art detallado de fantasía épica
 | PNG día/noche 410×502 RGB | Pasa | Aserciones de dimensiones y modo |
 | RGB565 LE 411640 bytes cada uno | Pasa | Conversión y lectura de palabras de 16 bits iguales a las esperadas |
 | Geometría día/noche | Pasa por construcción | Iluminación por píxel y misma transformación, desplazamiento geométrico 0 px; no detección de colisiones ni medición visual independiente |
-| Consistencia con 3 escenarios anteriores | Comparación preparada; revisión artística pendiente | Lámina a escala nativa |
+| Consistencia con 3 escenarios anteriores | Comparación preparada; aprobación artística registrada | Lámina a escala nativa |
 | Vista día/noche y GIF | Generados | Previews HUD provisional, GIF alternante sin movimiento de cámara |
 | Integridad ZIP | Pasa | testzip sin errores; SHA-256 de archivos en manifest.json |
 | Escala y anclas RB01 | Pendiente | No se integró un sprite no autorizado |
