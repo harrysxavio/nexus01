@@ -53,3 +53,5 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ### RB03 — Acción épica y convergencia
 [Volumen IV](docs/adventures/RB03/VOLUMEN_IV.md) incorpora A20 (araña gigante) y A21 (defensa urbana), 22 aventuras generales incluido piloto, 60 familias de desenlace y 27 capítulos personales. [Estándar v006](docs/adventures/RB03/ESTANDAR_NARRATIVO.md) añade acción épica sin cambiar reglas. [Matriz de saga](docs/adventures/RB03/SAGA_MEMORIA_CAMINOS_V001.md) conecta evidencias opcionales; 19 IDs cotejados. Guiones de papel, QA de mapa interior, ejecución, arte y placa pendientes.
+
+RB03 actualización Volumen IV rev002: A22 Quebravientos y A23 Galería del último eco, 24 aventuras generales incluido piloto, 67 familias de desenlace y 27 capítulos personales. [Demandas narrativas incrementales RB05](docs/adventures/RB03/RB05_DEMANDAS_NARRATIVAS.md). Estándar v006; anclas y rutas regionales candidatas, no implementación.
