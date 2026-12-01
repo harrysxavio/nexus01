@@ -55,3 +55,6 @@ R03 v011 Raíces del Juramento aprobado artísticamente. R04 candidato: impacto 
 
 ### v013
 R04 v012 Golpe del Coloso aprobado artísticamente. R05 candidato: movilidad con estela baja detrás del actor, origen móvil, suelo constante y trayectoria autorizada; no proyectil ni teletransporte. Distinguir traslación de prueba con sprite estático de carrera sincronizada. Invertir pivote y offset junto al sprite cuando se valide orientación contraria. No imponer alcance o velocidad por demostración. Conservar deuda G01–G03, comprobar rutas relativas del mapping y no asignar raza/casta por nombre.
+
+### v014
+R05 v013 Paso de la Liebre aprobado artísticamente. R06 candidato: crecimiento angular de cristales, escarcha y disipación, no recolor de otro efecto ni congelación/colisión inferida. Corregir línea basal por fila sin cambiar escala por cuadro; revisar contornos y bruma en ambos fondos. Deuda G01–G03 completada con seis complementos derivados de atlas originales verificados por SHA-256, sin modificar arte aprobado; QA_SUPPLEMENTS.json y script en Drive v014. Registro maestro incluye rutas de contacto y movimiento reducido. Set fundador 13 rediseñados, 12 aprobados artísticamente. Antes de ampliar, preparar mapping de compatibilidad sin asignar definitivamente ni confundir don único, técnica aprendida y poder del Guía.
