@@ -67,3 +67,6 @@ Aplicar design/characters/ursak/ACTIVE_ASSETS.md. Mantener una sola hoja maestra
 
 ## Entrada de Rig Lab
 Leer [RIG_LAB_HANDOFF.md](design/characters/RIG_LAB_HANDOFF.md) antes de construir o modificar rigs y clips. Resolver fuentes vigentes, comprobar dependencias y presentar GIF por movimiento antes de publicar como recurso válido.
+
+## Narrativa de acción RB03 — v006
+Consultar ESTANDAR_NARRATIVO §13 y Volumen IV. Mantener aventura literaria, mayor acción e interactividad: amenaza visible, objetivo, intervención opcional del Guía, resolución del Raider autónomo y motor, guardar, animar, narrar. No exigir reacción rápida ni cambiar ENCOUNTERS_V012. Escribir combate, victoria, derrota, rescate, retirada y reanudación según estado. No inventar mapas, poderes, recursos ni efectos. No imponer moralización. La matriz SAGA_MEMORIA_CAMINOS_V001 es documento de autor; no revelar secretos por asociación ni requerir todos los arquetipos.
