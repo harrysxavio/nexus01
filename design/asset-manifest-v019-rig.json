@@ -1,0 +1,52 @@
+{
+  "version": "0.19",
+  "status": "technical_pilot_not_game_asset",
+  "root": "design/characters/ursak/bambu/tovan/rig/v019/",
+  "reference": "Tovan v0.14",
+  "source_decoded_rgba_sha256": "0290b1bdbd3da312411dd2007e2a23fe031adf75908ff0ec68c87d4a647ded45",
+  "cell": [
+    96,
+    112
+  ],
+  "parts": 15,
+  "connections": 14,
+  "neutral_visible_pixel_match": true,
+  "geometry_test_poses": 100,
+  "geometry_assertions": 1400,
+  "storage": "google_drive",
+  "files": [
+    {
+      "name": "RUNE-BOY_v019_rig_tecnico.zip",
+      "bytes": 294170,
+      "verified": "name_and_size"
+    },
+    {
+      "name": "rig-parts-review.png",
+      "bytes": 39308,
+      "verified": "name_and_size"
+    },
+    {
+      "name": "arm-reach-test.gif",
+      "bytes": 150024,
+      "verified": "name_and_size"
+    },
+    {
+      "name": "rig.json",
+      "bytes": 5242,
+      "verified": "name_and_size"
+    },
+    {
+      "name": "qa.json",
+      "bytes": 432,
+      "verified": "name_and_size"
+    }
+  ],
+  "zip_sha256_local": "8dc8dfee59a3b9c483e071c6b70007b2078c054914a2ad063075240bf1ece19a",
+  "pending": [
+    "hidden art",
+    "all-limb pose visual QA",
+    "props and seated transitions",
+    "alternate views",
+    "hardware"
+  ]
+}

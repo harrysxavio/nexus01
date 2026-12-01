@@ -49,3 +49,6 @@ Tres actividades corregidas exportadas (descanso, lectura, meditación), 17 arch
 
 ## Lote v0.17
 Dormir, escuchar y escribir: fuentes corregidas aceptadas, 15 archivos exportados a Drive y verificados por nombre/tamaño. [Manifiesto](asset-manifest-v017.json). Revisión de exportación piloto y hardware pendientes. Siguiente: comer y beber, transición de posturas, combate.
+
+## Rig técnico v0.19
+Piloto de Tovan: 15 piezas, jerarquía, herramientas offline, prueba de brazo. [Registro](characters/ursak/bambu/tovan/rig/v019/README.md) · [Manifiesto](asset-manifest-v019-rig.json). No aumenta el conteo de actividades terminadas. Completar piezas ocultas y poses sentadas, comer/beber antes de producción de combate. Los recursos rechazados no se incorporan.

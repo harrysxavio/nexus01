@@ -22,3 +22,6 @@ Descanso, lectura y meditación: 4 poses por clip, escala anatómica aproximada 
 
 ## Actividades v0.17
 Fuentes corregidas aprobadas; dormir, escuchar y escribir exportados como clips piloto de cuatro poses. 15 archivos en Drive, [QA](QA_V017.md) y [metadatos](clip-manifest-v017.json). Mantener v0.14 como base anatómica. Dormir sostiene cuadro final; respiración dormido pendiente.
+
+## Rig técnico v0.19
+[Modelo articulado piloto](rig/v019/README.md) en Drive; base v0.14 intacta. Piezas y herramientas en ZIP, prueba de brazo y QA matemático. No son clips finales. Falta validar posturas sentadas y props.

@@ -94,3 +94,6 @@ El propietario aprueba continuar creando aventuras y autoriza usar Drive solo cu
 
 ## RB03 — requisitos narrativos permanentes y cierre del catálogo inicial
 El propietario aprueba continuar y solicita conservar en un lugar clave de GitHub los requisitos de escritura de aventuras, narrativa y guiones. Se establece ESTANDAR_NARRATIVO v002 sección 9 como referencia editorial obligatoria, enlazada desde AGENTS.md, README raíz y NARRATIVE_V010. Incluye calidad literaria, variedad, voces, ramas escritas, agencia, memoria, modo clásico, plantilla, publicación y QA. A10–A13 publicados en Volumen II; total trece nuevos guiones y piloto. No implica aprobación de nuevos detalles de canon ni autorización de firmware, backend o IA. Drive solo si aporta valor.
+
+## Método de producción por rig
+Propietario aprueba adoptar rig 2D y añadir skill si procede. Coherencia anatómica obligatoria sin necesidad de recordatorio. Tovan v0.14 permanece como referencia. Rig técnico piloto v0.19 separado de sprites aprobados, no iniciar firmware. Comida, bebida y transiciones pendientes de arte coherente.

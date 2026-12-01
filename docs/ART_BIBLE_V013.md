@@ -15,3 +15,6 @@ Tovan v0.14 (96×112, pivote 48,108, idle 8, walk 12) es referencia de producci�
 
 ## Puerta obligatoria de coherencia visual
 Antes de publicar cualquier lote de personajes, comparar cada pose y cuadro con la base aceptada en la misma escala de render (sin ajustar altura por postura), con una línea de apoyo común cuando corresponda. Revisar cabeza y rostro (silueta, ojos, orejas, pelo), proporciones de torso, brazos, manos, piernas y pies, vestuario, ornamentos, colores y continuidad de movimiento. Considerar perspectiva y escorzo. Registrar medidas comparables y distinguir estimaciones de mediciones; una celda de dimensiones correctas no demuestra anatomía consistente. Preferir reutilizar capas maestras y rigs; una aprobación estética de fuente no sustituye QA de exportación. Si hay diferencias de identidad, corregir antes de publicar; no conservar pruebas rechazadas en carpetas activas. Aplicar a todos los Raiders, NPC y enemigos sin excepciones. No aprobar por defecto ni declarar validación física sin prueba.
+
+## Rig como método de producción
+Prevalece [CHARACTER_RIG_STANDARD.md](CHARACTER_RIG_STANDARD.md) y skill rune-boy-character-rig. Mantener Tovan v0.14 como anatomía maestra. Rig offline y sprites exportados. Validar piezas ocultas, contactos y coherencia antes de aprobación; no generar libremente cada cuadro.
