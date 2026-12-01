@@ -69,7 +69,7 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 
 ## Volumen III — El juramento de los que regresan
 
-[Índice, dossier de antagonista y coordinación](VOLUMEN_III.md). Tres guiones nuevos con oleadas, jefe por fases y cooperación opcional.
+[Índice, dossier de antagonista y coordinación](VOLUMEN_III.md). Seis guiones con oleadas, jefe por fases, cooperación, misterio, laberinto y vida cotidiana.
 
 | ID | Guion | Familias de desenlace |
 |---|---|---|
@@ -77,7 +77,11 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 | RB-A15 | [La fortaleza sin alba](RB-A15-fortaleza-sin-alba.md) | 3 |
 | RB-A16 | [La vigilia de las dos hogueras](RB-A16-vigilia-dos-hogueras.md) | 3 |
 
-Total acumulado: 16 guiones nuevos y piloto previo, 46 familias de desenlace de los nuevos. Canon y QA pendientes; no son aventuras ejecutables todavía.
+| RB-A17 | [El nombre que dejó la nieve](RB-A17-nombre-nieve.md) | 3 |
+| RB-A18 | [La torre de los nueve ecos](RB-A18-torre-nueve-ecos.md) | 3 |
+| RB-A19 | [La noche de las mesas largas](RB-A19-noche-mesas-largas.md) | 3 variantes cotidianas (no familias de desenlace) |
+
+Total acumulado: 19 guiones nuevos y piloto previo, 52 familias de desenlace de aventuras nuevas y tres variantes cotidianas. [Control de continuidad obligatorio](CONTINUIDAD_NARRATIVA.md). Canon y QA pendientes; no son aventuras ejecutables todavía.
 
 ## QA de preproducción
 
@@ -92,3 +96,5 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 - v003: A10–A13 publicados; trece guiones nuevos, 37 familias de desenlaces sin contar piloto, nueve macroregiones cubiertas narrativamente. Estándar rector v002 de lectura obligatoria enlazado desde AGENTS.md, NARRATIVE_V010 y README raíz. Guiones no compilados ni probados; nuevas localidades candidatas. Próxima línea editorial propuesta: historias personales, encuentros variados, revisión de repetición estructural y variantes de los nueve arquetipos.
 
 - v004: A14–A16 y Volumen III publicados; Veyran/Orden del Umbral como propuestas de antagonista recurrente, jefe en cuatro pulsos y guion cooperativo con alternativa individual. No se modifica firmware ni reglamento.
+
+- v005: A17–A19 publicados; estándar rector v003 y registro de continuidad, nodos/aristas comprobados en JSON para el lote. A17 reutiliza A06 y profundiza Veyran por testimonios; A18 anexo interior candidato; A19 convivencia, nueve voces de muestra. Sin cambios en mapa, reglas ni firmware.
