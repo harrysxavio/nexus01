@@ -1,0 +1,113 @@
+{
+  "version": "0.17",
+  "status": "source_approved_technical_pilot",
+  "reference": "Tovan v0.14",
+  "files": [
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/sleep-v017.png",
+      "bytes": 36968,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/sleep-v017.gif",
+      "bytes": 64935,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-sleep-v017.png",
+      "bytes": 162058,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-sleep-v017.gif",
+      "bytes": 362975,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/listen-v017.png",
+      "bytes": 46796,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/listen-v017.gif",
+      "bytes": 100190,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-listen-v017.png",
+      "bytes": 161659,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-listen-v017.gif",
+      "bytes": 454723,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/write-v017.png",
+      "bytes": 44395,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/write-v017.gif",
+      "bytes": 114762,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-write-v017.png",
+      "bytes": 161827,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/santuario-write-v017.gif",
+      "bytes": 546985,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/activities-original-v017.png",
+      "bytes": 1512751,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v017/comparison-scale-v017.png",
+      "bytes": 61720,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json",
+      "bytes": 6416,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    }
+  ],
+  "notes": "Local hashes in extended Drive manifest; remote hashes not independently checked."
+}

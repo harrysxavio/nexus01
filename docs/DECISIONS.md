@@ -82,3 +82,6 @@ Tovan v0.14 aceptado como referencia de producción. El propietario exige conser
 
 ## Actividades v0.16
 Propietario acepta las tres fuentes corregidas y pide continuar. Exportación de tres clips piloto y comparación de escala; Drive verificado. No declarar aprobadas las exportaciones por la aceptación de fuentes. Sin modificación de la base v0.14 ni historial de recursos rechazados en árbol activo.
+
+## Actividades v0.17
+Propietario aprueba hoja corregida y autoriza publicación directa tras aprobación. Exportaciones normalizadas y comparativa de escala, archivos publicados en Drive. Conservar v0.14 como referencia anatómica; no confundir aprobación visual con QA física ni afirmar coincidencia anatómica exacta. No conservar versiones rechazadas en carpetas activas.

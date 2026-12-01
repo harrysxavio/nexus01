@@ -19,3 +19,6 @@ Tovan v0.14 aceptado para continuar. Usar `sprites/base-v014.png` de Drive como 
 
 ## Actividades v0.16
 Descanso, lectura y meditación: 4 poses por clip, escala anatómica aproximada anclada a v0.14. 17 archivos en Drive. [QA](QA_V016.md) · [metadatos](clip-manifest-v016.json). Exportaciones pendientes de revisión final; no rig compartido ni validación física.
+
+## Actividades v0.17
+Fuentes corregidas aprobadas; dormir, escuchar y escribir exportados como clips piloto de cuatro poses. 15 archivos en Drive, [QA](QA_V017.md) y [metadatos](clip-manifest-v017.json). Mantener v0.14 como base anatómica. Dormir sostiene cuadro final; respiración dormido pendiente.
