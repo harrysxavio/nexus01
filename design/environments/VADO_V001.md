@@ -1,0 +1,10 @@
+# RB-MAP-03.08 — Vado de las Piedras Blancas v001
+ID vado. Región Encrucijada de Eldrath. Dirección artística día/noche aprobada por propietario; másters respaldados; QA técnico pendiente.
+## Geografía e identidad
+Paso poco profundo de un río entre praderas, juncos y colinas suaves. Losas claras forman el paso; pequeños hitos de piedra erosionados se integran en el paisaje. Sin arquitectura monumental, cascadas distantes ni aros gigantes: su identidad es una ruta natural abierta. Los Raiders desconocen si las losas o hitos tienen origen ancestral. No confirmar hipótesis como canon.
+## Historia y juego
+Ruta alternativa al Puente de la Memoria. Conexiones según grafo: Arboleda de las Costillas, Campamento de los Viajeros, Valle de las Mil Linternas. No añadir servicios al grafo. Actividades candidatas: observar corriente, evaluar cruce, continuar viaje, conversar; crecidas pueden restringir acceso si reglas/eventos autorizados lo determinan. No penalizar ausencia ni resolver decisiones importantes sin jugador. NPC y eventos coordinados con RB03 y PILOT_V010.
+Texto visible candidato: «Las piedras blancas asomaban entre las aguas, como un camino que el río había decidido perdonar.»
+Audio candidato: corriente suave, viento entre juncos, aves e insectos. Efectos futuros: reflejos y movimiento del agua por capas. La geometría de las piedras es especialmente crítica: las anclas del cruce requieren comprobación manual y ruta por puntos, no marcha horizontal sobre agua. No deducir colisión de la ilustración.
+## Arte y transferencia
+Día: luz cálida natural, piedras claras, praderas. Noche: luz lunar azul y reflejos, misma composición general. Máster generativo independiente por variante, sin UI ni actores. Drive design/environments/vado/: vado-master-dia-v001.png y vado-master-noche-v001.png; verificados por listado. No afirmar igualdad geométrica exacta sin medir anclas. Pendientes exportaciones 410×502/RGB565, manifest SHA-256, ZIP, comparación nativa y con sprites RB01, validación física. Sin firmware. Aplicar ENVIRONMENT_VISUAL_QA_STANDARD_V001.
