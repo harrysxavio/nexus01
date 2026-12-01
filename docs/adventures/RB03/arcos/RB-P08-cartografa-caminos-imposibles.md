@@ -132,7 +132,7 @@ A. Recorrer el trazado accesible cruce-bosque-vado si ambos tramos conocidos, ab
 B. Pedir a Darel o Iren acompañamiento consentido por itinerario seguro; si Iren no presente, solo Darel si acepta. «[R] dejó que su acompañante describiera el camino antes de mostrarle el dibujo». p08_witness_walk_intention.
 C. Mantener investigación en cruce, comparar avisos públicos sin viaje. «[R] dejó la brújula sobre la mesa autorizada, si la tenía. —Hoy vamos a discutir con el papel, no con el terreno». S06C.
 O. Resolver opción válida. Si no existe itinerario, S06C. No trasladar NPC o Raider por narración.
-**Control:** cruce-bosque-vado-campamento o cruce-bosque-vado-linternas solo rutas validadas; regreso por tramos disponibles. Alternativa por cruce-puente-linternas únicamente con puente habilitado, no atajo físico. Si la experiencia se ubica en bosque, utilizar segmento seguro validado, no nuevo laberinto regional.
+**Control:** cruce-bosque-vado-campamento o cruce-bosque-vado-linternas solo rutas validadas; regreso por tramos disponibles. El recorrido de C2 se limita a cruce-bosque-vado y sus continuaciones válidas. Si esos tramos no están habilitados, rama C de consulta local; el puente no sustituye el episodio. Alternativa por cruce-puente-linternas solo en C3.S04B/C cuando bridge_state permita y se confirme el itinerario, no atajo físico. En bosque, utilizar segmento seguro validado, no nuevo laberinto regional.
 
 ### P08.C2.S03 · Las costillas bajo las hojas
 **Control:** entrada bosque tras movimiento comprobado; encuentro candidato en borde autorizado de sendero, sin acceder a zona de A02 restringida. Si itinerario no pasa por bosque, variante en acceso seco del vado, no introducir arcos metálicos de bosque allí. No afirmar terreno cambiado.
@@ -151,7 +151,7 @@ Más adelante, el camino se dividía en dos direcciones visibles: una conducía 
 **Control:** las dos direcciones son anclas escénicas candidatas dentro de nodo, no dos nuevas aristas; acceso no comprobado nunca transitable. p08_landmark_seen si observado.
 
 ### P08.C2.S04 · La orientación discutida (puzzle de referencias)
-**Control:** dos referencias visibles, comparación sin depender de color, sonido, brújula mágica ni tiempo real. No transformar discrepancia en pasaje secreto. Dos acciones por pantalla.
+**Control:** dos referencias visibles comprobadas para la comparación completa; si solo hay una, variante parcial. Comparación sin depender de color, sonido, brújula mágica ni tiempo real. No transformar discrepancia en pasaje secreto. Dos acciones por pantalla.
 
 **Manuscrito**
 [R] trazó la posición del primer hito. El segundo no quedaba donde lo habría colocado siguiendo el dibujo antiguo. Volvió a medir. Si acompañante presente, este le señaló una referencia que ella no había considerado.
@@ -159,6 +159,7 @@ Más adelante, el camino se dividía en dos direcciones visibles: una conducía 
 —Eso no estaba en el mapa —dijo.
 
 Si acompaña Darel: —Por eso hemos salido a mirar.
+Si no hay acompañante: «[R] volvió a comparar el dibujo con el hito, sin atribuir observaciones a otra persona».
 
 **Ramas**
 A. Comparar dos hitos comprobados desde lugar seguro. Éxito: «[R] marcó la diferencia con una línea discontinua. No había conseguido encajar los dibujos, pero sabía qué parte había observado». p08_landmarks_compared. Si solo un hito visible: «Dejó el segundo sin dibujar». p08_landmark_partial.
@@ -197,7 +198,7 @@ Si amenaza/crecida impide cruzar, ocultar A/B no válidas. Sin regreso, checkpoi
 **Control:** p08_ch2_seen, posada o linternas accesible, Iren presente y conversación autorizada; Darel opcional. Si no, pausa. No afirmar reunión anterior si no ocurrió. 
 
 **Manuscrito**
-Iren reconoció la letra de Vessa en el margen del mapa, si [R] podía mostrárselo. No recordó haber pasado por el lugar que [R] había dibujado en su último viaje.
+Iren reconoció la letra de Vessa en el margen del mapa, si [R] podía mostrárselo. Si C2 produjo referencias y [R] las compartió, Iren no recordó haber pasado por aquel lugar. Si no hubo recorrido comprobado, Iren examinó únicamente el trazado antiguo, si disponible, o escuchó la pregunta de [R].
 
 —Me acuerdo de que alguien me hizo sitio —dijo—. Había dicho que me esperaría hasta que pudiera continuar.
 
@@ -217,7 +218,7 @@ La viajera explicó que su relato original había incluido el compromiso de una 
 **Control:** comparar únicamente avisos y rutas comprobadas durante C2 o registros públicos autorizados actuales. Si faltan datos, versión parcial. No usar otros jugadores como prueba sin presencia/consentimiento.
 
 **Manuscrito**
-Darel, si presente, señaló la referencia del tramo que había comprobado con [R]. Una cosa era conocer el camino; otra, disponer de permiso o compañía para recorrerlo en determinadas condiciones.
+Darel, si presente y realmente acompañó a [R] en ese tramo, señaló la referencia comprobada; si no acompañó, solo describió avisos públicos que conocía. Una cosa era conocer el camino; otra, disponer de permiso o compañía para recorrerlo en determinadas condiciones.
 
 [R] separó sus anotaciones: lo que había visto, lo que le habían contado y lo que todavía intentaba imaginar.
 
@@ -254,7 +255,7 @@ Iren examinó la copia.
 
 Iren eligió el alcance de su testimonio. [R] respetó aquella decisión.
 
-**Control:** p08_partial_map_shared si publicación efectiva y permiso; si no p08_map_share_pending. No divulgar ruta privada ni convertir hipótesis en arista.
+**Control:** p08_partial_map_shared si publicación efectiva y permiso; si no hubo recorrido, compartir únicamente hipótesis y relatos autorizados, sin dibujar hitos no observados. si no p08_map_share_pending. No divulgar ruta privada ni convertir hipótesis en arista.
 
 ### P08.C3.S04B · Caminar sin adelantarse
 **Manuscrito**
@@ -268,7 +269,7 @@ Si recorrido confirmado, al llegar Iren describió lo que realmente había visto
 
 —No. Este lo podemos dibujar.
 
-**Control:** p08_witness_walk_completed solo llegada válida y consentimiento. Si se interrumpe, «Iren se detuvo. —Hoy hasta aquí». p08_witness_walk_pending; posición y ruta reales. No alterar memoria ni obligar viaje.
+**Control:** p08_witness_walk_completed solo llegada válida y consentimiento. La ruta puede incluir puente solo según estado actual; texto se adapta al destino real. Si se interrumpe, «Iren se detuvo. —Hoy hasta aquí». p08_witness_walk_pending; posición y ruta reales. No alterar memoria ni obligar viaje.
 
 ### P08.C3.S04C · Un desvío elegido
 **Manuscrito**
@@ -303,4 +304,5 @@ Si Iren presente:
 | C2.END | Iren y acceso | C3.S01 → S02 → S03 | hipótesis |
 | C3.S03 | compartir/acompañar/explorar | S04A/B/C → END | resultado |
 | END | volver | R01 | estado real |
+Regla de presentación transversal: cuando mapa o brújula no estén disponibles, sustituir toda inspección por recuerdo de identidad; cualquier dibujo nuevo requiere soporte de anotación autorizado, de otro modo se conserva como recuerdo verbal. Si la evidencia de C2 es parcial, los textos de C3 no muestran referencias inexistentes. No atribuir cartografía ni diálogo de NPC ausente.
 Persistir variante, custodia, referencias, rutas efectivamente recorridas, testimonio y alcance, posición y memoria. No convertir objeto en brújula funcional; no generar recompensas, tiempo real o teletransporte. En cooperación, [C] observa y actúa con permiso, sin mover otro Raider ni duplicar evidencia. RB02: posada/cruce/bosque/vado/campamento/linternas existentes, puente condicionado; anclas interiores candidatas; día/noche misma geometría. RB01: Elira, Vessa/Iren/Darel candidatos; mapa, brújula, poste, poses de observación; reutilizar recursos aprobados. RB04: sin poder obligatorio. Secretos autor: cambio de caminos con pactos es ancla futura, no confirmado por este arco. Segunda revisión literaria: humor rápido, mapa vs experiencia, viajeros con agencia, variación de ritmo. QA documental: ambos recuerdos, objetos ausentes, aviso cerrado, crecida, acompañante no presente, retorno interrumpido, sin don/IA/red, permiso negado, mapa incompleto, pausa. No pruebas de motor/placa ni aprobación humana definitiva.
