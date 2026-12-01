@@ -37,3 +37,6 @@ G04 v005 Eco del Destino aprobado artísticamente por propietario: corriente hor
 
 ### v007
 G05 v006 Ruptura del Velo aprobado artísticamente por propietario: fisura y fragmentos de luz lunar, sin portal funcional. G06 candidato: LINK distingue dos extremos, punto medio y transferencia autorizada, sin duplicación ni avatar; motivos dracónicos y árbol son metáforas, no raza ni emblema canónico. Registrar offsets, escala y distancia visual; validar GIF y manifest con tiempos en múltiplos de 10 ms. No simular segundo participante ni consentimiento. G01–G05 son referencias aprobadas. Mantener variedad visual y pruebas día/noche, hoja de contacto y movimiento reducido.
+
+### v008
+G06 v007 Juramento de la Hermandad aprobado artísticamente por propietario: corrientes complementarias y emblema temporal simbólico, no invocación ni restricción racial. G07 candidato: ANCHOR debe transmitir peso y firmeza con punto de apoyo fijo, no crear colisiones ni reparación permanente. Preservar materiales oscuros mediante limpieza de alfa, no por luminancia sola; copiar celdas RGBA al atlas y comparar con cuadros exportados. Medir duración en los tres GIF principales. G01–G06 referencias aprobadas. Para técnicas Raider, separar acción física, arma, don único, anclaje y consecuencia autorizada; no inventar asignaciones ni redibujar personaje.
