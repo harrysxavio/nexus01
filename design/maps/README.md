@@ -10,3 +10,5 @@ Mapa mundial artístico aceptado como dirección visual, binario world-atlas-rb-
 
 ## Catálogo regional
 [Descripción de las 12 localizaciones y contrato de documentación](../../docs/ELDRATH_LOCATION_CATALOG_V001.md). Las fichas se vinculan por ID al grafo regional y a los recursos de ambientes; no confundir mapa de autor con mapa visible del Raider.
+
+[Norma obligatoria de producción y QA visual](../../docs/ENVIRONMENT_VISUAL_QA_STANDARD_V001.md). Aplicar a todos los mapas y escenarios.
