@@ -97,3 +97,6 @@ El propietario aprueba continuar y solicita conservar en un lugar clave de GitHu
 
 ## Método de producción por rig
 Propietario aprueba adoptar rig 2D y añadir skill si procede. Coherencia anatómica obligatoria sin necesidad de recordatorio. Tovan v0.14 permanece como referencia. Rig técnico piloto v0.19 separado de sprites aprobados, no iniciar firmware. Comida, bebida y transiciones pendientes de arte coherente.
+
+## RB03 — Volumen III, expansión autorizada
+El propietario solicita continuar la autoría. Se publican A14–A16, tres guiones de papel con nueve familias de desenlace, oleada, jefe por fases y cooperación opcional. Veyran y Orden del Umbral son propuestas de canon, no aprobación explícita; los hechos y secretos se revelan solo por escenas autorizadas. Mantener estándar v002, rutas individuales sin IA/red/don, consentimiento y persistencia, GitHub como fuente. No se modifican firmware, mapas ni reglamento. QA y revisión humana pendientes.
