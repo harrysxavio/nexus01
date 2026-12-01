@@ -1,5 +1,5 @@
 # RB-MAP-03.02 — Puente de la Memoria v001
-Estado: revisión visual pendiente; sin validación de hardware. Nodo puente.
+Estado: dirección visual aprobada por propietario; sin validación de hardware. Nodo puente.
 ## Historia, función y conexiones
 Monumento ancestral sobre el río, conservado por generaciones de Raiders. Cruce entre el Cruce de los Tres Caminos, Valle de las Mil Linternas y Santuario de los Ecos. El piloto El puente de las mil luces (PILOT_V010) define el guardián, Ressa, Basto y los resultados de rescate, cierre o acceso provisional. El origen del guardián permanece abierto; no confirmar tecnología en texto visible. Los faroles verdes son rasgo narrativo, el panorama no muestra necesariamente las nueve luces. La ruta alternativa pasa por bosque y vado según descubrimiento. Sin penalización por ausencia. No modificar el piloto.
 Descripción visible candidata: «Las luces verdes parecían guardar el recuerdo de cada viajero que había cruzado aquellas piedras.»
