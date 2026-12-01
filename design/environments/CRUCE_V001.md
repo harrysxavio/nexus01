@@ -1,0 +1,6 @@
+# RB-MAP-03.06 — Cruce de los Tres Caminos v001
+ID cruce. Región Encrucijada de Eldrath. Dirección artística aprobada; máster día/noche transferido, QA técnico pendiente.
+Encrucijada histórica de caminos empedrados en colinas abiertas, señal de madera, farol y marcas antiguas interpretadas como orientación. Vegetación y vestigios bajos; sin cascada ni aro monumental de fondo. La rosa del suelo es un elemento visual, no un sistema de navegación ejecutable.
+Conexiones según grafo: posada, mercado, puente, bosque. Los tres caminos del nombre son direcciones históricas; cuatro conexiones lógicas no implican cuatro destinos señalizados en la imagen. Entrada y ramificaciones se resuelven mediante transiciones documentadas, no modificar grafo por el arte. Sin servicios adicionales. Actividades: orientarse, conversar, elegir/sugerir ruta. NPC y eventos según RB03. Audio candidato: viento, pasos, aves. Anclas y colisiones pendientes.
+Texto visible candidato: «El viejo poste señalaba los caminos, pero ninguno prometía llevar al mismo destino.»
+Drive design/environments/cruce/: cruce-master-dia-v001.png (3737712 bytes), cruce-master-noche-v001.png (3628014 bytes). Verificado por listado. Exportaciones 410×502, RGB565, comparación geométrica, manifest y prueba física pendientes. Sin firmware.
