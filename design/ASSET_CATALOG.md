@@ -41,5 +41,5 @@ Cuatro PNG fuente publicados en Drive, rutas en [manifiesto](asset-manifest-v014
 ## Exportación v0.14
 Lote 01 de corrección: 10 nuevos archivos en Drive verificados por nombre/tamaño, incluyendo PNG 96×112, hojas de 8/12, GIF y comparativa Santuario. QA visual y hardware pendientes. Siguiente: aprobar la nueva base y suavidad antes de actividades cotidianas.
 
-## Lote 02 parcial — v0.15
-v0.14 aceptada visualmente para continuar. Descanso sentado, lectura y meditación exportados; 15 archivos en Drive verificados por nombre y tamaño. Faltan dormir, comer/beber, escuchar/escribir, transiciones y expresiones. [Manifiesto](asset-manifest-v015.json). QA visual final y hardware pendientes.
+## Producción vigente
+Tovan v0.14 aceptado como referencia. Lote 02: descanso, lectura y meditación pendientes de aprobación; no contabilizar pruebas rechazadas. Aplicar control de proporciones y coherencia en todas las poses.
