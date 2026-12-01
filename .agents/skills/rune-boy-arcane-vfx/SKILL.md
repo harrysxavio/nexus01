@@ -43,3 +43,6 @@ G06 v007 Juramento de la Hermandad aprobado artísticamente por propietario: cor
 
 ### v009
 G07 v008 Ancla del Umbral aprobado artísticamente; siete referencias de Guía aprobadas. R01 candidato: técnica física/elemental, corte direccional sin sello del Guía; separar skill, don, arma, clip, anclaje y evento de resolución. No declarar sincronización con rig por montaje estático. Verificar canal alfa real; si fuente RGB contiene ajedrez, preferir regeneración RGBA o reconstruir mate con método documentado, revisar núcleos claros y contornos sobre ambos fondos, rechazar si hay residuos visibles. No incorporar infografías como atlas ni asignaciones/estadísticas implícitas. Registrar pérdidas posibles, orientación y sincronización pendientes.
+
+### v010
+R01 v009 Garra de Brasa aprobado artísticamente por propietario. R02 candidato: proyección elemental con origen fijo, expansión y volumen, diferenciada del corte; evitar recorte recto del extremo distal mediante margen y atenuación de alfa. Mantener escala común, alfa nativa y anclaje candidato separado de rig real. Emisor compatible con clip, no fijar raza, arma ni daño/área por geometría. G01–G07 y R01 referencias aprobadas; sincronización real, orientación y placa pendientes.
