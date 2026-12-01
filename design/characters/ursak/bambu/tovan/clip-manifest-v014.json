@@ -1,0 +1,32 @@
+{
+  "version": "0.14",
+  "status": "technical_pilot_visual_review_pending",
+  "cell": [
+    96,
+    112
+  ],
+  "pivot": [
+    48,
+    108
+  ],
+  "scale": 2,
+  "alpha": "binary",
+  "clips": {
+    "idle": {
+      "file": "sprites/idle-v014.png",
+      "frames": 8,
+      "ms_per_frame": 240
+    },
+    "walk": {
+      "file": "sprites/walk-v014.png",
+      "frames": 12,
+      "ms_per_frame": 90
+    }
+  },
+  "storage": "Drive; paths relative to Tovan directory; binary files not in GitHub",
+  "limitations": [
+    "gait continuity pending visual review",
+    "provisional background/layout",
+    "no hardware testing"
+  ]
+}

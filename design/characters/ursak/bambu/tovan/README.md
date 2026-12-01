@@ -10,3 +10,6 @@ Archivos del lote v0.13 publicados en Drive y verificados por nombre, ruta y tam
 
 ## Revisión v0.14
 Nuevos originales en Drive bajo `sources/base-original-v014.png`, `sources/idle-original-v014.png`, `sources/walk-original-v014.png`. Ver [manifiesto](../../../../asset-manifest-v014.json). Pendiente normalización 96×112 y GIF. No sustituye todavía los clips piloto v0.13.
+
+## Exportaciones v0.14
+Sprite 96×112, idle 8 cuadros, walk 12 cuadros y GIF en Drive bajo sprites/ y previews/; metadatos en [clip-manifest-v014.json](clip-manifest-v014.json) y [QA_V014.md](QA_V014.md). Mantener v0.13, pendiente revisión de suavidad.

@@ -1,6 +1,6 @@
 {
   "version": "0.14",
-  "status": "sources_uploaded_to_drive_verified_names_and_sizes",
+  "status": "technical_pilot_uploaded_to_drive_visual_QA_pending",
   "files": [
     {
       "path": "design/characters/ursak/bambu/tovan/sources/base-original-v014.png",
@@ -40,12 +40,101 @@
     "walkFrames": 12
   },
   "pending": [
-    "normalize transparent cells",
-    "align pivots",
-    "inspect walk cycle continuity",
-    "render animated previews",
-    "compose 410x502 screen",
+    "visual review: smoothness, foot sliding, loop closure, facial and clothing continuity",
+    "final layered nocturnal background and UI",
     "hardware QA"
   ],
-  "previousVersionPreserved": true
+  "previousVersionPreserved": true,
+  "exports": [
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "bytes": 12010,
+      "dimensions": "96×112",
+      "frames": 1,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/idle-v014.png",
+      "bytes": 93069,
+      "dimensions": "768×112",
+      "frames": 8,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
+      "bytes": 132016,
+      "dimensions": "1152×112",
+      "frames": 12,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/idle-v014.gif",
+      "bytes": 154168,
+      "dimensions": "288×336",
+      "frames": 8,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/previews/walk-v014.gif",
+      "bytes": 215473,
+      "dimensions": "288×336",
+      "frames": 12,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/clip-manifest-v014.json",
+      "bytes": 720,
+      "dimensions": null,
+      "frames": null,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v014/screen-v014.png",
+      "bytes": 162315,
+      "dimensions": "410×502",
+      "frames": 1,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v014/comparison-v013-v014.png",
+      "bytes": 319149,
+      "dimensions": "850×548",
+      "frames": 1,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v014/santuario-idle-v014.gif",
+      "bytes": 727652,
+      "dimensions": "410×502",
+      "frames": 8,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    },
+    {
+      "path": "design/previews/santuario/v014/santuario-walk-v014.gif",
+      "bytes": 1093328,
+      "dimensions": "410×502",
+      "frames": 12,
+      "storage": "google_drive",
+      "verified": "name_and_size",
+      "github_binary": false
+    }
+  ]
 }

@@ -37,3 +37,6 @@ El propietario confirma Google Drive (carpeta RuneBoy compartida en chat) como a
 
 ## Revisión v0.14 — corrección de Tovan
 Cuatro PNG fuente publicados en Drive, rutas en [manifiesto](asset-manifest-v014.json). Nuevo objetivo 96×112, idle 8, walk 12. Exportación técnica y GIF pendientes. v0.13 conservado.
+
+## Exportación v0.14
+Lote 01 de corrección: 10 nuevos archivos en Drive verificados por nombre/tamaño, incluyendo PNG 96×112, hojas de 8/12, GIF y comparativa Santuario. QA visual y hardware pendientes. Siguiente: aprobar la nueva base y suavidad antes de actividades cotidianas.
