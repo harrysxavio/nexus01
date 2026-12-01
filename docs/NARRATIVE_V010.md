@@ -26,3 +26,6 @@ Evaluar cada capítulo por claridad, voz individual, continuidad, emoción, ritm
 Adenda v0.11: narrador expresa resultados de RULES_V011 y PROGRESSION_V011; no revelar score, modificar rasgos, inventar arma/don ni prometer acción no elegible. Mantener libertad y estilo literario.
 
 Adenda v0.12: narrar acción autónoma y apoyo arcano como fenómeno percibido por Raider, nunca revelar Guía. Épica por fases, jefes/hordas/laberintos/escape; no convertir narrativa en log de daño. Mantener voz individual, libertad y consecuencias. Ver ENCOUNTERS_V012.
+
+## Estándar rector de autoría RB03
+Para toda nueva narrativa, aplicar [ESTANDAR_NARRATIVO.md](adventures/RB03/ESTANDAR_NARRATIVO.md), sección 9, como requisito editorial permanente del propietario. Mantener las reglas de este documento y versiones vigentes; el estándar amplía el procedimiento de escritura, revisión y publicación, no cambia el canon ni autoriza implementación.
