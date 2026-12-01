@@ -47,3 +47,6 @@ La documentación v0.2, los SVG v0.2 y prototype/index.html son históricos. No 
 
 ## Volumen III — El juramento de los que regresan
 [Índice y dossier de antagonista](docs/adventures/RB03/VOLUMEN_III.md). A14–A19 escritos: 19 guiones nuevos más el piloto, 52 familias de desenlace sin contar piloto y tres variantes cotidianas. [Control de continuidad](docs/adventures/RB03/CONTINUIDAD_NARRATIVA.md) obligatorio. Antagonista y localidades candidatos, jefe por fases y cooperación opcional. Sin implementación ni QA física.
+
+## Arcos personales RB03 — origen y crecimiento
+[Biblioteca de arcos](docs/adventures/RB03/arcos/README.md). RB-P01, El guardián de la última semilla: tres capítulos de papel del Ursak chamánico, variantes de origen y cierre abierto. Estándar narrativo v004: crecimiento emocional orgánico sin abrumar. Ocho arquetipos pendientes de guion; sin implementación, sin modificar catálogo general ni mapa.
