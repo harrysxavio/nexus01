@@ -33,7 +33,7 @@ Guardar a18_notebook_hint. Ubicación exacta no confirmada.
 Si permiso negado, texto «Irmel recogió los papeles. —Hoy la torre puede esperar. Los libros que tenemos aquí siguen siendo interesantes». Libre, R01; no ingresar. Si permitido, S02.
 
 ## A18.S02 · El primer eco
-En el vestíbulo, nueve cavidades recorrían la parte alta del muro. En algunas había polvo; en otras, pequeñas luces semejantes a luciérnagas. Laro golpeó suavemente el borde de una mesa de madera. Una vibración recorrió la piedra y un destello apareció en la segunda cavidad.
+En el vestíbulo, nueve cavidades recorrían la parte alta del muro. En algunas había polvo; en otras, pequeñas luces semejantes a luciérnagas. Si Laro acompaña y el custodio autoriza la demostración, Laro golpeó suavemente el borde de una mesa de madera. Si no acompaña, el custodio disponible realizó la demostración autorizada desde el umbral; si no hay demostración autorizada, [R] observó un destello espontáneo. Una vibración recorrió la piedra solo si ocurrió; un destello apareció en la segunda cavidad si observado.
 
 —A eso lo llamamos un eco —dijo Irmel, desde el umbral, si acompaña; de lo contrario Laro explica el término si presente, o [R] recuerda la explicación de entrada.
 Si A04 fue jugada y el Raider observó el patrón, añadir: «Le recordó los destellos del Valle de las Mil Linternas, aunque aquí no había faroles». Sin hecho, omitir.
@@ -51,8 +51,7 @@ Nodos interiores candidatos: V vestíbulo, M corredor de marcas, L sala de los e
 
 ### A18.S03.M · Las marcas de cal
 [R] encontró una marca blanca junto al arco. Más allá había otra, a ras del suelo.
-Laro levantó la escalera.
-—Esa es de ayer.
+Si Laro acompaña, levantó la escalera. —Esa es de ayer —dijo. Si no, [R] se limitó a reconocer la marca de los custodios si la había aprendido.
 El Raider pudo seguir el recorrido comprobado sin necesidad de interpretar los ecos. Guardar a18_mark_route_known solo si se alcanza M y se valida acceso M-P. Si P no accesible: «La siguiente marca estaba al otro lado de un tramo deteriorado. [R] no lo cruzó». Volver V o S06C.
 
 ### A18.S03.L · La sala de los ecos
@@ -66,8 +65,7 @@ Si L-P accesible, avanzar S04; si no, regresar V y optar M o S06C. Las dos rutas
 
 ## A18.S04 · El cuaderno sin título
 La repisa estaba bajo una ventana estrecha. Allí había un cuaderno sujeto con una cinta.
-Laro lo reconoció desde el umbral.
-—¡Ese!
+Si Laro acompaña, lo reconoció desde el umbral. —¡Ese!
 Si Laro no acompaña, [R] compara la descripción previamente autorizada del cuaderno; si falta identificación no tomarlo.
 Al acercarse por el paso firme, el Raider vio que detrás de la repisa alguien había dibujado nueve pequeños arcos. Dos estaban tachados. No se sabía cuándo.
 
@@ -89,10 +87,10 @@ Pulso 2: salida E verificada y autorizada, si se eligió observarla. Texto «El 
 No tiempo real ni daño por lectura. No afirmar que el noveno eco está vivo.
 
 ## A18.S06A · El corredor de vuelta
-En el vestíbulo, Irmel o el custodio disponible recibió al Raider. Si recuperó cuaderno, Laro lo abrió fuera del lugar peligroso.
+En el vestíbulo, Irmel o el custodio disponible recibió al Raider si estaba presente; si no, [R] registró la salida y buscó al custodio por recorrido autorizado. Si recuperó cuaderno y Laro está presente, se lo entrega solo con custodia autorizada; Laro lo abrió fuera del lugar peligroso.
 —¿Qué habías escrito? —preguntó Irmel.
 —Que no debía olvidar el cuaderno.
-Si no recuperó: «Laro se rascó la nuca. —Supongo que habrá que hacer otro viaje».
+Si no recuperó y Laro presente: «Laro se rascó la nuca. —Supongo que habrá que hacer otro viaje». Si Laro ausente, registrar aviso pendiente; texto «[R] dejó constancia del recorrido antes de buscar al aprendiz».
 Resultado a18_return_known, torre restringida según incidente; memoria «el corredor de vuelta».
 ## A18.S06B · La puerta pequeña
 El postigo daba al exterior del santuario. [R] reconoció los escalones del recinto, si los había recorrido, o la fachada al llegar.
