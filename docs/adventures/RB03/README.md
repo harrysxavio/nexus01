@@ -1,0 +1,74 @@
+# RUNE-BOY · Crónicas de la Hermandad
+## RB03 — Cuaderno de aventuras: Las cosas que permanecen
+**Revisión 001a · 30 de noviembre de 2026 (Chile) · Aprobación del propietario para registro de las aventuras; preproducción narrativa.**
+
+Documento de autor. Contiene desenlaces y secretos que no deben aparecer en el mapa ni en el contexto del narrador antes de su descubrimiento. No reemplaza `docs/PILOT_V010.md`, `docs/NARRATIVE_V010.md`, `docs/WORLD_ATLAS_RB_MAP_V001.md` ni las reglas vigentes. No constituye firmware ni canon aprobado. Los nombres nuevos son candidatos a canon; las ampliaciones de las ramas y los IDs técnicos son propuestas sujetas a QA. Referentes: profundidad histórica, maravilla, humor, amistad, ambigüedad moral y aventura de fantasía épica; voz y universo propios.
+
+## Arquitectura literaria
+
+El primer ciclo, **Las cosas que permanecen**, empieza después o alrededor del piloto *El puente de las mil luces*. Su pregunta secreta es si todo lo que puede recordarse merece conservarse y quién tiene derecho a decidirlo. No se plantea al lector como moraleja. Las historias funcionan también por separado. El mundo conserva la belleza cotidiana de una civilización viva, con restos de otra era integrados en sus usos y paisajes. La Trama no se explica como tecnología; la relación entre ambos sigue abierta.
+
+- Narrador: tercera persona cercana a la perspectiva del Raider. `[R]` representa su nombre; adaptar concordancia a identidad. El Raider nunca oye al Guía ni conoce su existencia. El Guía sugiere una intención o apoya con poderes compatibles; el Raider actúa con criterio propio. Las opciones son sugerencias, no órdenes ni garantías.
+- Canon y estados: respetar los tres desenlaces del puente, nombres existentes, rutas conocidas/abiertas, identidad y memorias. No asumir que todo Raider posee una semilla ni que siempre viaja con Ressa; el material del piloto se incorpora cuando exista el hecho correspondiente. Los nombres de los nuevos NPC no imponen linaje.
+- Capítulos: texto escrito + alternativas preescritas; modo clásico completo. La IA opcional puede personalizar expresión y diálogo, no inventar hechos, resultados, costes, opciones ni secretos. El texto se pagina por frases (20–35 palabras como presupuesto orientativo en 410×502); las decisiones tienen su pantalla. No hay temporizador de lectura ni penalización por ausencia real.
+- Cualquier ayuda arcana requiere una capacidad existente y una affordance autorizada. Las rutas básicas no exigen don, arma, segundo Guía, red, ni IA. Si falta una precondición, no presentar la acción como posible. Los resultados se resuelven y guardan antes de animar; no alterar puntuaciones por escritura creativa. La progresión cuantitativa se deja a las reglas existentes.
+- Las consecuencias se guardan como hechos discretos de instancia; los IDs que siguen son candidatos, no migraciones de esquema. Cada alternativa tiene texto, efecto, recuerdo y eco futuro. Las escenas opcionales no fuerzan a seguir una saga ni se resuelven en ausencia.
+
+## Plan de campaña
+
+| ID | Aventura | Localización (ID del grafo) | Tipo | Estado |
+|---|---|---|---|---|
+| RB-PILOT | El puente de las mil luces | bruma, puente, vado, linternas | Piloto existente | Conservar |
+| RB-A01 | La posada de las cartas que no llegaron | posada | Íntima, misterio | Guion de papel |
+| RB-A02 | La bestia bajo las raíces | bosque | Exploración, peligro | Guion de papel |
+| RB-A03 | El precio de una promesa | mercado, puente (si accesible), vado, campamento, linternas | Comercio, cooperación | Guion de papel |
+| RB-A04 | La canción que nadie enseñó | linternas, atalaya (descubrimiento previo) | Misterio, memoria | Guion de papel |
+| RB-A05 | La puerta que aprendió a esperar | cripta | Laberinto, clímax | Guion de papel |
+
+Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conocido y accesible. A04 puede ocurrir tras el piloto o tras A01/A02 (cuando se conozca el valle). A05 exige descubrir la cripta y obtener una pista de acceso autorizada en A04 o una investigación alternativa en el Santuario de los Ecos. No exige haber completado las cinco aventuras. Volver al refugio conserva la escena pendiente. A04 y A05 no necesitan que el puente siga abierto.
+
+## Biblioteca de guiones (fuente literaria por aventura)
+
+| ID | Archivo | Desenlaces principales escritos |
+|---|---|---|
+| RB-PILOT | [El puente de las mil luces](../../PILOT_V010.md) | A/B/C; piloto existente, intacto |
+| RB-A01 | [La posada de las cartas que no llegaron](RB-A01-posada-cartas.md) | 2 |
+| RB-A02 | [La bestia bajo las raíces](RB-A02-bestia-raices.md) | 3 |
+| RB-A03 | [El precio de una promesa](RB-A03-precio-promesa.md) | 3 |
+| RB-A04 | [La canción que nadie enseñó](RB-A04-cancion.md) | 2, además de aplazamiento |
+| RB-A05 | [La puerta que aprendió a esperar](RB-A05-puerta.md) | 3 |
+
+13 desenlaces principales nuevos; no contar las opciones iniciales, pausas, reanudaciones ni retornos como finales adicionales. Los guiones conservan texto del cuaderno inicial y agregan variantes escritas, tablas de transición y condiciones. No son compilables directamente; la interfaz, nueve voces/arquetipos, integración de reglas y pruebas físicas siguen pendientes.
+
+[Estándar de autoría y ramificación](ESTANDAR_NARRATIVO.md). Este índice recoge el contexto compartido y el banco de aventuras futuras. No duplicar guiones en el índice. Para consultar documentos de reglas y mapa, usar el [README raíz](../../../README.md) y [grafo regional](../../../design/maps/eldrath-graph-v001.json).
+
+## Ecos cruzados y persistencia
+
+| Hecho | Uso posterior permitido |
+|---|---|
+| letters_consent / letters_guarded | A05 puede evocar la intimidad de los recuerdos; Maela tiene diálogos de retorno distintos. |
+| beast_freed / beast_waiting / beast_hazard_marked | Neral reacciona de forma diferente; la arboleda mantiene estado local hasta evento visible. |
+| flour_trade_completed / flour_shared / flour_pending | Ressa, mercader y panaderos recuerdan acuerdo y resultado; puente conserva su estado anterior. |
+| song_tower / song_valley | Pista del círculo abierto por vías diferentes; no confundir atalaya observada con visitada. |
+| crypt_left_safe / crypt_fragment_recovered / crypt_exit_stabilized | Tres recuerdos y recursos distintos; las rutas posteriores se mantienen disponibles según descubrimiento, no según una elección moral supuestamente correcta. |
+
+## Banco de siguientes aventuras (conceptos, no guiones ni canon)
+
+| ID | Título | Región candidata | Conflicto |
+|---|---|---|---|
+| RB-A06 | El invierno de las campanas | Cumbres de Aethor | Una comunidad pierde las señales que guían a sus viajeros durante tormentas; rescate y cooperación. |
+| RB-A07 | El jardín de los gigantes | Bosque de Sylvar | Dos aldeas disputan el cuidado de un bosque que crece sobre un Durmiente. |
+| RB-A08 | Los nombres del hierro | Tierras de Drakhar | Una familia de artesanos encuentra una inscripción que contradice su tradición. |
+| RB-A09 | La ciudad que amanece dos veces | Bastión de Valdren | Una extraña luz altera las costumbres del pueblo y el comercio; investigar sin destruir su vida cotidiana. |
+| RB-A10 | La lluvia sobre la ceniza | Yermos de Ashkar | Una caravana debe atravesar un territorio que no ofrece refugio fácil. |
+| RB-A11 | El faro bajo las aguas | Marismas del Velo | Una luz sumergida atrae viajeros hacia una zona peligrosa; proteger o investigar. |
+| RB-A12 | El reino de las ventanas cerradas | Reino del Ocaso | Una comunidad protege un secreto de forma comprensible, pero costosa. |
+| RB-A13 | La cosecha de las estrellas | Valle de Lunareth | Un sistema de canales que sostiene la cosecha empieza a fallar; acuerdos y reparación. |
+
+## QA de preproducción
+
+Revisión documental inicial: los cinco guiones usan nodos existentes del grafo, no modifican el piloto, no nombran al Guía en narración, preservan alternativas sin IA, sin don y sin cooperación. Se mantienen riesgos explícitos, desenlaces distintos y recuerdos. Los hechos nuevos no son cambios aprobados de canon. Pendientes antes de integración: revisión literaria humana, voces para nueve arquetipos, paginado y pruebas de lectura en hardware, reglas de encuentros v0.12, compatibilidad de dones, persistencia transaccional, validación de la investigación alternativa del Santuario (ya tiene propuesta escrita A05.PRE; no habilitar aún), descubrimiento de rutas, validación y expansión de escenas de retorno, pruebas de cooperación y accesibilidad. No se afirma que el juego ya ejecute estos capítulos. No reemplazar fuentes previas sin autorización.
+
+## Registro de revisión
+- v001: cuaderno creativo presentado al propietario.
+- v001a: propietario solicita guardar todas las aventuras detalladas en GitHub; se divide el cuaderno por aventura, conservando texto, añadiendo variantes y mapas de decisiones. A06–A13 siguen siendo conceptos, no guiones completos. Las propuestas técnicas no equivalen a autorización de firmware ni a canon definitivo.
