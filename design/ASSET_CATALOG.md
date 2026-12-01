@@ -61,3 +61,6 @@ Tovan, Orven y Rhydan: ocho vistas aprobadas y verificadas en Drive por nombre, 
 
 ## RB01 — Saeryn aprobada
 Hoja oficial de ocho vistas con códice separado en Drive, verificada por nombre, ruta y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). QA anatómica y rig pendientes; no contar como clip. Siguiente Maelor, luego Kaedra, uno a uno.
+
+## RB01 — Maelor aprobado
+Hoja oficial de ocho orientaciones, bastón separado, cuernos diferenciados y bolsillo lateral único previsto en muslo izquierdo. Drive verificado por nombre, ubicación y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). QA de asimetría y rig pendientes. Siguiente: Kaedra.
