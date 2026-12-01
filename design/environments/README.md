@@ -30,3 +30,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 ## RB-MAP-03.11
 [Cripta de los Ancestrales v001](CRIPTA_V001.md). Día/noche aprobados, exportaciones y ZIP en Drive verificados; registro geométrico exploratorio e integración pendientes.
+
+## RB-MAP-03.12
+[Atalaya del Susurro v001](ATALAYA_V001.md). Másters día/noche aprobados y respaldados en Drive; exportación y QA técnico pendientes. Las 12 localizaciones tienen aprobación artística; no equivale a cierre técnico ni a validación en hardware.
