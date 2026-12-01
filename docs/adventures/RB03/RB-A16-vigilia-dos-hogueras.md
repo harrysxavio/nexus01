@@ -36,7 +36,7 @@ Solo si [C] alcanzó el campamento por ruta válida y ambos Guías han consentid
 ### A16.S02.LOCAL · La cuarta piedra
 Basto arrastró la piedra hasta el fuego.
 —Ya tengo sitio para otro. Y si no llega, al menos servirá para la olla.
-Ressa repartió tareas a los presentes según consentimiento y capacidades. El mismo objetivo sigue disponible.
+Ressa propuso tareas a los presentes según consentimiento y capacidades; cada Raider conserva su intención. El mismo objetivo sigue disponible.
 S03 con actores confirmados; no esperar a otros.
  
 ## A16.S03 · Los ojos entre los árboles (pulso 1)
@@ -72,13 +72,15 @@ Un desconocido miró hacia la salida. Los demás vacilaron.
 - C retirada/derrota con rescate o salida válida, S06C. Si compañero ausente, no inventar su intervención. Si no hay salida, mantener checkpoint y no habilitar versión jugable hasta resolver mapa.
  
 ## A16.S06A · La olla que sobrevivió
-Basto volvió a colocar la olla sobre el fuego.
-—Ha resistido dos viajes, tres inviernos y una discusión con Ressa.
+Si la olla y la hoguera siguen disponibles, Basto volvió a colocar la olla sobre el fuego; si no, examinó el lugar donde había estado.
+Si olla intacta: —Ha resistido dos viajes, tres inviernos y una discusión con Ressa.
 —Y ahora una embestida —dijo ella.
+Si perdida o dañada: —Dos viajes, tres inviernos y una discusión con Ressa. Y justo hoy.
+—Te ayudaré a buscar otra —dijo ella.
 Si el motor confirma refugio y recuento: los viajeros se reunieron junto a las piedras. Si no, Ressa revisa la lista y mantiene búsqueda pendiente.
 Resultado a16_camp_defended, ruta según estado comprobado, memoria «la olla que sobrevivió». Si [C] participó y acción conjunta confirmada, recordar acción concreta de ambos por sus IDs, no asignar mérito genérico a Guía ausente. END.
 ## A16.S06B · La hoguera del valle
-Al llegar al refugio válido, Basto puso la olla en el suelo.
+Al llegar al refugio válido, si recuperó la olla, Basto la puso en el suelo; si quedó atrás, dejó en el suelo únicamente los enseres que había conseguido salvar.
 —No estábamos obligados a defender una piedra —dijo Ressa.
 —Ya lo sé. Pero era una piedra bastante buena.
 Resultado a16_camp_evacuated, campamento restringido hasta inspección, personas y objetos según hechos, memoria «la hoguera del valle» solo si destino linternas; si otro refugio, «la hoguera del refugio». END.
