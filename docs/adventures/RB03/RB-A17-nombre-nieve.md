@@ -40,7 +40,7 @@ S02. Si A06 sigue pendiente y Edran no disponible: texto «Edran cerró el libro
 ## A17.S02 · Los siete nombres
 Mirea sacó de su bolsa una hoja protegida por dos tablillas. Había siete líneas, pero dos se habían borrado con la humedad. En una se leía Veyran.
 
-Si a14_vey_met existe, insertar: «[R] recordó la voz tranquila del viajero del mercado y la hebilla de su manto». Sin hecho, «El nombre no le decía nada». Si solo conoce el emblema por A16, reconocer únicamente forma si dibujo coincide, no a la persona.
+Si a14_vey_met existe, insertar: «[R] recordó la voz tranquila del viajero del mercado y la hebilla de su manto». Sin hecho, «El nombre no le decía nada». Si solo conoce el emblema por A16, no reconocer a Veyran; únicamente si Mirea muestra un dibujo coincidente y autorizado, reconocer la forma, no su identidad.
 
 —Él dirigía la expedición —dijo Mirea—. Después de aquello, empezó a decir que nadie debía volver a entrar en ciertos lugares.
 
