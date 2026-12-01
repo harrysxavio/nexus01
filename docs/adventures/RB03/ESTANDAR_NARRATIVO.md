@@ -1,4 +1,4 @@
-# Estándar rector de autoría narrativa RB03 — v003
+# Estándar rector de autoría narrativa RB03 — v004
 Estado: aplicación editorial obligatoria a petición del propietario; formato técnico candidato, no modifica el reglamento ni el firmware. Aplica a toda narrativa de RUNE-BOY. Véase sección 9 para requisitos permanentes y sección 10 para control de continuidad.
 
 ## 1. Una aventura es un grafo, no una rama de Git
@@ -96,3 +96,6 @@ Ejemplo débil: «El héroe llegó a la aldea. Había un monstruo. Ayudó a los 
 
 ## 10. Control transversal de coherencia (v003)
 Aplicar obligatoriamente [CONTINUIDAD_NARRATIVA.md](CONTINUIDAD_NARRATIVA.md) antes de escribir y publicar cada lote. Revisar ambiente, configuración, mapa, historia, identidades, relaciones, estado, lenguaje, reglas vigentes y coherencia de día/noche. Añadir al registro evidencia y pendientes por aventura; si falta un nodo o recurso, declararlo candidato y no habilitarlo por texto. Separar revisión documental de validación de motor, arte y placa. El estándar editorial anterior sigue vigente; no aprobar canon por inferencia.
+
+## 11. Crecimiento orgánico y riqueza emocional (v004)
+Requisito del propietario: historias ricas en contenido y palabras que aporten crecimiento sin abrumar; mantener el estilo literario acordado. Mostrar el aprendizaje mediante acciones, consecuencias, relaciones, símbolos recurrentes, silencios y cambios de conducta. Incluir reflexiones o frases memorables cuando la escena las merezca, no por cuota ni en cada diálogo. Evitar sermones, moralejas explícitas, lenguaje de autoayuda, repetición de máximas, diagnósticos o adaptación a vulnerabilidades del Guía. Un personaje puede aprender parcialmente, disentir, equivocarse otra vez o elegir otro camino. No hacer del crecimiento moral una condición de victoria, un requisito para obtener poderes ni un cambio de rasgos por texto. El motor autoriza cualquier evolución mecánica según sus reglas. Mantener riqueza del manuscrito, ritmo variado y paginación accesible sin saturar pantalla. Para arcos personales consultar [biblioteca y contrato de crecimiento](arcos/README.md); respetar identidad persistida y no imponer el mismo pasado a todos los miembros del arquetipo. Cotejar CONTINUIDAD_NARRATIVA antes de incorporar; canon y QA técnica separados.
