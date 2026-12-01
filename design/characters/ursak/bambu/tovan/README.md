@@ -7,3 +7,6 @@ Sprite indexado de referencia, no spritesheet completo. Idle (6 cuadros), walk (
 
 ## Disponibilidad actual
 Archivos del lote v0.13 publicados en Drive y verificados por nombre, ruta y tamaño. Sus rutas coinciden con este repositorio. Importación a GitHub de los binarios pendientes aún no realizada; ver design/asset-import-v013.json. El arte sigue siendo piloto.
+
+## Revisión v0.14
+Nuevos originales en Drive bajo `sources/base-original-v014.png`, `sources/idle-original-v014.png`, `sources/walk-original-v014.png`. Ver [manifiesto](../../../../asset-manifest-v014.json). Pendiente normalización 96×112 y GIF. No sustituye todavía los clips piloto v0.13.

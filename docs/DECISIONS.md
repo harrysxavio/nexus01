@@ -73,3 +73,6 @@ Si no se pueden transferir los binarios, entregar paquete descargable organizado
 
 ## Actualización 2026-11-30 — almacenamiento gráfico en Drive
 El propietario confirma Google Drive (carpeta RuneBoy compartida en chat) como almacén de transferencia de binarios. Se subieron los 17 archivos originales v0.13 individualmente bajo sus rutas exactas design/... y el ZIP organizado en la raíz. Listado de Drive verifica 17/17 nombres, ubicaciones y tamaños, sin duplicados de este lote; SHA-256 remoto no comprobado. Se crearon las 12 carpetas por disciplina. El manifiesto conserva estado GitHub separado: transferencia a Drive no equivale a commit de binarios. Los identificadores de carpeta privada no se publican en el repositorio público. En cada lote futuro, guardar fuentes, exportaciones y previews en Drive con rutas idénticas, actualizar manifiestos/documentación GitHub y verificar subida. No cambiar estado artístico ni de hardware por esta transferencia.
+
+## Revisión visual v0.14
+Aprobada corrección de Tovan para acercarlo al concepto artístico y suavizar respiración/caminata. Objetivo 96×112, 8/12 cuadros, conservar anteriores. Cuatro originales en Drive verificados por nombre y tamaño; exportación técnica y aprobación final pendientes. Ver ART_REVISION_V014.

@@ -1,0 +1,51 @@
+{
+  "version": "0.14",
+  "status": "sources_uploaded_to_drive_verified_names_and_sizes",
+  "files": [
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/base-original-v014.png",
+      "bytes": 1301426,
+      "storage": "google_drive",
+      "github_binary": false,
+      "visualStatus": "candidate_source"
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/idle-original-v014.png",
+      "bytes": 1477004,
+      "storage": "google_drive",
+      "github_binary": false,
+      "visualStatus": "candidate_source"
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sources/walk-original-v014.png",
+      "bytes": 2936231,
+      "storage": "google_drive",
+      "github_binary": false,
+      "visualStatus": "candidate_source"
+    },
+    {
+      "path": "design/ui/santuario/concepts/santuario-concept-v014.png",
+      "bytes": 2341136,
+      "storage": "google_drive",
+      "github_binary": false,
+      "visualStatus": "candidate_source"
+    }
+  ],
+  "technicalTargets": {
+    "cell": [
+      96,
+      112
+    ],
+    "idleFrames": 8,
+    "walkFrames": 12
+  },
+  "pending": [
+    "normalize transparent cells",
+    "align pivots",
+    "inspect walk cycle continuity",
+    "render animated previews",
+    "compose 410x502 screen",
+    "hardware QA"
+  ],
+  "previousVersionPreserved": true
+}
