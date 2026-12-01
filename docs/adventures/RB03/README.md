@@ -98,3 +98,6 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 - v004: A14–A16 y Volumen III publicados; Veyran/Orden del Umbral como propuestas de antagonista recurrente, jefe en cuatro pulsos y guion cooperativo con alternativa individual. No se modifica firmware ni reglamento.
 
 - v005: A17–A19 publicados; estándar rector v003 y registro de continuidad, nodos/aristas comprobados en JSON para el lote. A17 reutiliza A06 y profundiza Veyran por testimonios; A18 anexo interior candidato; A19 convivencia, nueve voces de muestra. Sin cambios en mapa, reglas ni firmware.
+
+## Arcos personales — orígenes y crecimiento
+[RB-P01: El guardián de la última semilla](arcos/README.md), arco de muestra de Ursak chamánico, tres capítulos publicados con variantes de origen y cierres abiertos. Los otros ocho arquetipos conservan sus anclas de CHARACTERS_V06, no guiones completos. El catálogo general sigue en 19 guiones más piloto; capítulos personales se cuentan aparte. [Estándar v004](ESTANDAR_NARRATIVO.md) incorpora riqueza emocional y crecimiento sin sermones. [Continuidad](CONTINUIDAD_NARRATIVA.md) registra el lote.
