@@ -46,3 +46,6 @@ Antes de escribir, revisar, ampliar o adaptar aventuras, guiones, diálogos, sto
 
 ## Skill obligatoria de rig de personajes
 Antes de producir o revisar personajes animados, leer [.agents/skills/rune-boy-character-rig/SKILL.md](.agents/skills/rune-boy-character-rig/SKILL.md) y [docs/CHARACTER_RIG_STANDARD.md](docs/CHARACTER_RIG_STANDARD.md). Adoptar rig y piezas maestras como método de producción, no redibujar personajes completos por cuadro. Aplicar a Raiders, NPC, enemigos y criaturas; el propietario no debe reiterar consistencia. El piloto v0.19 no autoriza producción de clips fallidos ni firmware. QA geométrico y visual obligatorio antes de publicar; conservar solo arte válido en carpetas activas.
+
+## Skill obligatoria de poderes y efectos — RB04
+Antes de crear, revisar o asignar habilidades, dones, técnicas o VFX, leer [.agents/skills/rune-boy-arcane-vfx/SKILL.md](.agents/skills/rune-boy-arcane-vfx/SKILL.md) y [registro RB04](design/effects/README.md). Aplicar sus reglas y checklist, usar G01 v002 como ancla de dirección artística aprobada, producir tandas de 1–2 con ficha, atlas, GIF, integración día/noche, QA y mapping. Registrar cada corrección para no repetirla. No confundir aprobación visual, asignación, balance y validación en placa. GitHub oficial para reglas; Drive para binarios individuales. No iniciar firmware.
