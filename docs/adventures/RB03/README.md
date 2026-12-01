@@ -54,7 +54,7 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 
 ## Banco de expansión (estado actualizado en Volumen II)
 
-[Volumen II — Allí donde termina el mapa](VOLUMEN_II.md): A06–A09 ya tienen guiones de papel publicados; A10–A13 conservan estado de concepto. El banco siguiente registra las premisas de origen.
+[Volumen II — Allí donde termina el mapa](VOLUMEN_II.md): A06–A13 tienen guiones de papel publicados. El catálogo inicial comprende trece aventuras nuevas más el piloto existente. El banco siguiente registra las premisas de origen.
 
 | ID | Título | Región candidata | Conflicto |
 |---|---|---|---|
@@ -62,10 +62,10 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 | RB-A07 | [El jardín de los gigantes](RB-A07-jardin-gigantes.md) | Bosque de Sylvar | Dos aldeas disputan el cuidado de un bosque que crece sobre un Durmiente. |
 | RB-A08 | [Los nombres del hierro](RB-A08-nombres-hierro.md) | Tierras de Drakhar | Una familia de artesanos encuentra una inscripción que contradice su tradición. |
 | RB-A09 | [La ciudad que amanece dos veces](RB-A09-ciudad-dos-amaneceres.md) | Bastión de Valdren | Una extraña luz altera las costumbres del pueblo y el comercio; investigar sin destruir su vida cotidiana. |
-| RB-A10 | La lluvia sobre la ceniza | Yermos de Ashkar | Una caravana debe atravesar un territorio que no ofrece refugio fácil. |
-| RB-A11 | El faro bajo las aguas | Marismas del Velo | Una luz sumergida atrae viajeros hacia una zona peligrosa; proteger o investigar. |
-| RB-A12 | El reino de las ventanas cerradas | Reino del Ocaso | Una comunidad protege un secreto de forma comprensible, pero costosa. |
-| RB-A13 | La cosecha de las estrellas | Valle de Lunareth | Un sistema de canales que sostiene la cosecha empieza a fallar; acuerdos y reparación. |
+| RB-A10 | [La lluvia sobre la ceniza](RB-A10-lluvia-ceniza.md) | Yermos de Ashkar | Una caravana debe atravesar un territorio que no ofrece refugio fácil. |
+| RB-A11 | [El faro bajo las aguas](RB-A11-faro-bajo-aguas.md) | Marismas del Velo | Una luz sumergida atrae viajeros hacia una zona peligrosa; proteger o investigar. |
+| RB-A12 | [El reino de las ventanas cerradas](RB-A12-reino-ventanas-cerradas.md) | Reino del Ocaso | Una comunidad protege un secreto de forma comprensible, pero costosa. |
+| RB-A13 | [La cosecha de las estrellas](RB-A13-cosecha-estrellas.md) | Valle de Lunareth | Un sistema de canales que sostiene la cosecha empieza a fallar; acuerdos y reparación. |
 
 ## QA de preproducción
 
@@ -76,3 +76,5 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 - v001a: propietario solicita guardar todas las aventuras detalladas en GitHub; se divide el cuaderno por aventura, conservando texto, añadiendo variantes y mapas de decisiones. A06–A13 siguen siendo conceptos, no guiones completos. Las propuestas técnicas no equivalen a autorización de firmware ni a canon definitivo.
 
 - v002: A06–A09 desarrolladas y enlazadas en Volumen II. Total nueve guiones nuevos y el piloto previo, cuatro conceptos pendientes. Política de entrega: GitHub para guiones/documentación; Drive solo cuando aporte valor o sea necesario para transferencia. Localidades nuevas candidatas, sin cambios en mapa ni firmware.
+
+- v003: A10–A13 publicados; trece guiones nuevos, 37 familias de desenlaces sin contar piloto, nueve macroregiones cubiertas narrativamente. Estándar rector v002 de lectura obligatoria enlazado desde AGENTS.md, NARRATIVE_V010 y README raíz. Guiones no compilados ni probados; nuevas localidades candidatas. Próxima línea editorial propuesta: historias personales, encuentros variados, revisión de repetición estructural y variantes de los nueve arquetipos.
