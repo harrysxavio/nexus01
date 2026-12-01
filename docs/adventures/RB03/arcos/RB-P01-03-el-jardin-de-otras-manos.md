@@ -67,7 +67,7 @@ No parecían obra de la misma mano.
 Oren acercó la lámpara.
 —¿Qué quieres decir?
 —Que tal vez no había una sola persona intentando comprender esto.
-Si Oren ausente, sustituir diálogo completo por «[R] anotó una pregunta: ¿y si eran observaciones de personas distintas?». No atribuir respuesta.
+Si Oren ausente, sustituir diálogo completo (incluida la pregunta inicial) por «[R] anotó una pregunta: ¿y si eran observaciones de personas distintas?». No atribuir respuesta.
 
 Si Oren presente y se obtuvo testimonio de cuidadores, Oren señala que los nombres del huerto pertenecen a personas distintas. Si Oren presente y falta testimonio, solo dice «No lo sé. Tendrías que encontrar más anotaciones». Si ausente, no hay respuesta.
 No confirmar aún el pacto antiguo. Evidencia autorizada: p01_multi_hand_note_seen si anotaciones de identidad incluyen dos escrituras; si falta esa variante, usar texto «Las páginas terminaban antes de lo que esperaba. Quizá faltaban otras anotaciones» y p01_missing_notes_question. No crear diario físico adicional.
@@ -133,7 +133,7 @@ Resultado p01_refuge_priority, investigación pendiente, memoria «el lugar bajo
 ## P01.C3.END · La última página no era la última
 Si objeto bajo custodia: Antes de continuar el viaje, [R] comprobó el cierre de la caja.
 Si p01_seed_signal_observed: Había algo nuevo que estudiar.
-Si no: La semilla seguía exactamente como la recordaba.
+Si no hubo señal aprobada y la caja está bajo custodia: La semilla seguía exactamente como la recordaba. Si caja ausente, omitir observación.
 En las notas había ahora lugares que Nara no conocía por sus observaciones, conversaciones que no habían tenido lugar junto a los seis cuencos y preguntas que el aprendiz de entonces no habría sabido formular.
 
 Si recuerda el sexto cuenco: «Durante años había querido encontrar una pregunta que mereciera aquel cuenco vacío. Al cerrar las notas, se le ocurrió que quizá ya tenía unas cuantas».
