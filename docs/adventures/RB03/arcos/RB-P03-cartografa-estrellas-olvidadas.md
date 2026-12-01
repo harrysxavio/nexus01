@@ -97,8 +97,8 @@ C aplazar por clima, acceso o intención. S05C.
 
 **Control.** No añadir escaleras interiores ni accesos, conforme A04. La observación se habilita solo desde una posición válida.
 Sena, si acompaña, colocó el instrumento en una posición firme autorizada. Si deja de acompañar antes de llegar, solo continuar si [R] dispone de instrumento autorizado y conoce su uso; de lo contrario, observar a simple vista con método válido o aplazar.
-—Cuando aparezca, dime dónde la ves.
-La observación se realiza de noche ficticia despejada, con ruta y lugar seguros. Si condiciones no permiten ver cielo, texto «Las nubes cubrían la colina. Sena guardó el instrumento. —Hoy el cielo no está de nuestro lado». S03B si retorno válido o S05C; no esperar tiempo real ni inventar estrella.
+Si Sena está presente: —Cuando aparezca, dime dónde la ves. Si está ausente, omitir diálogo.
+La observación se realiza de noche ficticia despejada, con ruta y lugar seguros. Si condiciones no permiten ver cielo, texto «Las nubes cubrían la colina». Si Sena acompaña y tiene instrumento: «Sena lo guardó. —Hoy el cielo no está de nuestro lado». Si no, [R] aplazó la observación sin atribuir presencia ni equipo. S03B si retorno válido o S05C; no esperar tiempo real ni inventar estrella.
 **Manuscrito con cielo visible.** [R] encontró la primera estrella conocida y después la segunda. Ajustó su observación al dibujo de Eiren. Repitió la comparación, esta vez sin mirar el punto que esperaba encontrar hasta haber situado los otros dos.
 
 Entre ellos no había nada que coincidiera con su recuerdo.
