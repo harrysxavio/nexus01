@@ -100,3 +100,6 @@ Propietario aprueba adoptar rig 2D y añadir skill si procede. Coherencia anató
 
 ## RB03 — Volumen III, expansión autorizada
 El propietario solicita continuar la autoría. Se publican A14–A16, tres guiones de papel con nueve familias de desenlace, oleada, jefe por fases y cooperación opcional. Veyran y Orden del Umbral son propuestas de canon, no aprobación explícita; los hechos y secretos se revelan solo por escenas autorizadas. Mantener estándar v002, rutas individuales sin IA/red/don, consentimiento y persistencia, GitHub como fuente. No se modifican firmware, mapas ni reglamento. QA y revisión humana pendientes.
+
+## RB03 — continuidad transversal y segundo lote del Volumen III
+El propietario solicita avanzar cuidando estilo narrativo y guion, ambiente, configuración, mapa e historia general. Se establece control obligatorio CONTINUIDAD_NARRATIVA y se amplía ESTANDAR_NARRATIVO v003 sección 10, enlazados desde AGENTS y README. A17–A19 publicados con referencias a A06/A14, A04/A05 y A03/A04/A16; se verifican seis nodos, cinco aristas y dos condiciones bridge_state en grafo regional candidato. Total 19 nuevos guiones más piloto; 52 familias de desenlace y tres variantes cotidianas. No modificar mapas ni reglas; anexo de torre y localidades Aethor candidatos; día/noche y QA técnica pendientes. No autorizar firmware por esta entrega.
