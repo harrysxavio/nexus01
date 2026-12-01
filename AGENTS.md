@@ -52,3 +52,6 @@ Antes de crear, revisar o asignar habilidades, dones, técnicas o VFX, leer [.ag
 
 ## Control obligatorio de continuidad narrativa RB03
 Antes de redactar o publicar cada lote, consultar [CONTINUIDAD_NARRATIVA.md](docs/adventures/RB03/CONTINUIDAD_NARRATIVA.md) y [estándar rector vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md), secciones 9–10. Cotejar mapa/grafo, catálogo de localizaciones, historia, ambiente y clima, versión de reglas, identidad de personajes, presencia y hechos anteriores. Documentar cambios propuestos y comprobar referencias; no inventar ruta, origen, poder, recuerdo o canon. Respetar norma día/noche RB02. Actualizar matriz por lote y verificar publicación. QA de papel no equivale a QA de motor ni hardware.
+
+## Crecimiento literario de los Raiders
+Aplicar [estándar narrativo vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md), sección 11, y [biblioteca de arcos](docs/adventures/RB03/arcos/README.md). Historias ricas, con crecimiento orgánico mediante experiencias y diálogos, sin sermones ni abrumar. No evaluar ni manipular al Guía, no imponer moraleja o puntuación moral, no modificar personalidad por texto. Respetar identidad persistida, variantes de origen, canon, clima, mapa y recuerdos reales. Validar el arco de muestra antes de multiplicar campañas. No iniciar implementación ni declarar QA física inexistente.
