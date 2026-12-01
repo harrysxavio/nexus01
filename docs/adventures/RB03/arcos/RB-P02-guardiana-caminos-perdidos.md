@@ -135,7 +135,7 @@ S05 si viable.
 ## P02.C2.S05 · La carrera (pulso 3)
 **Manuscrito.** La primera criatura retrocedió hacia los arbustos, si su retirada está confirmada. Si no, permanecía fuera o dentro del alcance según estado real. La segunda seguía en el sendero si aún lo ocupaba. Yara señaló la salida cuando estuvo comprobada.
 
-[R] vio a los viajeros prepararse para avanzar. Podía intentar mantener libre el paso hasta que llegara el último carro o acompañar al grupo por la ruta alternativa, si existía. Volvió a buscar a Dema con la mirada, solo si su posición era conocida. No le importaba cuánto tardaría en contar aquella parte de la historia.
+Si hay salida válida y viajeros en posición, [R] los vio prepararse para avanzar; si no, observó la posición del grupo desde el último lugar seguro. Podía intentar mantener libre el paso hasta que llegara el último carro o acompañar al grupo por la ruta alternativa, si existía. Volvió a buscar a Dema con la mirada, solo si su posición era conocida. La historia que contaría después tendría que esperar.
 
 **Control.** No afirmar retroceso, posición, salida ni presencia de Dema si no están confirmados; adaptar texto a resultado de los pulsos.
 A sostener defensa final para que el grupo avance, si posición y capacidad compatibles. Éxito: «La criatura se apartó cuando el grupo alcanzó el tramo firme. [R] vio pasar el último carro». S06A solo si recuento real. Fallo: «La criatura volvió a acercarse. Yara ordenó reagruparse». S06B/C según resultado.
