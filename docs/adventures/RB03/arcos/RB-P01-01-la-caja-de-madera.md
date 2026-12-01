@@ -5,7 +5,8 @@ Fuentes: CHARACTERS_V06 (Tovan), IDENTITY_V07 (prevalece sobre protagonista fijo
 Arquetipo: Ursak chamánico (Bambú). [R] nombre de instancia, Tovan solo nombre de referencia. Este capítulo es una familia de trasfondos candidata, no biografía obligatoria para cada panda. Se habilita únicamente si la instancia recibió la variante de la semilla y mentora, con IDs persistidos; no sustituir don ni trasfondo confirmado. Mentora: Nara (nombre candidato), observadora de ciclos, ingeniosa y de humor tranquilo, no omnisciente. Hermandad de cuidadores no es facción global aprobada. Lugar de origen: una arboleda de Sylvar, localización candidata sin nuevo nodo; se presenta como recuerdo, no viaje jugable. Escena presente: Marcas de Bruma (bruma), descanso autorizado o apertura del prólogo antes del PILOT_V010. No reescribir piloto. La semilla llevaba veinte años sin germinar según el conocimiento del protagonista; no son veinte años desde que el Raider la recibió. Edad del protagonista adulto joven. No afirmar muerte, desaparición ni ubicación actual de Nara. Entrada sin don, IA, arma, red ni otros jugadores.
 
 ## P01.C1.S01 · La primera lluvia
-La lluvia sobre Marcas de Bruma tenía una paciencia que [R] envidiaba. Caía sobre las hojas, sobre las piedras y sobre la caja que llevaba bajo el manto, como si no tuviera otro lugar al que llegar.
+Si llueve: La lluvia sobre Marcas de Bruma tenía una paciencia que [R] envidiaba. Caía sobre las hojas, sobre las piedras y sobre la caja que llevaba bajo el manto, como si no tuviera otro lugar al que llegar.
+Si no llueve: La humedad de Marcas de Bruma se detenía en las hojas y en las piedras. [R] vio una gota deslizarse lentamente por el borde de una rama. Parecía tener todo el día para llegar al suelo.
 
 Buscó un sitio resguardado del camino, si existía en su posición, y examinó el cierre de madera. La caja había sobrevivido a más viajes que él. En una esquina conservaba una pequeña mancha de tinta.
 
@@ -106,7 +107,7 @@ Nara lo abrazó.
 El recuerdo termina aquí. No añadir muerte, profecía, última visita definitiva ni condición de volver. No asignar sentimientos por rasgo de forma rígida; variantes de recuerdo mantienen la acción, con emoción compatible.
 
 ## P01.C1.S05 · El camino presente
-[R] volvió a cerrar la caja. El ruido de la lluvia le pareció familiar. Había dejado atrás los seis cuencos, la mesa de Nara y las mañanas en que podía volver a casa antes de que se enfriara el té.
+[R] volvió a cerrar la caja. Si llueve, el ruido de la lluvia le pareció familiar; si no, reconoció el olor de las hojas húmedas. Había dejado atrás los seis cuencos, la mesa de Nara y las mañanas en que podía volver a casa antes de que se enfriara el té.
 
 Ahora tenía un camino por recorrer.
 
@@ -114,7 +115,7 @@ Intenciones actuales, no elección de pasado:
 A. Revisar la caja antes de continuar (si objeto presente). Texto: «Comprobó el cierre y anotó lo que había observado: ninguna novedad. La página quedó limpia, salvo por aquellas dos palabras». Guardar p01_first_field_note; no germinación ni pista nueva.
 B. Priorizar descanso o continuar por ruta válida según necesidades. Texto: «Guardó la caja bajo el manto. Si quería observar el mundo, convenía llegar a él con los ojos abiertos». Si el motor elige descansar: narrar llegada solo al servicio válido. Guardar p01_journey_reflection, no regeneración automática.
 O. Observar: el Raider resuelve A/B por intención y necesidades. Si caja ausente por estado autorizado, no mostrar A: «[R] recordó el peso de la caja. Antes de seguir, tendría que averiguar cómo recuperarla», solo si pérdida real; no crear misión de recuperación sin guion.
-Pausa: «La lluvia no parecía tener prisa». Conservar página, sin avance por tiempo real.
+Pausa: «El camino podía esperar un momento». Conservar página, sin avance por tiempo real.
 
 ## P01.C1.END · El primer renglón
 El prólogo personal concluye antes de la llegada al árbol de Marcas de Bruma, o como recuerdo opcional posterior si el piloto ya comenzó. Si PILOT_V010 jugado, no reiniciar su cronología ni volver a despertar semilla. La última imagen de la caja cerrada conecta con el piloto, no reemplaza su texto. No revelar palabra reservada. Guardar p01_ch1_seen, tipo de memoria de origen y reflexión real. Un único capítulo por instancia, relectura en crónica sin efectos.
