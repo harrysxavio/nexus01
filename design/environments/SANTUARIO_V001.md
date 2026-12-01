@@ -1,5 +1,5 @@
 # RB-MAP-03.10 — Santuario de los Ecos v001
-ID santuario. Estado: piloto visual en revisión del propietario; QA de exportación realizado; sin validación en placa.
+ID santuario. Estado: piloto histórico sustituido por [v002 aprobada](SANTUARIO_V002.md); QA de exportación realizado; sin validación en placa.
 ## Identidad, historia y geografía
 Recinto elevado de estudio y contemplación de la Encrucijada de Eldrath. Biblioteca monástica en piedra y madera, estantes, libros, instrumentos de observación, mesa de lectura, vitrales y un espacio de contemplación al fondo. Es una institución viva de los Raiders, no la interfaz del Guía Arcano. Los eruditos conservan crónicas y comparan patrones de inscripciones; algunas paredes devuelven ecos difíciles de explicar. Su origen tecnológico o mágico no se confirma. Los motivos arbóreos y los materiales mantienen la identidad regional; interior cerrado y arquitectura vertical distinguen este lugar de caminos, bosques y plazas.
 Conexiones según grafo: Mercado de la Encrucijada, Cripta de los Ancestrales y Puente de la Memoria. La cripta no se revela antes de su descubrimiento. El interior es una escena local; no representa directamente todas las salidas. Transiciones de acceso y exterior por diseñar.
