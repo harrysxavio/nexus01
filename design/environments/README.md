@@ -27,3 +27,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 ## RB-MAP-03.10
 [Santuario de los Ecos v002](SANTUARIO_V002.md). Arte día/noche aprobado; ZIP y PNG/RGB565 verificados; registro exploratorio 0 px en siete puntos. Integración y prueba física pendientes. V001 histórico.
+
+## RB-MAP-03.11
+[Cripta de los Ancestrales v001](CRIPTA_V001.md). Día/noche aprobados, exportaciones y ZIP en Drive verificados; registro geométrico exploratorio e integración pendientes.
