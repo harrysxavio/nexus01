@@ -1,0 +1,7 @@
+# RB-MAP-03.01 — Posada del Farol Torcido, piloto visual v001
+Estado: revisión artística pendiente; no probado en placa. Fecha: 2026-11-30 (Chile).
+Nodo: posada, grafo eldrath-graph-v001.json. Se aisló el área de paisaje de una lámina generada y se exportó a 410×502 sin deformación. No es un máster independiente por capas. Día, atardecer y noche son variantes por color grading de la misma imagen. Sin personaje incrustado en fondos; captura de HUD independiente. Ancla de pies candidata (205,380), intervalo de marcha x=115..300, pendientes de validación con sprites RB01. Máscara redondeada aproximada en HTML, no geometría verificada del panel.
+## Transferencia
+Drive: design/environments/posada/. Paquete RB_MAP_03_01_Waveshare.zip con recorte fuente, 3 PNG 410×502, 3 RGB565 little-endian sin cabecera (411640 bytes por imagen), captura PNG, HTML offline interactivo, manifest.json con hashes locales y LEEME.md. PNG de día, atardecer, noche y captura también publicados individualmente. Binarios en Drive, no en GitHub. Verificados por listado; no hash remoto. No copiar directamente al controlador sin validar orden de bytes. No incluye firmware ni prueba física. El navegador simula iluminación e interfaz; no simula jugabilidad.
+## Siguiente criterio
+Revisar legibilidad en placa, composición, escala de Tovan y fondos sin UI; producir máster independiente y capas si se aprueba el estilo. No iniciar firmware de producción sin autorización.
