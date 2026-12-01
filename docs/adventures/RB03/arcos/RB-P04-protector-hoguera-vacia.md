@@ -1,12 +1,19 @@
 # RB-P04 · El protector de la hoguera vacía
-Revisión 001 · Tres capítulos de papel · Canon candidato.
+Revisión 002 · Revisión literaria · Tres capítulos de papel · Canon candidato.
 Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v004, CONTINUIDAD_NARRATIVA, DUAL_AGENCY_V012, ENCOUNTERS_V012, CIRCLE, WORLD_ATLAS_RB_MAP_V001, ELDRATH_LOCATION_CATALOG_V001, A16, A19, grafo regional.
 Arquetipo Ursak guerrero, Bermejo, Rhydan como nombre de referencia. [R] nombre de instancia; masculino según configuración vigente. Familia de origen: llave de refugio, promesa de proteger viajeros, hoguera abandonada y mensaje de agradecimiento. Solo habilitar a identidad compatible. No cambiar pasado confirmado ni duplicar llave. El refugio original es lugar de memoria aún sin ubicación aprobada, no el Campamento de los Viajeros. NPC candidatos: Branna (antigua viajera del refugio, carpintera, no acepta que decidan por ella), Telmo (viajero veterano, reparador de lámparas), Varek no se utiliza para evitar confundir con guardia A08. NPC reutilizables Basto y Ressa solo si presencia y consentimiento. Escenas presentes en posada, campamento y linternas; vado como ruta existente condicionada a acceso real. No exigir IA, red, don, arma, piloto ni segundo Raider. Tema: responsabilidad compartida y dignidad de las personas protegidas.
 
 # Capítulo I · Las llaves del invierno
 
 ## P04.C1.S01 · Una habitación demasiado grande
-Entrada C1: posada descubierta y accesible, Maela presente y conversación autorizada. Si no, aplazar sin coste: «[R] recordó el diente torcido de su llave». Maela había dejado una llave sobre el mostrador de la Posada del Farol Torcido. [R] la vio junto al farol inclinado y, por un instante, creyó reconocerla.
+Entrada C1: posada descubierta y accesible, Maela presente y conversación autorizada. Si no, aplazar sin coste: «[R] recordó el diente torcido de su llave». 
+**Manuscrito.**
+
+En la Posada del Farol Torcido, las llaves de las habitaciones descansaban sobre el mostrador, junto a un cuenco de monedas. Maela acababa de dejar una de ellas sobre la madera cuando [R] alargó la mano.
+
+Se detuvo antes de tocarla.
+
+Durante un instante había vuelto a sentir el frío de otra puerta en la palma.
 
 No era la suya. La suya tenía un diente torcido.
 
@@ -20,12 +27,20 @@ No era la suya. La suya tenía un diente torcido.
 
 Maela señaló el lugar de descanso autorizado según geometría del escenario. Si no hay servicio, ofrece conversación en el espacio público. No exigir escalera ni interior no aprobado. No cobrar ni conceder descanso sin reglas.
 
-[R] recordó otra puerta, más pesada que las de aquella posada, y una hoguera que siempre parecía demasiado pequeña para todos los que llegaban.
+**Manuscrito (continuación).**
+
+Desde las mesas llegaban conversaciones entrecortadas, el roce de las cucharas y una risa que terminó en tos. [R] conocía bien aquellos ruidos. En otro lugar había aprendido a distinguir, sin levantar la vista, quién regresaba de un viaje por la forma de dejar las botas junto al fuego.
+
+Hacía tiempo que no escuchaba aquellas botas.
 
 ## P04.C1.S02 · El refugio que prometió guardar (recuerdo)
-En aquel refugio, antes de que emprendiera su propio viaje, [R] cortaba leña, revisaba las puertas y atendía a los viajeros. No era dueño de sus caminos. Había prometido que quienes llegaran podrían encontrar un techo mientras fuera posible.
+**Manuscrito.**
 
-Branna solía arreglar las mesas. Telmo tenía una manera de encender las lámparas que llenaba primero la habitación de humo y después de disculpas.
+El refugio tenía la clase de puerta que obligaba a empujar con el hombro cuando la madera se hinchaba. [R] la conocía mejor que a algunas personas. Sabía dónde crujía, cuándo necesitaba aceite y cuánto frío se colaba por debajo.
+
+Cuando todavía era aprendiz, había prometido que quienes llegaran hasta aquella puerta encontrarían un techo mientras fuera posible. Así que aprendió a cortar leña, a revisar las cerraduras y a preparar sitio incluso cuando parecía no quedar ninguno.
+
+Branna reparaba las mesas con pequeños trozos de madera que guardaba en los bolsillos. Telmo, por su parte, tenía una manera de encender las lámparas que llenaba primero la habitación de humo y después de disculpas. A menudo discutían sobre cuál de los dos hacía más falta. Ninguno había conseguido convencer al otro.
 
 —Necesitamos otra manta —dijo Branna una tarde.
 
@@ -57,19 +72,33 @@ Ella soltó una carcajada. [R] sonrió antes de partir.
 p04_memory_supply_trip. Excluyente de A. No inferir abandono deliberado.
 
 ## P04.C1.S03 · El fuego frío (recuerdo)
-Cuando volvió, el refugio estaba vacío.
+**Manuscrito.**
 
-Las mantas habían desaparecido. La mesa conservaba las marcas de las tazas, y en la chimenea quedaba una capa de ceniza gris. No encontró señales suficientes para explicar lo sucedido.
+Lo primero que le extrañó al regresar fue que nadie hubiera venido a abrirle la puerta.
 
-Sobre el banco había un papel: «Gracias por todo. No olvides cerrar».
+—¡Branna!
 
-[R] lo leyó dos veces.
+Esperó. Solía responderle desde el otro extremo del refugio, casi siempre para pedirle que dejara de gritar.
 
-Buscó voces en las habitaciones. Después recorrió el espacio exterior que podía alcanzar sin peligro. No encontró a los viajeros.
+Empujó la madera. Dentro hacía frío. Sobre la mesa permanecían los círculos blanquecinos que dejaban las tazas calientes; las mantas ya no estaban. Se acercó a la chimenea y encontró ceniza gris, sin rescoldos.
 
-Cerró la puerta.
+—Telmo.
 
-Aquel pequeño ruido, el de la llave al girar, fue lo único que pudo hacer por ellos aquella tarde.
+Esta vez no alzó la voz.
+
+Buscó en las habitaciones, llamó de nuevo y recorrió cuanto pudo del exterior sin exponerse a peligro. No halló a ninguno de los viajeros ni una explicación que le permitiera saber adónde habían ido.
+
+Al volver al banco vio un papel doblado. Reconoció la forma de la primera palabra antes de terminar de desdoblarlo.
+
+«Gracias por todo. No olvides cerrar».
+
+Lo leyó dos veces. La segunda, más despacio, como si entre aquellas palabras cupiera una dirección que hubiera pasado por alto.
+
+Cuando finalmente salió, sostuvo la llave un momento ante la cerradura. Le costó hacerla girar. No por el frío ni por el diente torcido; una parte de él seguía esperando oír a Branna pedirle que no cerrara todavía.
+
+La cerradura cedió con el pequeño chasquido de siempre.
+
+Nadie protestó.
 
 Guardar p04_empty_refuge_memory y p04_thanks_note_known como hechos de origen; no declarar muertos, secuestro, ataque ni responsable. El papel es recuerdo, no objeto físico adicional salvo identidad autorizada. La última frase no es obligación literal de abandonar búsqueda.
 
@@ -85,7 +114,13 @@ END p04_ch1_seen. No reescribe piloto; viajar libre hasta C2. Pausa en página y
 
 ## P04.C2.S01 · Una manta para el camino
 Entrada: p04_ch1_seen, campamento descubierto/accesible, amenaza A16 resuelta o inexistente, Telmo presente, actividad de refugio autorizada. Si no, «El campamento no estaba disponible para aquella conversación. [R] guardó sus preguntas». Pausa; no resolver A16 por texto.
-Junto a las columnas que servían de bancos, un viajero estaba reparando una lámpara. Tenía las manos tiznadas y el mismo modo de inclinar la cabeza que [R] recordaba.
+**Manuscrito.**
+
+En el Campamento de los Viajeros, entre las columnas antiguas que servían de bancos, alguien intentaba encajar una pieza de metal en una lámpara. La pieza cayó al suelo. El viajero murmuró algo y se inclinó para buscarla.
+
+[R] reconoció aquel gesto antes que el rostro. Había visto a Telmo hacer exactamente lo mismo innumerables veces, y en todas ellas había terminado ayudándolo a encontrar alguna pieza debajo de la mesa.
+
+Se agachó, señaló la pieza y esperó a que el viajero levantara la cabeza.
 
 —Telmo.
 
@@ -95,15 +130,25 @@ El viajero alzó la vista.
 
 —Es la única que tengo.
 
-Telmo dejó la lámpara. No sabía dónde estaban todos los antiguos viajeros. Sí podía decirle que Branna había partido con un grupo cuando el refugio original quedó expuesto a un peligro que no se explica todavía.
+Telmo dejó la lámpara con un cuidado que contrastaba con la sonrisa de hacía un instante.
 
-—No nos quedamos esperando —dijo—. Nos repartimos las mantas y buscamos otro lugar.
+—Branna salió con un grupo. No sé dónde acabaron todos.
 
-[R] miró hacia el sendero.
+[R] sintió ganas de preguntarle por cada nombre a la vez. Se limitó a sentarse.
+
+—¿Y el refugio?
+
+—No era seguro quedarse. Branna nos hizo sacar las mantas. Unos conocían un camino; otros podían llevar equipaje. Nos organizamos como pudimos.
+
+[R] miró las manos tiznadas de Telmo. Durante mucho tiempo había imaginado aquel lugar vacío de una sola manera: como si todos hubiesen necesitado su regreso. Nunca había imaginado a Telmo recogiendo lámparas ni a Branna contando mantas en su ausencia.
 
 —Podrías habérmelo dicho.
 
-—No sabía dónde encontrarte.
+Telmo pasó el pulgar sobre el cristal de la lámpara.
+
+—¿Dónde habría enviado el mensaje?
+
+[R] no contestó. No había dejado una dirección a la que escribir.
 
 Guardar p04_telmo_reunion, p04_evacuation_testimony; no dar por confirmada supervivencia del grupo completo. Si Basto/Ressa están realmente presentes y conocidos, saludo contextual por A16/piloto; si no, sin cameo.
 
@@ -117,7 +162,9 @@ Si no ruta accesible, «Telmo volvió a colocar la lámpara junto al banco. —N
 
 ## P04.C2.S03 · La rama sobre el camino
 Solo si A/B y trayecto efectivamente iniciado. Evento candidato de ruta con regreso a origen o continuación válidos. No modificar arista permanente sin autorización. En el vado no cruzar si crecida. Variante directa: rama caída en el sendero; variante vado: rama en acceso seco, no en corriente. 
-La rama atravesaba el paso a la altura de las rodillas. Detrás de ella, el suelo había cedido en un pequeño tramo. Telmo dejó la lámpara sobre una superficie firme.
+**Manuscrito.**
+
+La rama parecía ligera desde lejos. De cerca, [R] vio las raíces arrancadas y la tierra que había cedido detrás. Se detuvo. Telmo depositó la lámpara sobre una superficie firme y se acercó lo justo para examinar el terreno.
 
 —No me gusta.
 
@@ -125,7 +172,13 @@ La rama atravesaba el paso a la altura de las rodillas. Detrás de ella, el suel
 
 —Eso es nuevo. Antes decías «yo puedo».
 
-[R] examinó el paso. Podía intentar despejarlo con ayuda, o mantener el grupo en el tramo firme mientras Telmo comprobaba un desvío autorizado. No había razón para convertir una lámpara en un motivo para perder un viajero.
+[R] casi respondió que todavía podía. Observó el tronco, después los pies de Telmo y el espacio que quedaba para apartarse si la rama se movía. No quiso que el viajero se acercara más sin saber qué sostenía aquel peso.
+
+—Mira ese lado —dijo al fin—. Dime qué ves desde ahí.
+
+Telmo se inclinó desde donde estaba, sin acercarse al borde.
+
+El paso seguía cerrado. Ahora tenían dos pares de ojos para examinarlo.
 
 A. Despejar paso ordinario, solo si evaluación, posición, herramientas y colaboración compatibles. Éxito: «Entre los dos apartaron la rama del sendero firme. [R] esperó a que Telmo comprobara el suelo antes de levantar la lámpara». p04_path_cleared; S04. Fallo: «La rama no cedió. [R] soltó el extremo antes de perder apoyo». S03.B o S05C.
 B. Sostener paso o mantener vigilancia desde zona estable; Telmo o explorador disponible comprueba ruta autorizada. «[R] permaneció junto a los bultos. Telmo regresó con una descripción del tramo que había comprobado». p04_scout_report si comprobado, S04 si válido. Si no: «—No hay paso firme —dijo Telmo». S05C.
@@ -171,17 +224,19 @@ END p04_ch2_seen; tres familias: llegada, retirada, delegación. R01 «Telmo com
 
 ## P04.C3.S01 · La carpintera
 Entrada: p04_ch2_seen, linternas accesible, Branna disponible y encuentro consentido. Si entrega pendiente, no darla por resuelta. Llegada por ruta validada, incluida campamento-linternas o vado-linternas si conocidas. No exige puente.
-Branna estaba colocando una tabla en un banco del valle. Tenía un lápiz detrás de una oreja y dos clavos sobre la madera.
+**Manuscrito.**
 
-[R] se detuvo.
+[R] encontró a Branna en el Valle de las Mil Linternas. Estaba ajustando una tabla al banco, con un lápiz detrás de la oreja y dos clavos que iba moviendo de un extremo a otro de la madera. La reconoció por la manera de fruncir el ceño ante las cosas que no encajaban.
+
+Había ensayado tantas veces lo que diría si la encontraba que le pareció absurdo quedarse allí, sin más palabras que su nombre.
 
 —Branna.
 
-Ella se volvió.
+Ella se volvió. Al verlo se quedó quieta, todavía con el martillo levantado.
 
 —¡Has tardado!
 
-El Raider abrió la boca. No encontró una respuesta.
+La frase sonaba a las tardes en que él regresaba con demasiada leña. [R] había esperado reproches, preguntas, quizá algo que le permitiera explicar su ausencia. Aquella bienvenida lo dejó sin nada que explicar durante un momento.
 
 Branna dejó el martillo. Lo abrazó si ambos consienten; si no, le ofreció una silla y sonrió.
 
@@ -194,11 +249,21 @@ Branna dejó el martillo. Lo abrazó si ambos consienten; si no, le ofreció una
 Si Telmo comunicó ese hecho: —Lo sé. Telmo me lo ha dicho.
 Si no: —Me alegra que hayas venido.
 
-Le contó cómo los viajeros habían organizado su evacuación, repartido lo que podían cargar y tomado un camino que conocían. Algunos se habían separado después para ayudar a otros refugios. Branna solo puede confirmar personas sobre las que tiene noticia autorizada.
+**Manuscrito (continuación).**
+
+Branna empezó por las mantas. Había sido Telmo quien propuso llevar solo las que pudieran repartir sin entorpecer la marcha. Otros viajeros conocían un camino de salida. Ella recordaba haber mirado por última vez la mesa, convencida de que alguien más podría necesitarla algún día.
+
 —Dejamos el mensaje porque pensábamos que volverías. No queríamos que encontraras la puerta abierta.
-[R] miró el diente torcido de la llave.
+
 —Pensé que había llegado tarde.
+
+Branna dejó pasar un momento.
+
 —Llegaste después de que saliéramos. No es lo mismo.
+
+Le habló después de quienes había vuelto a ver y de quienes todavía no tenía noticias. Algunos ayudaban ahora en otros refugios. [R] hizo preguntas; cuando Branna no supo responder, no insistió en que recordara más.
+
+**Control de continuidad.** Branna solo confirma personas y hechos autorizados. No concluir que todo el grupo llegó ni que el peligro ha terminado.
 Guardar p04_branna_reunion y p04_evacuation_account con fuentes. No concluir todos vivos ni absolver responsabilidades que no se han investigado. Si Branna no está, «[R] encontró el banco sin terminar. Preguntaría cuando ella regresara». R01.
 
 ## P04.C3.S02 · Los nombres en la madera
@@ -216,10 +281,11 @@ C. Reconocer el plan de los viajeros y seguir viaje o descansar, manteniendo pue
 ## P04.C3.S03A · La lista de dos columnas
 [R] escribió las preguntas que quería hacer. Branna añadió los lugares donde podía consultar por vías conocidas.
 —Yo me encargo de estas —dijo ella.
-[R] observó su columna.
+[R] observó su columna. Había dejado fuera dos preguntas que pensaba hacer personalmente.
 —¿Y si no encuentras nada?
 —Te diré que no encontré nada.
-El Raider asintió.
+Él estuvo a punto de recuperar el papel. En vez de hacerlo, lo giró hacia ella para que pudiera leer mejor su letra.
+—Esta de aquí es importante.
 p04_search_shared si acuerdo real; si no, «Branna dejó su columna en blanco. —Hoy no puedo prometerte ese viaje». p04_search_pending. No crear resultado futuro ni datos privados. 
 ## P04.C3.S03B · La tabla que faltaba
 Si tarea autorizada, [R] sostuvo la tabla mientras Branna comprobaba su posición. Cuando el banco quedó firme, si confirmado, ella se sentó sobre él.
@@ -235,7 +301,7 @@ Branna guardó la lista.
 p04_travelers_plan_acknowledged; intención de viaje/descanso, sin promesa de comunicación automática.
  
 ## P04.C3.END · El sitio junto al fuego
-Si conserva llave, [R] la guardó. Miró un instante el diente torcido, como había hecho tantas veces antes.
+Si conserva llave, [R] la sostuvo un momento. La madera de aquel banco olía a trabajo reciente. La llave, en cambio, era la misma de entonces, con el diente torcido y el metal pulido por sus dedos. La guardó sin intentar averiguar qué puerta podría abrir allí.
 Si ayuda en refugio confirmada, «El banco nuevo tenía sitio para dos viajeros». Si no, «Branna continuó trabajando en el banco». Si no hay Branna presente tras encuentro, «El banco seguía junto a la mesa».
 [R] eligió quedarse un rato o partir por ruta válida. Si había preguntas sin respuesta, las conservó.
 p04_arc1_closed para resolución efectiva de intención; p04_arc1_checkpoint para acuerdos pendientes. No fijar evolución moral ni puntos. R01 «Branna dejó sitio en el banco. —¿Qué noticias traes?». Solo novedades reales; si ausencia de Branna, libre o pausa. Relectura sin efectos.
@@ -256,3 +322,6 @@ p04_arc1_closed para resolución efectiva de intención; p04_arc1_checkpoint par
 | C3.S03 | cierre | C3.END/R01 | estado |
 Persistir por instancia variante de origen, custodia de llave, fuentes y personas confirmadas, entrega y bultos por evento, tareas, acuerdo y memoria. No duplicar ni resolver fuera de pantalla. No imponer la historia de Rhydan a otro Ursak.
 RB02: posada, campamento, vado y linternas existentes; rama y banco son escenas/capas candidatas, no nuevos nodos. Refugio original solo en recuerdo. Día/noche según norma, sin alterar geometría. RB01: Rhydan, Branna/Telmo candidatos, llave, lámpara, mantas, banco, poses reutilizables si aprobadas. RB04: ningún poder obligatorio. QA de papel: identidad, A16 activo, NPC ausente, ruta cerrada, tarea fallida, objeto no disponible, llegada parcial, delegación sin confirmación, ausencia de compañero, pausa, retorno. No pruebas de motor ni placa. 
+
+## Nota editorial v002
+Segunda pasada de prosa sobre los tres capítulos: motivos de llave, puerta, ruidos del refugio y trabajo de manos; interioridad, diálogo con subtexto y ritmo diferenciado. Se mantienen IDs, hechos, ramas, condiciones, geografía y canon candidato. Los detalles del recuerdo son propuestas literarias, no assets ni reglas nuevos. Las marcas Manuscrito/Control distinguen prosa y restricciones; completar extracción de todas las páginas antes de implementación. Revisión humana y QA física pendientes.
