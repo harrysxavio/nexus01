@@ -116,4 +116,8 @@ P08/P09: [biblioteca rev007](arcos/README.md), seis capítulos nuevos con están
 |---|---|---|
 | RB-A20 | [La reina de los hilos negros](RB-A20-reina-hilos-negros.md) | 4 |
 | RB-A21 | [La campana sobre los tejados](RB-A21-campana-tejados.md) | 4 |
-Total vigente: **21 guiones nuevos + piloto (22), 60 familias generales, tres variantes cotidianas A19, 27 capítulos personales en nueve arcos**. Cinco pulsos máximos por encuentro nuevo; no ejecución. [Matriz de convergencia de saga](SAGA_MEMORIA_CAMINOS_V001.md): evidencia y límites de los nueve arcos y acontecimientos comunes, 19 IDs cotejados con guiones. Próximo capítulo común todavía concepto. Estándar rector v006 sección 13 acción épica. No mapa, arte, reglas ni firmware modificados.
+| RB-A22 | [La cacería del Quebravientos](RB-A22-caceria-quebravientos.md) | 4 |
+| RB-A23 | [La galería del último eco](RB-A23-galeria-ultimo-eco.md) | 3 |
+Total vigente: **23 guiones nuevos + piloto (24), 67 familias generales, tres variantes cotidianas A19, 27 capítulos personales en nueve arcos**. Cinco pulsos máximos por encuentro del Volumen IV; no ejecución. [Matriz de convergencia de saga](SAGA_MEMORIA_CAMINOS_V001.md): evidencia y límites de los nueve arcos y acontecimientos comunes, 19 IDs cotejados con guiones. Próximo capítulo común todavía concepto. Estándar rector v006 sección 13 acción épica. No mapa, arte, reglas ni firmware modificados.
+
+A22/A23 publicados con estándar v006: cacería y escape ambiental, 7 familias nuevas. [Demandas incrementales RB05](RB05_DEMANDAS_NARRATIVAS.md) documenta nuevos NPC/criatura, referencias y requisitos de rig sin modificar su inventario maestro. Geografía candidata de A10/A08 cotejada; ningún cambio al mapa regional ni al motor.
