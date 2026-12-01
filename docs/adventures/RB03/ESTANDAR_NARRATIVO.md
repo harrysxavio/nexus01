@@ -1,5 +1,5 @@
-# Estándar rector de autoría narrativa RB03 — v002
-Estado: aplicación editorial obligatoria a petición del propietario; formato técnico candidato, no modifica el reglamento ni el firmware. Aplica a toda narrativa de RUNE-BOY. Véase sección 9 para requisitos permanentes.
+# Estándar rector de autoría narrativa RB03 — v003
+Estado: aplicación editorial obligatoria a petición del propietario; formato técnico candidato, no modifica el reglamento ni el firmware. Aplica a toda narrativa de RUNE-BOY. Véase sección 9 para requisitos permanentes y sección 10 para control de continuidad.
 
 ## 1. Una aventura es un grafo, no una rama de Git
 Mantener la aventura y sus variantes en el mismo Markdown mientras sea legible. Git versiona cambios de los autores, no decisiones del jugador. Un archivo por aventura; si crece, carpeta RB-Axx con README.md y escenas numeradas. Las rutas usan IDs estables y enlaces relativos. No reutilizar IDs retirados. Mantener el piloto existente.
@@ -93,3 +93,6 @@ A solicitud expresa del propietario, este documento es lectura obligatoria antes
 Aplicar la rúbrica de VOICE_V010 y NARRATIVE_V010 (claridad, voz, continuidad, emoción, ritmo, agencia, belleza/precisión y accesibilidad). Objetivo candidato mínimo 4/5 por dimensión, cero contradicciones críticas, elecciones falsas, rutas sin salida involuntaria o spoilers. No declarar aprobado por el dueño, probado en placa o compilable por una autoevaluación. Revisar repeticiones de estructuras, voces, desenlaces, frases y conflictos entre aventuras: una colección de pactos o retiradas no basta para una saga épica. Cuando el guion no alcance el estándar, corregirlo; la revisión técnica y humana son etapas distintas.
 
 Ejemplo débil: «El héroe llegó a la aldea. Había un monstruo. Ayudó a los habitantes y ganó una recompensa». Ejemplo orientativo: «El pan seguía en el horno cuando sonó la campana. La panadera apagó el fuego y le tendió a [R] las llaves de la bodega. —Si vuelves antes que yo, reparte lo que quede. No cobres a los pequeños». La segunda escena ancla lugar, urgencia, voz, relación y acción sin explicar al lector qué debe sentir.
+
+## 10. Control transversal de coherencia (v003)
+Aplicar obligatoriamente [CONTINUIDAD_NARRATIVA.md](CONTINUIDAD_NARRATIVA.md) antes de escribir y publicar cada lote. Revisar ambiente, configuración, mapa, historia, identidades, relaciones, estado, lenguaje, reglas vigentes y coherencia de día/noche. Añadir al registro evidencia y pendientes por aventura; si falta un nodo o recurso, declararlo candidato y no habilitarlo por texto. Separar revisión documental de validación de motor, arte y placa. El estándar editorial anterior sigue vigente; no aprobar canon por inferencia.
