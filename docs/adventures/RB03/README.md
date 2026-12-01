@@ -67,6 +67,18 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 | RB-A12 | [El reino de las ventanas cerradas](RB-A12-reino-ventanas-cerradas.md) | Reino del Ocaso | Una comunidad protege un secreto de forma comprensible, pero costosa. |
 | RB-A13 | [La cosecha de las estrellas](RB-A13-cosecha-estrellas.md) | Valle de Lunareth | Un sistema de canales que sostiene la cosecha empieza a fallar; acuerdos y reparación. |
 
+## Volumen III — El juramento de los que regresan
+
+[Índice, dossier de antagonista y coordinación](VOLUMEN_III.md). Tres guiones nuevos con oleadas, jefe por fases y cooperación opcional.
+
+| ID | Guion | Familias de desenlace |
+|---|---|---|
+| RB-A14 | [El estandarte de la ceniza](RB-A14-estandarte-ceniza.md) | 3 |
+| RB-A15 | [La fortaleza sin alba](RB-A15-fortaleza-sin-alba.md) | 3 |
+| RB-A16 | [La vigilia de las dos hogueras](RB-A16-vigilia-dos-hogueras.md) | 3 |
+
+Total acumulado: 16 guiones nuevos y piloto previo, 46 familias de desenlace de los nuevos. Canon y QA pendientes; no son aventuras ejecutables todavía.
+
 ## QA de preproducción
 
 Revisión documental inicial: los cinco guiones usan nodos existentes del grafo, no modifican el piloto, no nombran al Guía en narración, preservan alternativas sin IA, sin don y sin cooperación. Se mantienen riesgos explícitos, desenlaces distintos y recuerdos. Los hechos nuevos no son cambios aprobados de canon. Pendientes antes de integración: revisión literaria humana, voces para nueve arquetipos, paginado y pruebas de lectura en hardware, reglas de encuentros v0.12, compatibilidad de dones, persistencia transaccional, validación de la investigación alternativa del Santuario (ya tiene propuesta escrita A05.PRE; no habilitar aún), descubrimiento de rutas, validación y expansión de escenas de retorno, pruebas de cooperación y accesibilidad. No se afirma que el juego ya ejecute estos capítulos. No reemplazar fuentes previas sin autorización.
@@ -78,3 +90,5 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 - v002: A06–A09 desarrolladas y enlazadas en Volumen II. Total nueve guiones nuevos y el piloto previo, cuatro conceptos pendientes. Política de entrega: GitHub para guiones/documentación; Drive solo cuando aporte valor o sea necesario para transferencia. Localidades nuevas candidatas, sin cambios en mapa ni firmware.
 
 - v003: A10–A13 publicados; trece guiones nuevos, 37 familias de desenlaces sin contar piloto, nueve macroregiones cubiertas narrativamente. Estándar rector v002 de lectura obligatoria enlazado desde AGENTS.md, NARRATIVE_V010 y README raíz. Guiones no compilados ni probados; nuevas localidades candidatas. Próxima línea editorial propuesta: historias personales, encuentros variados, revisión de repetición estructural y variantes de los nueve arquetipos.
+
+- v004: A14–A16 y Volumen III publicados; Veyran/Orden del Umbral como propuestas de antagonista recurrente, jefe en cuatro pulsos y guion cooperativo con alternativa individual. No se modifica firmware ni reglamento.
