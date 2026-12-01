@@ -2,7 +2,7 @@
 ## Capítulo II — Lo que no crece
 Revisión 001 · Guion personal de papel, canon candidato.
 Fuentes: P01.C1, CHARACTERS_V06, IDENTITY_V07, PILOT_V010, RB-A04, RB-A19, ESTANDAR_NARRATIVO v003, CONTINUIDAD_NARRATIVA, WORLD_ATLAS_RB_MAP_V001, DUAL_AGENCY_V012.
-Entrada: variante de semilla compatible, p01_ch1_seen o encargo original confirmado y recapitulación escrita, Valle de las Mil Linternas (linternas) descubierto/accesible, caja bajo custodia legítima. Requiere piloto resuelto para la versión de palabra; si no lo jugó, variante sin palabra y sin recuerdos del puente. No desbloquear palabra perdida; no asignar don ni resultado mágico. Lume y vecinos solo con presencia autorizada. Nuevo NPC candidato: Oren, hortelano del valle que cuida plantas y tiene prisa por arreglar su propia puerta; no es Orven arquetipo erudito. Niño Ruvani del piloto solo si presente y conocido, no exigir. No inventar cosecha de A03 ni celebración A19. [R] nombre variable. Tipo: exploración íntima, cuidado y descubrimiento. Riesgo menor: pérdida de custodia y tiempo lógico, sin riesgo por ausencia real.
+Entrada: variante de semilla compatible, p01_ch1_seen o encargo original confirmado y recapitulación escrita, Valle de las Mil Linternas (linternas) descubierto/accesible, caja bajo custodia legítima y Oren disponible para el encuentro inicial; si no, aplazar sin coste. Requiere piloto resuelto para la versión de palabra; si no lo jugó, variante sin palabra y sin recuerdos del puente. No desbloquear palabra perdida; no asignar don ni resultado mágico. Lume y vecinos solo con presencia autorizada. Nuevo NPC candidato: Oren, hortelano del valle que cuida plantas y tiene prisa por arreglar su propia puerta; no es Orven arquetipo erudito. Niño Ruvani del piloto solo si presente y conocido, no exigir. No inventar cosecha de A03 ni celebración A19. [R] nombre variable. Tipo: exploración íntima, cuidado y descubrimiento. Riesgo menor: pérdida de custodia y tiempo lógico, sin riesgo por ausencia real.
 
 ## P01.C2.S01 · La caja abierta
 En el Valle de las Mil Linternas, [R] encontró un banco desde el que podía ver el río sin tener que oír las conversaciones de todo el pueblo.
@@ -42,7 +42,7 @@ Guardar p01_gardener_advice.
 S02.
 
 ## P01.C2.S02 · La puerta del huerto
-Oren condujo al Raider a un huerto próximo, solo mediante desplazamiento válido dentro del nodo. La puerta estaba abierta, sujeta con una piedra. Junto al muro había un pequeño árbol inclinado.
+Oren condujo al Raider a un huerto próximo, solo mediante desplazamiento válido dentro del nodo. Si Oren deja de estar disponible antes de llegar, texto «[R] guardó las notas. El huerto seguiría allí cuando pudiera visitarlo». Pausa y reanudación en S02; no simular su presencia. La puerta estaba abierta, sujeta con una piedra. Junto al muro había un pequeño árbol inclinado.
 
 —Ese lo plantó mi hija —dijo Oren—. Hace dos inviernos que vive con mi hermano. Dice que volverá cuando aprenda a reparar botas.
 
@@ -71,7 +71,7 @@ Oren señaló el primero.
 —Tú estabas allí.
 [R] lo miró. Oren se encogió de hombros.
 —No digo que sea importante. Digo que no lo has escrito.
-La observación no confirma causalidad. Si palabra del piloto existe, conservarla como evidencia no interpretada. Si no, no inventarla. Resultado p01_conditions_compared; memoria «el dibujo incompleto». No cambio de semilla.
+La observación no confirma causalidad. Si la palabra del piloto existe, conservarla como evidencia no interpretada. Si no, no inventarla. Resultado p01_conditions_compared; memoria «el dibujo incompleto». No cambio de semilla.
 ## P01.C2.S03B · La bisagra
 La tarea validada determina variante:
 - Si reparación ordinaria: Oren sostuvo la puerta mientras [R] trabajaba sobre el soporte permitido. Cuando terminaron, la puerta dejó de rozar la piedra, si reparación confirmada.
