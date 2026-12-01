@@ -17,4 +17,7 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 [Arboleda de las Costillas v002](BOSQUE_V002.md) · [Cruce de los Tres Caminos v001](CRUCE_V001.md). Máster día/noche aprobado visualmente y transferido a Drive; exportaciones y QA técnico pendientes.
 
 ## RB-MAP-03.07
-[Mercado de la Encrucijada v001](MERCADO_V001.md). Piloto día/noche en revisión; exportaciones nativas y ZIP en Drive verificados. Registro geométrico y hardware pendientes.
+[Mercado de la Encrucijada v001](MERCADO_V001.md). Dirección visual aprobada; exportaciones nativas y ZIP en Drive verificados. Registro geométrico y hardware pendientes.
+
+## RB-MAP-03.08
+[Vado de las Piedras Blancas v001](VADO_V001.md). Másters día/noche aprobados y respaldados en Drive; exportaciones y QA geométrico pendientes.
