@@ -61,3 +61,6 @@ Consultar ESTANDAR_NARRATIVO vigente, sección 12 (v005). El propietario solicit
 
 ## Puerta de creación de personajes RB01
 Antes de generar o modificar arte de personajes, leer [CHARACTER_CREATION_STANDARD.md](docs/CHARACTER_CREATION_STANDARD.md), biblia y skill rune-boy-character-rig. Aplicar comparativa contra fuentes Ursak aceptadas, identidad cultural y formato limpio de giro; cinco vistas reales mínimas, completar cobertura de ocho vistas por dibujo o reflejo validado según simetría. No presentar candidatos con deriva ni afirmar rig listo por concepto. Guardar aprobados en Drive por rutas y actualizar GitHub con estados y QA. Ver [catálogo Ursak](design/characters/ursak/README.md).
+
+## Limpieza activa de recursos RB01
+Aplicar design/characters/ursak/ACTIVE_ASSETS.md. Mantener una sola hoja maestra oficial por personaje; no reintroducir turnarounds sustituidos ni paquetes obsoletos. Las hojas vigentes Ursak tienen ocho orientaciones. Preservar únicamente fuentes necesarias, clips vigentes y dependencias técnicas verificadas; no borrar rig en uso sin reemplazo reproducible. Distinguir arte aprobado de QA técnica. El paquete v0.13 está retirado, no ejecutar su importación.

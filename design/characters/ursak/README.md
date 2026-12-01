@@ -1,10 +1,10 @@
-# Ursak — hojas maestras RB01
-Tres diseños aceptados por el propietario. Binarios en Drive en rutas equivalentes; [manifiesto](../../asset-manifest-ursak-turnarounds.json). No son rigs ni sprites normalizados.
+# Ursak — hojas maestras oficiales RB01
+Los tres diseños de ocho vistas están aprobados por el propietario y almacenados en Drive con las rutas equivalentes a GitHub. [Manifiesto vigente](../../asset-manifest-ursak-turnarounds.json).
 
-| Personaje | Vistas presentes (inspección visual aproximada) | Pendientes | Referencia |
-|---|---|---|---|
-| Tovan | 5 | 3 opuestas; contrastar con sprite maestro v0.14 | [Ficha](bambu/tovan/README.md) |
-| Orven | 4 | 3/4 posterior y 3 opuestas | [Ficha](albos/orven/README.md) |
-| Rhydan | 5 | 3 opuestas; separar armadura y comprobar movilidad | [Ficha](bermejos/rhydan/README.md) |
+| Personaje | Vistas de giro | Rig |
+|---|---|---|
+| [Tovan](bambu/tovan/README.md) | 8 | Piloto v0.19, base técnica v0.14 |
+| [Orven](albos/orven/README.md) | 8 | Pendiente |
+| [Rhydan](bermejos/rhydan/README.md) | 8 | Pendiente |
 
-La inspección no es medición angular exacta. Las tres hojas conservan su identidad de casta; falta QA anatómica a escala técnica. [Estándar](../../../docs/CHARACTER_CREATION_STANDARD.md).
+Inspección visual de orientaciones; ángulos exactos, asimetrías, mediciones de landmarks y compatibilidad articular pendientes. No son ocho direcciones de animación terminadas. [Estándar](../../../docs/CHARACTER_CREATION_STANDARD.md). Solo referencias vigentes; no reimportar turnarounds sustituidos.

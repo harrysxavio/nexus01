@@ -13,3 +13,6 @@ El propietario confirma Google Drive (carpeta RuneBoy compartida en chat) como a
 
 ## Política de aprobación artística
 Base activa Tovan v0.14. Conservar proporciones anatómicas y escala fija, no reescalar cada pose por altura total. Comparar al mismo tamaño antes de entrega. Retirar de Drive y árbol activo los recursos rechazados y sus referencias. No mantener copias de rechazo en las carpetas del proyecto; no reescribir historial Git sin instrucción específica. 
+
+## Paquete v0.13 retirado
+No importar el ZIP v0.13 ni usar su importador para recuperar recursos obsoletos. Se retiró ZIP de Drive y archivos sustituidos; el manifiesto registra estado retirado. Mantener solo referencias activas y fuentes/dependencias únicas. Consultar design/characters/ursak/ACTIVE_ASSETS.md.

@@ -55,3 +55,6 @@ Piloto de Tovan: 15 piezas, jerarquía, herramientas offline, prueba de brazo. [
 
 ## Hojas maestras Ursak — RB01
 Tovan y Rhydan (5 vistas) y Orven (4) aprobados visualmente y almacenados en Drive; comparación ilustrativa también almacenada. [Registro](characters/ursak/README.md) · [Manifiesto](asset-manifest-ursak-turnarounds.json). Pendientes cobertura opuesta, vista 135° de Orven, medición y rig. No contar como clips terminados. Estándar obligatorio docs/CHARACTER_CREATION_STANDARD.md.
+
+## Ursak — hojas oficiales vigentes
+Tovan, Orven y Rhydan: ocho vistas aprobadas y verificadas en Drive por nombre, tamaño y ubicación. Sustituyen hojas incompletas. [Inventario activo](characters/ursak/ACTIVE_ASSETS.md) y [manifiesto](asset-manifest-ursak-turnarounds.json) prevalecen sobre entradas históricas. 16 archivos obsoletos retirados; conservar rig v0.19 y base v0.14, pilotos v0.16/v0.17 hasta sustitución aprobada. No reimportar ZIP v0.13. No se ha validado rig ni hardware.
