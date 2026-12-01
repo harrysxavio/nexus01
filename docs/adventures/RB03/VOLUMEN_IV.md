@@ -1,12 +1,14 @@
 # RB03 · Volumen IV — Donde la oscuridad tiene dientes
-Revisión 001 · Propuesta editorial de acción épica solicitada por el propietario. Guiones de papel; no motor, arte ni firmware.
+Revisión 002 · Propuesta editorial de acción épica solicitada por el propietario. Guiones de papel; no motor, arte ni firmware.
 ## Propósito
 Alternar maravilla, misterio, peligro, exploración, combate y descanso. El usuario desea acción interactiva, batallas, luchas, jefes y profundidad ambiental, no solo diálogo y reflexión. Mantener originalidad y calidad del estándar v005; suplemento rector v006, sin convertir estilo en nueva regla de combate. No toda aventura exige un discurso o enseñanza moral; una buena victoria puede cerrar con alegría, agotamiento, un silencio o un chiste. Referencias de cualidades, no de imitación: épica, sentido de lugar, criaturas fantásticas, tensión, camaradería y exploración.
 | ID | Guion | Región | Encuentro | Familias de desenlace |
 |---|---|---|---|---|
 | A20 | [La reina de los hilos negros](RB-A20-reina-hilos-negros.md) | Encrucijada, Arboleda de las Costillas | Cueva candidata, jefe araña gigante, cinco pulsos máx., rescate independiente | derrota de jefe, expulsión, escape, retirada/aplazamiento |
 | A21 | [La campana sobre los tejados](RB-A21-campana-tejados.md) | Valdren, localidades candidatas A09 | defensa urbana, oleadas y contragolpe, cinco pulsos máx. | incursión derrotada, repelida, evacuación, retirada/aplazamiento |
-Dos aventuras nuevas, ocho familias; 21 guiones nuevos más piloto, 60 familias de desenlaces generales y tres variantes cotidianas A19, 27 capítulos personales separados. Recuento editorial, no pruebas de ejecución.
+| A22 | [La cacería del Quebravientos](RB-A22-caceria-quebravientos.md) | Ashkar, localidades A10 candidatas | rastreo, jefe cuadrúpedo, cinco pulsos máx. | victoria, repulsión, escolta/escape, retirada/aplazamiento |
+| A23 | [La galería del último eco](RB-A23-galeria-ultimo-eco.md) | Drakhar, corredor de servicio candidato A08 | persecución ambiental y escape de cinco pulsos máx. | salida completa, salida parcial, retirada/aplazamiento |
+Cuatro aventuras nuevas en el volumen, quince familias; 23 guiones nuevos más piloto, 67 familias de desenlaces generales y tres variantes cotidianas A19, 27 capítulos personales separados. Recuento editorial, no pruebas de ejecución.
 ## Intensidad y ritmo
 En entrada construir lugar, motivo y escala; antes del combate revelar amenaza observable y un objetivo; durante pulso escribir acciones concisas, frases claras, cambios de posición y voz urgente. Después de resolver narrar golpe/esquiva/efecto real; no anticipar éxito. Cada fase introduce cambio visible de amenaza o oportunidad, no repetir ataque con distinto adjetivo. Después del encuentro distinguir recuento, heridas, victoria, rescate y retirada; dejar momento de respiración. Diálogo en combate corto y motivado por lo que ocurre. No sustituir combate con negociación por rutina; victoria ofensiva legítima si reglas la permiten, no imponer muerte para superar quest. No moralizar todo combate.
 ## Contrato de interfaz
@@ -14,6 +16,9 @@ Amenaza anunciada → intención del Raider → Guía elige una intervención (s
 ## Coordinación de producción
 A20: cueva interior de bosque candidata (no cripta), jefe de silueta reconocible, cinco poses reutilizables, hilos y polvo por capas; mapa interior y escape antes de producción. A21: plaza/pasaje de A09, anclas seguras y puestos; 1–3 siluetas visibles, jefe con escudo, señal de alerta. No crear nuevo bioma ni aristas regionales por texto. Mantener geometría día/noche; luces por capas. RB01 y RB02 deben revisar requerimientos; RB04 reutilizar efectos compatibles sin crear reglas. Presupuesto de ENCOUNTERS_V012 candidato; medir en Waveshare, no prometer fps. Sonido opcional y accesibilidad textual. Sin assets entregados.
 ## Próximas aventuras (conceptos, no guiones)
-Cacería de una criatura que persigue caravanas; duelo en un puente con alternativa de salida; persecución a través de galerías que se derrumban; batalla de defensa en varias oleadas y apoyo entre Raiders; exploración de una ruina que transforma sus amenazas al observarla. Validar localización y reglas antes de escribir. Alternar con historias tranquilas y saga; no convertir todo el catálogo en batallas. 
+Duelo en un puente con alternativa de salida; batalla de defensa en varias oleadas y apoyo entre Raiders; exploración de una ruina que transforma sus amenazas al observarla. Validar localización y reglas antes de escribir. Alternar con historias tranquilas y saga; no convertir todo el catálogo en batallas. 
 ## QA
 Comprobar coherencia de amenaza antes de resolución, opciones elegibles, resultados de motor y retornos; victoria/repulsión/escape/derrota distintos y rescate independiente. Revisión literaria y continuidad de papel; sin ejecución, balance, geometría, prueba física ni aprobación definitiva de canon.
+
+## Revisión 002 · A22/A23
+A22 y A23 publicados; no son conceptos pendientes. RB05: Quebravientos, Ivara y Neria nuevos candidatos; Sada/Orel/Varek reutilizados, trabajadores genéricos si compatibles. Consultar fichas y poses en los guiones y [registro de demandas RB05](RB05_DEMANDAS_NARRATIVAS.md). RB02: Ashkar A10 y Drakhar A08 cotejados por nombre, anclas interiores/escénicas pendientes. A23 no introduce nuevo monstruo, ni modifica estado de centinela A08. Peligro ambiental sin temporizador. Revisión humana, motor, rig y hardware pendientes.
