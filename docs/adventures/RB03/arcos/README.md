@@ -1,5 +1,5 @@
 # RB03 — Biblioteca de arcos personales
-Revisión 002 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
+Revisión 003 · Preproducción. Los nueve arquetipos de CHARACTERS_V06 son familias de origen, no individuos fijos; IDENTITY_V07 prevalece. Un arco personal explora deseos, vínculos y contradicciones del Raider mediante experiencias, no evalúa ni intenta cambiar psicológicamente al Guía. Sin IA ni red se conserva la historia completa.
 
 ## RB-P01 · El guardián de la última semilla
 Ursak chamánico (Bambú, Tovan como referencia). Primer arco de muestra: tres capítulos de papel, dos variantes de recuerdo de origen, decisiones y cierre emocional abierto. No se cuenta como tres aventuras comunes nuevas: el catálogo general sigue en 19 guiones + piloto.
@@ -17,19 +17,25 @@ Lethari guerrera (Duna, Neris de referencia). [Guion de tres capítulos](RB-P02-
 ## RB-P03 · La cartógrafa de estrellas olvidadas
 Aethrakar erudita (Argéntea, Saeryn de referencia). [Guion de tres capítulos](RB-P03-cartografa-estrellas-olvidadas.md): El cielo incompleto; La estrella sin testigos; Los caminos que el cielo no dibuja. Dos memorias de origen excluyentes, investigación documental y observación astral, resolución de alcance público, privado o consulta consentida. No resolver desaparición ni naturaleza de luz/atlas. Santuario, linternas y atalaya; Eiren, Sena e Ysel candidatos, Irmel reutilizada si presente.
 
+## RB-P04 · El protector de la hoguera vacía
+Ursak guerrero (Bermejo, Rhydan de referencia). [Guion de tres capítulos](RB-P04-protector-hoguera-vacia.md): Las llaves del invierno; La puerta que otros sostienen; Una llave para quien llegue. Dos recuerdos de origen excluyentes, búsqueda y traslado con posibilidades de apoyo, retirada o delegación; revelación de evacuación autónoma y nuevas responsabilidades sin imponer un deber permanente. Posada, campamento, vado y linternas; refugio original solo recuerdo candidato; Branna/Telmo candidatos.
+
+## RB-P05 · El oyente de las fuentes
+Aethrakar chamánico (Jade, Maelor de referencia). [Guion de tres capítulos](RB-P05-oyente-fuentes.md): El cuenco que perdió su voz; El agua que cambió de camino; El canto de los que no estaban en el libro. Dos recuerdos de origen excluyentes, investigación ambiental, revelación parcial de abastecimiento y tres propuestas sobre tradición y distribución. Cumbres de Aethor como memoria; presente en Lunareth, Casa de las Acequias candidata; ramal ritual separado de A13. No modificar caudal ni acceso por texto. NPC y sala ceremonial candidatos.
+
 ## Progresión de arcos (anclas y estado)
 | Arquetipo de referencia | Título de origen | Tensión literaria |
 |---|---|---|
 | Saeryn | [La cartógrafa de estrellas olvidadas](RB-P03-cartografa-estrellas-olvidadas.md) | rigor frente a incertidumbre |
-| Maelor | El oyente de las fuentes | tradición frente a necesidades presentes |
+| Maelor | [El oyente de las fuentes](RB-P05-oyente-fuentes.md) | tradición frente a necesidades presentes |
 | Kaedra | La guardiana del juramento roto | obediencia frente a responsabilidad |
 | Orven | El cronista del invierno sin nombre | documentos frente a testimonios |
 | Tovan | El guardián de la última semilla | constancia, tiempo y otras manos |
-| Rhydan | El protector de la hoguera vacía | protección frente a autonomía ajena |
+| Rhydan | [El protector de la hoguera vacía](RB-P04-protector-hoguera-vacia.md) | protección frente a autonomía ajena |
 | Elira | La cartógrafa de caminos imposibles | planificación frente a lo imprevisto |
 | Siven | El sembrador de senderos | pertenencia y libertad |
 | Neris | [La guardiana de los caminos perdidos](RB-P02-guardiana-caminos-perdidos.md) | reconocimiento frente a responsabilidad |
-Tres arcos de muestra escritos (P01–P03, nueve capítulos); seis arquetipos conservan anclas de diseño sin guiones completos. La ampliación se limita a autoría de papel por solicitud de continuar, no significa validación del modelo ni producción de nueve campañas completas. Antes de implementación revisar modelo de identidad, voces y QA física.
+Cinco arcos de muestra escritos (P01–P05, quince capítulos); cuatro arquetipos conservan anclas de diseño sin guiones completos. La ampliación se limita a autoría de papel por solicitud de continuar, no significa validación del modelo ni producción de nueve campañas completas. Antes de implementación revisar modelo de identidad, voces y QA física.
 
 ## Contrato de crecimiento literario
 Cada capítulo expresa un cambio posible por una acción, relación, detalle recurrente o diálogo breve. No sermones, moralejas, diagnósticos, culpa, puntuación de virtud ni interpretación de la vida real. La lección no es una condición de victoria. El Raider puede disentir, repetir un error, descansar, seguir investigando o aprender gradualmente. No atribuir cambio de rasgo por una frase. Profundidad emocional y claridad de lectura compatibles: párrafos breves cuando la escena lo pide, sin limitar riqueza del manuscrito; dividir en páginas manuales. Una metáfora o silencio a menudo basta. Mantener voz individual, no repetir máximas entre NPC. Revisión humana de calidad y prueba física separadas.
@@ -38,3 +44,5 @@ Cada capítulo expresa un cambio posible por una acción, relación, detalle rec
 Revisión documental: cotejo de CHARACTERS_V06, IDENTITY_V07, PILOT_V010, atlas, continuidad y mitología; veinte años de semilla dormida no equivalen a edad del Raider; rutas de bruma/linternas existentes, origen solo en memoria; variantes condicionadas a piloto, palabra, custodia, clima, presencia y permisos. Sin pruebas ejecutadas de motor, compilador o placa. Efecto material de semilla, ubicación definitiva de refugio y revelación futura requieren aprobación y diseño. No producir assets nuevos por esta publicación.
 
 Revisión 002: P02/P03 publicados, nueve nodos y diez aristas cotejados con grafo y condiciones del puente. Diferenciar hechos de origen, observaciones y testimonios; no imponer cierre moral. QA de papel, sin pruebas de motor ni placa.
+
+Revisión 003: P04/P05 publicados. Cuatro nodos y tres aristas de Encrucijada cotejados, Lunareth y localidades de A13 contrastadas con atlas y guion. No se validaron aristas regionales nuevas. Pendiente aprobación de sala ceremonial, efecto sobre caudal, refugio original, NPC, estados y validación física.
