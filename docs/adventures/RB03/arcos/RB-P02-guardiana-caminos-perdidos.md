@@ -1,10 +1,10 @@
 # RB-P02 · La guardiana de los caminos perdidos
-Revisión 001 · Tres capítulos de papel, canon candidato. Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v004, CONTINUIDAD_NARRATIVA, DUAL_AGENCY_V012, ENCOUNTERS_V012, WORLD_ATLAS_RB_MAP_V001, ELDRATH_LOCATION_CATALOG_V001, grafo regional.
+Revisión 002 · Revisión literaria · Tres capítulos de papel, canon candidato. Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v005, CONTINUIDAD_NARRATIVA, DUAL_AGENCY_V012, ENCOUNTERS_V012, WORLD_ATLAS_RB_MAP_V001, ELDRATH_LOCATION_CATALOG_V001, grafo regional.
 Arquetipo Lethari guerrera (Duna, Neris como referencia), [R] nombre variable femenino según configuración vigente. Variante de origen: primera caravana y cinta. No imponer este pasado a otras variantes. Objeto existente de identidad: cinta de la primera caravana; nunca duplicarla. Tensión: desea regresar con una historia digna de contar y teme decepcionar; coraje, independencia, lealtad. NPC candidatos: Yara, encargada de caravana, humor directo; Talven, escolta veterano, orgulloso de su reputación, capaz de admitir errores; Dema, joven carretero que colecciona cuentos exagerados. Lugares presentes: cruce, campamento, vado, linternas en Encrucijada. Origen recordado: corredor de caravanas Lethari sin nodo aprobado, no viaje jugable. No exige piloto, A03, A14, otro Raider, don, arma ni IA. No modificar reglas ni estado por prosa. Los recuerdos de infancia y primer encargo son hechos de la variante seleccionada, no decisiones retroactivas.
  
 # Capítulo I · La cinta y el polvo
 ## P02.C1.S01 · El nudo
-En el Cruce de los Tres Caminos, el viento había arrancado una de las flechas de madera. [R] la encontró boca abajo, señalando el suelo.
+**Manuscrito.** En el Cruce de los Tres Caminos, los postes de madera se levantaban sobre un pavimento mucho más antiguo que ellos. El viento había arrancado una de las flechas. [R] la encontró boca abajo, señalando el suelo. Dio una vuelta alrededor del poste para comprobar que no hubiera otra indicación caída.
 
 —Magnífico —murmuró—. Un camino para las lombrices.
 
@@ -13,7 +13,9 @@ Se agachó para apartarla del paso, si era seguro hacerlo, y vio la cinta que ll
 Lo había hecho la mañana de su primera caravana.
 
 ## P02.C1.S02 · El primer encargo (recuerdo)
-Yara había reunido a los escoltas antes de partir. No llevaba una espada brillante ni un uniforme de gala. Llevaba una lista, una bolsa de pan y una expresión que desalentaba cualquier pregunta inútil.
+**Manuscrito.** La primera mañana de caravana olía a cuero, pan recién hecho y madera de carro. Los viajeros discutían sobre el equipaje mientras los escoltas intentaban hacerse oír por encima de las ruedas. [R] había imaginado aquella mañana de una forma bastante más solemne.
+
+Yara reunió a los escoltas junto a los carros. No llevaba una espada brillante ni un uniforme de gala. Llevaba una lista, una bolsa de pan y una expresión que desalentaba cualquier pregunta inútil.
 
 —Tu cometido es cuidar a los viajeros que te asignen. No ganar una carrera contra los carros.
 
@@ -49,9 +51,15 @@ El recuento confirmó que estaba recogiendo agua con un familiar. Yara mantuvo l
 ## P02.C1.S03 · La historia de otro (recuerdo)
 Cuando por fin salieron, el camino que habían pensado recorrer quedó cerrado por un incidente que [R] no presenció. Solo vio un aviso nuevo en un poste y a los viajeros detenerse.
 
-Talven habló con los demás escoltas. Más tarde, Dema le contó que todos felicitaban al veterano por haber retrasado la partida.
+Talven habló con los demás escoltas. [R] estaba ajustando la cinta cuando Dema regresó de escuchar la conversación.
 
-[R] buscó a Yara.
+—Menos mal que Talven hizo esperar a todos, ¿verdad?
+
+Ella levantó la cabeza.
+
+—¿Talven?
+
+Dema repitió lo que había oído. No sabía quién había dado la orden. [R] dejó de ajustar el nudo y fue a buscar a Yara.
 
 —La orden de esperar la di yo.
 
@@ -65,7 +73,9 @@ Yara guardó el papel.
 
 —Si quieres que quede escrito, tendremos que hablar con los que estuvieron allí. No voy a poner otra versión encima sin comprobarla.
 
-[R] apretó el nudo de la cinta. Le habría gustado recibir una medalla. En aquel momento se habría conformado con que alguien recordara su nombre.
+[R] volvió junto a los carros. Había imaginado que regresaría de su primer viaje contando cómo había protegido a alguien. Ahora tenía que explicar que había tomado una decisión que todos celebraban y que nadie parecía recordar como suya.
+
+Apretó el nudo de la cinta hasta que le molestó. Después lo aflojó, enfadada también con él.
 
 No revelar aún que la demora evitó un peligro ni que Talven se atribuyó el mérito deliberadamente. Dema transmite versión parcial. No declarar culpabilidad sin evidencia.
 
@@ -80,8 +90,8 @@ END: p02_ch1_seen. C1 es recuerdo opcional en cruce descubierto, no altera pilot
 # Capítulo II · La carrera que nadie ganó
 ## P02.C2.S01 · Las ruedas al amanecer
 Entrada: p02_ch1_seen, campamento descubierto, ruta de llegada válida, Yara y Dema disponibles, caravana ficticia presente, salida hacia vado o linternas comprobable. Si no, aplazar. No reabrir la caravana histórica; este es un viaje posterior. Si A16 amenaza vigente afecta campamento, no iniciar hasta condición segura.
-Yara estaba junto a una rueda, examinando una cuña.
-—Te conozco ese nudo —dijo al ver la cinta.
+**Manuscrito.** En el Campamento de los Viajeros, las columnas antiguas servían de asiento a quienes esperaban la salida. Yara estaba junto a una rueda, examinando una cuña. [R] reconoció su lista antes de que la encargada levantara la vista.
+—Te conozco ese nudo —dijo Yara al ver la cinta.
 Dema alzó un brazo desde un carro.
 —Esta vez pienso llegar al final antes de inventar la historia.
 [R] sonrió.
@@ -93,16 +103,22 @@ O elegir opción válida. Si no ruta, texto «Yara guardó la lista. —Hoy tene
 
 ## P02.C2.S02 · El camino de las piedras blancas
 Solo si vado accesible desde campamento y el Raider acepta acompañar. Si linternas es única ruta válida, variante en sendero campamento-linternas; no mostrar rocas del río si no corresponden. El trayecto se resuelve antes de narrar llegada.
-Un golpe seco llegó desde el último carro. Una caja se había deslizado, y Dema saltó al suelo para recogerla. Entre los arbustos aparecieron dos criaturas de lomo moteado. Una golpeó la tierra con una pata.
-Yara hizo una señal.
+**Manuscrito.** Un golpe seco llegó desde el último carro. Una caja cayó sobre el camino y Dema saltó al suelo para recogerla.
+
+Algo se movió entre los arbustos. [R] vio primero un lomo moteado; luego, otro. Una de las criaturas salió de la vegetación y golpeó la tierra con una pata. La otra permaneció junto al paso lateral. Los viajeros más próximos se detuvieron al oír el aviso de Yara.
+
 —¡Nadie se separe!
-[R] sintió el impulso de adelantarse. Había pasado mucho tiempo imaginando cómo sería una hazaña que nadie pudiera atribuir a otro.
-Dema seguía junto al carro.
+
+[R] dio un paso. Durante mucho tiempo había imaginado aquel instante: el peligro, los testigos, una acción que nadie pudiera atribuir a otro. Nunca había imaginado que, justo cuando llegara, Dema estaría agachado junto a una caja de cuadernos.
+
+—¡Dema!
+
+El carretero levantó la vista. La primera criatura se aproximaba.
 Encuentro tres pulsos, no exige reacción real. Objetivo: proteger y alcanzar refugio, no matar criaturas. No reutilizar ave A07 ni criaturas A10 como especie confirmada.
 
 ## P02.C2.S03 · La primera embestida (pulso 1)
 Amenaza visible: una criatura se aproxima al carro, la otra corta acceso lateral.
-A sugerir interponerse/defender a Dema con técnica o arma disponible o cobertura ordinaria. Éxito: «[R] alcanzó el carro y apartó a Dema del alcance. La criatura golpeó la madera». Guardar p02_dema_covered solo si real. Fallo: «El avance cerró el espacio. Yara llamó desde el otro lado del carro». Recalcular cobertura.
+A sugerir interponerse/defender a Dema con técnica o arma disponible o cobertura ordinaria. Éxito: «[R] alcanzó el carro. —¡Arriba, Dema! El carretero se apartó del alcance con su ayuda. La criatura golpeó la madera y el carro se estremeció. [R] volvió la vista hacia Yara para comprobar por dónde podían salir».  Guardar p02_dema_covered solo si real. Fallo: «El avance cerró el espacio. Yara llamó desde el otro lado del carro». Recalcular cobertura.
 B sugerir abrir salida y coordinar con Yara. Éxito: «[R] indicó el tramo firme. Yara condujo a los viajeros fuera del alcance». Guardar p02_corridor_ready si confirmado. Fallo: «El camino no estaba libre. [R] volvió junto a Yara».
 O observar: motor resuelve acción válida, con motivo si adapta intención. Guía opcional, efecto confirmado se narra sin voz ni coste inventado.
 S04 si posición válida; retirada segura S06C si no.
@@ -117,7 +133,11 @@ C retirada por ruta válida si condición requiere, S06C; si no, pausa segura y 
 S05 si viable.
 
 ## P02.C2.S05 · La carrera (pulso 3)
-La primera criatura retrocedió hacia los arbustos. La segunda permanecía en el sendero. Yara señaló la salida comprobada.
+**Manuscrito.** La primera criatura retrocedió hacia los arbustos, si su retirada está confirmada. Si no, permanecía fuera o dentro del alcance según estado real. La segunda seguía en el sendero si aún lo ocupaba. Yara señaló la salida cuando estuvo comprobada.
+
+[R] vio a los viajeros prepararse para avanzar. Podía intentar mantener libre el paso hasta que llegara el último carro o acompañar al grupo por la ruta alternativa, si existía. Volvió a buscar a Dema con la mirada, solo si su posición era conocida. No le importaba cuánto tardaría en contar aquella parte de la historia.
+
+**Control.** No afirmar retroceso, posición, salida ni presencia de Dema si no están confirmados; adaptar texto a resultado de los pulsos.
 A sostener defensa final para que el grupo avance, si posición y capacidad compatibles. Éxito: «La criatura se apartó cuando el grupo alcanzó el tramo firme. [R] vio pasar el último carro». S06A solo si recuento real. Fallo: «La criatura volvió a acercarse. Yara ordenó reagruparse». S06B/C según resultado.
 B solicitar apoyo ordinario a Yara y rodear por la ruta conocida, si accesible. «Yara tomó el primer carro. [R] acompañó a los últimos viajeros». S06B solo si llegada validada, sin victoria atribuida.
 C retirada o derrota con rescate/retorno confirmado. S06C. Si no salida, checkpoint seguro; no habilitar mapa sin vía de emergencia.
@@ -139,25 +159,40 @@ Dema se sentó junto a la rueda.
 —Puedes empezar por decir que llegamos.
 p02_convoy_detour; personas según recuento y destino real; memoria «el camino más largo».
 ## P02.C2.S06C · La voz detrás del carro
-En el último lugar seguro, Yara dejó la lista sobre sus rodillas. Si hubo derrota, narrar condición real y cuidados autorizados.
-—No podemos seguir así.
-[R] miró la cinta, si la conservaba.
-—Lo sé.
+**Manuscrito.** En el último lugar seguro, Yara dejó la lista sobre sus rodillas. Las manos de [R] todavía recordaban el esfuerzo del encuentro, si hubo combate o defensa. Si no, conservaba la impresión de no haber podido completar el viaje.
+
+—No podemos seguir así —dijo Yara.
+
+[R] tenía preparada una protesta. Miró el camino del que acababan de regresar y volvió a mirar la lista. Si conserva la cinta, rozó el nudo con el pulgar.
+
+—Lo sé. ¿Qué nos falta?
+
+**Control.** Si hubo derrota, narrar condición real y cuidados autorizados; no inventar heridas ni pérdidas.
 No afirmar que todos llegaron. Si faltan, búsqueda pendiente; si todos a salvo, mantener viaje interrumpido. p02_convoy_retreat, motivo real separado, recuerdo «la voz detrás del carro».
 END p02_ch2_seen; no premio moral. R01: Yara verifica ruta, recuento y capacidad; «Primero averigüemos quién está aquí». Reanudar desde checkpoint válido, no duplicar objetos ni eventos.
 
 # Capítulo III · El nombre en la lista
 ## P02.C3.S01 · La visita inesperada
 Entrada: p02_ch2_seen, refugio actual en campamento o linternas, Yara disponible y reunión permitida; si destino no coincide, viaje validado antes de mostrar. Talven debe estar realmente presente; si no, aplazar conversación o consultar documento autorizado con Yara. Variante sin Talven: «Yara abrió la bolsa de correspondencia. —Encontré el aviso del primer viaje. Talven no ha venido». Mostrar registro solo si autorizado y guardar p02_delay_record_seen; no guardar p02_talven_admission ni ofrecer reconocimiento privado. Pasar S02 con A únicamente si autoridad y evidencia suficientes, o C. No simular presencia. No resolver objetivos pendientes del capítulo II fuera de pantalla.
-Talven llegó con una bolsa de correspondencia. Cuando vio a [R], se detuvo.
+**Manuscrito con Talven presente.** Talven llegó con una bolsa de correspondencia. [R] lo reconoció por el modo de detenerse antes de entrar en un grupo, como si esperara que los demás le hicieran sitio. Cuando el veterano vio la cinta, su sonrisa vaciló.
+
 —La de la cinta.
-[R] se volvió.
+
+[R] levantó la vista.
+
 —Me alegra que al menos recuerdes una parte.
+
+Talven dejó la bolsa sobre la mesa. No se rio.
 Yara sacó un papel de la bolsa. Era una copia de los avisos del primer viaje.
 —Encontré esto en los registros de tránsito. La demora consta antes de que llegara el aviso de cierre.
 El papel no prueba por sí solo quién decidió esperar. Yara aporta su testimonio de C1. Dema confirma lo que vio, solo si presente y acepta. Talven reconoce que después habló como si la decisión hubiese sido suya, si conversación autorada completa y consentimiento; no confesar más de lo escrito.
-—Pensé que era una manera más sencilla de contarlo —dijo Talven.
-—Para ti —respondió [R].
+**Manuscrito si admisión confirmada.** Talven volvió a mirar el aviso de tránsito. Alisó una esquina del papel que no necesitaba ser alisada.
+
+—Pensé que era una manera más sencilla de contarlo.
+
+—Para ti.
+
+Yara no interrumpió. [R] habría preferido que Talven discutiera con ella; llevaba mucho tiempo preparando las respuestas. Ahora tenía delante un silencio para el que no había ensayado ninguna.
 Guardar p02_delay_record_seen y p02_talven_admission solo hechos observados. El aviso y su relación temporal corroboran que la demora evitó la salida hacia el peligro; no atribuir salvación de cada viajero contrafactualmente.
 
 ## P02.C3.S02 · Tres formas de contar un viaje
@@ -178,8 +213,9 @@ Si aceptada, p02_record_corrected. Recuerdo «una línea nueva». No borrar regi
 ## P02.C3.S03B · La cinta entre dos manos
 Talven miró el nudo.
 —Debí haber dicho quién pidió esperar.
-[R] tardó en responder.
+[R] tardó en responder. Había oído aquella disculpa en su imaginación muchas veces. La verdadera era menos elegante, y no podía devolverle la mañana en que había ocurrido todo.
 —La próxima vez, dilo.
+No le tendió la mano por obligación. Si se acordó apoyo, dejó que el siguiente encuentro mostrara cómo cumplirían lo hablado.
 Si acuerdo aceptado: Talven confirma que respetará la autoría de decisiones y apoyo consentido. p02_private_acknowledged; no amistad instantánea. Si rechaza, «[R] guardó la cinta. —Entonces no tenemos un acuerdo». p02_acknowledgment_pending.
 ## P02.C3.S03C · El cuento de Dema
 Dema abrió uno de sus cuadernos, solo si conservado y disponible; si no, una hoja nueva autorizada.
@@ -213,3 +249,6 @@ No declarar transformación moral completa. p02_arc1_closed para cierre de solic
 | C3.S03 | cierre | C3.END | estado |
 | C3.END | retorno | R01 | continuar si pendiente |
 Autor reservado: origen coincide con ficha Neris; Talven es candidato, no Orden del Umbral ni Veyran. No atribuir peligro a A14/A16. RB02 cruce, campamento, vado, linternas existentes; trayectos campamento-vado y campamento-linternas; no nuevos nodos. Día/noche y clima por estado. RB01 reutilizar Lethari guerrera, Yara/Dema/Talven y criaturas candidatos; cinta objeto de identidad, no rig nuevo. RB04 poderes solo catálogo. QA documental: variante A/B, caja perdida, ruta cerrada, A16 pendiente, ausencia de Talven/Dema, evidencia insuficiente, derrota, sin arma/don/IA/red, consentimiento y reanudación. No pruebas físicas ni canon aprobado.
+
+## Nota editorial v002
+Segunda pasada de prosa según v005: atmósfera, conflicto, voz, subtexto, progresión emocional y motivos propios; conservar IDs, hechos, ramas y estado candidato. Los detalles de escena son propuestas, no nuevas reglas ni efectos. Revisión humana, extracción completa de texto/control y QA de ejecución pendientes.
