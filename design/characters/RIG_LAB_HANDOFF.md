@@ -62,3 +62,6 @@ Medir landmarks propios. Reutilizar jerarquía y movimientos Ursak solo si pivot
 ID, personaje, referencia y hash, vista, ruta PNG, celda, pivote, escala, secuencia y duración por cuadro, loop/transición, contactos, dependencias, GIF, preview 410×502 y QA. Registrar por separado aprobación artística, anatomía, rig, clip, publicación y hardware. No confundir prueba matemática con naturalidad visual. Los sprites se exportan offline para ESP32. No iniciar firmware ni backend por esta guía.
 
 Mantener una sola referencia documental vigente. No duplicar material rechazado ni publicar IDs privados de Drive. Cualquier cambio de identidad requiere nueva aprobación.
+
+## Entrada Aethrakar — Saeryn
+Consultar [catálogo](aethrakar/README.md), [ficha](aethrakar/argenteos/saeryn/README.md) y [manifiesto](../asset-manifest-aethrakar-turnarounds.json). Hoja de ocho orientaciones aprobada, no rig validado. Construir anatomía de raza con articulaciones propias de alas retraídas y cola; validar escala, contacto y oclusiones. No sustituir alas por capa de tela ni redibujar identidad. Maelor y Kaedra pendientes.

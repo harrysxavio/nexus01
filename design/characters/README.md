@@ -6,3 +6,6 @@
 
 ## Entrada obligatoria de Rig Lab
 Leer [RIG_LAB_HANDOFF.md](RIG_LAB_HANDOFF.md) para localizar referencias, dependencias, metadatos y controles antes de crear rigs o clips.
+
+## Aethrakar — producción vigente
+[Catálogo Aethrakar](aethrakar/README.md). Saeryn aprobada y verificada en Drive; Maelor y Kaedra pendientes. La frase anterior sobre seis arquetipos pendientes queda actualizada: cinco arquetipos pendientes de cierre artístico.

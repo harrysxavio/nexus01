@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "storage": "google_drive",
+  "characters": [
+    {
+      "id": "saeryn",
+      "path": "design/characters/aethrakar/argenteos/saeryn/reference/saeryn-turnaround-360.png",
+      "bytes": 2184924,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "approximate_visual_classification",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "separateProp": "astral_codex",
+      "verified": "remote_listing_name_parent_size_not_hash",
+      "githubBinary": false
+    }
+  ],
+  "pending": [
+    "maelor",
+    "kaedra"
+  ]
+}
