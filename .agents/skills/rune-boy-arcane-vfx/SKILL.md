@@ -28,3 +28,6 @@ v001: 13 efectos demasiado básicos; no referencia artística. v002 G01: aprobad
 
 ### v003–v004
 G02 v003 Hilo de Vida: dirección artística aprobada por propietario; hebras ascendentes, flor de luz y composición por capas para conservar rostro. G01 y G02 son referencias, no plantillas de silueta. G03 candidato: REVEAL se ancla a objetivo marcado, nunca revela secretos sin autorización de escena; separar demostración de escena canónica. Comparar luminosidad diurna/nocturna, usar atlas independiente con alfa y GIF sobre fondo neutro cuando la transparencia graduada no pueda representarse fielmente. No confundir aprobación estética con validación física.
+
+### v005
+G03 v004 Ojo del Vestigio aprobado artísticamente por propietario: iris de azul mineral y oro, anclaje al objetivo. G04 candidato: SPIRIT_ASSIST usa corriente direccional no avatar; revisar secuencia completa en hoja de contacto y suavizar extremos del ornamento persistente. Exportar GIF de movimiento reducido cuando viable. G01, G02 y G03 son referencias aprobadas de calidad, no geometría universal. No confundir QA de fotogramas con revisión física.
