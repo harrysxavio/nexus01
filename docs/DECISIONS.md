@@ -85,3 +85,6 @@ Propietario acepta las tres fuentes corregidas y pide continuar. Exportación de
 
 ## Actividades v0.17
 Propietario aprueba hoja corregida y autoriza publicación directa tras aprobación. Exportaciones normalizadas y comparativa de escala, archivos publicados en Drive. Conservar v0.14 como referencia anatómica; no confundir aprobación visual con QA física ni afirmar coincidencia anatómica exacta. No conservar versiones rechazadas en carpetas activas.
+
+## RB03 — aprobación y registro narrativo (2026-11-30, Chile)
+El propietario aprueba la dirección de las historias y solicita guardar todas las aventuras detalladas en GitHub, incluyendo ramas, guiones y acciones. Se registra el cuaderno dividido por aventura en docs/adventures/RB03/README.md, con cinco guiones de papel, trece desenlaces principales, variantes y retornos, además del estándar de autoría. Los ocho conceptos de expansión permanecen identificados como tales; no se declaran escritos. Se conserva PILOT_V010. Las ampliaciones, IDs y condiciones requieren revisión de canon/QA antes de implementación; no se autoriza firmware ni se alteran reglas vigentes. No usar ramas Git para decisiones de jugadores.
