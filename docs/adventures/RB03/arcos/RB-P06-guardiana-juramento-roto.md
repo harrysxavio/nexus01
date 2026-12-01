@@ -11,9 +11,11 @@ Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v005, CONT
 
 **Manuscrito**
 
-En el Cruce de los Tres Caminos, dos flechas señalaban destinos opuestos. Una tercera, de madera más reciente, tenía una inscripción tan pequeña que [R] tuvo que acercarse para leerla.
+En el Cruce de los Tres Caminos, los postes señalaban los caminos conocidos. En el poste autorizado para avisos había una inscripción tan pequeña que [R] tuvo que acercarse para leerla.
 
 «Paso sujeto a aviso».
+
+**Control del aviso:** texto de un aviso de tránsito candidato en este evento; no equivale a cierre ni modifica aristas.
 
 El metal de la medalla estaba frío bajo su manto. La sacó y volvió a examinar la inscripción del reverso. El nombre borrado apenas se distinguía de los arañazos que habían dejado los años.
 
@@ -172,7 +174,7 @@ Ardan dobló el papel.
 
 **Manuscrito**
 
-La primera piedra cayó por delante del carro y se partió contra el suelo. Leth tiró de las riendas; si el tipo de carro no tiene animal de tiro, variante «Leth hizo detener el carro». Las ruedas se quedaron inmóviles.
+La primera piedra cayó por delante del carro y se partió contra el suelo. Leth hizo detener el carro. Las ruedas se quedaron inmóviles.
 
 —¡Atrás! —gritó [R].
 
@@ -195,7 +197,7 @@ Leth miró la lista. Había viajeros en el tramo firme y otros cuya posición to
 
 —No me digas cuántos supones que hay. Dime cuántos ves.
 
-[R] contó los que podía ver. El ruido del terreno volvió a interrumpirla, si amenaza continúa.
+[R] contó los que podía ver. Si la amenaza continúa, el ruido del terreno volvió a interrumpirla.
 
 **Resoluciones**
 A. Coordinar traslado al tramo seguro, si salida comprobada. «Leth llamó a los viajeros. [R] acompañó a los últimos que pudo alcanzar». p06_group_moved solo número confirmado.
@@ -207,10 +209,10 @@ Fallo de A/B: «La posición no era segura. [R] interrumpió el intento y buscó
 
 **Manuscrito**
 
-El camino que quedaba por delante era visible solo en parte. Leth había detenido los carros que podía controlar. [R] oyó su voz preguntar si podían continuar.
+El camino que quedaba por delante era visible solo en parte. Si la detención está confirmada, Leth había detenido los carros que podía controlar; si no, [R] comprobó su posición antes de actuar. [R] oyó su voz preguntar si podían continuar.
 
 **Opciones**
-A. Mantener paso seguro y completar llegada si motor confirma tránsito y recuento. «[R] permaneció junto al tramo comprobado hasta que el último viajero confirmado pasó. Leth lo llamó desde el lugar seguro». S06A.
+A. Mantener paso seguro y completar llegada si motor confirma tránsito y recuento. «[R] permaneció junto al tramo comprobado hasta que el último viajero confirmado pasó. Leth la llamó desde el lugar seguro». S06A.
 B. Acompañar desvío accesible si Leth lo acepta. «Leth tomó la ruta comprobada. [R] acompañó al grupo desde la posición acordada». S06B al llegar.
 C. Retirar grupo al refugio seguro; no perseguir objetivo imposible. S06C.
 Fallo: «El terreno volvió a ceder, si ocurrió. [R] indicó que interrumpieran el avance». Si no existe salida validada, checkpoint seguro y rescate según reglas, no declarar llegada.
@@ -254,7 +256,7 @@ Si Leth no está presente, [R] conservó el recuento disponible y la pregunta po
 
 ### P06.C3.S01 · Una copia sin sello
 
-**Control:** p06_ch2_seen, encuentro en mercado accesible o linternas si autorizado; Ardan y Leth presentes, documento autorizado de orden de escoltas. Si no, pausa: «El sobre seguía cerrado. [R] esperaría a quienes podían abrirlo». No asumir resolución de rescate pendiente.
+**Control:** p06_ch2_seen, encuentro en mercado accesible o linternas si autorizado; Ardan y Leth presentes, documento autorizado de orden de escoltas. Si no, pausa: «[R] conservaría sus preguntas hasta que pudiera consultar los documentos». No asumir resolución de rescate pendiente.
 
 **Manuscrito**
 
