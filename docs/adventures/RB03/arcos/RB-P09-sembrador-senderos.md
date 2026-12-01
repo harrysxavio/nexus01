@@ -1,7 +1,7 @@
 # RB-P09 · El sembrador de senderos
 Revisión 001 · Tres capítulos de manuscrito ramificado · Segunda pasada editorial v005 · Canon candidato.
 Fuentes: CHARACTERS_V06, IDENTITY_V07, VOICE_V010, ESTANDAR_NARRATIVO v005, CONTINUIDAD_NARRATIVA, DUAL_AGENCY_V012, ENCOUNTERS_V012, CIRCLE, atlas y catálogo de Encrucijada, A02/A03/A07/A13/A16/A19, P01/P05.
-[R] nombre de instancia Lethari chamánico (Siven de referencia, masculino según configuración vigente). Familia de origen: bolsa de semillas remendada, recibida de varias comunidades, sin primer donante conocido; bosque de origen de floración menguante, deseo de recuperar semillas y de viajar sin perder pertenencia. No imponer origen a otra identidad ni duplicar bolsa. Linaje visual según ficha vigente. NPC candidatos: Eda, remendadora y encargada de intercambios en origen, cariñosa y poco dada a despedidas solemnes; Jorel, vendedor ambulante que conoce el coste de viajar; Mavi, hortelana joven que quiere aprender a conservar semillas para vecinos que no viajan. Jorel no es Iri ni Oren; Mavi no es Nima. Bosque de origen en Sylvar, comunidad sin localización definitiva, solo memoria. Presente: posada, mercado, cruce, bosque (Arboleda de las Costillas, distinta del bosque de origen), vado, campamento, linternas. Recolección de semillas ordinarias solo si especie, recurso, tarea, temporada y permiso validados; no introducir especies invasoras, rareza mágica, curación o germinación automática. No confundir bolsa con semilla ancestral P01 ni fuente P05/A13. A07 conflicto y cosecha independientes; no afirmar recuperación de Sylvar. Sin IA, don, arma, red ni otro Raider necesario. Cooperación consentida opcional.
+[R] nombre de instancia Lethari chamánico (Silvestre, Siven de referencia, masculino según configuración vigente). Familia de origen: bolsa de semillas remendada, recibida de varias comunidades, sin primer donante conocido; bosque de origen de floración menguante, deseo de recuperar semillas y de viajar sin perder pertenencia. No imponer origen a otra identidad ni duplicar bolsa. Linaje cotejado con VOICE_V010; representación según ficha vigente. NPC candidatos: Eda, remendadora y encargada de intercambios en origen, cariñosa y poco dada a despedidas solemnes; Jorel, vendedor ambulante que conoce el coste de viajar; Mavi, hortelana joven que quiere aprender a conservar semillas para vecinos que no viajan. Jorel no es Iri ni Oren; Mavi no es Nima. Bosque de origen en Sylvar, comunidad sin localización definitiva, solo memoria. Presente: posada, mercado, cruce, bosque (Arboleda de las Costillas, distinta del bosque de origen), vado, campamento, linternas. Recolección de semillas ordinarias solo si especie, recurso, tarea, temporada y permiso validados; no introducir especies invasoras, rareza mágica, curación o germinación automática. No confundir bolsa con semilla ancestral P01 ni fuente P05/A13. A07 conflicto y cosecha independientes; no afirmar recuperación de Sylvar. Sin IA, don, arma, red ni otro Raider necesario. Cooperación consentida opcional.
 
 ## Capítulo I · Una bolsa con demasiados hogares
 
@@ -23,7 +23,7 @@ Sonrió. Si seguía así, algún día tendría que presentarla como una reunión
 ### P09.C1.S02 · El día de las semillas (recuerdo)
 **Manuscrito**
 
-En el Bosque de Sylvar, cuando llegaban los visitantes, Eda colgaba un paño limpio junto a la mesa para que los niños no confundieran las semillas que podían llevarse con las que estaban reservadas para otros pueblos.
+En el Bosque de Sylvar, en la comunidad recordada por [R], cuando llegaban los visitantes, Eda colgaba un paño limpio junto a la mesa para que los niños no confundieran las semillas que podían llevarse con las que estaban reservadas para otros pueblos.
 
 [R] había crecido esperando aquellas visitas. Algunas traían historias; otras, panes de formas extrañas. Había viajeros que tardaban más en explicar de dónde venían que en repartir lo que habían traído.
 
@@ -140,7 +140,7 @@ O resolver válida. No obligar compra, gasto ni donación.
 ### P09.C2.S03 · El viento y los nombres
 **Control:** evento de ruta candidato en punto firme de bosque, cruce o acceso seco del vado; si viaje por puente, solo acceso exterior permitido, no modificar puente. Evento tras tránsito real iniciado. Solo lotes/etiquetas existentes; sin lote, usar variante de notas. No añadir amenaza animal ni confundir A02/A07. El viento es estado ficticio del evento, no clima real. Sin viento autorizado, sustituir por etiquetas desordenadas al abrir equipaje en parada segura. Dos fases de atención, sin temporizador.
 
-**Manuscrito con lote**
+**Manuscrito con lote y viento confirmado**
 Una ráfaga levantó el extremo del papel que protegía la etiqueta del lote. [R] lo vio agitarse sobre la tela. Se apresuró a sujetarlo antes de que se separara por completo.
 
 Al revisar el equipaje advirtió que una segunda etiqueta de consulta había quedado fuera de su sitio. Tenía las mismas dimensiones que la del lote, pero anotaciones diferentes.
@@ -190,7 +190,7 @@ Si no regreso, checkpoint seguro; no fingir llegada ni recuperación por texto.
 ## Capítulo III · Las raíces que caminan
 
 ### P09.C3.S01 · La mesa de intercambio
-**Control:** p09_ch2_seen, linternas accesible, Mavi presente y reunión consentida. No exigir entrega exitosa. Si no hay entrega, reconocerlo: «[R] llegó con preguntas y sin un lote confirmado». Jorel opcional solo presencia real. A16 amenaza vigente impide acceso afectado; A19 festival solo si realmente ocurrió, no declararlo por este capítulo. Mesa de intercambio dentro de huerto candidato, no nodo.
+**Control:** p09_ch2_seen, linternas accesible, Mavi presente y reunión consentida. No exigir entrega exitosa. Si no hay entrega, reconocerlo: «[R] llegó con preguntas y sin una entrega confirmada». Jorel opcional solo presencia real. A16 amenaza vigente impide acceso afectado; A19 festival solo si realmente ocurrió, no declararlo por este capítulo. Mesa de intercambio dentro de huerto candidato, no nodo.
 
 **Manuscrito**
 Mavi había colocado unas etiquetas sobre la mesa del huerto. No todas acompañaban semillas. Algunas eran solicitudes de vecinos que querían conseguir variedades apropiadas para sus terrenos; otras correspondían a plantas que ya podían compartir.
@@ -295,7 +295,7 @@ Si no hay semillas autorizadas, entregó únicamente referencias permitidas, si 
 **Manuscrito con bolsa**
 [R] examinó la bolsa antes de guardarla. El remiendo amarillo seguía firme. Había pensado en reemplazarlo alguna vez, pero ahora le gustaba que todavía se distinguiera del resto.
 
-Si una nueva reparación se ejecutó como tarea validada: «Mavi le había ofrecido un retazo y [R] lo cosió donde la tela comenzaba a ceder». Si no, no añadir remiendo nuevo.
+No añadir un remiendo nuevo en este cierre: la reparación de bolsa requerirá una tarea escrita y validada posterior.
 
 [R] pensó en los caminos que le faltaban por recorrer. No sabía cuándo volvería a ver el bosque.
 
@@ -321,7 +321,8 @@ Si Mavi presente:
 | C2.S04 | revisar/apoyo/separar | S05 o S06C | evidencia |
 | C2.S05 | viaje válido | S06A/B/C → END | llegada real |
 | C2.END | valle/Mavi | C3.S01 → S02 | registros |
-| C3.S02 | intercambio/refugio/visita | S03 → S04A/B/C o R01 | intención |
+| C3.S02 | fin de contraste | C3.S03 | evidencia e intención disponible |
+| C3.S03 | intercambio/refugio/visita | S04A/B/C o R01 | intención |
 | C3.S04 | resultado validado | C3.END | estado real |
 | END | retorno autorizado | R01 | continuación |
 Persistir variante de origen, bolsa/custodia, procedencias y etiquetas, lotes separados, ruta y llegada, consentimiento, registros, acuerdos y memoria. Lote desconocido jamás se convierte en identificado por decisión narrativa. Modo clásico completo; IA opcional expresa resultados autorizados, no crea especies, cantidades ni causalidad. [C] puede ayudar en revisión o tarea real con consentimiento y reglas, nunca disponer de bolsa o semillas ajenas. RB02: nodos Encrucijada existentes, huerto y mesa internos candidatos, Sylvar recuerdo no navegable, día/noche misma geometría; viento mediante capa aprobada y texto, no depender de sonido/color. RB01: Siven, Eda/Jorel/Mavi candidatos, bolsa, etiquetas, lotes, poses ordinarias; reutilizar assets aprobados. RB04: no poder obligatorio ni germinación visual por intención. Secretos autor: intercambio sostenía floración; evidencia parcial, no resolución del bosque. Segunda pasada literaria: remiendos y etiquetas, humor propio, costumbre de compartir, deseo de viaje y regreso, tensión práctica sin repetir el misterio de la semilla P01. QA documental: dos variantes excluyentes, objetos ausentes, viento alternativo, lote no identificado, ruta/puente cerrado, ausencia de NPC, transferencia rechazada, sin IA/don/red, propuesta no ejecutada, retorno. No pruebas de motor/placa ni aprobación humana.
