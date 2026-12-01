@@ -49,3 +49,6 @@ Antes de producir o revisar personajes animados, leer [.agents/skills/rune-boy-c
 
 ## Skill obligatoria de poderes y efectos — RB04
 Antes de crear, revisar o asignar habilidades, dones, técnicas o VFX, leer [.agents/skills/rune-boy-arcane-vfx/SKILL.md](.agents/skills/rune-boy-arcane-vfx/SKILL.md) y [registro RB04](design/effects/README.md). Aplicar sus reglas y checklist, usar G01 v002 como ancla de dirección artística aprobada, producir tandas de 1–2 con ficha, atlas, GIF, integración día/noche, QA y mapping. Registrar cada corrección para no repetirla. No confundir aprobación visual, asignación, balance y validación en placa. GitHub oficial para reglas; Drive para binarios individuales. No iniciar firmware.
+
+## Control obligatorio de continuidad narrativa RB03
+Antes de redactar o publicar cada lote, consultar [CONTINUIDAD_NARRATIVA.md](docs/adventures/RB03/CONTINUIDAD_NARRATIVA.md) y [estándar rector vigente](docs/adventures/RB03/ESTANDAR_NARRATIVO.md), secciones 9–10. Cotejar mapa/grafo, catálogo de localizaciones, historia, ambiente y clima, versión de reglas, identidad de personajes, presencia y hechos anteriores. Documentar cambios propuestos y comprobar referencias; no inventar ruta, origen, poder, recuerdo o canon. Respetar norma día/noche RB02. Actualizar matriz por lote y verificar publicación. QA de papel no equivale a QA de motor ni hardware.
