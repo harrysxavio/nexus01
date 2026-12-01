@@ -24,3 +24,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 ## RB-MAP-03.09
 [Campamento de los Viajeros v001](CAMPAMENTO_V001.md). Dirección artística aprobada; PNG, RGB565 y ZIP verificados. Noche mediante iluminación localizada; QA visual y físico pendientes.
+
+## RB-MAP-03.10
+[Santuario de los Ecos v001](SANTUARIO_V001.md). Interior día/noche en revisión; PNG/RGB565/ZIP verificados, comparación nativa y geometría idéntica por construcción. Prueba física e integración pendientes.
