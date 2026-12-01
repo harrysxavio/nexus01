@@ -13,3 +13,6 @@ Nuevos originales en Drive bajo `sources/base-original-v014.png`, `sources/idle-
 
 ## Exportaciones v0.14
 Sprite 96×112, idle 8 cuadros, walk 12 cuadros y GIF en Drive bajo sprites/ y previews/; metadatos en [clip-manifest-v014.json](clip-manifest-v014.json) y [QA_V014.md](QA_V014.md). Mantener v0.13, pendiente revisión de suavidad.
+
+## Actividades v0.15
+v0.14 aceptada para continuar. Tres clips piloto: descanso, lectura y meditación, 4 poses por actividad, 96×112, duración variable. Ver [QA](QA_V015.md) y [clips](clip-manifest-v015.json). Binarios en Drive, rutas en manifiesto v015. No sustituir idle/walk v014.

@@ -76,3 +76,6 @@ El propietario confirma Google Drive (carpeta RuneBoy compartida en chat) como a
 
 ## Revisión visual v0.14
 Aprobada corrección de Tovan para acercarlo al concepto artístico y suavizar respiración/caminata. Objetivo 96×112, 8/12 cuadros, conservar anteriores. Cuatro originales en Drive verificados por nombre y tamaño; exportación técnica y aprobación final pendientes. Ver ART_REVISION_V014.
+
+## Aprobación v0.14 y avance v0.15
+El propietario considera aceptable v0.14 y autoriza continuar. Mantener referencia visual y 96×112 como estándar piloto. Descanso, lectura, meditación v0.15 producidos con 4 poses, tiempos variables y objetos integrados como decisión de piloto. No se aprueban aún las nuevas animaciones ni se inicia firmware. Drive actualizado, documentación y metadatos en GitHub.
