@@ -52,3 +52,6 @@ R02 v010 Aliento de la Montaña aprobado artísticamente por propietario. R03 ca
 
 ### v012
 R03 v011 Raíces del Juramento aprobado artísticamente. R04 candidato: impacto físico con masa, aceleración y contacto fijo; no sello ni daño deducido de geometría. Revisar disipación final sin saltos, polvo sobre fondo diurno y sincronización con clip de contacto real. Mantener deuda de hoja de contacto y movimiento reducido G01–G03 explícita hasta completarla.
+
+### v013
+R04 v012 Golpe del Coloso aprobado artísticamente. R05 candidato: movilidad con estela baja detrás del actor, origen móvil, suelo constante y trayectoria autorizada; no proyectil ni teletransporte. Distinguir traslación de prueba con sprite estático de carrera sincronizada. Invertir pivote y offset junto al sprite cuando se valide orientación contraria. No imponer alcance o velocidad por demostración. Conservar deuda G01–G03, comprobar rutas relativas del mapping y no asignar raza/casta por nombre.
