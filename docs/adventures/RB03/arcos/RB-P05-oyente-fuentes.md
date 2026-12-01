@@ -6,7 +6,7 @@ Arquetipo Aethrakar chamánico, Jade, Maelor de referencia; [R] nombre de instan
 # Capítulo I · El cuenco que perdió su voz
 
 ## P05.C1.S01 · Una gota en la piedra
-En la Casa de las Acequias, [R] encontró una pila de piedra casi oculta bajo una repisa. El agua dejaba una marca oscura en el borde y caía, gota a gota, sobre el fondo.
+Entrada C1: Casa de las Acequias descubierta y accesible, sala de fuente ceremonial aprobada para visita. Si no, esperar acceso narrativo sin coste, no crear destino por texto. En la Casa de las Acequias, [R] encontró una pila de piedra casi oculta bajo una repisa. El agua dejaba una marca oscura en el borde y caía, gota a gota, sobre el fondo.
 
 Cuando era niño, había conocido una fuente cuyo sonido podía oírse desde el otro extremo de un patio.
 
@@ -84,11 +84,12 @@ END p05_ch1_seen; origen recordado, no regreso físico a Aethor. No sustituye pi
 ## P05.C2.S01 · Un sonido pequeño
 Entrada: p05_ch1_seen, Casa de las Acequias accesible, Nelo y responsable de la fuente presentes; A13 no tiene emergencia activa que impida consulta. Si no, «Nelo recogió sus tablillas. —Primero tenemos que atender el agua de los huertos». Pausa, no resolver A13.
 Mirna visitaba Lunareth como custodia invitada, solo si presencia y viaje ya autorizados. Si no está disponible, Nelo presenta al responsable local anónimo con permiso; sus frases no atribuyen conocimiento de la ceremonia de origen.
-Mirna abrió una copia de un cántico antiguo.
+Si Mirna presente, abrió una copia de un cántico antiguo.
 —El sonido de esta fuente se parece al que recordamos de Aethor, según los relatos.
+Si ausente, el responsable dijo: —Los registros antiguos describen un sonido distinto, si consta en copia autorizada. Si no hay copia, omitir comparación.
 [R] señaló la pila.
 —Ahora no canta.
-—Por eso hemos venido.
+Nelo acercó las tablillas.
 Nelo dejó tres tablillas sobre la mesa. Una describía el nivel de agua de la pila, otra un registro de mantenimiento y otra el reparto del ramal ceremonial. No son los registros de A13 ni prueba de la causa de aquella falla.
 Tres observaciones opcionales, se pueden reunir en cualquier orden; terminar tras al menos una, o aplazar si ninguna es accesible. No revelar datos privados del asentamiento.
  
@@ -139,9 +140,10 @@ R01: «Nelo apartó una tablilla. —Tenemos estas preguntas pendientes». Revis
 ## P05.C3.S01 · La segunda corriente
 Entrada: p05_ch2_seen, Casa de las Acequias segura, reunión autorizada de responsable del ramal, Ivala y Nelo; si falta alguno, pausa o consulta parcial sin resolución. Mirna opcional. No requiere resolver A13, pero no competir con emergencia vigente. Si falta evidencia de C2, incorporar constatación en reunión sin atribuir hechos previos.
 El responsable mostró un registro autorizado de distribución, con datos limitados al ramal ceremonial y al ramal habitado. Ivala había permitido confirmar su comunidad sin publicar nombres de viviendas.
+Si falta evidencia de C2, ofrecer una constatación escrita ahora: «Nelo puso dos registros públicos uno junto a otro. En el primero, el ramal ceremonial recibía agua; en el segundo, figuraba una derivación hacia el ramal habitado. Ivala señaló su propia constancia de abastecimiento, si autorizada. —Este es el ramal del que dependemos». El responsable coteja referencias solo cuando registros, enlace físico y permisos están comprobados. Si no se comprueba, «Nelo dejó los registros separados. —Todavía no sabemos si hablan del mismo ramal». No conceder confirmación por mera coincidencia temporal.
 —Se comprobó que una parte del agua que alimentaba la fuente ceremonial pasa ahora al ramal del que depende nuestra comunidad —dijo, solo si la verificación independiente existe.
 Si no existe verificación suficiente: «—Eso es lo que creemos —dijo el responsable—. Todavía falta comprobarlo». p05_flow_link_pending; S02 solo consulta y cuidado actual, no decisiones de cambio.
-Nelo señaló dos fechas y una nota de mantenimiento. La fuente había perdido parte de su caudal cuando se desvió el agua, conforme evidencia autorizada. No explicar si fue decisión de antiguos cuidadores, vestigio activo o Trama; no afirmar que el mundo olvida personas mágicamente.
+Nelo señaló dos fechas y una nota de mantenimiento. Si enlace comprobado, la fuente había perdido parte de su caudal cuando se desvió el agua, conforme evidencia autorizada. Si no, conservar solo fechas verificadas. No explicar si fue decisión de antiguos cuidadores, vestigio activo o Trama; no afirmar que el mundo olvida personas mágicamente.
 Si se verifica: p05_flow_link_confirmed, p05_community_supply_confirmed. La revelación es que el cambio sostiene a personas que no figuraban en el registro consultado; no afirmar que toda la región las olvidó ni que el agua sana. No revelar ubicación secreta, crear arista ni mover grupo.
  
 ## P05.C3.S02 · Una ceremonia sin agua
@@ -166,7 +168,7 @@ Memoria «un sonido más pequeño». Mantener suministro verificado, no cantar v
 ## P05.C3.S03B · El cuenco vacío
 Si custodios y participantes consienten, la ceremonia se realiza en la sala sin alterar agua. Mirna leyó la primera frase, o responsable autorizado lo hizo. Ivala respondió con las palabras que usaba en su casa, si desea participar.
 [R] dejó el cuenco vacío sobre la piedra, si lo conserva. La grieta quedó a la vista. No intentó ocultarla con el manto.
-Si participantes no consienten: «Mirna dobló la hoja. —No estamos todos de acuerdo». [R] guardó su propuesta para otra ocasión. p05_ritual_proposal_pending.
+Si participantes no consienten: «El custodio disponible dobló la hoja. —No estamos todos de acuerdo». [R] guardó su propuesta para otra ocasión. p05_ritual_proposal_pending.
 Si se realizó: p05_current_pact_acknowledged y memoria «el cuenco vacío»; cambio de ceremonia solo local, no canon mundial ni magia. Si no cuenco, variante «[R] escuchó las palabras desde su sitio junto a la pila». No inventar efecto de fuente.
 ## P05.C3.S03C · Las dos jarras
 Ivala puso su jarra sobre la mesa. El responsable colocó otra junto a ella, si objeto de escena disponible.
