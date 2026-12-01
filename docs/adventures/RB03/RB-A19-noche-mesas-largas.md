@@ -20,7 +20,7 @@ Lume miró las mesas.
 
 —Que hemos podido ponerlas.
 
-Si a03 flour_trade_completed o flour_shared, y el Raider estuvo presente en la entrega, insertar «Reconoció a los panaderos y recordó los sacos de harina que habían llegado al valle». No deducir alimentos de esa entrega sin inventario vigente; si flour_pending, no afirmar llegada. Si A04 jugada y song_tower/song_valley, Lume puede saludar por la canción; de lo contrario «Soy Lume. Si no encuentras silla, pregunta por la casa de la esquina». No suponer relación anterior.
+Si flour_trade_completed o flour_shared de A03, y el Raider estuvo presente en la entrega, insertar «Reconoció a los panaderos y recordó los sacos de harina que habían llegado al valle». No deducir alimentos de esa entrega sin inventario vigente; si flour_pending, no afirmar llegada. Si A04 jugada y song_tower/song_valley, Lume puede saludar por la canción; de lo contrario «Soy Lume. Si no encuentras silla, pregunta por la casa de la esquina». No suponer relación anterior.
 
 ### A19.S01.A · Ayudar a preparar la mesa
 Lume le tendió un paño.
@@ -40,7 +40,7 @@ La tarde fue perdiendo color. Los faroles empezaron a encenderse, primero los de
 No tiene relación obligatoria con la cuarta nota de A04 ni con faroles verdes del puente.
 
 ### Variantes de compañía (seleccionar solo actores presentes)
-- Si Basto presente y conoce al Raider: «Basto examinó la silla. —Esta es mucho mejor que la piedra del campamento». Solo si A16 compartida confirmada; si no, «—Una silla excelente. Lo digo con autoridad: he conocido muchas piedras».
+- Si Basto presente y conoce al Raider: «Basto examinó la silla. —Esta es mucho mejor que la piedra del campamento». Solo si la escena de las piedras de A16 fue vivida por ambos y está confirmada; si no, «—Una silla excelente. Lo digo con autoridad: he conocido muchas piedras».
 - Si Basto presente pero no conocido: «—Me llamo Basto. Si alguien te ofrece una silla con una historia, comprueba primero las patas».
 - Si Ressa presente y conoce al Raider: saluda por recuerdo compartido verificable (piloto, A03 o A16). Si ninguno, «Ressa acercó una jarra a la mesa. —¿Te sirvo?». Si no presente, omitir.
 - Si [C] presente y consentimiento compartido: «[C] se acercó a la mesa. Lume apartó un plato. —Aquí cabe otro». Si recuerdo conjunto real A16, «La última vez no pudimos acabar la cena», dicho por quien lo vivió y con estado compatible. Sin encuentro conjunto previo, presentación ficticia, no inventar parentesco ni conocimiento.
