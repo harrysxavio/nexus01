@@ -52,14 +52,16 @@ Las aventuras A01–A03 pueden jugarse en distinto orden, si el destino es conoc
 | song_tower / song_valley | Pista del círculo abierto por vías diferentes; no confundir atalaya observada con visitada. |
 | crypt_left_safe / crypt_fragment_recovered / crypt_exit_stabilized | Tres recuerdos y recursos distintos; las rutas posteriores se mantienen disponibles según descubrimiento, no según una elección moral supuestamente correcta. |
 
-## Banco de siguientes aventuras (conceptos, no guiones ni canon)
+## Banco de expansión (estado actualizado en Volumen II)
+
+[Volumen II — Allí donde termina el mapa](VOLUMEN_II.md): A06–A09 ya tienen guiones de papel publicados; A10–A13 conservan estado de concepto. El banco siguiente registra las premisas de origen.
 
 | ID | Título | Región candidata | Conflicto |
 |---|---|---|---|
-| RB-A06 | El invierno de las campanas | Cumbres de Aethor | Una comunidad pierde las señales que guían a sus viajeros durante tormentas; rescate y cooperación. |
-| RB-A07 | El jardín de los gigantes | Bosque de Sylvar | Dos aldeas disputan el cuidado de un bosque que crece sobre un Durmiente. |
-| RB-A08 | Los nombres del hierro | Tierras de Drakhar | Una familia de artesanos encuentra una inscripción que contradice su tradición. |
-| RB-A09 | La ciudad que amanece dos veces | Bastión de Valdren | Una extraña luz altera las costumbres del pueblo y el comercio; investigar sin destruir su vida cotidiana. |
+| RB-A06 | [El invierno de las campanas](RB-A06-invierno-campanas.md) | Cumbres de Aethor | Una comunidad pierde las señales que guían a sus viajeros durante tormentas; rescate y cooperación. |
+| RB-A07 | [El jardín de los gigantes](RB-A07-jardin-gigantes.md) | Bosque de Sylvar | Dos aldeas disputan el cuidado de un bosque que crece sobre un Durmiente. |
+| RB-A08 | [Los nombres del hierro](RB-A08-nombres-hierro.md) | Tierras de Drakhar | Una familia de artesanos encuentra una inscripción que contradice su tradición. |
+| RB-A09 | [La ciudad que amanece dos veces](RB-A09-ciudad-dos-amaneceres.md) | Bastión de Valdren | Una extraña luz altera las costumbres del pueblo y el comercio; investigar sin destruir su vida cotidiana. |
 | RB-A10 | La lluvia sobre la ceniza | Yermos de Ashkar | Una caravana debe atravesar un territorio que no ofrece refugio fácil. |
 | RB-A11 | El faro bajo las aguas | Marismas del Velo | Una luz sumergida atrae viajeros hacia una zona peligrosa; proteger o investigar. |
 | RB-A12 | El reino de las ventanas cerradas | Reino del Ocaso | Una comunidad protege un secreto de forma comprensible, pero costosa. |
@@ -72,3 +74,5 @@ Revisión documental inicial: los cinco guiones usan nodos existentes del grafo,
 ## Registro de revisión
 - v001: cuaderno creativo presentado al propietario.
 - v001a: propietario solicita guardar todas las aventuras detalladas en GitHub; se divide el cuaderno por aventura, conservando texto, añadiendo variantes y mapas de decisiones. A06–A13 siguen siendo conceptos, no guiones completos. Las propuestas técnicas no equivalen a autorización de firmware ni a canon definitivo.
+
+- v002: A06–A09 desarrolladas y enlazadas en Volumen II. Total nueve guiones nuevos y el piloto previo, cuatro conceptos pendientes. Política de entrega: GitHub para guiones/documentación; Drive solo cuando aporte valor o sea necesario para transferencia. Localidades nuevas candidatas, sin cambios en mapa ni firmware.
