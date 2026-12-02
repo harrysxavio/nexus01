@@ -38,3 +38,5 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 [Salón del Farol Torcido v001](POSADA_SALON_V001.md): máster aprobado y respaldado; correspondencias A01 verificadas, estados/props y exportación pendientes. Exteriores día/noche obligatorios; interiores según iluminación y estados narrativos relevantes, con geometría fija y actores/objetos separados. No alterar grafo regional por subescenas.
 
 [Tablero del Puente de la Memoria v001](PUENTE_TABLERO_V001.md): día/noche aprobados, ZIP y PNG en Drive verificados, capítulos 2–4 del piloto; estados de lluvia/luces/daño y geometría pendientes.
+
+[Bajo el Puente de la Memoria v001](PUENTE_BAJO_V001.md): candidato día/noche respaldado en Drive, pendiente de aprobación y QA; no utilizar como recurso activo.
