@@ -1,0 +1,10 @@
+# RB-MAP-07.02 — Tablero del Puente de la Memoria v001
+ID SC-puente-tablero; nodo puente; exterior. Arte día/noche aprobado por propietario. Complementa PUENTE_V001.md (aproximación), sin modificar el grafo.
+## Correspondencia narrativa
+Fuente verificada: [PILOT_V010](../../docs/PILOT_V010.md).
+- Capítulo 2, La palabra borrada: tablero intacto, lluvia y nueve luces verdes del puente encendidas; inscripción inspeccionable, Ressa como sprite. La piedra con motivo arbóreo del arte no prueba el contenido de las cuatro palabras ni la quinta ausente; representar pista mediante detalle/prop autorizado.
+- Capítulo 3, El guardián: usar transición a SC-puente-bajo (candidato), con posición real comprobada; no ubicar automáticamente a Basto sobre tablero.
+- Capítulo 4, La batalla del río: luces apagadas y daño del arco cuando el guion lo confirma. Retorno A restringido, B cerrado, C provisional con reparación pendiente; no reutilizar fondo intacto como evidencia de reparación. Estos estados y capas quedan pendientes. El número de luces visibles en perspectiva no acredita las nueve totales.
+- Capítulo 5: transición a linternas según guion, no nueva ruta.
+## Transferencia y QA
+Drive design/environments/puente/tablero/: seis archivos comprobados por listado, dos másters recortados 783×992 de pareja aprobada, dos PNG nativos RGB 410×502, comparación, ZIP RB_MAP_07_02_Puente_Tablero.zip (8032782 bytes). ZIP contiene además RGB565 LE (411640 bytes por variante), previews HUD provisionales, comparación estilo, GIF alternante, QA y manifiesto SHA256 local. Dimensiones, roundtrip RGB565 e integridad ZIP comprobados; no hash remoto. Registro de anclas día/noche pendiente; no afirmar geometría idéntica por comparación visual. Capas lluvia, faroles apagados, daño, inscripción y zonas transitables pendientes, así como sprites RB01/RB05, colisiones y hardware. No modificar firmware.
