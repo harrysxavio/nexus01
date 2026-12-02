@@ -33,3 +33,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 ## RB-MAP-03.12
 [Atalaya del Susurro v001](ATALAYA_V001.md). Másters día/noche aprobados y respaldados en Drive; exportación y QA técnico pendientes. Las 12 localizaciones tienen aprobación artística; no equivale a cierre técnico ni a validación en hardware.
+
+## RB-MAP-07 — escenas narrativas
+[Salón del Farol Torcido v001](POSADA_SALON_V001.md): máster aprobado y respaldado; correspondencias A01 verificadas, estados/props y exportación pendientes. Exteriores día/noche obligatorios; interiores según iluminación y estados narrativos relevantes, con geometría fija y actores/objetos separados. No alterar grafo regional por subescenas.
