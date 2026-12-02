@@ -25,3 +25,6 @@ Las tres hojas de ocho vistas están aceptadas como referencias oficiales. Las o
 
 ## Precisión de formato y diseño Aethrakar (aprobación Saeryn)
 Para los nueve Raiders usar el formato de Orven 360° aprobado: una sola fila de ocho vistas completas, escala y línea de apoyo comparables, fondo gris neutro, exactamente un objeto suelto al extremo derecho. Sin título, etiquetas, marcos, cuadrículas, logos, paneles de equipo ni expresiones; hojas complementarias solo por separado si necesarias para rig. No reducir el cuerpo para acomodar cola, cuernos o alas; documentar escala relativa y medir landmarks antes de declarar consistencia técnica. Aethrakar: rostro serio y maduro, pantalones/calzones medievales (sin faldas ni faldones largos), alas retraídas que evocan capa (sin capa textil). Alas y cola son anatomía y requieren articulación propia. Saeryn es la referencia artística de raza aprobada; no usar intentos rechazados. El códice es su único objeto separado en la hoja. Diseñar uno por uno y publicar tras aprobación del propietario.
+
+## Identidad Lethari
+Elira: estilo nómada nórdico. Siven: bombachos de inspiración india y prenda superior corta y libre. Conservar diferencias por casta, ocho vistas y un único objeto separado. QA técnica independiente de aprobación artística.

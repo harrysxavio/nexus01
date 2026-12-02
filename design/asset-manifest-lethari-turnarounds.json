@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02",
+  "storage": "google_drive",
+  "characters": [
+    {
+      "id": "elira",
+      "path": "design/characters/lethari/nivales/elira/reference/elira-turnaround-360.png",
+      "bytes": 2251794,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "approximate_visual_classification",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "separateProp": "compass",
+      "verified": "remote_listing_name_size_not_hash",
+      "githubBinary": false
+    },
+    {
+      "id": "siven",
+      "path": "design/characters/lethari/silvestres/siven/reference/siven-turnaround-360.png",
+      "bytes": 2089888,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "approximate_visual_classification",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "separateProp": "ritual_staff",
+      "verified": "remote_listing_name_size_not_hash",
+      "githubBinary": false
+    }
+  ],
+  "pending": [
+    "neris"
+  ]
+}

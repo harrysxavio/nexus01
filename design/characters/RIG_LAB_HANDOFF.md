@@ -65,3 +65,6 @@ Mantener una sola referencia documental vigente. No duplicar material rechazado 
 
 ## Entrada Aethrakar — Saeryn
 Consultar [catálogo](aethrakar/README.md), [ficha](aethrakar/argenteos/saeryn/README.md) y [manifiesto](../asset-manifest-aethrakar-turnarounds.json). Hoja de ocho orientaciones aprobada, no rig validado. Construir anatomía de raza con articulaciones propias de alas retraídas y cola; validar escala, contacto y oclusiones. No sustituir alas por capa de tela ni redibujar identidad. Maelor aprobado artísticamente: [ficha](aethrakar/jade/maelor/README.md). Verificar el bolsillo único de muslo izquierdo anatómico en todas las vistas antes de rigging; cuernos propios, cola y alas articuladas. Kaedra aprobada artísticamente: [ficha](aethrakar/obsidianos/kaedra/README.md). Cuatro cuernos en dos pares fijos, comprobar oclusión y continuidad en ocho vistas; torso robusto, armadura y alas articuladas. Las tres hojas Aethrakar están aprobadas, rig pendiente.
+
+## Entrada Lethari
+[Catálogo](lethari/README.md) y [manifiesto](../asset-manifest-lethari-turnarounds.json). Elira y Siven aprobados; rig pendiente. Adaptar anatomía de liebre, orejas y cola articuladas; verificar ropa flexible, asimetrías y escala. Conservar bombachos y prenda superior corta de Siven. Neris pendiente.

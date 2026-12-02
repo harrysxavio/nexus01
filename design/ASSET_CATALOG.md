@@ -67,3 +67,6 @@ Hoja oficial de ocho orientaciones, bastón separado, cuernos diferenciados y bo
 
 ## RB01 — Kaedra aprobada / cierre artístico Aethrakar
 Hoja oficial de ocho orientaciones, espada separada, cuatro cuernos en dos pares, rostro rudo y torso robusto. Drive verificado por nombre, ubicación y tamaño. [Manifiesto](asset-manifest-aethrakar-turnarounds.json). Las tres castas Aethrakar tienen hoja aprobada; QA anatómica y rig pendientes. Siguiente raza: Lethari, empezando por Elira.
+
+## RB01 — Elira y Siven
+Hojas aprobadas, ocho vistas y un objeto separado cada una, verificadas en Drive. [Manifiesto](asset-manifest-lethari-turnarounds.json). Ocho de nueve Raiders aprobados; QA anatómica y rig pendientes.
