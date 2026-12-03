@@ -47,12 +47,18 @@ El apartado de arquitectura, etapas y estado v0.19 describe el piloto técnico y
 
 Esta es una guía de pose, no arte aprobado. Usar el maestro v0.14, cámara y escala fijas. Identificar izquierda y derecha anatómicas, no el lado de la pantalla; no espejar el vestuario. Preparar ocho poses: las cuatro de la tabla y repetir con los lados anatómicos intercambiados. Las fases no imponen duraciones iguales.
 
-| Pose | Pierna que inicia el apoyo | Pierna que recupera | Brazos |
+| ID / fase | Apoyo y pierna izquierda | Pierna derecha | Brazos |
 | --- | --- | --- | --- |
-| Contacto | Pie ligeramente delante de la pelvis, rodilla sin bloquear | Detrás, separada del suelo | Brazo contrario al pie adelantado hacia delante |
-| Carga | Pie fijo en coordenadas del suelo; flexionar cadera y rodilla mientras la pelvis pasa sobre él | Talón recupera por detrás; rodilla empieza a avanzar | Pasan hacia el centro, sin cruzar muñecas |
-| Impulso | Extender la pierna hacia atrás; despegar desde la punta | Rodilla avanza y dirige la siguiente zancada | El brazo contrario a la rodilla que avanza toma la delantera |
-| Vuelo bajo | Se recoge después del despegue | Extiende hacia el siguiente contacto sin bloquear la rodilla | Continúan el recorrido; no reiniciar ángulos al cambiar de apoyo |
+| P01 · Contacto izquierdo | Pie delante de pelvis toca suelo; rodilla flexible | Detrás, en el aire | Derecho delante |
+| P02 · Carga izquierda | Pie fijo respecto al suelo; pelvis pasa por encima | Talón se recoge; rodilla empieza a avanzar | Ambos pasan hacia el centro |
+| P03 · Impulso izquierdo | Extiende hacia atrás y despega de punta | Rodilla avanza | Izquierdo avanza |
+| P04 · Vuelo bajo hacia derecha | Se recoge, sin apoyo | Extiende hacia el siguiente contacto sin bloquear rodilla | Izquierdo delante; sin reiniciar el balanceo |
+| P05 · Contacto derecho | Detrás, en el aire | Pie delante de pelvis toca suelo; rodilla flexible | Izquierdo delante |
+| P06 · Carga derecha | Talón se recoge; rodilla empieza a avanzar | Pie fijo respecto al suelo; pelvis pasa por encima | Ambos pasan hacia el centro |
+| P07 · Impulso derecho | Rodilla avanza | Extiende hacia atrás y despega de punta | Derecho avanza |
+| P08 · Vuelo bajo hacia izquierda | Extiende hacia P01 sin bloquear rodilla | Se recoge, sin apoyo | Derecho delante; sin reiniciar el balanceo |
+
+P01–P08 son ocho poses explícitas; continuar con la construcción offline sin pedir una confirmación intermedia. Mantener las asimetrías del maestro en ambas mitades. Registrar las oclusiones reales por pose en la lámina, no inferirlas del nombre de la fase.
 
 - **Pelvis y torso:** leve inclinación hacia delante, transferencia de peso entre apoyos y oscilación vertical corta; no subir y bajar el cuerpo como bloque.
 - **Cabeza y cara:** conservar tamaño, rasgos y dirección de mirada; compensar el movimiento del torso sin desplazar el cuello de su unión.
