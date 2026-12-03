@@ -45,9 +45,29 @@
       "separateProp": "ritual_staff",
       "verified": "remote_listing_name_size_not_hash",
       "githubBinary": false
+    },
+    {
+      "id": "neris",
+      "path": "design/characters/lethari/duna/neris/reference/neris-turnaround-360.png",
+      "bytes": 2193408,
+      "views": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "angles": "approximate_visual_classification",
+      "visualApproval": true,
+      "anatomicalQA": "pending",
+      "rig": "not_started",
+      "separateProp": "spear",
+      "verified": "remote_listing_name_size_not_hash",
+      "githubBinary": false
     }
   ],
-  "pending": [
-    "neris"
-  ]
+  "pending": []
 }

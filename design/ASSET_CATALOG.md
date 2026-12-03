@@ -70,3 +70,6 @@ Hoja oficial de ocho orientaciones, espada separada, cuatro cuernos en dos pares
 
 ## RB01 — Elira y Siven
 Hojas aprobadas, ocho vistas y un objeto separado cada una, verificadas en Drive. [Manifiesto](asset-manifest-lethari-turnarounds.json). Ocho de nueve Raiders aprobados; QA anatómica y rig pendientes.
+
+## RB01 — Neris y cierre de los nueve Raiders
+Neris aprobada: ocho orientaciones, orejas redondeadas, hombreras de inspiración tecnológica ancestral y lanza separada. Drive verificado por nombre, carpeta y tamaño. [Manifiesto](asset-manifest-lethari-turnarounds.json). Nueve de nueve hojas maestras aprobadas artísticamente. QA técnica, rigs, sprites y hardware se controlan por separado.
