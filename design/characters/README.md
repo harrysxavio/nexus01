@@ -12,3 +12,6 @@ Leer [RIG_LAB_HANDOFF.md](RIG_LAB_HANDOFF.md) para localizar referencias, depend
 
 ## Lethari
 [Catálogo](lethari/README.md): Elira, Siven y Neris aprobados y verificados en Drive.
+
+## Retratos RB01
+Tovan: retrato neutral maestro aprobado y cargado; exportación runtime pendiente. Siguiente Orven. Mantener encuadre cuadrado, tres cuartos, fondo neutro, busto, rostro adulto y detalles del maestro; no rediseñar identidad. Un personaje a la vez. [Registro](ursak/bambu/tovan/README.md).

@@ -14,3 +14,6 @@ Fuentes en sources/, sprites en sprites/, GIF de revisión en previews/. Conserv
 [Paquete técnico v0.19](rig/v019/README.md) conservado: código, 15 piezas, metadatos y prueba de brazo. No eliminar mientras no exista sustituto verificado. Pendientes superficies ocultas, agarres, posturas sentadas y GIF aprobados.
 ## Limpieza
 Las versiones de giro anteriores y los sprites/animaciones de 80×96 sustituidos se retiraron de Drive. No importar el ZIP v0.13. [Registro de recursos vigentes](../../../../asset-manifest-ursak-turnarounds.json). Consultar [estándar](../../../../../docs/CHARACTER_CREATION_STANDARD.md).
+
+## Retrato neutral aprobado — RB01-P01
+`portraits/tovan-portrait-neutral-master.png` en Drive (1986105 bytes, verificado por listado). Fuente artística aprobada por propietario, no sprite ni exportación runtime. Mantener identidad facial del sprite v0.14 y validar discrepancias antes de reducir a 128×128. No sustituir `portraits/neutral.png` piloto hasta verificar dependencias y exportación.
