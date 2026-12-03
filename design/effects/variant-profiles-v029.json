@@ -1,0 +1,190 @@
+{
+  "revision": "v029",
+  "status": "art_approved_profiles_not_runtime",
+  "source_documents": [
+    "docs/DON_FORGE_V07.md",
+    "docs/STORAGE_VARIANTS_V07.md",
+    "design/effects/RB04_V025.md",
+    "design/effects/RB04_V026.md",
+    "design/effects/RB04_V027.md",
+    "design/effects/RB04_V028.md"
+  ],
+  "rules": {
+    "one_persistent_gift_per_instance": true,
+    "variant_does_not_change_primitive": true,
+    "variant_does_not_change_magnitude_cost_or_cooldown": true,
+    "selection": "proposed deterministic selection from approved per-cue profile list after gift validation; persist profile id and revision; original fallback only if cue authorized and asset validated; no change to strict AI response schema",
+    "unknown_profile": "use approved original cue when available; else authorized narrative fallback",
+    "originals_immutable": true,
+    "automatic_recolor_runtime_approved": false,
+    "arbitrary_ai_colors_or_code": false,
+    "particle_variants": "not tested; future bounded overlay, no extra cue semantics",
+    "emblem": "not tested; separate UI asset only; no faction attribution",
+    "hardware_validated": false
+  },
+  "families": [
+    {
+      "skill_id": "D01",
+      "primitive": "CALM_CREATURE",
+      "base_revision": "v016",
+      "mask_scope_candidate": "vegetación y brisa; preservar luz marfil/dorada",
+      "experimental_profiles": [
+        "jade_lunar",
+        "oliva_antigua"
+      ],
+      "status": "art_approved_variants_not_runtime",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "art_approved_profiles": [
+        "jade_lunar",
+        "oliva_antigua"
+      ],
+      "excluded_profiles": [],
+      "experiment_revision": "v027"
+    },
+    {
+      "skill_id": "D02",
+      "primitive": "FIND_ROUTE",
+      "base_revision": "v018",
+      "mask_scope_candidate": "incrustaciones; preservar piedra, núcleo dorado y dirección",
+      "experimental_profiles": [
+        "amatista",
+        "jade"
+      ],
+      "status": "original_only_recommended",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "art_approved_profiles": [],
+      "excluded_profiles": [
+        "amatista",
+        "jade"
+      ],
+      "experiment_revision": "v027"
+    },
+    {
+      "skill_id": "D03",
+      "primitive": "RECALL_LORE",
+      "base_revision": "v019",
+      "mask_scope_candidate": "acentos de memoria; preservar inscripciones y su legibilidad",
+      "experimental_profiles": [
+        "azul_celeste",
+        "rosa_antiguo"
+      ],
+      "status": "original_only_export_review_pending",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "art_approved_profiles": [],
+      "excluded_profiles": [
+        "azul_celeste",
+        "rosa_antiguo"
+      ],
+      "experiment_revision": "v029"
+    },
+    {
+      "skill_id": "D04",
+      "primitive": "REPAIR_OBJECT",
+      "base_revision": "v020",
+      "mask_scope_candidate": "cristal/filigrana selectivos; preservar unión de fragmentos",
+      "experimental_profiles": [
+        "zafiro",
+        "esmeralda"
+      ],
+      "status": "art_approved_variants_not_runtime",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "excluded_profiles": [
+        "esmeralda"
+      ],
+      "experiment_revision": "v028",
+      "art_approved_profiles": [
+        "zafiro"
+      ]
+    },
+    {
+      "skill_id": "D05",
+      "primitive": "SIGNAL_ALLY",
+      "base_revision": "v021",
+      "mask_scope_candidate": "tela del estandarte; preservar símbolo visual y alas",
+      "experimental_profiles": [
+        "azur",
+        "granate"
+      ],
+      "status": "original_only_recommended",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "excluded_profiles": [
+        "azur",
+        "granate"
+      ],
+      "experiment_revision": "v028",
+      "art_approved_profiles": []
+    },
+    {
+      "skill_id": "D06",
+      "primitive": "REVEAL_CLUE",
+      "base_revision": "v022",
+      "mask_scope_candidate": "halo secundario; preservar inscripción real y contraste",
+      "experimental_profiles": [],
+      "status": "original_only_recommended",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "art_approved_profiles": [],
+      "excluded_profiles": [],
+      "experiment_revision": "v029"
+    },
+    {
+      "skill_id": "D07",
+      "primitive": "STABILIZE_OBJECT",
+      "base_revision": "v023",
+      "mask_scope_candidate": "nodos minerales; preservar filamentos, apoyos y geometría",
+      "experimental_profiles": [
+        "jade",
+        "amatista"
+      ],
+      "status": "art_approved_variants_not_runtime",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "excluded_profiles": [],
+      "experiment_revision": "v028",
+      "art_approved_profiles": [
+        "jade",
+        "amatista"
+      ]
+    },
+    {
+      "skill_id": "D08",
+      "primitive": "PROTECT_ALLY",
+      "base_revision": "v024",
+      "mask_scope_candidate": "pliegues de tela azul; preservar borde dorado y rostro",
+      "experimental_profiles": [
+        "bosque",
+        "ciruela"
+      ],
+      "status": "art_approved_variants_not_runtime",
+      "runtime_whitelist_approved": false,
+      "review_candidates": [],
+      "art_approved_profiles": [
+        "bosque",
+        "ciruela"
+      ],
+      "excluded_profiles": [],
+      "experiment_revision": "v027"
+    }
+  ],
+  "pilot": {
+    "base_atlases_verified": 8,
+    "variants_generated": 14,
+    "variant_frames_checked": 280,
+    "alpha_exact": true,
+    "unchanged_outside_mask": true,
+    "owner_approved_profiles": 7,
+    "insufficient_distinction": 7,
+    "new_geometry_frames": 0,
+    "original_only_families": 4
+  },
+  "drive_paths": [
+    "design/effects/v027/variant-results.json",
+    "design/effects/v028/variant-results.json",
+    "design/effects/v029/variant-results.json"
+  ]
+}
