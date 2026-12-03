@@ -26,10 +26,20 @@
       "verified": "remote_listing_name_size_not_hash",
       "runtimeExport": "pending",
       "technicalIdentityQA": "pending"
+    },
+    {
+      "id": "rhydan",
+      "expression": "neutral",
+      "path": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-portrait-neutral-master.png",
+      "bytes": 2463316,
+      "visualApproval": true,
+      "storage": "google_drive",
+      "verified": "remote_listing_name_size_not_hash",
+      "runtimeExport": "pending",
+      "technicalIdentityQA": "pending"
     }
   ],
   "pending": [
-    "rhydan",
     "saeryn",
     "maelor",
     "kaedra",
