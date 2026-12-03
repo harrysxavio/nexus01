@@ -37,10 +37,20 @@
       "verified": "remote_listing_name_size_not_hash",
       "runtimeExport": "pending",
       "technicalIdentityQA": "pending"
+    },
+    {
+      "id": "saeryn",
+      "expression": "neutral",
+      "path": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-portrait-neutral-master.png",
+      "bytes": 2478177,
+      "visualApproval": true,
+      "storage": "google_drive",
+      "verified": "remote_listing_name_size_not_hash",
+      "runtimeExport": "pending",
+      "technicalIdentityQA": "pending"
     }
   ],
   "pending": [
-    "saeryn",
     "maelor",
     "kaedra",
     "elira",
