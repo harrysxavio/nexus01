@@ -1,0 +1,88 @@
+{
+  "revision": "v023",
+  "source": "gift-cues-v022.json",
+  "status": "candidate_not_runtime",
+  "gift_cue_review": [
+    {
+      "primitive": "REVEAL_CLUE",
+      "candidate_visual_reuse": [
+        "VFX_G03"
+      ],
+      "notes": "Iluminación de marca existente; tablilla de muestra separada; adaptar a superficie real y pista autorizada",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D06",
+      "visual_revision": "v022",
+      "art_approval": "approved"
+    },
+    {
+      "primitive": "CALM_CREATURE",
+      "candidate_visual_reuse": [],
+      "notes": "D01 art approved; scene authorization and whitelist pending; no mind control",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D01",
+      "art_approval": "approved"
+    },
+    {
+      "primitive": "STABILIZE_OBJECT",
+      "candidate_visual_reuse": [
+        "VFX_G07",
+        "VFX_R03"
+      ],
+      "notes": "Celosía temporal, objeto marcado separado; adaptar puntos de apoyo, no reparar ni crear colisión",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D07",
+      "visual_revision": "v023",
+      "art_approval": "pending"
+    },
+    {
+      "primitive": "FIND_ROUTE",
+      "candidate_visual_reuse": [],
+      "notes": "Balizas efímeras aprobadas; ruta válida autorizada, v017 rechazado",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D02",
+      "art_approval": "approved",
+      "visual_revision": "v018",
+      "rejected_revision": "v017"
+    },
+    {
+      "primitive": "PROTECT_ALLY",
+      "candidate_visual_reuse": [
+        "VFX_G01"
+      ],
+      "notes": "solo adaptación Raider y mitigación autorizada",
+      "runtime_whitelist_approved": false
+    },
+    {
+      "primitive": "RECALL_LORE",
+      "candidate_visual_reuse": [],
+      "notes": "Solo contexto autorizado, exportación no revisada explícitamente",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D03",
+      "visual_revision": "v019",
+      "art_approval": "source_approved"
+    },
+    {
+      "primitive": "REPAIR_OBJECT",
+      "candidate_visual_reuse": [],
+      "notes": "Reparación de objeto marcado, sin creación de inventario",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D04",
+      "visual_revision": "v020",
+      "art_approval": "approved"
+    },
+    {
+      "primitive": "SIGNAL_ALLY",
+      "candidate_visual_reuse": [],
+      "notes": "Pista autorizada a aliado consentido; no simular recepción ni invocar actor",
+      "runtime_whitelist_approved": false,
+      "candidate_dedicated_cue": "VFX_D05",
+      "visual_revision": "v021",
+      "art_approval": "approved"
+    }
+  ],
+  "founder_art_approved": 13,
+  "new_cue_candidates": 7,
+  "uncovered_specific_cues": 0,
+  "definitive_assignments": 0,
+  "dedicated_cue_art_approved": 6
+}
