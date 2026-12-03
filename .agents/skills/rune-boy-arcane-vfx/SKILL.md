@@ -79,3 +79,6 @@ D02 v018 aprobado (v017 rechazado); D03 v019 fuente aprobada, exportación no re
 
 ### v022
 D05 v021 Llamado del Horizonte aprobado artísticamente por continuidad. D06 candidato REVEAL_CLUE: revelar marcas existentes con iluminación dorada de geometría fija, no iris del Guía ni memoria D03. Separar objeto de demostración del atlas de iluminación; alinear al objetivo real y marca autorizada, no inventar objeto, traducción o ruta. Revisar D06 sobre superficies y luces reales. Usar registro v022 y gift-cues-v022.json; 19 familias, 18 aprobaciones artísticas; D03 fuente aprobada, exportación pendiente de revisión explícita. D07 y D08 pendientes; no aprobar whitelist ni iniciar firmware.
+
+### v023
+D06 v022 Mirada del Erudito aprobado explícitamente. D07 candidato STABILIZE_OBJECT: celosía mineral abierta con cuatro nodos y filamentos tensados, no reparación ni barrera. Mantener objeto de muestra separado, alinear puntos de apoyo a objetivo real y no inferir colisiones. Validar contraste, oclusión y perspectiva; conservar autonomía y alternativa ordinaria. Registro v023: 20 familias, 19 direcciones artísticas aprobadas (D03 fuente aprobada, exportación pendiente de revisión explícita); D08 pendiente. No aprobar whitelist ni iniciar firmware.
