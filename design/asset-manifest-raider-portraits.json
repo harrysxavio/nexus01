@@ -48,11 +48,31 @@
       "verified": "remote_listing_name_size_not_hash",
       "runtimeExport": "pending",
       "technicalIdentityQA": "pending"
+    },
+    {
+      "id": "maelor",
+      "expression": "neutral",
+      "path": "design/characters/aethrakar/jade/maelor/portraits/maelor-portrait-neutral-master.png",
+      "bytes": 2659719,
+      "visualApproval": true,
+      "storage": "google_drive",
+      "verified": "remote_listing_name_size_not_hash",
+      "runtimeExport": "pending",
+      "technicalIdentityQA": "pending"
+    },
+    {
+      "id": "kaedra",
+      "expression": "neutral",
+      "path": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-portrait-neutral-master.png",
+      "bytes": 2229867,
+      "visualApproval": true,
+      "storage": "google_drive",
+      "verified": "remote_listing_name_size_not_hash",
+      "runtimeExport": "pending",
+      "technicalIdentityQA": "pending"
     }
   ],
   "pending": [
-    "maelor",
-    "kaedra",
     "elira",
     "siven",
     "neris"

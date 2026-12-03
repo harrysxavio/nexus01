@@ -14,4 +14,4 @@ Leer [RIG_LAB_HANDOFF.md](RIG_LAB_HANDOFF.md) para localizar referencias, depend
 [Catálogo](lethari/README.md): Elira, Siven y Neris aprobados y verificados en Drive.
 
 ## Retratos RB01
-Tovan: retrato neutral maestro aprobado y cargado; exportación runtime pendiente. Orven: retrato neutral maestro aprobado y cargado. Rhydan: retrato neutral maestro aprobado y cargado. Saeryn: retrato neutral maestro aprobado y cargado. Siguiente Maelor. Mantener encuadre cuadrado, tres cuartos, fondo neutro, busto, rostro adulto y detalles del maestro; no rediseñar identidad. Un personaje a la vez. [Registro](ursak/bambu/tovan/README.md).
+Tovan: retrato neutral maestro aprobado y cargado; exportación runtime pendiente. Orven: retrato neutral maestro aprobado y cargado. Rhydan: retrato neutral maestro aprobado y cargado. Saeryn: retrato neutral maestro aprobado y cargado. Maelor y Kaedra: retratos neutrales maestros aprobados y cargados. Siguiente Elira. Mantener encuadre cuadrado, tres cuartos, fondo neutro, busto, rostro adulto y detalles del maestro; no rediseñar identidad. Un personaje a la vez. [Registro](ursak/bambu/tovan/README.md).
