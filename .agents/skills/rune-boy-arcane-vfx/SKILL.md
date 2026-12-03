@@ -82,3 +82,6 @@ D05 v021 Llamado del Horizonte aprobado artísticamente por continuidad. D06 can
 
 ### v023
 D06 v022 Mirada del Erudito aprobado explícitamente. D07 candidato STABILIZE_OBJECT: celosía mineral abierta con cuatro nodos y filamentos tensados, no reparación ni barrera. Mantener objeto de muestra separado, alinear puntos de apoyo a objetivo real y no inferir colisiones. Validar contraste, oclusión y perspectiva; conservar autonomía y alternativa ordinaria. Registro v023: 20 familias, 19 direcciones artísticas aprobadas (D03 fuente aprobada, exportación pendiente de revisión explícita); D08 pendiente. No aprobar whitelist ni iniciar firmware.
+
+### v024
+D07 v023 Nexo de la Materia aprobado explícitamente. D08 candidato PROTECT_ALLY: manto abierto de pliegues azul y oro, capa detrás del destinatario con pivote de suelo; no barrera física, inmunidad, equipo ni curación. No simular emisor remoto ni otro jugador. Celda 256×256 para cobertura de escala 2× candidata; 256 KiB RGBA/cuadro, optimización y placa pendientes. Registro v024: 21 familias desarrolladas, 20 aprobaciones artísticas (D03 fuente aprobada, exportación pendiente explícita); ocho primitivas del don con cue específico candidato. D08 requiere revisión; no ampliar por volumen, validar escenas y rigs antes de implementación.
