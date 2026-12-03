@@ -35,3 +35,29 @@ Esta regla actualiza el método de producción; no cambia la aprobación de arte
 Probar a tamaño nativo (96×112 cuando corresponda) y en composición 410×502 con escala entera y sin suavizado. Revisar anatomía, cabeza/rostro, vestimenta, continuidad, contornos, píxeles, transparencia, recorte y contactos en toda la secuencia. Para loops, inspeccionar la unión entre último y primer cuadro y confirmar continuidad perceptual; que el GIF esté configurado para repetirse infinitamente no demuestra que el movimiento sea fluido. La validación geométrica y la inspección visual son puertas separadas. Entregar GIF real de revisión por clip; no declarar aprobación del usuario ni QA que no se haya observado. Solo después de aprobación visual se preparan spritesheets y metadatos de producción y se publican en rutas equivalentes de GitHub/Drive según corresponda. Esta actualización no autoriza subir pruebas rechazadas ni sustituir la base aprobada.
 
 El apartado de arquitectura, etapas y estado v0.19 describe el piloto técnico y se conserva como historial; cuando sugiera usar recortes para un movimiento primario, prevalece la regla v0.20.
+
+## Puerta de movimiento antes de mostrar un GIF
+
+1. **Definir poses clave antes de interpolar.** Para cada clip, registrar por cuadro clave qué extremidad actúa, dónde está el peso, qué contactos deben mantenerse y qué capa oculta cada extremidad. Guardar una comparación a escala fija con el maestro aprobado. Para cambios amplios, construir poses completas guiadas por el maestro; no usar el piloto de recortes neutros como sustituto.
+2. **Carrera bípeda.** Revisar dos zancadas completas: apoyo, carga, impulso y recuperación de cada pierna. El pie de apoyo no patina respecto al suelo; el pie libre pasa hacia delante, no solo sube y baja. Puede haber una fase aérea breve si es coherente con la referencia: nunca convertirla en un salto alto. El brazo contrario acompaña a la pierna que avanza. Revisar inclinación, transferencia de peso y siluetas de ambas piernas sin depender de marcadores. Rechazar si parece una caminata acelerada o si un lado no se puede seguir.
+3. **Verificar el GIF exportado, no solo el rig.** Ver el movimiento a velocidad real, luego cuadro a cuadro, incluidos el último y el primero. Confirmar identidad, manos y pies sin duplicados, articulaciones sin cortes y contactos visibles. Para transiciones, comprobar inicio, cambio de apoyo y final; para actividades, comprobar el contacto con asiento u objeto mientras corresponda. Probar a 96×112 y en composición 410×502 cuando aplique.
+4. **Registrar la evidencia y bloquear si falta.** Anotar referencia, cuadros clave y resultado por control como conforme, fallido o no verificado; identificar los cuadros que fallan. La cantidad de capas, las coordenadas y la repetición infinita no prueban naturalidad. Un fallo o control pendiente impide enviar el GIF para aprobación. La aprobación del propietario sigue siendo un paso separado.
+
+### Tovan: secuencia de referencia para autorizar la interpolación de carrera
+
+Esta es una guía de pose, no arte aprobado. Usar el maestro v0.14, cámara y escala fijas. Identificar izquierda y derecha anatómicas, no el lado de la pantalla; no espejar el vestuario. Preparar ocho poses: las cuatro de la tabla y repetir con los lados anatómicos intercambiados. Las fases no imponen duraciones iguales.
+
+| Pose | Pierna que inicia el apoyo | Pierna que recupera | Brazos |
+| --- | --- | --- | --- |
+| Contacto | Pie ligeramente delante de la pelvis, rodilla sin bloquear | Detrás, separada del suelo | Brazo contrario al pie adelantado hacia delante |
+| Carga | Pie fijo en coordenadas del suelo; flexionar cadera y rodilla mientras la pelvis pasa sobre él | Talón recupera por detrás; rodilla empieza a avanzar | Pasan hacia el centro, sin cruzar muñecas |
+| Impulso | Extender la pierna hacia atrás; despegar desde la punta | Rodilla avanza y dirige la siguiente zancada | El brazo contrario a la rodilla que avanza toma la delantera |
+| Vuelo bajo | Se recoge después del despegue | Extiende hacia el siguiente contacto sin bloquear la rodilla | Continúan el recorrido; no reiniciar ángulos al cambiar de apoyo |
+
+- **Pelvis y torso:** leve inclinación hacia delante, transferencia de peso entre apoyos y oscilación vertical corta; no subir y bajar el cuerpo como bloque.
+- **Cabeza y cara:** conservar tamaño, rasgos y dirección de mirada; compensar el movimiento del torso sin desplazar el cuello de su unión.
+- **Hombros, codos y manos:** contrabalancear la pelvis; el codo flexiona sin cambiar longitud del brazo. Una mano por muñeca; si se oculta, registrar qué capa la tapa.
+- **Rodillas, tobillos y pies:** distinguir las dos trayectorias, marcar contacto y despegue y revisar que el pie libre avance. Verificar el pie plantado respecto al suelo en una prueba con avance, no respecto a la celda de un ciclo en el sitio.
+- **Capa, pelo y ropa:** movimiento secundario con retardo corto; preservar los accesorios asimétricos y resolver oclusiones sin tapar toda la transferencia de peso.
+
+Antes de interpolar, adjuntar una lámina de las ocho poses a escala fija que marque pelvis, hombros, codos, muñecas, rodillas, tobillos y apoyos. Si una fase no se reconoce o falta una superficie, corregir esa pose primero; no rellenarla con cuadros extra ni con recortes neutros. Después aplicar la puerta del GIF exportado. Este proceso se reutiliza; esta secuencia concreta no se impone a movimientos distintos ni a otras anatomías.

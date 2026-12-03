@@ -25,3 +25,5 @@ Do not reintroduce retired v0.13 packages or superseded turnaround sheets. See d
 
 ## Character intake
 Read [RIG_LAB_HANDOFF.md](../../../design/characters/RIG_LAB_HANDOFF.md) first. Resolve approved binary sources, technical base, active manifest and existing reproducible rig. Follow per-movement GIF approval and QA gates; never import retired assets.
+
+For Tovan's run, apply the pose sequence and body-part rules in docs/CHARACTER_RIG_STANDARD.md before interpolation. A text specification does not count as a finished pose sheet or a passed review.
