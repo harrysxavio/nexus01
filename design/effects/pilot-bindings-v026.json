@@ -1,0 +1,96 @@
+{
+  "revision": "v026",
+  "status": "offline_pilot_not_runtime",
+  "source": "RB04_V025.md",
+  "assets_root": "design/effects",
+  "pilot_results": "v026/pilot-results.json",
+  "binding_status": "no_validated_combat_binding",
+  "frame_payload": {
+    "encoding": "RGB565_LE_then_A8",
+    "order": "row_major_top_down",
+    "header_bytes": 0,
+    "bytes_per_pixel": 3,
+    "offset": "frame_index * width * height * 3",
+    "runtime_approved": false
+  },
+  "required_clip_metadata": [
+    "actor_id",
+    "clip_id",
+    "revision",
+    "view",
+    "frame_durations_ms",
+    "ground_pivot",
+    "socket_positions_per_frame",
+    "contact_events_ms",
+    "layer_order",
+    "asset_sha256",
+    "visual_approval"
+  ],
+  "bindings": [
+    {
+      "skill_id": "G01",
+      "anchor": "recipient.ground",
+      "clip_required": false,
+      "fixture": "static_tovan_v014",
+      "layers": "behind_only_fixture",
+      "pending": [
+        "foreground_mask",
+        "scale_and_recipient_QA",
+        "scene_authorization",
+        "hardware"
+      ],
+      "status": "offline_color_and_back_layer_pass"
+    },
+    {
+      "skill_id": "R01",
+      "anchor": "actor.hand_or_weapon",
+      "clip_required": true,
+      "fixture": "static_tovan_and_hypothetical_point",
+      "visual_peak_start_ms": 530,
+      "contact_sync": "cue_start_ms = clip_contact_ms - 530; if negative shift entire presentation schedule or use approved anticipation; never change persisted resolution",
+      "pending": [
+        "approved_full_body_cut_clip",
+        "per_frame_socket",
+        "actual_contact_and_orientation",
+        "scene_authorization",
+        "hardware"
+      ],
+      "status": "blocked_combat_binding"
+    },
+    {
+      "skill_id": "D08",
+      "anchor": "recipient.ground",
+      "clip_required": false,
+      "fixture": "static_tovan_v014",
+      "layers": "behind_recipient",
+      "visual_peak_start_ms": 990,
+      "pending": [
+        "other_recipient_shapes",
+        "scale_and_motion_QA",
+        "scene_authorization",
+        "hardware"
+      ],
+      "status": "offline_color_and_back_layer_pass"
+    }
+  ],
+  "scene_candidates": [
+    {
+      "scene_id": "A15.S03",
+      "skill_ids": [
+        "G01",
+        "R01"
+      ],
+      "status": "candidate_only",
+      "conditions": "support/attack separately validated, exposed joint, valid target and technique/weapon/action; coverage or retreat remains"
+    },
+    {
+      "scene_id": "A14.S03",
+      "skill_ids": [
+        "D08"
+      ],
+      "status": "candidate_only",
+      "conditions": "eligible ally and explicit affordance; no forced success; safe coverage or retreat remains"
+    }
+  ],
+  "rule": "Persist resolution once before presentation. Skip, missing cue or decoding failure must not mutate outcome or replay cost."
+}
