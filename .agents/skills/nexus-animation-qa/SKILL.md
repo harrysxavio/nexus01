@@ -19,3 +19,12 @@ Read AGENTS.md, docs/CHARACTER_RIG_STANDARD.md (v0.20 rule), design/characters/R
 
 ## 3. Deliver
 Each clip needs ID, master hash/version, camera, dimensions, pivot, scale, frame IDs and duration, loop/transitional type, contacts, source PNG/atlas, GIF and screen preview, QA, approval and storage state. If a tool cannot load binaries or actually render the GIF, state that limitation and block the affected gate. Preserve previous approved clips. Physical FPS, PSRAM and SD performance remain NOT VERIFIED until real hardware testing is authorized and executed.
+
+## Offline mechanical checker
+Install Pillow in an isolated Python virtual environment if missing. Invoke from repository root with ordered individual PNGs (extract atlas cells according to existing manifest first):
+
+```powershell
+# Example only: replace paths with actual frames in playback order.
+python .agents/skills/nexus-animation-qa/scripts/check_frames.py --size 96 112 --pivot 48 108 frame01.png frame02.png
+```
+Exit 0 = mechanical pass, 1 = error, 2 = review warnings. A declared pivot is only checked for bounds; actual alignment, timing, atlas rectangles, visual coherence, contacts and physical performance require separate checks. JSON includes per-file hashes and decoded size. Five synthetic scenarios passed locally (valid frame, duplicates, empty/incorrect-size RGB, invalid pivot, missing file); no real Rune-Boy sprites were tested. Do not treat checker results as owner approval.
