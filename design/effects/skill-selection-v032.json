@@ -1,0 +1,256 @@
+{
+  "revision": "v032",
+  "status": "design_contract_not_runtime",
+  "source_matrix": {
+    "path": "design/effects/scene-opportunities-v031.json",
+    "sha": "24de63014715ace24074eae8fedd80bb7735c7c5"
+  },
+  "source_rules": [
+    "docs/ENCOUNTERS_V012.md",
+    "docs/DUAL_AGENCY_V012.md",
+    "docs/RULES_V011.md",
+    "docs/PROGRESSION_V011.md",
+    "docs/GUIDE_CODEX_V012.md",
+    "docs/DON_FORGE_V07.md"
+  ],
+  "catalog": [
+    {
+      "id": "D01",
+      "owner": "raider_gift",
+      "effect": "CALM_CREATURE",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D01",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D02",
+      "owner": "raider_gift",
+      "effect": "FIND_ROUTE",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D02",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D03",
+      "owner": "raider_gift",
+      "effect": "RECALL_LORE",
+      "visual_review": "source_approved",
+      "visual_cue_candidate": "VFX_D03",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D04",
+      "owner": "raider_gift",
+      "effect": "REPAIR_OBJECT",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D04",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D05",
+      "owner": "raider_gift",
+      "effect": "SIGNAL_ALLY",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D05",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D06",
+      "owner": "raider_gift",
+      "effect": "REVEAL_CLUE",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D06",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D07",
+      "owner": "raider_gift",
+      "effect": "STABILIZE_OBJECT",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D07",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "D08",
+      "owner": "raider_gift",
+      "effect": "PROTECT_ALLY",
+      "visual_review": "approved",
+      "visual_cue_candidate": "VFX_D08",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G01",
+      "owner": "guide",
+      "effect": "BARRIER",
+      "cost_candidate": "1",
+      "visual_cue_candidate": "VFX_G01",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G02",
+      "owner": "guide",
+      "effect": "HEAL",
+      "cost_candidate": "2",
+      "visual_cue_candidate": "VFX_G02",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G03",
+      "owner": "guide",
+      "effect": "REVEAL",
+      "cost_candidate": "1",
+      "visual_cue_candidate": "VFX_G03",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G04",
+      "owner": "guide",
+      "effect": "SPIRIT_ASSIST",
+      "cost_candidate": "1",
+      "visual_cue_candidate": "VFX_G04",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G05",
+      "owner": "guide",
+      "effect": "DISTRACT",
+      "cost_candidate": "1",
+      "visual_cue_candidate": "VFX_G05",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G06",
+      "owner": "guide",
+      "effect": "LINK",
+      "cost_candidate": "según poder enlazado",
+      "visual_cue_candidate": "VFX_G06",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "G07",
+      "owner": "guide",
+      "effect": "ANCHOR",
+      "cost_candidate": "1",
+      "visual_cue_candidate": "VFX_G07",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R01",
+      "owner": "raider_technique",
+      "effect_family": "corte",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R01",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R02",
+      "owner": "raider_technique",
+      "effect_family": "proyección elemental",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R02",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R03",
+      "owner": "raider_technique",
+      "effect_family": "control natural",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R03",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R04",
+      "owner": "raider_technique",
+      "effect_family": "impacto físico",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R04",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R05",
+      "owner": "raider_technique",
+      "effect_family": "movilidad",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R05",
+      "runtime_whitelist": false
+    },
+    {
+      "id": "R06",
+      "owner": "raider_technique",
+      "effect_family": "control elemental",
+      "mechanical_effect_id": null,
+      "cost_candidate": null,
+      "visual_cue_candidate": "VFX_R06",
+      "runtime_whitelist": false
+    }
+  ],
+  "live_opportunity_count": 65,
+  "live_authorized_count": 0,
+  "inputs": {
+    "required": [
+      "campaign_id",
+      "encounter_or_scene_instance_id",
+      "scene_id",
+      "phase_id",
+      "state_version",
+      "actor_id",
+      "owner_kind",
+      "capability_id",
+      "target_id",
+      "effect_id",
+      "action_id",
+      "opportunity_id",
+      "event_id"
+    ],
+    "checks": "All flags derived from authoritative state and authored rule tables; never trusted from UI or LLM. Scene opportunity ID is editorial evidence, not executable authorization."
+  },
+  "channels": {
+    "guide": "Intervention direct if learned, active per adopted rules, target, effect, consent when remote and cost valid; consumes local intervention only when accepted.",
+    "raider_technique": "Learned technique, mechanical action and weapon/context compatible; chosen by existing RULES_V011 scorer; no command or guide charge.",
+    "raider_gift": "Exact persistent gift instance and primitive, context, author affordance, cooldown and target; scorer chooses; no additional mana or guide charge.",
+    "ordinary": "Independent authored viable actions; include safe checkpoint if none; no invented route."
+  },
+  "resolution": [
+    "validate phase/version and authority",
+    "filter candidate local interventions and actions",
+    "reserve/confirm eligible support according to authoritative encounter rules",
+    "recalculate viable Raider actions after support; existing scorer selects",
+    "resolve support → Raider action → threat/consequences → milestone/recovery",
+    "atomic persist facts, costs, outcome and stable event identity",
+    "derive presentation exclusively from confirmed outcome; replay never re-resolves"
+  ],
+  "presentation": {
+    "event_identity": "same committed event for tactical/cinematic/reduced motion",
+    "fields": [
+      "event_id",
+      "result_kind",
+      "confirmed_effect_ids",
+      "actor_id",
+      "target_id",
+      "cue_id",
+      "profile_id",
+      "asset_revision",
+      "clip_id",
+      "anchor",
+      "contact_ms",
+      "presentation_mode"
+    ],
+    "fallback": "approved static pose or authorized narrative; no unvalidated cue, no second debit; missing cosmetic cannot change eligibility of a mechanically authorized action",
+    "failure": "no success VFX for effect not applied; partial only confirmed component; cue never infers damage or victory"
+  },
+  "cooldown": "Baseline candidate: gift activation once per scene, counter 2 after actual use; subsequent distinct significant authored eligible scene resolutions decrease once; no repeated scene/real time or activation scene.",
+  "remote": "Server authority, consent and budget, matching version/pulse; late/revoked/duplicate/excess rejected, no charge until confirmation; local alternative remains.",
+  "gates": [
+    "RB03 specific affordance",
+    "RB02 verified target and graph",
+    "RB06 rule catalog and authoritative transaction",
+    "RB01/RB05/RB07 presentation binding",
+    "physical benchmark"
+  ],
+  "no_productive_implementation": true
+}
