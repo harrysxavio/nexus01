@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "revision": "RM-03-intake-v001",
+  "milestone": "M0.1",
+  "status": "draft_non_executable",
+  "canvas": {
+    "width": 410,
+    "height": 502,
+    "origin": "top_left",
+    "x": "right",
+    "y": "down"
+  },
+  "max_background_locations": 4,
+  "source_plan": {
+    "path": "docs/RB10_RUNEMOTION_M01.md",
+    "blob_sha": "78e08fe6181213f4a56bdffd69c6b4a6dce2d519"
+  },
+  "backgrounds": [
+    {
+      "id": "SAN",
+      "role": "demo_frame_only",
+      "state": "REUTILIZAR",
+      "source_doc": "design/environments/SANTUARIO_V002.md",
+      "drive_relative": "design/environments/santuario/v002/",
+      "selected_fixture": "santuario-dia-410x502.png",
+      "sha256_local": "2064c47c4ad55233df1bbe8f865cd7f9cb837b0ea49181b2a260462fb5d58849",
+      "approval": "approved",
+      "native_png": "PASS",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "id": "E",
+      "role": "A20.S01",
+      "state": "REUTILIZAR",
+      "source_doc": "design/environments/BOSQUE_GRIETA_V001.md",
+      "drive_relative": "design/environments/bosque/grieta/revision-v001/",
+      "selected_fixture": "grieta-dia-410x502.png",
+      "sha256_local": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e",
+      "approval": "approved",
+      "native_png": "PASS",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "id": "G",
+      "role": "A20.S02",
+      "state": "ADAPTAR",
+      "source_doc": "design/environments/BOSQUE_GALERIA_SEDA_V001.md",
+      "drive_relative": "design/environments/bosque/galerias-seda/revision-v001/",
+      "selected_fixture": "galeria-iluminada-revision-v001.png",
+      "sha256_local": "38daac49c31c092b1650a4d3013e9c2960d65128bdc363ea11477f80eb2742ea",
+      "source_size": [
+        792,
+        992
+      ],
+      "approval": "pending",
+      "native_png": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "id": "C",
+      "role": "A20.S03-S04",
+      "state": "FALTANTE_BLOQUEADO",
+      "source_doc": null,
+      "drive_relative": null,
+      "selected_fixture": null,
+      "sha256_local": null,
+      "approval": "none",
+      "native_png": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    }
+  ],
+  "logical_map": {
+    "regional_node": "bosque",
+    "nodes": [
+      {
+        "id": "E",
+        "background": "E"
+      },
+      {
+        "id": "U",
+        "background": null,
+        "representation": "transition_using_E_G_no_extra_background"
+      },
+      {
+        "id": "G",
+        "background": "G"
+      },
+      {
+        "id": "C",
+        "background": "C"
+      },
+      {
+        "id": "R",
+        "background": "C",
+        "representation": "reserved_lateral_zone_not_active_M01"
+      },
+      {
+        "id": "S",
+        "background": "C",
+        "representation": "reserved_exit_zone_not_active_M01"
+      }
+    ],
+    "edges": [
+      {
+        "a": "E",
+        "b": "U",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "candidate"
+      },
+      {
+        "a": "U",
+        "b": "G",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "candidate"
+      },
+      {
+        "a": "G",
+        "b": "C",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "candidate"
+      },
+      {
+        "a": "C",
+        "b": "R",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "reserved"
+      },
+      {
+        "a": "C",
+        "b": "S",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "reserved"
+      },
+      {
+        "a": "S",
+        "b": "G",
+        "bidirectional": true,
+        "activation": "pending_validated_state_and_route",
+        "m01": "reserved"
+      }
+    ],
+    "minimum_return": [
+      "C",
+      "G",
+      "U",
+      "E"
+    ],
+    "sanctuary_isolated_demo": true,
+    "checkpoint_is_not_escape": true
+  },
+  "anchors": {
+    "coordinate_status": "visual_candidates_only_no_actor_collision_validation",
+    "SAN": {
+      "idle": [
+        205,
+        374
+      ],
+      "return_to_demo_ui": [
+        205,
+        455
+      ]
+    },
+    "E": {
+      "safe_staging": [
+        205,
+        442
+      ],
+      "exit_return": [
+        205,
+        480
+      ],
+      "threshold_visual": [
+        211,
+        342
+      ]
+    },
+    "G": {
+      "safe_staging": [
+        205,
+        438
+      ],
+      "back_to_U": [
+        205,
+        480
+      ],
+      "forward_visual": [
+        204,
+        249
+      ]
+    },
+    "C": {
+      "tovan_start": null,
+      "hilandera_start": null,
+      "cover_near_column": null,
+      "ground_impact": null,
+      "retreat_safe": null,
+      "exit_to_G": null,
+      "optional_fen_ledge": null
+    }
+  },
+  "composition": {
+    "layers": [
+      "opaque_background",
+      "rear_vfx_optional",
+      "ground_shadows",
+      "actors_depth_sorted_by_ground_contact",
+      "foreground_occlusion_mask",
+      "front_vfx",
+      "hud"
+    ],
+    "actor_scale": "Tovan v0.14 96x112 pivot 48,108; 2x only when agreed composition fits; no independent rescaling of poses",
+    "camera": "RB07 Ojo/Eco/Contexto via crops or framing same background; no extra painted backgrounds",
+    "c_requirements": [
+      "column with clear cover side and playable floor",
+      "two visibly distinct actor positions and an unblocked ordinary retreat route",
+      "ground contact and impact anchor separate from Tovan",
+      "lateral ledge only if required by RM-02",
+      "fixed geometry; no baked actor, impact, dust or removable web"
+    ],
+    "no_damage_from_scene": true
+  },
+  "qa": {
+    "local_sources_hash": "PASS for listed existing PNGs",
+    "drive": "names_sizes_match_local_not_remote_sha",
+    "zip": "PASS Santuario and Grieta CRC/testzip",
+    "rgb565": "PASS 4 files 411640 bytes exact recomputation LE from corresponding PNG",
+    "graph": "candidate static checks only",
+    "geometry": "NOT_VERIFIED except historical Santuario exploratory result",
+    "anchors": "NOT_VERIFIED actor footprint/collision/occlusion",
+    "c": "BLOCKED on RM-02 RM-07 and actor bounds",
+    "physical": "NOT_VERIFIED"
+  }
+}
