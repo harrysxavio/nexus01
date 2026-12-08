@@ -39,4 +39,6 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 
 [Tablero del Puente de la Memoria v001](PUENTE_TABLERO_V001.md): día/noche aprobados, ZIP y PNG en Drive verificados, capítulos 2–4 del piloto; estados de lluvia/luces/daño y geometría pendientes.
 
-[Bajo el Puente de la Memoria v001](PUENTE_BAJO_V001.md): candidato día/noche respaldado en Drive, pendiente de aprobación y QA; no utilizar como recurso activo.
+[Bajo el Puente de la Memoria v001](PUENTE_BAJO_V001.md): candidato día/noche respaldado con PNG nativos y ZIP; avance autorizado, aprobación explícita y QA de integración pendientes; no utilizar como recurso activo.
+
+[Ribera del Rescate v001](PUENTE_RIBERA_V001.md): candidato día/noche respaldado en Drive; piloto capítulo 4, pendiente de aprobación, exportación y QA.
