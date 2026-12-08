@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "revision": "RM-06-intake-v001",
+  "milestone": "M0.1",
+  "owner": "RB04",
+  "state": "EN_REVISION",
+  "scope": "A20.S04 only",
+  "executable": false,
+  "source_plan": {
+    "path": "docs/RB10_RUNEMOTION_M01.md",
+    "blob_sha": "78e08fe6181213f4a56bdffd69c6b4a6dce2d519"
+  },
+  "source_scene": {
+    "path": "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+    "blob_sha": "defc32cb347affdcb800d1492ea61e343183ccf9",
+    "scene": "A20.S04"
+  },
+  "sources": {
+    "mapping": "design/effects/compatibility-v015.json",
+    "candidate_opportunity": "RB04-O001",
+    "selection": "design/effects/skill-selection-v032.json",
+    "pilot": "design/effects/pilot-bindings-v026.json",
+    "rig_demand": "design/characters/RB07_RIG_REQUIREMENTS_V001.md",
+    "provisional_prs": [
+      {
+        "pr": 3,
+        "head_sha": "c0b8db9f64f10e7cb526ece3085b2c22a6018846",
+        "status": "open_draft"
+      },
+      {
+        "pr": 6,
+        "head_sha": "d9f5c8a529397d5f83504615818d4630e6aea847",
+        "status": "open"
+      },
+      {
+        "pr": 7,
+        "head_sha": "10864fc6e80d9298222319a129fcd0a9d3476d8b",
+        "status": "open_draft"
+      }
+    ]
+  },
+  "inventory": [
+    {
+      "id": "VFX_G01",
+      "state": "REUTILIZAR",
+      "binding_state": "BLOQUEADO",
+      "art": "approved_direction",
+      "revision": "v002",
+      "drive_relative": "design/effects/v002/G01/",
+      "atlas": {
+        "path": "design/effects/v002/G01/G01_atlas.png",
+        "bytes": 341328,
+        "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+        "hash": "PASS",
+        "mode": "RGBA",
+        "size": [
+          960,
+          480
+        ],
+        "cell": [
+          160,
+          160
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "frames": 18,
+        "frame_ms": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          90,
+          90,
+          90,
+          100,
+          100,
+          110,
+          130,
+          150
+        ],
+        "total_ms": 1790,
+        "pivot": [
+          80,
+          145
+        ],
+        "loop": false,
+        "empty_endpoints": true,
+        "edge_alpha_max": 0
+      },
+      "gif": {
+        "path": "design/effects/v002/G01/G01_preview.gif",
+        "bytes": 514475,
+        "sha256": "694e45a4e3cefba39d6c6a39b1a7f7fb7701a5aa7024ffc6a0a8b41920162dbc",
+        "hash": "PASS",
+        "size": [
+          320,
+          320
+        ],
+        "frames": 18,
+        "total_ms": 1790,
+        "timing_match": true
+      },
+      "reduced_review": {
+        "path": "design/effects/v002/G01/G01_reduced_motion.gif",
+        "sha256_local": "7779a165d22d112b386a677d56d941c90481f99e4daece6e886f8790c67f6a63",
+        "frames": 7,
+        "frame_ms": [
+          100,
+          120,
+          140,
+          750,
+          140,
+          120,
+          100
+        ],
+        "total_ms": 1470,
+        "declared_hash_comparison": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED"
+      },
+      "runtime_candidate": {
+        "path": "design/effects/v026/G01_rgb565a8.bin",
+        "sha256": "5e281723d84dd80adc8502e13ff2086ed8f566bc99b6521767cbb103148ef019",
+        "hash": "PASS",
+        "bytes": 1382400,
+        "format": "frame-major RGB565 little-endian plane followed by A8 plane, row-major top-down, no header",
+        "frame_bytes": 76800,
+        "rgba_frame_bytes": 102400,
+        "offset_formula": "i*76800",
+        "alpha_exact": true,
+        "max_rgb_channel_error": 4,
+        "board": "NOT_VERIFIED"
+      },
+      "mapping": {
+        "power": "G01",
+        "effect": "BARRIER",
+        "cue": "VFX_G01",
+        "evidence": "A20.S04 O explicitly permits BARRIER when target and reserve valid; RB04-O001 is editorial only",
+        "runtime_authorized": false
+      }
+    },
+    {
+      "id": "G01_FRONT_OCCLUSION",
+      "state": "FALTANTE_BLOQUEADO",
+      "reason": "Original composite dome includes both near and far arcs. No validated front mask found. v026 behind-only static test is not final.",
+      "needed": "RB07 camera and RB08 actor poses/scale; split/recompose offline only if needed, preserve original."
+    },
+    {
+      "id": "VFX_R04",
+      "state": "ADAPTAR_CANDIDATO",
+      "direct_reuse": false,
+      "revision": "v012",
+      "path": "design/effects/v012/R04/R04_atlas.png",
+      "sha256": "735d012927ce981b76cddfac9652215fa7140a4628de4a53145f0b62f02e433e",
+      "hash": "PASS",
+      "size": [
+        1344,
+        576
+      ],
+      "cell": [
+        224,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "total_ms": 1730,
+      "pivot": [
+        112,
+        165
+      ],
+      "empty_endpoints": true,
+      "edge_alpha_max": 0,
+      "gif": {
+        "path": "design/effects/v012/R04/R04_preview.gif",
+        "sha256_local": "688b5beaf82c5e5f7c527a7c1dc6421af9d7f0cf03be6857d2ca2252728e6bc6",
+        "hash_comparison": "NOT_VERIFIED_NOT_DECLARED",
+        "frames": 18,
+        "total_ms": 1730,
+        "timing_match": true
+      },
+      "reason": "Dust and stone mixed with amber arcane fractures and bright core. Direct use would depict Raider technique not authored for Hilandera. No extraction or approved neutral component yet."
+    },
+    {
+      "id": "neutral_ground_contact_dust",
+      "state": "FALTANTE_BLOQUEADO",
+      "reason": "No independent approved neutral dust asset located in consulted effects folders/docs; not proof of global absence.",
+      "runtime_cue_id": null,
+      "minimum": "RB10/RB07 confirm need. Reuse a verified neutral layer if available; otherwise adapt R04 dust only if clean separation and visual QA; else omit."
+    }
+  ],
+  "binding_contract": {
+    "coordinates": "local px top-left, x right y down; socket values null until verified. Scene projection belongs to RM-03/07; no fixed chamber coordinates.",
+    "G01": {
+      "event_required": "committed applied BARRIER support beat matching target, current scene/phase/version and approved mapping",
+      "anchor": "recipient.ground",
+      "socket_value": null,
+      "scale": null,
+      "pivot": [
+        80,
+        145
+      ],
+      "top_left_formula": "projected_recipient_ground - [80,145]*effect_scale",
+      "layer_order": "candidate back VFX → depth-sorted actor/props → masked foreground VFX → UI; actual occlusion pending",
+      "loop": false,
+      "visual_contact_window_candidate_ms": [
+        630,
+        1200
+      ],
+      "reference_frame_index": 9,
+      "reference_frame_start_ms": 830,
+      "reference_is_climax": false,
+      "timing": "If RB07 approves overlapping support/threat visuals, align confirmed contact to stable reference frame (cue_start = contact_ms - 830). If contact too early, shift presentation schedule, not logical time; preserve order support/action/threat. No real contact or timing assigned. Full sequence 1790 ms; assess total pulse budget, do not truncate automatically.",
+      "fallback": "authorized result text or static pose, no invented barrier art or cost; behind-only preview not approved"
+    },
+    "ground_contact": {
+      "event_required": "committed threat beat with actual ground contact, including successful evasion where paws hit floor and no Raider damage",
+      "anchor": "H03/H04 impact socket projected to validated ground",
+      "socket_value": null,
+      "contact_ms": null,
+      "timing": "neutral dust onset at confirmed visual contact, never during H02 anticipation; asset duration pending",
+      "layer": "ground/world, clipped by validated geometry, depth before/after actors according to floor position; not attached to Raider if he evaded",
+      "fallback": "H03/H04 valid pose/clip and authorized text only, no dust required"
+    },
+    "actor_hit": {
+      "event_required": "confirmed physical impact on Raider; T05 only when actual outcome warrants",
+      "anchor": "recipient impact/body_center only if supplied",
+      "socket_value": null,
+      "contact_ms": null,
+      "asset_id": null,
+      "fallback": "validated reaction or text, no blood/flash/new asset inferred"
+    }
+  },
+  "result_matrix": [
+    {
+      "case": "H02 announcement",
+      "clips": [
+        "H02"
+      ],
+      "G01": false,
+      "neutral_dust": false,
+      "hit_react": false,
+      "reason": "No attack or effect before intervention/resolution."
+    },
+    {
+      "case": "A successful evade",
+      "clips": [
+        "T03",
+        "H03",
+        "H04",
+        "T06",
+        "H05"
+      ],
+      "G01": "only if independently applied confirmed support",
+      "neutral_dust": "if floor contact confirmed",
+      "hit_react": false,
+      "damage": "none if motor confirms no damage"
+    },
+    {
+      "case": "B defense/impact",
+      "clips": [
+        "T02",
+        "T04",
+        "H03",
+        "T05_if_confirmed",
+        "T06",
+        "H05"
+      ],
+      "G01": "only if independently applied confirmed support",
+      "neutral_dust": "only ground contact confirmed",
+      "hit_react": "only actual impact",
+      "reason": "No counterattack VFX/weapon or damage inferred; no T07 P1 requirement."
+    },
+    {
+      "case": "O or G01 intervention",
+      "clips": [
+        "branch_selected_by_motor"
+      ],
+      "G01": "only confirmed applied BARRIER",
+      "neutral_dust": "only actual ground contact",
+      "hit_react": "only actual impact"
+    },
+    {
+      "case": "fallback/skip/restart",
+      "clips": [],
+      "G01": false,
+      "neutral_dust": false,
+      "hit_react": false,
+      "reason": "Show committed result/checkpoint, never re-resolve or debit."
+    }
+  ],
+  "gates": {
+    "RM02": "exact eligibility/result/checkpoint; pending final scene contract",
+    "RM03": "C background and ground/coverage/retreat anchors null in PR7",
+    "RM07": "reconcile P0 plan, timeline, permitted visual beats and occlusion; PR3 historic candidate",
+    "RM08": "PR6: H03/H04/T03/T04/T05 lacking final clips, no contact sockets",
+    "RM06": "verify G01 front mask at chosen camera, neutral dust if required; no final assets until inputs",
+    "RM09": "offline loader/fallback later",
+    "RM10": "physical benchmark not authorized"
+  },
+  "qa": {
+    "hash_atlas_G01": "PASS",
+    "hash_gif_G01": "PASS",
+    "hash_bin_G01": "PASS",
+    "alpha_and_timing_G01": "PASS",
+    "hash_atlas_R04": "PASS",
+    "R04_visual_semantic_direct_reuse": "FAIL",
+    "inspection": "static contact sheets inspected; GIF counts and exact timings decoded, not playback human approval; no scene C, no new 410×502 preview, no clip sync or hardware.",
+    "runtime_whitelist": false,
+    "new_assets": 0
+  },
+  "next_minimum": "RB10 reconcile RM02/03/07/08. RB07 confirm contact beat and camera; RB02 provide C ground anchor; RB08 provide per-frame ground/impact and real contact ms. Then test G01 original mask/occlusion against exact pose and decide need for neutral dust. Stop until inputs."
+}
