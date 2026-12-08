@@ -101,9 +101,38 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "pilot_owner_accepted_physical_QA_pending",
+      "technicalIdentityQA": "pending",
+      "runtimePilot": {
+        "path": "design/characters/lethari/duna/neris/portraits/neris-portrait-neutral-128.png",
+        "bytes": 31158,
+        "dimensions": [
+          128,
+          128
+        ],
+        "previewPath": "design/characters/lethari/duna/neris/portraits/neris-dialogue-preview-410x502.png",
+        "previewBytes": 44630,
+        "previewDimensions": [
+          410,
+          502
+        ],
+        "verified": "drive_listing_name_size_not_hash",
+        "hardwareQA": "pending"
+      }
     }
   ],
-  "pending": []
+  "pending": [],
+  "expressionPlan": {
+    "status": "production_in_review",
+    "expressions": [
+      "joy",
+      "sadness",
+      "concern",
+      "surprise",
+      "determination"
+    ],
+    "firstCharacter": "tovan",
+    "approvedAdditional": 0,
+    "targetAdditional": 45
+  }
 }
