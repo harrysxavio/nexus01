@@ -132,12 +132,12 @@ Si retirada/derrota y zona segura alcanzada: «[R] dejó atrás la plaza y conse
 ## A25.END · Dos avisos, una pregunta
 **Control:** cierre seguro. No exigir victoria ni recuperar los documentos de una plaza todavía peligrosa. Si avisos accesibles y responsables presentes, retomar investigación; si no, cita pendiente.
 **Manuscrito público, suficiente para jugador sin arcos**
-Ressa volvió a colocar los avisos autorizados sobre la mesa, si estaban disponibles.
+Si Ressa presente y avisos disponibles, volvió a colocarlos sobre la mesa. Si falta algún responsable, adaptar a consulta con custodio autorizado presente o aplazar sin diálogo atribuido.
 —Antes de que empezara todo, teníamos una pregunta.
-Lume señaló la diferencia que habían comprobado.
+Si diferencia cotejada, Lume señaló la línea correspondiente. Si no, «Lume señaló los dos avisos. —Todavía tenemos que compararlos».
 —Podemos preguntar a quienes los copiaron. No hace falta decidir ahora cuál de los dos dice la verdad.
 [R] conservó la referencia del tramo y la fecha que realmente constaba.
-**Variante sin documentos:** «Ressa anotó qué avisos faltaba consultar. —Los buscaremos cuando podamos acceder al lugar». Si Ressa ausente, conservar solo pregunta propia.
+**Variante sin documentos:** «Ressa anotó qué avisos faltaba consultar. —Los buscaremos cuando podamos acceder al lugar». Si Ressa ausente, conservar solo pregunta propia, sin atribuirle anotación.
 **Ecos opcionales, máximo uno por conversación, cada uno condicionado a hecho persistido y permiso de compartir. No exigirlos para cerrar.**
 - P01 p01_multi_hand_note_seen: «[R] recordó dos marcas de manos distintas en unas notas. Pidió conservar ambas versiones».
 - P02 p02_delay_record_seen: «[R] recordó un registro de tránsito y preguntó quién había anotado la demora».
@@ -169,6 +169,6 @@ R01: Ressa «¿Qué avisos podemos comprobar hoy?», si presente; estado de ataq
 | S10 | recuperación confirmada | S09C/D |
 | S09 | cierre seguro | END |
 | END | retorno | R01 |
-Cuatro familias principales, recuento, amenaza, recursos y evidencia independientes. Motor → guardar → animar → texto. Una intervención local/pulso, ayuda externa confirmada según CIRCLE, sin presencia simulada ni coste tardío. Guardar actores, versión, estado por instancia, consentimiento y observaciones. Si persona/objeto ausente sustituir por texto de posición/evidencia real, no inventar diálogo ni hecho. No castigo de ausencia. Sin IA texto completo; narrador no decide hechos.
+Si se aplazó antes de la amenaza, no narrar oleadas ni cierre de batalla; conservar consulta inicial y reanudar S01/S02 solo con estado real. Si tras neutralizar la amenaza quedan viajeros pendientes, traslado ordinario validado: éxito «Los viajeros alcanzaron el refugio», fallo «Todavía faltaba comprobar el paso», actualizar recuento sin inventar rescate. Cuatro familias principales, recuento, amenaza, recursos y evidencia independientes. Motor → guardar → animar → texto. Una intervención local/pulso, ayuda externa confirmada según CIRCLE, sin presencia simulada ni coste tardío. Guardar actores, versión, estado por instancia, consentimiento y observaciones. Si persona/objeto ausente sustituir por texto de posición/evidencia real, no inventar diálogo ni hecho. No castigo de ausencia. Sin IA texto completo; narrador no decide hechos.
 ## Producción y QA
 RB05: Ildren candidato, reutilizar Ressa/Lume y bases de viajeros aprobadas; Corredores de Sombra demanda provisional de grupo, conciliar con catálogo antes de producir. Pose de alerta, avance, ataque, retroceso/retirada y neutralización según resultados; 1–3 siluetas visibles. RB02: plaza/huerto/refugio y anclas candidatas, día/noche misma geometría; salida válida, sin modificar puente ni A19. RB07/Rig Lab: plano general muestra corredor, amenaza y objetivo; secuencia breve por pulso tras persistencia, alternar plano de reacción y plano de impacto si clip aprobado; sin cine que invente posiciones, daño ni resultado. RB04: efectos de defensa y polvo compatibles, no poderes nuevos. QA papel: sin arcos, nueve ecos condicionados, sin NPC/arma/don/red, cooperación tardía, recuento parcial, cierre temprano, salida imposible, A16/A19 activos y puente cerrado. No compilación, arte, balance, hardware ni canon definitivo. 
