@@ -70,3 +70,6 @@ Leer [RIG_LAB_HANDOFF.md](design/characters/RIG_LAB_HANDOFF.md) antes de constru
 
 ## Narrativa de acción RB03 — v006
 Consultar ESTANDAR_NARRATIVO §13 y Volumen IV. Mantener aventura literaria, mayor acción e interactividad: amenaza visible, objetivo, intervención opcional del Guía, resolución del Raider autónomo y motor, guardar, animar, narrar. No exigir reacción rápida ni cambiar ENCOUNTERS_V012. Escribir combate, victoria, derrota, rescate, retirada y reanudación según estado. No inventar mapas, poderes, recursos ni efectos. No imponer moralización. La matriz SAGA_MEMORIA_CAMINOS_V001 es documento de autor; no revelar secretos por asociación ni requerir todos los arquetipos.
+
+## Orden de trabajo RB07 — combate (2026-12-08)
+Antes de producir o integrar clips de combate, consultar [RB07-RIG-001](design/characters/RB07_RIG_REQUIREMENTS_V001.md). El propietario autoriza continuar preproducción visual RB07. Priorizar cobertura reutilizable P0 Tovan + Hilandera Negra dentro del backlog RB07; inventariar fuentes y vistas reales, aplicar poses clave, GIF y QA obligatorios. Registrar bloqueos, anclas por cuadro y sincronización RB04; no inferir aprobación individual de clips, firmware ni hardware. Mantener enlace en RIG_LAB_HANDOFF.
