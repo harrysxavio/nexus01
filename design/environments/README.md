@@ -42,3 +42,5 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 [Bajo el Puente de la Memoria v001](PUENTE_BAJO_V001.md): candidato día/noche respaldado con PNG nativos y ZIP; avance autorizado, aprobación explícita y QA de integración pendientes; no utilizar como recurso activo.
 
 [Ribera del Rescate v001](PUENTE_RIBERA_V001.md): día/noche aprobados, PNG nativos y ZIP respaldados; piloto capítulo 4, QA de integración pendiente.
+
+[Grieta de la Arboleda v001](BOSQUE_GRIETA_V001.md): candidato exterior día/noche respaldado, A20.S01 y retornos condicionados; aprobación y QA pendientes.
