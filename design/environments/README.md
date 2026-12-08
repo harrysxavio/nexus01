@@ -44,3 +44,5 @@ Pendiente de producción final. Bosque nocturno, camino de lluvia, puente, refug
 [Ribera del Rescate v001](PUENTE_RIBERA_V001.md): día/noche aprobados, PNG nativos y ZIP respaldados; piloto capítulo 4, QA de integración pendiente.
 
 [Grieta de la Arboleda v001](BOSQUE_GRIETA_V001.md): arte exterior día/noche aprobado, PNG nativos y ZIP respaldados; A20.S01 y retornos condicionados; QA de integración pendiente.
+
+[Galerías de Seda v001](BOSQUE_GALERIA_SEDA_V001.md): candidato interior en penumbra/iluminado respaldado en Drive; A20.S02 y retornos condicionados; aprobación y QA pendientes.
