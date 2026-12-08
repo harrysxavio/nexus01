@@ -184,6 +184,13 @@
       "requires": [
         "safe_anchor_confirmed"
       ]
+    },
+    "deflected_only": {
+      "scene": "A20.S04.B",
+      "text": "Tovan desvió el ataque",
+      "requires": [
+        "deflected"
+      ]
     }
   },
   "flow": [
@@ -365,13 +372,15 @@
           "if": "actor_hit_confirmed"
         }
       ],
-      "text_candidates": [],
+      "text_candidates": [
+        "deflected_only"
+      ],
       "next_allowed": [
         "CHECKPOINT",
         "RETREAT",
         "TECH_CHECKPOINT"
       ],
-      "fallback": "existing UI action/condition/position labels only; no counter prose"
+      "fallback": "Only source clause if deflected confirmed; otherwise existing UI condition/action/position labels; never imply counter."
     },
     {
       "id": "DEFEND_FAIL",
@@ -468,7 +477,8 @@
       "saga_progress",
       "new_power",
       "a20_first_counter_confirmed"
-    ]
+    ],
+    "notes": "Required fields are interface proposal for RB06; all requires/eligible entries are semantic predicates, not independently settable flags or executable expression strings. Derive from authoritative resolver and validated scene metadata. Missing predicates false. Mapping to motor enum/booleans pending RM-09/RM-07; no damage formulas here. Every fixture fact is isolated and cannot write to campaign. Checkpoint allowed only safe anchor confirmed; RETREAT only validated path/actual movement; otherwise TECH_CHECKPOINT. Actor hit reaction requires actual actor_hit_confirmed, not damage alone; H04 only confirmed ground_contact, T03 only actual evade; defense and G01 modifiers never imply impact. T06/H05 use only real resulting poses and positions. All cue demands are whitelisted P0 demand IDs, not final runtime cue IDs."
   },
   "qa_vectors": [
     {
@@ -479,7 +489,7 @@
     {
       "id": "V02",
       "given": "B; defense confirmed, actor contact and real damage, no counter",
-      "expect": "DEFEND_OK_NO_COUNTER; T05 conditional; state labels, no counter flag"
+      "expect": "DEFEND_OK_NO_COUNTER; T05 conditional; existing clause only if deflected, else state labels; no counter flag"
     },
     {
       "id": "V03",
