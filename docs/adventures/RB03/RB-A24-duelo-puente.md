@@ -1,7 +1,7 @@
 # RB-A24 · El duelo del puente
 Revisión 001 · Volumen IV · Manuscrito ramificado, canon candidato · ESTANDAR_NARRATIVO v006.
 ## Ficha
-Encrucijada: cruce y puente. Duelo amistoso exigente, no letal por acuerdo, cuatro pulsos máximos. [R] nombre de instancia y concordancia dinámica. NPC candidato: Daran, escolta veterano itinerante, humor seco, valora el buen manejo del espacio y no el rango. No es Ardan de P06 ni Tarek. No pertenece a Orden del Umbral. Su arma de práctica solo si equipo validado; si no, usar modalidad ordinaria de desplazamiento y guardia sin contacto ofensivo. No otorgar técnica ni equipo por texto. Acceso: cruce descubierto y seguro; si piloto resuelto y acceso local al puente autorizado, duelo en explanada firme de su acceso, nunca sobre arco, nunca durante rescate o reparación peligrosa. Si puente cerrado/restringido sin permiso, usar explanada candidata del cruce, sin entrar al nodo puente. No cambiar bridge_state; aristas cruce-puente, santuario-puente, puente-linternas condicionadas. No exige atravesar río, arma, don, IA, red o segundo Raider. Antes de entrar, RB02 valida anclas de arena, salida segura y lugar de descanso. Daran acepta detenerse por señal de rendición, condición o decisión de cualquiera. Guía invisible, una intervención local por pulso según ENCOUNTERS_V012. Objetivo: superar prueba de guardia o ganar duelo; victoria requiere motor. No imponer habilidad ofensiva por casta.
+Encrucijada: cruce y puente. Duelo amistoso exigente, no letal por acuerdo, cuatro pulsos máximos. [R] nombre de instancia y concordancia dinámica. NPC candidato: Daran, escolta veterano itinerante, humor seco, valora el buen manejo del espacio y no el rango. No es Ardan de P06 ni Tarek. Nombre candidato a conciliación con RB05. No pertenece a Orden del Umbral. Su arma de práctica solo si equipo validado; si no, usar modalidad ordinaria de desplazamiento y guardia sin contacto ofensivo. No otorgar técnica ni equipo por texto. Acceso: cruce descubierto y seguro; si piloto resuelto y acceso local al puente autorizado, duelo en explanada firme de su acceso, nunca sobre arco, nunca durante rescate o reparación peligrosa. Si puente cerrado/restringido sin permiso, usar explanada candidata del cruce, sin entrar al nodo puente. No cambiar bridge_state; aristas cruce-puente, santuario-puente, puente-linternas condicionadas. No exige atravesar río, arma, don, IA, red o segundo Raider. Antes de entrar, RB02 valida anclas de arena, salida segura y lugar de descanso. Daran acepta detenerse por señal de rendición, condición o decisión de cualquiera. Guía invisible, una intervención local por pulso según ENCOUNTERS_V012. Objetivo: superar prueba de guardia o ganar duelo; victoria requiere motor. No imponer habilidad ofensiva por casta.
 
 ## A24.S01 · La sombra del puente
 **Manuscrito, acceso al puente autorizado**
@@ -49,9 +49,9 @@ O. Resolver viable. BARRIER solo si modalidad permite efecto y catálogo lo conf
 ## A24.S04 · El veterano cambia de mano (pulso 2)
 **Anuncio:** Daran modifica dirección y ritmo; oportunidad según posición anterior.
 **Manuscrito**
-—Bien —dijo Daran.
+Si lectura o desplazamiento anterior confirmado: —Bien —dijo Daran. Si no, omitió el comentario.
 
-No esperó respuesta. Cambió la guardia. [R] vio que el espacio que acababa de ganar empezaba a reducirse.
+El veterano no se detuvo. Cambió la guardia. [R] vio que el espacio que acababa de ganar empezaba a reducirse.
 A. Sugerir respuesta ofensiva controlada, solo modo duelo y equipo/técnica permitidos. Éxito: «La respuesta obligó a Daran a ceder espacio. —Eso ha estado mejor». a24_counter_opening. Fallo: «Daran desvió la acción y recuperó el centro».
 B. Sugerir ocupar marca lateral sin contacto, válida en ambas modalidades si espacio firme. Éxito: «[R] alcanzó la marca antes de que Daran cerrara el espacio». a24_position_goal. Fallo: «Daran llegó primero a la posición».
 O. Resolver válida; no atribuir alabanzas por fallo. Si objetivo terminal confirmado, S07A/B/C; si no S05.
