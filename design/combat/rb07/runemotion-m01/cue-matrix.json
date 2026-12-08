@@ -1,0 +1,360 @@
+{
+  "revision": "RM-07-v001",
+  "status": "candidate_presentation_contract_not_runtime",
+  "scene_id": "A20.S04",
+  "scope": "M0.1",
+  "owner": "RB07",
+  "animation_owner": "RB08",
+  "notes": "Demand IDs from RB07-RIG-001, not assigned clip IDs. All actual clip bindings blocked pending verification. Faltante documental is not proof of absence in Drive. No numeric timings or sockets fabricated.",
+  "families": [
+    {
+      "id": "T01",
+      "actor_id": "Tovan",
+      "family": "combat_idle",
+      "view": "Ojo posterior / Eco 3-4",
+      "condition": "anuncio y espera",
+      "inventory": "ADAPTAR_CANDIDATO",
+      "evidence": "idle v014; vista/pose/QA no verificados",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "T02",
+      "actor_id": "Tovan",
+      "family": "guard_enter/guard",
+      "view": "conjunto/frontal",
+      "condition": "defensa elegible",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "no clip en manifiesto",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "T03",
+      "actor_id": "Tovan",
+      "family": "evade_step",
+      "view": "conjunto/lateral",
+      "condition": "esquiva confirmada",
+      "inventory": "ADAPTAR_CANDIDATO",
+      "evidence": "walk v014 no equivale a evasión; validar apoyo",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "T04",
+      "actor_id": "Tovan",
+      "family": "defend",
+      "view": "frontal/3-4",
+      "condition": "defensa confirmada",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "sin clip validado",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "T05",
+      "actor_id": "Tovan",
+      "family": "hit_react",
+      "view": "frontal/3-4",
+      "condition": "contacto real con actor",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "no se activa por daño supuesto",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "T06",
+      "actor_id": "Tovan",
+      "family": "recover",
+      "view": "conjunto",
+      "condition": "postura/posición final real",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "no usar recuperación ficticia",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "H01",
+      "actor_id": "RB05-055",
+      "family": "combat_idle",
+      "view": "frontal/3-4",
+      "condition": "anuncio y espera",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "maestro aprobado no clip",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "H02",
+      "actor_id": "RB05-055",
+      "family": "threat_raise",
+      "view": "frontal/3-4",
+      "condition": "anuncio sin resolución",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "mantener pose, sin impacto",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "H03",
+      "actor_id": "RB05-055",
+      "family": "lunge",
+      "view": "conjunto/frontal",
+      "condition": "amenaza ejecutada confirmada",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "contacto y anclas pendientes",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "H04",
+      "actor_id": "RB05-055",
+      "family": "ground_impact",
+      "view": "conjunto",
+      "condition": "contacto suelo confirmado",
+      "inventory": "ADAPTAR_CANDIDATO",
+      "evidence": "reusar final H03 si validado",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    },
+    {
+      "id": "H05",
+      "actor_id": "RB05-055",
+      "family": "recover",
+      "view": "conjunto",
+      "condition": "recuperación confirmada",
+      "inventory": "ADAPTAR_CANDIDATO",
+      "evidence": "reusar final H03 si validado",
+      "clip_id": null,
+      "asset_sha256": null,
+      "frame_durations_ms": null,
+      "loop": null,
+      "ground_pivot": null,
+      "socket_positions_per_frame": null,
+      "contact_events_ms": null,
+      "layer_order": null,
+      "root_motion": null,
+      "status": "blocked_binding",
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "RM07-PRE",
+      "requires": "unresolved snapshot; no damage/commit",
+      "cues": [
+        "T01",
+        "H01",
+        "H02"
+      ],
+      "camera": "OJO",
+      "fallback": "show authored threat and actual intent, no impact"
+    },
+    {
+      "id": "RM07-EVADE",
+      "requires": "persisted event confirms evade, cover and no damage for this fixture",
+      "beats": [
+        {
+          "phase": "raider",
+          "cues": [
+            "T03"
+          ],
+          "camera": "CONTEXT"
+        },
+        {
+          "phase": "threat",
+          "cues": [
+            "H03",
+            "H04"
+          ],
+          "camera": "ECO_THREAT",
+          "condition": "ground contact confirmed"
+        },
+        {
+          "phase": "consequence",
+          "cues": [
+            "T06",
+            "H05"
+          ],
+          "camera": "CONTEXT",
+          "condition": "recovery confirmed"
+        }
+      ],
+      "forbidden": [
+        "T05",
+        "victory",
+        "escape",
+        "rescue"
+      ],
+      "text_source": "A20.S04 A success"
+    },
+    {
+      "id": "RM07-DEFEND",
+      "requires": "persisted event confirms defense or compatible action",
+      "beats": [
+        {
+          "phase": "raider",
+          "cues": [
+            "T02",
+            "T04"
+          ],
+          "camera": "ECO_RAIDER",
+          "condition": "guard/defense confirmed"
+        },
+        {
+          "phase": "threat",
+          "cues": [
+            "H03"
+          ],
+          "camera": "ECO_THREAT",
+          "condition": "threat executed"
+        },
+        {
+          "phase": "consequence",
+          "cues": [
+            "T05"
+          ],
+          "camera": "ECO_RAIDER",
+          "condition": "actor contact confirmed, not inferred from suggestion"
+        },
+        {
+          "phase": "consequence",
+          "cues": [
+            "T06",
+            "H05"
+          ],
+          "camera": "CONTEXT",
+          "condition": "recovery confirmed"
+        }
+      ],
+      "text_source": "A20.S04 B or compatible exact authored branch per RM-02",
+      "counterattack": "If actual offensive action confirmed and no P0 binding, present confirmed text; T07 frozen; escalate to RB10 if mandatory."
+    },
+    {
+      "id": "RM07-G01",
+      "requires": "validated mapping and eligibility AND confirmed persisted BARRIER; replaces local intervention, not extra",
+      "effect_id": "G01",
+      "phase": "support",
+      "camera": "OJO",
+      "anchor": "recipient.ground",
+      "binding": null,
+      "contact_ms": null,
+      "fallback": "confirmed mitigation text; hide option before resolution if mapping/eligibility unavailable"
+    },
+    {
+      "id": "RM07-OBSERVE",
+      "requires": "no local intervention; motor selects viable action",
+      "dispatch": "actual confirmed result, not suggestion"
+    },
+    {
+      "id": "RM07-FALLBACK",
+      "requires": "missing cue/asset, reduced motion, skip or resume after commit",
+      "dispatch": "validated pose/context or exact committed text; no state mutation"
+    },
+    {
+      "id": "RM07-CHECKPOINT",
+      "requires": "committed S04 result, demo boundary",
+      "dispatch": "retain next scene pointer without starting S05; S09D/S10 only if authored valid position/state; no final A20"
+    }
+  ],
+  "timing": {
+    "duration_candidate_ms": [
+      1000,
+      3000
+    ],
+    "predecision": "indefinite",
+    "postcommit": "ordered_confirmed_beats",
+    "absolute_ms": null,
+    "rule": "support -> Raider -> threat -> consequences; visual contact does not cause game effects"
+  }
+}
