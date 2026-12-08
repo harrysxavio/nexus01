@@ -1,0 +1,1572 @@
+{
+  "revision": "v032",
+  "status": "synthetic_design_check_only",
+  "counts": {
+    "synthetic_eligibility": 27,
+    "synthetic_presentation": 7,
+    "current_editorial_gates": 65,
+    "total": 99,
+    "passed": 99
+  },
+  "limitations": "Boolean test fixture evaluated in JS; not authoritative resolver, not tested scoring, storage atomicity, concurrency, network, actual scene conditions or device.",
+  "tests": [
+    {
+      "id": "guide_valid",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "ELIGIBLE",
+      "actual": "ELIGIBLE"
+    },
+    {
+      "id": "phase_closed",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": false,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "PHASE_CLOSED",
+      "actual": "PHASE_CLOSED"
+    },
+    {
+      "id": "stale_version",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": false,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "STALE_VERSION",
+      "actual": "STALE_VERSION"
+    },
+    {
+      "id": "wrong_authority",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": false,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "AUTHORITY_REQUIRED",
+      "actual": "AUTHORITY_REQUIRED"
+    },
+    {
+      "id": "unknown_capability",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": false,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "unapproved_rule",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": false,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "candidate_scene_only",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": false,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "missing_target",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": false,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "TARGET_OR_CONTEXT_INVALID",
+      "actual": "TARGET_OR_CONTEXT_INVALID"
+    },
+    {
+      "id": "invalid_context",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": false,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "TARGET_OR_CONTEXT_INVALID",
+      "actual": "TARGET_OR_CONTEXT_INVALID"
+    },
+    {
+      "id": "heal_no_missing_resistance",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": false,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "TARGET_OR_CONTEXT_INVALID",
+      "actual": "TARGET_OR_CONTEXT_INVALID"
+    },
+    {
+      "id": "guide_not_learned",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": false,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "POWER_UNAVAILABLE",
+      "actual": "POWER_UNAVAILABLE"
+    },
+    {
+      "id": "inactive_power",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": false,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "POWER_UNAVAILABLE",
+      "actual": "POWER_UNAVAILABLE"
+    },
+    {
+      "id": "low_reserve",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": false,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "INSUFFICIENT_RESERVE",
+      "actual": "INSUFFICIENT_RESERVE"
+    },
+    {
+      "id": "local_used",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": false,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "INTERVENTION_USED",
+      "actual": "INTERVENTION_USED"
+    },
+    {
+      "id": "remote_no_consent",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": true,
+        "consent": false,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "REMOTE_NOT_CONFIRMED",
+      "actual": "REMOTE_NOT_CONFIRMED"
+    },
+    {
+      "id": "remote_budget",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": true,
+        "consent": true,
+        "remoteBudget": false,
+        "confirmed": true
+      },
+      "expected": "REMOTE_NOT_CONFIRMED",
+      "actual": "REMOTE_NOT_CONFIRMED"
+    },
+    {
+      "id": "remote_offline",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": true,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": false
+      },
+      "expected": "REMOTE_NOT_CONFIRMED",
+      "actual": "REMOTE_NOT_CONFIRMED"
+    },
+    {
+      "id": "remote_confirmed_local_used",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "guide",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": false,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": true,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "ELIGIBLE",
+      "actual": "ELIGIBLE"
+    },
+    {
+      "id": "technique_valid",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "technique",
+        "learned": true,
+        "active": true,
+        "reserveEnough": false,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "ELIGIBLE",
+      "actual": "ELIGIBLE"
+    },
+    {
+      "id": "technique_not_learned",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "technique",
+        "learned": false,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "TECHNIQUE_UNAVAILABLE",
+      "actual": "TECHNIQUE_UNAVAILABLE"
+    },
+    {
+      "id": "weapon_wrong",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "technique",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": false,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "TECHNIQUE_UNAVAILABLE",
+      "actual": "TECHNIQUE_UNAVAILABLE"
+    },
+    {
+      "id": "gift_valid",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "gift",
+        "learned": true,
+        "active": true,
+        "reserveEnough": false,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "ELIGIBLE",
+      "actual": "ELIGIBLE"
+    },
+    {
+      "id": "other_gift",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "gift",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": false,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "GIFT_MISMATCH",
+      "actual": "GIFT_MISMATCH"
+    },
+    {
+      "id": "gift_cooldown",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "gift",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 2,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "GIFT_RECOVERY",
+      "actual": "GIFT_RECOVERY"
+    },
+    {
+      "id": "gift_scene_used",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "gift",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": true,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "GIFT_RECOVERY",
+      "actual": "GIFT_RECOVERY"
+    },
+    {
+      "id": "gift_no_affordance",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": false,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "gift",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "unknown_channel",
+      "type": "eligibility",
+      "input": {
+        "phaseOpen": true,
+        "versionMatch": true,
+        "authority": true,
+        "known": true,
+        "ruleApproved": true,
+        "sceneApproved": true,
+        "targetValid": true,
+        "contextValid": true,
+        "conditionValid": true,
+        "channel": "other",
+        "learned": true,
+        "active": true,
+        "reserveEnough": true,
+        "interventionFree": true,
+        "weaponCompatible": true,
+        "giftMatches": true,
+        "cooldown": 0,
+        "usedScene": false,
+        "remote": false,
+        "consent": true,
+        "remoteBudget": true,
+        "confirmed": true
+      },
+      "expected": "UNKNOWN_CHANNEL",
+      "actual": "UNKNOWN_CHANNEL"
+    },
+    {
+      "id": "confirmed",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": true,
+        "skip": false,
+        "assetApproved": true,
+        "assetAvailable": true,
+        "bindingValid": true
+      },
+      "expected": "CONFIRMED_CUE",
+      "actual": "CONFIRMED_CUE"
+    },
+    {
+      "id": "not_persisted",
+      "type": "presentation",
+      "input": {
+        "committed": false,
+        "effectApplied": true,
+        "skip": false,
+        "assetApproved": true,
+        "assetAvailable": true,
+        "bindingValid": true
+      },
+      "expected": "NO_PRESENTATION",
+      "actual": "NO_PRESENTATION"
+    },
+    {
+      "id": "failed_effect",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": false,
+        "skip": false,
+        "assetApproved": true,
+        "assetAvailable": true,
+        "bindingValid": true
+      },
+      "expected": "OUTCOME_ONLY",
+      "actual": "OUTCOME_ONLY"
+    },
+    {
+      "id": "skip",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": true,
+        "skip": true,
+        "assetApproved": true,
+        "assetAvailable": true,
+        "bindingValid": true
+      },
+      "expected": "NARRATIVE_FALLBACK",
+      "actual": "NARRATIVE_FALLBACK"
+    },
+    {
+      "id": "D03_export_pending",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": true,
+        "skip": false,
+        "assetApproved": false,
+        "assetAvailable": true,
+        "bindingValid": true
+      },
+      "expected": "NARRATIVE_FALLBACK",
+      "actual": "NARRATIVE_FALLBACK"
+    },
+    {
+      "id": "missing_asset",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": true,
+        "skip": false,
+        "assetApproved": true,
+        "assetAvailable": false,
+        "bindingValid": true
+      },
+      "expected": "NARRATIVE_FALLBACK",
+      "actual": "NARRATIVE_FALLBACK"
+    },
+    {
+      "id": "R01_clip_missing",
+      "type": "presentation",
+      "input": {
+        "committed": true,
+        "effectApplied": true,
+        "skip": false,
+        "assetApproved": true,
+        "assetAvailable": true,
+        "bindingValid": false
+      },
+      "expected": "NARRATIVE_FALLBACK",
+      "actual": "NARRATIVE_FALLBACK"
+    },
+    {
+      "id": "RB04-O001",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O002",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O003",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O004",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O005",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O006",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O007",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O008",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O009",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O010",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O011",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O012",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O013",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O014",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O015",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O016",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O017",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O018",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O019",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O020",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O021",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O022",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O023",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O024",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O025",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O026",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O027",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O028",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O029",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O030",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O031",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O032",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O033",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O034",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O035",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O036",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O037",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O038",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O039",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O040",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O041",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O042",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O043",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O044",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O045",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O046",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O047",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O048",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O049",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O050",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O051",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O052",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O053",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O054",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O055",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O056",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O057",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O058",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O059",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O060",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O061",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O062",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O063",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O064",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    },
+    {
+      "id": "RB04-O065",
+      "type": "live_gate",
+      "input": {
+        "sceneApproved": false,
+        "ruleApproved": false
+      },
+      "expected": "NOT_AUTHORIZED",
+      "actual": "NOT_AUTHORIZED"
+    }
+  ]
+}
