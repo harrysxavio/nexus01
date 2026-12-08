@@ -68,3 +68,6 @@ Consultar [catálogo](aethrakar/README.md), [ficha](aethrakar/argenteos/saeryn/R
 
 ## Entrada Lethari
 [Catálogo](lethari/README.md) y [manifiesto](../asset-manifest-lethari-turnarounds.json). Elira y Siven aprobados; rig pendiente. Adaptar anatomía de liebre, orejas y cola articuladas; verificar ropa flexible, asimetrías y escala. Conservar bombachos y prenda superior corta de Siven. [Neris](lethari/duna/neris/README.md) aprobada; conservar orejas redondeadas, hombreras con tecnología ancestral integrada y lanza independiente. Verificar continuidad y articulación de las hombreras. Las nueve hojas maestras están aprobadas; no equivale a rig terminado.
+
+## Demanda de combate RB07 — 2026-12-08
+Consultar [RB07-RIG-001 — orden de trabajo](RB07_RIG_REQUIREMENTS_V001.md). Producción visual autorizada por propietario. P0: primer pulso A20.S04, Tovan + Hilandera Negra; inventario, vistas posterior/frontal/conjunto, poses clave y cobertura antes de crear. P1 resto de pulsos; P2 generalización. Aplicar estándar vigente, anclas RB04 por cuadro, GIF real, preview 410x502 y QA. Devolver matriz de cobertura y estado por movimiento a RB07; no duplicar clips ni cambiar maestros. No autoriza firmware ni certifica clips.
