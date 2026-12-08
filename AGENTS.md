@@ -73,3 +73,7 @@ Consultar ESTANDAR_NARRATIVO §13 y Volumen IV. Mantener aventura literaria, may
 
 ## Orden de trabajo RB07 — combate (2026-12-08)
 Antes de producir o integrar clips de combate, consultar [RB07-RIG-001](design/characters/RB07_RIG_REQUIREMENTS_V001.md). El propietario autoriza continuar preproducción visual RB07. Priorizar cobertura reutilizable P0 Tovan + Hilandera Negra dentro del backlog RB07; inventariar fuentes y vistas reales, aplicar poses clave, GIF y QA obligatorios. Registrar bloqueos, anclas por cuadro y sincronización RB04; no inferir aprobación individual de clips, firmware ni hardware. Mantener enlace en RIG_LAB_HANDOFF.
+
+
+## RB10 — Dirección general RuneMotion (2026-12-08)
+El propietario encomienda dirección y convergencia a RB10. Antes de producir en cualquier RB, leer [plan M0.1](docs/RB10_RUNEMOTION_M01.md) y [skill RuneMotion Director](.agents/skills/rune-boy-runemotion-director/SKILL.md). Congelar expansión horizontal; trabajar solo en backlog RM vigente, reutilizar y detenerse al completar el entregable. Las autorizaciones anteriores de expansión editorial/artística se acotan al slice activo; no se borra contenido. Mantener estándares vigentes y puertas ROADMAP, sin firmware/backend/IA hasta autorización explícita. RB10 dirige prioridades; RB07 combate; Animation Lab clips; RB06 integración. No considerar A20 completa por validar S04. Reportar evidencia y bloqueos, no inventar aprobación ni QA.
