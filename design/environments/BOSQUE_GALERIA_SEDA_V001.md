@@ -1,0 +1,12 @@
+# RB-MAP-07.06 — Galerías de Seda v001
+ID SC-bosque-galeria-seda; nodo regional bosque; subescena interior G de la cueva de los Hilos Negros. Arte candidato respaldado, pendiente de aprobación y QA. No activar en motor.
+## Correspondencia narrativa
+Fuente: [RB-A20](../../docs/adventures/RB03/RB-A20-reina-hilos-negros.md).
+- A20.S02: recorrido E-U-G, raíces descendentes, superficies ancestrales lisas, envoltorios de seda, marca de tiza como objeto independiente. Voz de Fen solo si vivo y audible según estado; sin confirmación, utilizar alternativa del guion. No mostrar Fen ni afirmar rescate en G.
+- A20.S03: transición G-C únicamente si cámara accesible y recorrido validado.
+- A20.S06–S09C: reutilizar G solo al confirmar llegada real durante rescate o escape. S09D/S10: último lugar seguro alcanzado; no declarar exterior desde G. 
+- Edris permanece en E salvo acompañamiento consentido y seguro. A02 activa impide acceso. Conservar grafo interior candidato E-U, U-G, G-C, C-R, C-S, S-G; no agregar nodo regional ni habilitar pasajes por el fondo.
+## Arte y estados
+Galería de roca húmeda, raíces, telarañas ambientales y envoltorios a los lados; corredor central despejado. Dos variantes de iluminación (penumbra azul e iluminación cálida de exploración), no día/noche. PNG recortados de una pareja generada, 792×992 por variante. Coincidencia visual general, no registro de anclas medido. La luz cálida es propuesta visual, no prueba de herramienta equipada. Hilos ambientales fijos son decoración; hilos que bloqueen paso, marca de tiza, objetos y actores deben ser capas independientes. No mostrar jefe en esta escena por defecto. Si se requiere retirar telarañas integradas al fondo, producir máscara o fondo limpio antes de integración. La cámara y anclas deben permanecer fijas; contraste suficiente y salida segura si falta luz. Umbral U, repisa S y refugio R requieren validación y posiblemente recursos adicionales; no asumir cubiertos por este arte. Sin cambios de guion, mapa regional ni firmware.
+## Transferencia
+Drive design/environments/bosque/galerias-seda/revision-v001/: galeria-penumbra-revision-v001.png (1511683 bytes), galeria-iluminada-revision-v001.png (1561673 bytes), comparacion.png (881434 bytes). Tres archivos verificados por listado. Pendientes: aprobación, PNG individuales 410×502, RGB565, ZIP, manifiesto, registro geométrico, zonas seguras, anclas, colisiones, sprites y hardware.
