@@ -16,3 +16,7 @@ Base activa Tovan v0.14. Conservar proporciones anatómicas y escala fija, no re
 
 ## Paquete v0.13 retirado
 No importar el ZIP v0.13 ni usar su importador para recuperar recursos obsoletos. Se retiró ZIP de Drive y archivos sustituidos; el manifiesto registra estado retirado. Mantener solo referencias activas y fuentes/dependencias únicas. Consultar design/characters/ursak/ACTIVE_ASSETS.md.
+
+
+## RB11 — espejo de ejecución DON-SERVER
+Aplicar [orden Ola 4 RB11](../docs/RB10_RUNEMOTION_M01_OLA4_RB11.md). Drive conserva fuentes y binarios de transferencia; RB11 mantiene espejo privado, rutas originales y derivados fuera del clon, verifica SHA y registra discrepancias sin sobrescribir. GitHub conserva metadatos/código/QA y publicación binaria explícita y mínima; no importar bibliotecas masivas, paquetes retirados o candidatos como aprobados. Rclone solo lectura y solo tras renovación OAuth confirmada. RB11 no puede subir a Drive: entregar paquete privado y manifiesto al custodio/propietario para transferencia autorizada; registrar local/Drive/GitHub por separado. Ninguna purga remota ni cambio de alcance de credenciales. No publicar IDs privados o datos de servidor. Se mantiene prohibición de reimportar v0.13. Prototipo y paquetes siguen sujetos a puertas de RB10.

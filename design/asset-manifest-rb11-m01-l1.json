@@ -1,0 +1,149 @@
+{
+  "schema": "rb11-m01-l1-input-lock-v001",
+  "scene": "A20.S04",
+  "purpose": "Targeted read-only retrieval and byte verification; no approval or publishing authority. Paths are repository-relative logical paths; reconcile Drive prefix before copy. SHA-256 from existing discipline manifests, not rechecked by RB10. K2 is evidence only, blocked for interpolation.",
+  "sources": [
+    "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+    "design/enemies/rm05-hilandera-ola3-v003.json",
+    "design/environments/rm03-m01-ola2-contexto-v001.json"
+  ],
+  "git_inputs": [
+    "docs/adventures/RB03/RM02_A20_M01.json",
+    "design/combat/rb07/runemotion-m01/cue-matrix.json",
+    "design/combat/rb07/runemotion-m01/context-layout-v003.json",
+    "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/build_t01.py",
+    "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+    "design/enemies/rm05-hilandera-ola3-v003.json",
+    "design/environments/rm03-m01-ola3-floor-qa-v001.json"
+  ],
+  "drive_inputs": [
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "bytes": 12010,
+      "role": "T01 source",
+      "state": "pilot_technical_reference",
+      "required_for": [
+        "RB11-04"
+      ]
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-review.gif",
+      "sha256": "ea768c6858ec5f13d8367ee4847b287f839a87cd27407a009b96c1e35ba3e911",
+      "bytes": 88447,
+      "role": "T01 candidate",
+      "state": "candidate_not_approved",
+      "required_for": [
+        "RB11-04",
+        "RB11-07"
+      ]
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-key-poses.png",
+      "sha256": "fd7b37705008a9f11b4a1c48b7a548278b7c4125fefb16afb25c0a6de92be9f3",
+      "bytes": 21243,
+      "role": "T01 candidate",
+      "state": "candidate_not_approved",
+      "required_for": [
+        "RB11-04",
+        "RB11-07"
+      ]
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
+      "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+      "bytes": 14260,
+      "role": "T01 candidate",
+      "state": "candidate_not_approved",
+      "required_for": [
+        "RB11-04",
+        "RB11-07"
+      ]
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-preview-410x502.png",
+      "sha256": "0233683a4cc7cb4ed377c1810e3b475bb55422eea32a4c039baf5994654d12fb",
+      "bytes": 20954,
+      "role": "T01 candidate",
+      "state": "candidate_not_approved",
+      "required_for": [
+        "RB11-04",
+        "RB11-07"
+      ]
+    },
+    {
+      "path": "design/enemies/hilandera-negra-turnaround-360.png",
+      "sha256": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+      "bytes": 1554876,
+      "role": "Hilandera master",
+      "state": "approved_art_reference_not_animation",
+      "required_for": [
+        "RB11-05",
+        "RB11-06"
+      ]
+    },
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "bytes": 40087,
+      "role": "K0",
+      "state": "CANDIDATE_SOURCE_REVIEW",
+      "required_for": [
+        "RB11-05",
+        "RB11-07"
+      ]
+    },
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k1-v003.png",
+      "sha256": "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+      "bytes": 38360,
+      "role": "K1",
+      "state": "DIAGNOSTIC_CANDIDATE_ANATOMY_PENDING",
+      "required_for": [
+        "RB11-06"
+      ]
+    },
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k2-v003.png",
+      "sha256": "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6",
+      "bytes": 35558,
+      "role": "K2",
+      "state": "QA_BLOCKED_LOCAL_REPAIR_REQUIRED",
+      "required_for": [
+        "RB11-06"
+      ]
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-poses-comparativa-v003.png",
+      "sha256": "2c03684c62ab2a62e1970b22cbc37202afef8c529c1f97e0c952d653e0171dbb",
+      "bytes": 120885,
+      "role": "anatomy review evidence",
+      "state": "diagnostic",
+      "required_for": [
+        "RB11-05",
+        "RB11-06"
+      ]
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-anatomia-raster-v003.png",
+      "sha256": "d16faada335751fb35e5bc359f4d6e6618e9babcb8f0e81fb86b15eefca8333e",
+      "bytes": 222151,
+      "role": "anatomy review evidence",
+      "state": "diagnostic",
+      "required_for": [
+        "RB11-05",
+        "RB11-06"
+      ]
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "bytes": 434298,
+      "role": "C background",
+      "state": "candidate_pending_owner",
+      "required_for": [
+        "RB11-07"
+      ]
+    }
+  ]
+}
