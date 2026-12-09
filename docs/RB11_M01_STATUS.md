@@ -1,73 +1,67 @@
-# RB11 · RuneMotion M0.1 L1 — informe de ejecución
+# RB11 · RuneMotion M0.1 · estado de ejecución
 
-Fecha: 2026-12-09 (America/Santiago)
+Actualización: 2026-12-09. Estado: **RB11-01 PASS; RB11-03 / RM09 PASS para prototipo de escritorio**. No implica aprobación funcional de producción, arte, seguridad de geometría, placa ni cierre de A20.
 
-Rama de entrega: `feature/rb11-rm09-prototype`
-PR de revisión (draft): [#32](https://github.com/harrysxavio/nexus01/pull/32)
+## RB11-01 — preflight
 
-Base verificada: `809e678c5006ad8cb1ed9f5ae28cb9e3e64b8644` (main, PR #30)
-Orden rectora: [Ola 4 RB11](RB10_RUNEMOTION_M01_OLA4_RB11.md), [aceptación RM09 RB06](RB06_RM09_OLA4_ACCEPTANCE.md), [reparación localizada RB05](RB05_RM05_M01_OLA4_V004.md), [layout v004 RB07](RB07_RM07_M01_OLA4.md), [método RB08 PR #31](https://github.com/harrysxavio/nexus01/pull/31) y [lock L1](../design/asset-manifest-rb11-m01-l1.json).
+- Repositorio oficial: `harrysxavio/nexus01`; clon actualizado desde `origin`, `main` en `165f542` (merge PR #27). Rama de trabajo: `feature/rb11-rm09-prototype`; `main` no fue editada.
+- Espacio del host medido antes de las pruebas: 12 GiB `MemAvailable`, 422 GiB libres en el SSD del workspace, 4 CPU lógicas; carga reportada 0.41 / 0.54 / 0.38. No se inició procesamiento gráfico pesado.
+- Herramientas verificadas: Python 3.12.3; SQLite 3.45.1 (stdlib); Git 2.43.0; FFmpeg 6.1.1-3ubuntu5. RM09 usa biblioteca estándar; no se instalaron dependencias. Pillow, NumPy, OpenCV y Shapely no estaban disponibles ni eran necesarios para esta entrega.
+- Se leyeron `AGENTS.md`, el plan M0.1, las órdenes Ola 2/3/4, skill RuneMotion Director, skill character-rig, contrato RM02 v002, matriz de cues y CONTEXTO v003.
+- OAuth/Drive: **no utilizado**. No hubo confirmación de revocación/rotación y autorización nueva. No se leyó ni copió Drive.
 
-## Verificaciones de acceso y fuente
+## RB11-03 / RM09 — reuso y ejecución
 
-- La autenticación de GitHub CLI está disponible; no se imprimieron credenciales.
-- El remote `nexusdrive` está limitado a scope `drive.readonly`. El propietario confirmó revocación y rotación del OAuth previamente expuesto antes de leer Drive.
-- Se consultó únicamente `nexusdrive:RuneBoy`; la copia usó `rclone copy` con `--ignore-existing`, concurrencia 2, sin `sync`, borrados ni escrituras remotas.
-- Drive: 631 archivos, 631.426 MiB (662,098,283 bytes). `rclone check --one-way` verificó 631/631, cero diferencias.
-- Lock L1: los 12 recursos consultados coinciden exactamente con SHA-256 y bytes del manifiesto. El detalle completo y los IDs de Drive permanecen en el espejo/inventario local privado; no se publican IDs.
-- GitHub: PR #14–#30 están fusionados. PR #31 (método RB08 Ola 4) sigue abierto y fue leído como criterio de revisión, no se modificó. PR #2–#4 permanecen abiertos históricos y no se incorporaron.
+Se encontró un RM09 implementado y ya publicado en `main`, commit `845e618` (`feat(rb11): add RM09 offline prototype and v004 QA`). Por ello se reutilizó [el prototipo existente](../prototype/runemotion-m01/README.md); no se creó un runtime paralelo ni se sustituyó su motor. El prototipo es CLI local, usa SQLite y fixtures aislados. No inicia servicio, abre puertos, integra assets, escribe campaña ni habilita G01. El HOLD no tiene reloj; resultados solo se presentan tras commit y lectura verificada; las presentaciones faltantes usan fallback; todas las salidas de demo permanecen en `TECH_CHECKPOINT`.
 
-## RM08 T01 · reproducción
+### Entradas comprobadas
 
-El builder oficial `design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/build_t01.py` se ejecutó contra `base-v014.png` (SHA del lock), con Python 3.12.3, NumPy 2.3.5 y Pillow 12.3.0 en el venv privado. El primer intento identificó dependencia ausente (`numpy`); se instaló únicamente en el venv, y se anotó junto a Pillow en `prototype/runemotion-m01/requirements-dev.txt`.
+| Entrada | SHA-256 |
+|---|---|
+| `docs/adventures/RB03/RM02_A20_M01.json` | `45e91a0435d4d6b00f9bedeb9ce16f12104df942d693b53ac8d4e314810eb2fc` |
+| `design/combat/rb07/runemotion-m01/cue-matrix.json` | `b20f777120fb8f0ec8f3a8c562112ee0b663eab840b512128ca3c10aaf8456ab` |
+| `design/combat/rb07/runemotion-m01/context-layout-v003.json` | `aa9650993d6ca351993f55c5f74ec073bb83ad0cd307630b6e5487a700f0f46b` |
 
-Los cuatro outputs reproducidos coinciden byte por byte con hashes de la fuente oficial:
+El arte candidato no se cargó en RM09: la demo de contrato corre sin binarios y G01 continúa oculto.
 
-| Salida | Resultado | Validación |
+### Artefactos reusados
+
+| Ruta | SHA-256 |
+|---|---|
+| `prototype/runemotion-m01/engine.py` | `9895d596104e931e7f74bb471b6415bdfe9c55caf1b257b3b2eb8c46c4b3a6f0` |
+| `prototype/runemotion-m01/rm09_cli.py` | `ff719acd135aa7ddbb15b4699ae92e883b551db23080cec5c891e06478b02a28` |
+| `prototype/runemotion-m01/fixtures/outcomes.json` | `e93906c98e95a4e8e0c5a435215eba21da16bf2b10cc719a6ef46b2ed76bf3b5` |
+| `prototype/runemotion-m01/tests/test_engine.py` | `5d0b34ea365d75bbe09b8b3bdd37e8266d7782849445b4db314fbdb864bbf89a` |
+| `tests/test_rm09_acceptance.py` | `d3644690037f7db13b3ee4001f13f86f5e8bd20d6890b955ec193800ba90ed79` |
+
+### Reproducible operations and results
+
+From the repository root:
+
+```sh
+python3 -m unittest discover -s prototype/runemotion-m01/tests -v
+python3 -m unittest discover -s tests -p test_rm09_acceptance.py -v
+```
+
+- **PASS — 5/5** prototype unit tests.
+- **PASS — 9/9** independent black-box acceptance tests.
+- **PASS — 46/46** Q01–Q46 RM02 reference vectors, exercised by the acceptance test. No vector discrepancy was reported.
+- Restart evidence: the acceptance test terminates a fresh process after SQLite commit, opens the same temporary database in another process, resumes/skips, and verifies no new event or resolver call.
+- Persistence evidence: tests cover write rollback and same-ID retry, identical replay without a second resolution, conflicting payload/revision rejection, and independent SQLite read-only inspection.
+- Differentiated fixtures: A resolves to the reference evade outcome; B resolves to the reference defend outcome; O dispatches the fixture's actual action. These are synthetic vectors, not combat rules.
+- Fallback evidence: missing resource mode returns no played cues and retains fixture labels after readback verification.
+- Result outputs are assertions over temporary SQLite databases created by the tests and removed by their test cleanup. No persistent database or private log was retained. Their stable reproducible artifact is the test suite above.
+- `python3 -m py_compile` was **NOT_VERIFIED** because Python could not write bytecode into the read-only mounted repository `__pycache__`; the unit and black-box tests imported and executed both Python modules successfully.
+
+## Resultado y límites
+
+| ID | Resultado | Revisión requerida |
 |---|---|---|
-| `t01-candidate-atlas.png` | PASS | SHA `fc9bc032…7cb426`, 384×112 RGBA |
-| `t01-key-poses.png` | PASS | SHA `fd7b3770…be9f3`, 896×290 RGB |
-| `t01-preview-410x502.png` | PASS | SHA `0233683a…14fb`, 410×502 RGB |
-| `t01-review.gif` | PASS | SHA `ea768c68…3e911`, 410×502, 6 cuadros |
+| RB11-01 | PASS | RB10 puede revisar commit base y preflight. |
+| RB11-03 / RM09 | PASS técnico de escritorio; reuso del candidato publicado | RB06 revisa el contrato funcional; RB10 revisa alcance/evidencia. No equivale a runtime de producto. |
+| Drive / RB11-02 | NOT_STARTED por gate OAuth | Esperar confirmación expresa de revocación/rotación y autorización de solo lectura. |
+| RB11-04–08 | NOT_STARTED en este informe | Arte/gráficos esperan la autorización de Drive indicada por la orden del propietario. |
 
-Metadatos preservados: celdas 96×112, secuencia `0,1,2,3,2,1`, duraciones `560,240,240,480,320,320 ms`, ciclo 2160 ms, raíz in-place. Hashes completos en `~/nexus/out/rb11-t01-reproduction/t01-metadata.json` (privado). Estado sigue `candidate_not_approved`; QA perceptual en tiempo real, revisión visual del propietario, composición y hardware no quedan demostrados por la reproducción.
+No se cambió el layout RB07, no se generaron artes, no se importó v013, no se modificó infraestructura y no se accedió al HDD. El prototipo no presenta victoria, retirada ni checkpoint seguro: termina en `TECH_CHECKPOINT`, no escribe estado de campaña y no representa ejecución en placa.
 
-Se repitió composición y QA real con `context-layout-v004.json`, usando C nativa, K0 estática y T01. QA Pillow/NumPy: 4/4 celdas T01 con bbox `[16,4,74,108)`, 80/80 píxeles de apoyo proyectados por celda dentro de la máscara usable, cero alfa fuera de viewport, seis puntas K0/K1 y cuatro K2 con alfa 255 y muestras radio 2 dentro de reserva/suelo, cero solape alfa actor-actor. C, atlas, K0/K1/K2 y ambas máscaras coincidieron con sus SHA-256; GIF de escena decodifica 6 cuadros con tiempos `[560,240,240,480,320,320]` ms.
-
-La composición omite HUD porque no hay una imagen/render de HUD en las entradas autorizadas; por tanto HUD y oclusión perceptual quedan `NOT_VERIFIED`. No se aplicó la máscara de columna al arte. Los PNG/GIF/overlay y `qa-context-v004.json` permanecen en el paquete local privado; no son export de producción.
-
-## Hilandera H01/H02
-
-- K0, K1 y K2 coinciden con los hashes lockeados; cada uno es RGBA 224×192. K0 tiene bbox alfa `(23,20)-(201,174)`. El detector candidato de RB05 encontró exactamente 40/14/5/24 píxeles neutros de borde en las cuatro ROIs prescritas; la inspección sobre fondos oscuros y claros no permite atribuirlos con certeza a matte en vez de reflejos/material. Se preservó K0 sin cambios; falta gate de revisión RB05/RB08 y no se creó movimiento H01.
-- K1 permanece diagnóstico con anatomía pendiente. K2 sigue `QA_BLOCKED_LOCAL_REPAIR_REQUIRED`, con mapeo de raíces, superficies ocultas y longitudes anatómicas sin verificar. RB05/RB08 no aportaron autorización/especificación de reparación localizada; H02 no se generó ni interpoló.
-- H01/H02 y la escena final requieren revisión explícita de custodios. Sin nuevos clips ni exports productivos.
-
-## RM09 · demo offline
-
-Se agregó `prototype/runemotion-m01/rm09_cli.py` como única CLI. SQLite actualiza encuentro y evento en una transacción, valida hash/request, rechaza dedup antes de llamar al resolver fixture, verifica read-back y permite reanudar tras proceso nuevo. No abre sockets, no conecta red y no tiene almacenamiento de campaña. H02 permanece HOLD indefinido, G01 oculto, clips no aprobados no se reproducen y la salida termina en `TECH_CHECKPOINT`.
-
-Pruebas unitarias: 5/5 PASS. Harness independiente RB06: 9/9 PASS, incluido black-box en procesos separados, crash-after-commit/reopen, rollback/retry, dedup, protección de efectos y Q01–Q46 (46/46 proyecciones). CLI A/B/O probada; no se reprodujo animación. El ZIP privado v002 de revisión parcial tiene 11 entradas, CRC válido y SHA-256 `ff2991b63ed1bb62e18a446d8f74757c7f8172c2ba563f240144ab14f890c15a`; no se publicó ni incluyó en Git.
-
-## Reconciliación de biblioteca
-
-- Espejo privado en DON-SERVER; inventario CSV/JSON y reportes detallados permanecen locales y con permisos privados.
-- Reconciliación: 631 elementos Drive frente a 208 entradas `design/` de GitHub; 7 entradas de Drive se clasifican como duplicados exactos y 3 rutas comunes tienen bytes diferentes (manifiestos compactos frente a variantes extendidas de Drive), conservadas como variantes. No se promovió aprobación por nombre, ruta, fecha o similitud.
-- Estados del espejo: 609 `SIN_CLASIFICAR`, 9 `CANDIDATO`, 3 `BLOQUEADO`, 7 filas `DUPLICADO_EXACTO` y 3 `VARIANTE`. Estos valores describen las 631 filas y no aprueban arte.
-- Los originales y candidatos permanecen fuera de GitHub. No se subieron binarios ni IDs privados; no se cambió la estructura oficial de `design/`.
-- Clasificación de los recursos no revisados individualmente: 609 permanecen explícitamente `SIN_CLASIFICAR`; no se les atribuyó disciplina ni aprobación por heurística. Se corrigió el inventario local para que solo aplique estados del lock RB10 y evidencia de hashes.
-
-## Resultado y bloqueos
-
-| Trabajo | Estado | Alcance comprobado / dueño del siguiente paso |
-|---|---|---|
-| RB11-01 acceso/aislamiento | PASS | workspace privado y base actualizada |
-| RB11-02 lock/copia | PASS | 12/12 lock; biblioteca 631/631 con igualdad de contenido |
-| RB11-03 RM09 | PASS técnico | 9/9 aceptación RB06 y 46/46 Q; RB10 revisa |
-| RB11-04 T01 | PASS reproducibilidad/píxel | no equivale a aprobación perceptual; RB08/propietario revisan |
-| RB11-05 H01 | BLOCKED | K0 se conserva; candidato neutral no distingue matte de material; falta gate RB05/RB08 |
-| RB11-06 H02 | BLOCKED | K1/K2 siguen fuentes v003; no se generaron poses ni se interpoló; reparación requiere revisión local RB05/RB08 |
-| RB11-07 escena | PARTIAL | composición real y máscaras QA PASS; HUD/oclusiones/percepción pendientes, C requiere propietario |
-| RB11-08 paquete final | PARTIAL | demo reproducible; paquete v002 privado; espera insumos válidos H01/H02 y revisiones |
-| RB11-09 inventario restante | PARTIAL | catálogo completo local; reconciliación semántica por disciplinas sigue pendiente |
-
-No se afirma cierre L1, validación en placa, aprobación de arte, canon, ruta segura ni campaña completa. RB06/RB08 revisan el contrato/QA y RB10 acepta el PR #32; el propietario conserva aprobación artística y de futuras puertas. No hubo cambios de sistema, servicio, red, disco o firmware.
+PR de este informe: pendiente de publicación. La implementación RM09 citada arriba ya está en `main`; este cambio publica únicamente la evidencia de ejecución RB11.
