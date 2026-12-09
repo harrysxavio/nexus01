@@ -1,0 +1,287 @@
+{
+  "schema": "rm05-wave5-material-repair-v005",
+  "date": "2026-12-09",
+  "owner": "RB05",
+  "executor": "RB11",
+  "motion_reviewer": "RB08",
+  "scene": "A20.S04",
+  "actor": "RB05-055",
+  "lot": "L1",
+  "base_commit": "e47365efd09e9314b53a181b1bb27b8cf4bb9fd1",
+  "references": {
+    "order": "docs/RB10_RUNEMOTION_M01_OLA5.md",
+    "order_blob": "48ddc5f39c7176c4c2030c004a2ed7a0ee8e4439",
+    "inspector": "docs/RB11_HILANDERA_SOURCE_REVIEW.md",
+    "inspector_blob": "ad903b3a227c544c103c805a21ac98264565fcbd",
+    "prior_spec": "design/enemies/rm05-hilandera-repair-ola4-v004.json",
+    "layout": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "layout_blob": "8e2e0ac5c188e111327468bb7bb10441899ff4e6"
+  },
+  "source_master_sha256": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+  "source_master_unchanged": true,
+  "source_local_six_hashes_match": true,
+  "K0": {
+    "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+    "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+    "RB05_decision": "ACCEPT_UNCHANGED_AS_H01_CANDIDATE_SOURCE",
+    "ambiguous_pixel_counts": [
+      40,
+      14,
+      5,
+      24
+    ],
+    "changed_pixels": 0,
+    "private_inspector_images_observed": false,
+    "review": "Raw locked K0 inspected locally at native and 3x dark/light; RB11 report read and candidate counts reproduced; ambiguous edge material retained; no critical defect found for internal dorsal microaction only. RB08 source/mask gate still required."
+  },
+  "registration": {
+    "cell": [
+      224,
+      192
+    ],
+    "pivot_candidate": [
+      112,
+      166
+    ],
+    "scale": 1,
+    "anchor_v004": [
+      294,
+      246
+    ],
+    "offset": [
+      182,
+      80
+    ],
+    "view": "V08 no mirror",
+    "R2_corrected_screen": [
+      244,
+      239
+    ],
+    "root_motion": [
+      0,
+      0
+    ]
+  },
+  "method": {
+    "K1": "Localized source K0 lower flexion cap texture patch registered +5 y, existing compression retained; not whole-leg transform.",
+    "K2": "Localized artistic reconstruction R1/L1 chitin contours, cap overlap and underpaint from K0/K1 and retained K2 texture; missing surface artist candidate, roots unmeasured. Two old pixels isolated by repair cleared at (192,50),(192,76); face restored exactly. Exact diff mask is write ownership, not measured anatomical ownership.",
+    "replacement_rule": "Verify input SHA, replace all four channels of base by patch where mask==255, including erased alpha. Never alpha composite. Assert pixel equality to complete output.",
+    "environment": {
+      "Pillow": "12.3.0",
+      "numpy": "2.3.5",
+      "OpenCV": "4.13.0"
+    },
+    "private_artifacts_missing": [
+      "k0-matte-review-dark-light-context.png",
+      "k1-k2-search-regions-6x.png"
+    ],
+    "status": "local QA, not DON-SERVER execution"
+  },
+  "poses": [
+    {
+      "pose": "K1",
+      "source_sha256": "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+      "output": "hilandera-k1-v005.png",
+      "mask": "k1-exact-diff-mask-v005.png",
+      "replacement_patch": "k1-replacement-patch-v005.png",
+      "changed_pixels": 245,
+      "changed_bbox": [
+        27,
+        120,
+        158,
+        137
+      ],
+      "alpha_pixels": 14090,
+      "bbox": [
+        23,
+        27,
+        201,
+        174
+      ],
+      "projected_bbox_v004": [
+        205,
+        107,
+        383,
+        254
+      ],
+      "checks": {
+        "exact_patch_reconstruction": true,
+        "outside_mask_equal": true,
+        "binary_alpha": true,
+        "border_clear": true,
+        "face_core_equal": true,
+        "mouth_core_equal": true,
+        "abdomen_core_equal": true,
+        "support_exact": true,
+        "opaque_components_8connected": 1
+      },
+      "art_state": "candidate_review_RB08"
+    },
+    {
+      "pose": "K2",
+      "source_sha256": "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6",
+      "output": "hilandera-k2-v005.png",
+      "mask": "k2-exact-diff-mask-v005.png",
+      "replacement_patch": "k2-replacement-patch-v005.png",
+      "changed_pixels": 1414,
+      "changed_bbox": [
+        18,
+        50,
+        202,
+        128
+      ],
+      "alpha_pixels": 12672,
+      "bbox": [
+        19,
+        25,
+        202,
+        167
+      ],
+      "projected_bbox_v004": [
+        201,
+        105,
+        384,
+        247
+      ],
+      "checks": {
+        "exact_patch_reconstruction": true,
+        "outside_mask_equal": true,
+        "binary_alpha": true,
+        "border_clear": true,
+        "face_core_equal": true,
+        "mouth_core_equal": true,
+        "abdomen_core_equal": true,
+        "support_exact": true,
+        "opaque_components_8connected": 1
+      },
+      "art_state": "candidate_repair_residual_proximal_angularity_REVIEW_BLOCK_H02"
+    }
+  ],
+  "assets": [
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k1-v005.png",
+      "sha256": "b1536940e9bfba55f7765eb1964b80403067f9faabb3dc2c0c5c44b4735402e4",
+      "bytes": 38409,
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k1-exact-diff-mask-v005.png",
+      "sha256": "d2615bd9cc72fb71b6a5147e6273f58e09f51bd577eba835fd24bc7e861bb939",
+      "bytes": 216,
+      "mode": "L",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k1-replacement-patch-v005.png",
+      "sha256": "61d1ffa156b50785c25b09a45d2637769e0d202c0e264181d38ecca76584dde5",
+      "bytes": 1337,
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k2-v005.png",
+      "sha256": "9efbec5edc4c19b9024fe426a3ef7eea1b11dd224ffc4963bb1c660f4343b3d1",
+      "bytes": 35423,
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k2-exact-diff-mask-v005.png",
+      "sha256": "4dae4eee238320dcd0361954446247aa3c8746132620bf1a9521ed9bb584db0d",
+      "bytes": 957,
+      "mode": "L",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k2-replacement-patch-v005.png",
+      "sha256": "b3bb29510e4825cbe397a1c767674a4c61a106e76729f00b98b7054876bc583a",
+      "bytes": 4496,
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k0-local-review.png",
+      "sha256": "d991e8c35ac3677305f4e884e0f828779ac241be4c5a28392c82fad80a704a53",
+      "bytes": 63044,
+      "mode": "RGB",
+      "size": [
+        1344,
+        576
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-comparativa-v005.png",
+      "sha256": "9578049ed7110ac38f4589fec5cfad13d9ec7036a37eecae512dc031dbd7f11a",
+      "bytes": 119368,
+      "mode": "RGB",
+      "size": [
+        1344,
+        1212
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-k2-uniones-v005.png",
+      "sha256": "73d7b854f85b583cbec4425355c820aae9041a2e497f854d1f22949c4385774c",
+      "bytes": 50119,
+      "mode": "RGB",
+      "size": [
+        840,
+        860
+      ],
+      "drive_name_size_verified": true,
+      "remote_sha256_verified": false
+    }
+  ],
+  "states": {
+    "H01": "RB05 source accepted; RB08 source/mask gate then RB11",
+    "H02": "Material candidate K1/K2, NOT approved for interpolation; K2 residual proximal angularity and occlusion require RB08/RB05 review and RB10 decision on simplified threat if necessary. No intermediate pose produced.",
+    "owner_art_approval": false,
+    "exported_production": false,
+    "integrated": false,
+    "hardware": false
+  },
+  "transfer": {
+    "drive": "9/9 candidate QA files verified by unique name and size, remote hashes not rechecked",
+    "server": "not executed",
+    "local_zip": {
+      "bytes": 297494,
+      "sha256": "04d278cd80cbd7b2a3138055d950be10a7c00ab6f2293007f8fd6a9013b933c3",
+      "note": "local package manifest snapshot before Drive transfer"
+    }
+  }
+}
