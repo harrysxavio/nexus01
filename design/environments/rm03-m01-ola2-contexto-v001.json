@@ -1,0 +1,447 @@
+{
+  "schema": "rb02-rm03-ola2-contexto-v001",
+  "milestone": "M0.1",
+  "scene": "A20.S04",
+  "status": "CANDIDATE_REVIEW_ONLY",
+  "prior_manifest": "design/environments/rm03-m01-scene-manifest-v001.json",
+  "canvas": [
+    410,
+    502
+  ],
+  "camera": "CONTEXTO",
+  "viewport_xyxy": [
+    24,
+    56,
+    386,
+    300
+  ],
+  "coordinates": "pixels, x right, y down; bounds proxy, not final collisions",
+  "background_count_max": 4,
+  "backgrounds": [
+    "SAN optional separate",
+    "E/U",
+    "G",
+    "C"
+  ],
+  "npc": false,
+  "guide_power_required": false,
+  "actors": {
+    "Tovan": {
+      "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "source_alpha_bbox_exclusive": [
+        16,
+        4,
+        74,
+        108
+      ],
+      "scale_candidate": 2,
+      "visible_bbox_offsets": [
+        -64,
+        -208,
+        52,
+        0
+      ],
+      "support_ellipse_radii_proxy": [
+        24,
+        8
+      ],
+      "view_candidate": "3/4 screen right, no mirror",
+      "real_pose_verified": false
+    },
+    "Hilandera": {
+      "id": "RB05-055",
+      "view_candidate": "3/4 screen left V08, no mirror",
+      "bbox_reservation_proxy": [
+        216,
+        84,
+        376,
+        246
+      ],
+      "support_reservation_proxy": [
+        216,
+        214,
+        376,
+        254
+      ],
+      "support_alternative_candidate": [
+        216,
+        232,
+        376,
+        254
+      ],
+      "scale": null,
+      "contacts": null,
+      "real_pose_verified": false
+    }
+  },
+  "anchors_proxy": {
+    "start": [
+      120,
+      288
+    ],
+    "column_cover": [
+      96,
+      268
+    ],
+    "threat": [
+      240,
+      254
+    ],
+    "enemy_pivot": [
+      296,
+      246
+    ],
+    "ground_impact": [
+      144,
+      288
+    ],
+    "exit_to_G": [
+      94,
+      288
+    ],
+    "safe_checkpoint_candidate": [
+      94,
+      288
+    ]
+  },
+  "paths_proxy": {
+    "evade": [
+      [
+        120,
+        288
+      ],
+      [
+        96,
+        268
+      ]
+    ],
+    "return_from_cover": [
+      [
+        96,
+        268
+      ],
+      [
+        94,
+        288
+      ]
+    ],
+    "return_from_start": [
+      [
+        120,
+        288
+      ],
+      [
+        94,
+        288
+      ]
+    ]
+  },
+  "geometry_proxy": {
+    "floor_xyxy": [
+      24,
+      214,
+      386,
+      300
+    ],
+    "column_support_xyxy": [
+      156,
+      235,
+      190,
+      264
+    ],
+    "column_silhouette_xyxy": [
+      151,
+      56,
+      195,
+      264
+    ]
+  },
+  "candidate_geometry_manual": {
+    "column_support_polygon": [
+      [
+        141,
+        243
+      ],
+      [
+        181,
+        243
+      ],
+      [
+        187,
+        250
+      ],
+      [
+        194,
+        260
+      ],
+      [
+        194,
+        265
+      ],
+      [
+        179,
+        269
+      ],
+      [
+        140,
+        268
+      ],
+      [
+        130,
+        264
+      ],
+      [
+        135,
+        254
+      ]
+    ],
+    "floor_polygon": [
+      [
+        24,
+        244
+      ],
+      [
+        42,
+        228
+      ],
+      [
+        64,
+        222
+      ],
+      [
+        85,
+        230
+      ],
+      [
+        114,
+        231
+      ],
+      [
+        137,
+        235
+      ],
+      [
+        145,
+        222
+      ],
+      [
+        203,
+        217
+      ],
+      [
+        260,
+        218
+      ],
+      [
+        300,
+        222
+      ],
+      [
+        350,
+        226
+      ],
+      [
+        386,
+        232
+      ],
+      [
+        386,
+        300
+      ],
+      [
+        24,
+        300
+      ]
+    ],
+    "entry_visible_roi": [
+      21,
+      137,
+      83,
+      220
+    ]
+  },
+  "logical_return": [
+    "C",
+    "G",
+    "U",
+    "E"
+  ],
+  "R_S": "reserved inactive",
+  "route_verified": false,
+  "safe_anchor_confirmed": false,
+  "stage_only_not_gameplay": true,
+  "layer_order": [
+    "background opaque",
+    "rear VFX optional",
+    "ground shadows",
+    "actors sorted by actual supports",
+    "foreground column mask pending",
+    "front VFX optional",
+    "HUD separate"
+  ],
+  "gallery": {
+    "selected_candidate": "iluminada",
+    "penumbra": "existing alternative only; no new art",
+    "approval": "PENDING",
+    "source_hashes_match_ola1": true,
+    "geometric_registration": "NOT_VERIFIED",
+    "preview_only": true
+  },
+  "qa": {
+    "proxy_checks": {
+      "pass": 30,
+      "fail": 0,
+      "scope": "hypothetical polygons/ellipses only"
+    },
+    "art_approximate_checks": {
+      "pass": 14,
+      "fail": 1,
+      "failed": "original support reservation overlaps back wall, alternative smaller support is provisional"
+    },
+    "actual_actor_footprints": "NOT_VERIFIED",
+    "column_occlusion_mask": "NOT_VERIFIED",
+    "ground_contact": "NOT_VERIFIED",
+    "real_return_route": "NOT_VERIFIED",
+    "visual_approval": "PENDING",
+    "runtime_export": "NOT_DONE",
+    "integration": "NOT_DONE",
+    "board": "NOT_DONE",
+    "zip_crc": "PASS 11 entries",
+    "remote_hash": "NOT_VERIFIED"
+  },
+  "assets": [
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-master-candidato-v001.png",
+      "bytes": 2967460,
+      "sha256": "05f918adcee0979c9f2edf81a31fd929292d059382ac43869e39ad0b06bf7bf7",
+      "dimensions": [
+        1133,
+        1388
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "bytes": 434298,
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-control-410x502.png",
+      "bytes": 361611,
+      "sha256": "9d88fd262cce08128722a6d650d4a19c0e508e9d3070a6d94027f0282717a5ee",
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/rm03-contexto-layout-v002.png",
+      "bytes": 26093,
+      "sha256": "ff8cce74243a907db3875d6651b6ae97a96593b96eb49b0e1e40c0e824280b5b",
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/RM03_OLA2_evidencia_revision.zip",
+      "bytes": 4668230,
+      "sha256": "59f2c4718cdeca2448dc4aaab7b4c59afad16213fde4b4daa5b7be7a068250ff",
+      "dimensions": null,
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-revision-v001.png",
+      "bytes": 1561673,
+      "sha256": "38daac49c31c092b1650a4d3013e9c2960d65128bdc363ea11477f80eb2742ea",
+      "dimensions": [
+        792,
+        992
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-penumbra-revision-v001.png",
+      "bytes": 1511683,
+      "sha256": "e1621ba341e719ffe4f747db1fe403beeca0747802e0fcdecb377203e09a31e5",
+      "dimensions": [
+        792,
+        992
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "bytes": 460439,
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_list_size_verified": true
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-penumbra-preview-410x502.png",
+      "bytes": 448456,
+      "sha256": "b2fb3fc20c30e1374f80f8fa1ff7a8e7a6731d4027ae9ff0a1088ab1ffadff65",
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_list_size_verified": true
+    }
+  ],
+  "dependency_sources": [
+    {
+      "id": "RM-02",
+      "path": "docs/adventures/RB03/RM02_A20_M01.json",
+      "pr": 8
+    },
+    {
+      "id": "RM-04",
+      "path": "design/characters/RM-04_RB01_TOVAN_INTAKE_M01.md",
+      "pr": 9
+    },
+    {
+      "id": "RM-05",
+      "path": "design/enemies/rm05-hilandera-intake-v001.json",
+      "pr": 12
+    },
+    {
+      "id": "RM-07",
+      "path": "docs/RB07_RUNEMOTION_M01.md",
+      "pr": 11
+    },
+    {
+      "id": "RM-08",
+      "path": "docs/RB08_RM08_A_INTAKE_V001.md",
+      "pr": 6
+    }
+  ],
+  "evidence_zip": {
+    "scripts": [
+      "build_layout.py",
+      "check_candidate.py"
+    ],
+    "data": [
+      "rm03-contexto-layout-v002.json",
+      "camara-c-qa-v001.json",
+      "manifest.json"
+    ]
+  }
+}
