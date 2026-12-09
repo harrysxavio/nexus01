@@ -1,0 +1,369 @@
+{
+  "actor_id": "Tovan",
+  "demand_id": "T01",
+  "clip_id": "tovan-combat-idle-l1-candidate-v001",
+  "status": "candidate_not_approved",
+  "scene": "A20.S04",
+  "view": "3/4 screen right, unmirrored",
+  "source_path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+  "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+  "pose_guide": "RM-04 PR16 K0 base; K1/F0 and K2/F3 diagnostic movement intent only; new frames derived exclusively from K0",
+  "cell": [
+    96,
+    112
+  ],
+  "ground_pivot": [
+    48,
+    108
+  ],
+  "render_scale_preview": 2,
+  "frames": [
+    {
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        96,
+        112
+      ],
+      "ground_pivot": [
+        48,
+        108
+      ],
+      "root_motion": [
+        0,
+        0
+      ],
+      "supports": {
+        "near_visual": [
+          39,
+          108
+        ],
+        "far_visual": [
+          64,
+          108
+        ],
+        "alpha_runs_y107_inclusive": [
+          [
+            34,
+            44
+          ],
+          [
+            60,
+            68
+          ]
+        ]
+      },
+      "pelvis_inferred": [
+        51,
+        69
+      ],
+      "sockets": {
+        "ground": [
+          48,
+          108
+        ],
+        "pelvis_inferred": [
+          51,
+          69
+        ],
+        "hand_near": null,
+        "hand_far": null,
+        "impact": null
+      }
+    },
+    {
+      "index": 1,
+      "rect": [
+        96,
+        0,
+        96,
+        112
+      ],
+      "ground_pivot": [
+        48,
+        108
+      ],
+      "root_motion": [
+        0,
+        0
+      ],
+      "supports": {
+        "near_visual": [
+          39,
+          108
+        ],
+        "far_visual": [
+          64,
+          108
+        ],
+        "alpha_runs_y107_inclusive": [
+          [
+            34,
+            44
+          ],
+          [
+            60,
+            68
+          ]
+        ]
+      },
+      "pelvis_inferred": [
+        51,
+        69
+      ],
+      "sockets": {
+        "ground": [
+          48,
+          108
+        ],
+        "pelvis_inferred": [
+          51,
+          69
+        ],
+        "hand_near": null,
+        "hand_far": null,
+        "impact": null
+      }
+    },
+    {
+      "index": 2,
+      "rect": [
+        192,
+        0,
+        96,
+        112
+      ],
+      "ground_pivot": [
+        48,
+        108
+      ],
+      "root_motion": [
+        0,
+        0
+      ],
+      "supports": {
+        "near_visual": [
+          39,
+          108
+        ],
+        "far_visual": [
+          64,
+          108
+        ],
+        "alpha_runs_y107_inclusive": [
+          [
+            34,
+            44
+          ],
+          [
+            60,
+            68
+          ]
+        ]
+      },
+      "pelvis_inferred": [
+        51,
+        69
+      ],
+      "sockets": {
+        "ground": [
+          48,
+          108
+        ],
+        "pelvis_inferred": [
+          51,
+          69
+        ],
+        "hand_near": null,
+        "hand_far": null,
+        "impact": null
+      }
+    },
+    {
+      "index": 3,
+      "rect": [
+        288,
+        0,
+        96,
+        112
+      ],
+      "ground_pivot": [
+        48,
+        108
+      ],
+      "root_motion": [
+        0,
+        0
+      ],
+      "supports": {
+        "near_visual": [
+          39,
+          108
+        ],
+        "far_visual": [
+          64,
+          108
+        ],
+        "alpha_runs_y107_inclusive": [
+          [
+            34,
+            44
+          ],
+          [
+            60,
+            68
+          ]
+        ]
+      },
+      "pelvis_inferred": [
+        51,
+        69
+      ],
+      "sockets": {
+        "ground": [
+          48,
+          108
+        ],
+        "pelvis_inferred": [
+          51,
+          69
+        ],
+        "hand_near": null,
+        "hand_far": null,
+        "impact": null
+      }
+    }
+  ],
+  "anchor_notes": "Ground pivot documentary; soles and pelvis from RB01 manual landmarks; protected pixels exact, not physical contact; other sockets null, no need in T01.",
+  "sequence": [
+    0,
+    1,
+    2,
+    3,
+    2,
+    1
+  ],
+  "frame_durations_ms": [
+    560,
+    240,
+    240,
+    480,
+    320,
+    320
+  ],
+  "cycle_ms": 2160,
+  "loop": true,
+  "in_place": true,
+  "layer_order": [
+    "actor_flat_rgba"
+  ],
+  "contact_events_ms": [],
+  "state_mutation": false,
+  "qa": {
+    "source_hash": "PASS",
+    "structure": "PASS",
+    "protected_regions_exact": "PASS",
+    "sole_alpha_row_exact": "PASS",
+    "bbox_constant": "PASS",
+    "binary_alpha": "PASS",
+    "component_count_not_increased": "PASS",
+    "frames": [
+      {
+        "frame": 0,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 0,
+        "changed_alpha": 0,
+        "alpha_components_sizes": [
+          3655,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 1,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 453,
+        "changed_alpha": 7,
+        "alpha_components_sizes": [
+          3660,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 2,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 595,
+        "changed_alpha": 23,
+        "alpha_components_sizes": [
+          3672,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 3,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 623,
+        "changed_alpha": 28,
+        "alpha_components_sizes": [
+          3675,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      }
+    ],
+    "cyclic_diff_pixels": [
+      453,
+      304,
+      128,
+      128,
+      304,
+      453
+    ],
+    "gif_decode_and_timing": "PASS",
+    "perceptual_realtime": "NOT_VERIFIED",
+    "owner_visual_approval": "PENDING",
+    "context_composition": "NOT_VERIFIED",
+    "hardware": "NOT_VERIFIED"
+  },
+  "files": {
+    "t01-review.gif": {
+      "sha256": "ea768c6858ec5f13d8367ee4847b287f839a87cd27407a009b96c1e35ba3e911",
+      "bytes": 88447
+    },
+    "t01-key-poses.png": {
+      "sha256": "fd7b37705008a9f11b4a1c48b7a548278b7c4125fefb16afb25c0a6de92be9f3",
+      "bytes": 21243
+    },
+    "t01-candidate-atlas.png": {
+      "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+      "bytes": 14260
+    },
+    "t01-preview-410x502.png": {
+      "sha256": "0233683a4cc7cb4ed377c1810e3b475bb55422eea32a4c039baf5994654d12fb",
+      "bytes": 20954
+    }
+  }
+}
