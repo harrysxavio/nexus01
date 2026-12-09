@@ -4,18 +4,21 @@ Este prototipo aislado demuestra persistencia/idempotencia del contrato RM02 en 
 
 ## Ejecución reproducible
 
-Requiere Python 3.11+ y solo biblioteca estándar. Desde esta carpeta:
+Requiere Python 3.11+ y solo biblioteca estándar. Desde la raíz de `nexus01/`:
 
 ```sh
-python3 -m unittest discover -s tests -v
-python3 cli.py --db /ruta/privada/rm09.sqlite3 --run A
-python3 cli.py --db /ruta/privada/rm09.sqlite3 --resume fixture:event:A
+python3 -m unittest discover -s prototype/runemotion-m01/tests -v
+python3 -m unittest discover -s tests -p test_rm09_acceptance.py -v
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/rm09.sqlite3 init --fixture RM09_A
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/rm09.sqlite3 announce --elapsed-ms 3600000
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/rm09.sqlite3 submit --event-id e-001 --revision 1 --intervention A --asset-mode missing
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/rm09.sqlite3 resume --asset-mode missing
 ```
 
-La CLI `announce` mantiene H02 indefinidamente: sin timer, autoplay, ataque ni mutación, y G01 oculto. Las opciones A/B/O seleccionan vectores fixture deterministas del contrato; no son reglas de combate. SQLite guarda el evento de fixture una sola vez y verifica un recibo de contenido mediante read-back antes de presentar. `--resume` solo relee el evento ya guardado. Repetir la misma identidad es idempotente; cambiar payload o revisión bajo la misma identidad se rechaza sin sobrescribir el original. Ante error de almacenamiento, `cli.py` responde con `TECH_CHECKPOINT` sin presentar consecuencias.
+La única entrada es `rm09_cli.py`. `announce` mantiene H02 indefinidamente: sin timer, autoplay, ataque ni mutación, y G01 oculto. Las opciones A/B/O son solicitudes de la fixture; la fixture decide el resultado real. SQLite escribe encuentro y evento en una transacción única, detecta replay/conflicto antes del resolver y verifica el hash/read-back antes de presentar. `resume` y `skip` son de solo lectura. Las salidas son JSON; los fallos controlados no ejecutan consecuencias y quedan en `TECH_CHECKPOINT`. El modo `proxy` solo marca una proyección diagnóstica; `played_cues` permanece vacío.
 
 La base de datos queda bajo la ruta indicada por quien ejecuta el demo. Usa WAL y `synchronous=FULL`; para respaldar, detener escrituras y copiar el archivo con `sqlite3.Connection.backup()` o `VACUUM INTO` desde una instancia privada. Eliminar/reiniciar la fixture es una decisión local explícita; no hay comando de purga en el prototipo.
 
 ## Alcance de pruebas y límites
 
-Las pruebas cubren HOLD/G01, resultados A/B/O, persistencia/read-back, replay sin segunda inserción, rechazo de colisión de IDs, fallo de escritura, reapertura de SQLite y fallback sin animación. Las pruebas de escritorio no validan motor, arte, percepción, hardware, comportamiento físico ni cierre de A20. Anclas y layout permanecen candidatos; toda escena es diagnostic-only.
+Las pruebas unitarias cubren HOLD/G01, fixtures A/B, persistencia/read-back, replay sin segunda inserción, rechazo de colisión de IDs, fallo de escritura, reapertura de SQLite y proyección fail-closed. El harness independiente RB06 añade caja negra para transacciones, reinicio, contratos y Q01–Q46. Las pruebas de escritorio no validan motor, arte, percepción, hardware, comportamiento físico ni cierre de A20. Anclas y layout permanecen candidatos; toda escena es diagnostic-only.

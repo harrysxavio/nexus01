@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose a labeled, noncanonical RM-07 v003 L1 review image.
+"""Compose a labeled, noncanonical RM-07 v004 L1 review image.
 
 Inputs are read-only; output goes to a caller-selected directory. This does not
 validate occlusion, collision, artistic approval, or physical display.
@@ -40,13 +40,13 @@ def main():
     for idx in range(4):
         scene = bg.copy()
         # Diagnostic candidates projected by RM07 v003 anchors/pivots.
-        scene.alpha_composite(k0, (184, 80))  # anchor (296,246), pivot (112,166), 1x
+        scene.alpha_composite(k0, (182, 80))  # v004: anchor (294,246), pivot (112,166), 1x
         pose = atlas.crop((idx * 96, 0, (idx + 1) * 96, 112)).resize(
             (192, 224), Image.Resampling.NEAREST)
         scene.alpha_composite(pose, (8, 58))  # anchor (104,274), pivot (48,108), 2x
         draw = ImageDraw.Draw(scene)
         draw.rectangle((0, 0, 409, 34), fill=(10, 15, 19, 220))
-        draw.text((8, 7), f"RM-07 v003 | S04 | QA DIAGNOSTICA | T01 frame {idx}",
+        draw.text((8, 7), f"RM-07 v004 | S04 | QA DIAGNOSTICA | T01 frame {idx}",
                   fill=(255, 223, 135, 255))
         draw.text((8, 482), "K0 y T01 candidatos; sin máscara de columna ni QA perceptual",
                   fill=(255, 223, 135, 255), stroke_width=1, stroke_fill=(0, 0, 0, 255))
