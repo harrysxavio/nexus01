@@ -1,0 +1,360 @@
+"""Pure RM02 projection and an isolated SQLite event store for RM09 fixtures."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[1]
+RM02_PATH = REPO / "docs/adventures/RB03/RM02_A20_M01.json"
+MATRIX_PATH = REPO / "design/combat/rb07/runemotion-m01/cue-matrix.json"
+KEY_FIELDS = ("encounter_id", "phase_id", "event_id")
+
+
+class ConflictError(Exception):
+    """Immutable event identity already belongs to another request."""
+
+
+class PersistenceError(Exception):
+    """The SQLite write or independent read-back could not be verified."""
+
+
+def canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def load_rm02() -> dict[str, Any]:
+    return json.loads(RM02_PATH.read_text(encoding="utf-8"))
+
+
+def load_cue_matrix() -> dict[str, Any]:
+    return json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+
+
+def _equal(a: Any, b: Any) -> bool:
+    # Strict typed comparison: Python's True == 1 must not satisfy JSON equality.
+    if a is None or b is None:
+        return a is None and b is None
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return type(a) is type(b) and a == b
+    return type(a) is type(b) and a == b
+
+
+def evaluate(expression: dict[str, Any], facts: dict[str, Any]) -> bool:
+    """Evaluate only the structural RM02 predicate AST; never evaluate strings."""
+    if "eq" in expression:
+        key, expected = expression["eq"]
+        value = facts.get(key)
+        if key == "g01_presentation_binding" and key not in facts:
+            value = facts.get("g01_binding_validated")
+        return _equal(value, expected)
+    if "all" in expression:
+        return all(evaluate(child, facts) for child in expression["all"])
+    if "any" in expression:
+        return any(evaluate(child, facts) for child in expression["any"])
+    if "not" in expression:
+        return not evaluate(expression["not"], facts)
+    if "nonnegative_number" in expression:
+        value = facts.get(expression["nonnegative_number"])
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+    if "negative_or_invalid_number" in expression:
+        value = facts.get(expression["negative_or_invalid_number"])
+        return value is not None and (
+            not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0
+        )
+    raise ValueError(f"unsupported RM02 predicate operator: {sorted(expression)}")
+
+
+def predicate(name: str, facts: dict[str, Any], rm02: dict[str, Any] | None = None) -> bool:
+    spec = (rm02 or load_rm02())["predicate_contract"]["definitions"].get(name)
+    if spec is None:
+        raise ValueError(f"unknown RM02 predicate: {name}")
+    return evaluate(spec, facts)
+
+
+def consistency_error(facts: dict[str, Any], rm02: dict[str, Any] | None = None) -> str | None:
+    doc = rm02 or load_rm02()
+    for item in doc.get("consistency_checks", []):
+        if evaluate(item["when"], facts):
+            return item["reason"]
+    return None
+
+
+def project_reference(facts: dict[str, Any]) -> dict[str, Any]:
+    """Pure projection used by Q01–Q46; it never opens a store or changes facts."""
+    rm02, matrix = load_rm02(), load_cue_matrix()
+    committed = predicate("committed", facts, rm02)
+    invalid = consistency_error(facts, rm02)
+    predecision = predicate("announce", facts, rm02)
+    if facts.get("stage") == "PRE_DECISION":
+        choices: list[str] = []
+        if predecision:
+            if predicate("ordinary_cover_valid", facts, rm02):
+                choices.append("A")
+            if predicate("ordinary_defense_valid", facts, rm02):
+                choices.append("B")
+            if predicate("viable_action_exists", facts, rm02):
+                choices.append("O")
+            if predicate("g01_eligible", facts, rm02):
+                choices.append("G01")
+        return {
+            "cues": ["T01", "H01", "H02"] if predecision else [],
+            "text": "threat" if predecision else None,
+            "choices": choices,
+            "boundary": None if predecision else "TECH_CHECKPOINT",
+        }
+
+    result_id = None
+    eligible_text = None
+    cues: list[str] = []
+    if committed and not invalid:
+        for candidate in rm02["results"]:
+            if all(predicate(name, facts, rm02) for name in candidate["requires"]):
+                result_id = candidate["id"]
+                for text_id in candidate.get("text_candidates", []):
+                    text = rm02["texts"].get(text_id)
+                    if text and all(predicate(name, facts, rm02) for name in text["requires"]):
+                        eligible_text = text_id
+                        break
+                break
+        # Cue matrix v004 names stage/beat contracts while RM02 holds the
+        # authoritative result predicates. Apply each binding to its explicit
+        # RM02 facts; never turn a missing condition into truth.
+        cue_checks = {
+            "SUPPORT": ("committed", "support_confirmed"),
+            "RAIDER_EVADE": ("committed", "resolved_action_evade"),
+            "RAIDER_DEFEND": ("committed", "resolved_action_defend"),
+            "ENEMY_ATTACK": ("committed", "threat_executed"),
+            "GROUND_CONTACT": ("committed", "threat_executed", "ground_contact"),
+            "ACTOR_CONTACT": ("committed", "threat_executed", "actor_hit_confirmed"),
+            "RECOVERY_ACTOR": ("committed", "actor_recovery_confirmed"),
+            "RECOVERY_ENEMY": ("committed", "enemy_recovery_confirmed"),
+        }
+        for beat in matrix.get("beats", []):
+            beat_id = beat.get("id") or beat.get("event")
+            if beat.get("stage", "postcommit") != "postcommit":
+                continue
+            checks = cue_checks.get(beat_id)
+            if checks is None:
+                continue
+            if beat_id == "SUPPORT":
+                binding = facts.get("g01_presentation_binding", facts.get("g01_binding_validated"))
+                if binding is not True:
+                    continue
+            if all(predicate(name, facts, rm02) for name in checks):
+                for cue in beat.get("demands", []):
+                    # T02 is the confirmed guard-entry cue, T04 is the defense
+                    # attempt cue; RM02 keeps these conditions independent.
+                    if cue == "T02" and not predicate("guard_enter_confirmed", facts, rm02):
+                        continue
+                    if cue not in cues:
+                        cues.append(cue)
+    support_text = None
+    barrier = rm02["texts"].get("barrier")
+    if committed and not invalid and barrier and all(
+        predicate(name, facts, rm02) for name in barrier["requires"]
+    ):
+        support_text = "barrier"
+
+    if not committed or invalid:
+        boundary = "TECH_CHECKPOINT"
+    elif facts.get("retreat_save_failed") is True:
+        boundary = "TECH_CHECKPOINT"
+    elif predicate("retreat_committed", facts, rm02):
+        boundary = "RETREAT_THEN_CHECKPOINT"
+    elif predicate("safe_anchor_confirmed", facts, rm02):
+        boundary = "CHECKPOINT"
+    else:
+        boundary = "TECH_CHECKPOINT"
+
+    retreat_offer = committed and predicate("route_verified", facts, rm02)
+    boundary_text = ("retreat" if boundary == "RETREAT_THEN_CHECKPOINT" else
+                     "checkpoint" if boundary == "CHECKPOINT" else None)
+    out: dict[str, Any] = {
+        "result": result_id if committed and not invalid else None,
+        "cues": cues if committed and not invalid else [],
+        "text": eligible_text if committed and not invalid else None,
+        "boundary": boundary,
+        "boundaryText": boundary_text,
+        "retreatOffer": bool(retreat_offer),
+        "supportText": support_text,
+        "damageKnown": predicate("damage_known", facts, rm02),
+    }
+    return out
+
+
+class EventStore:
+    """One local fixture store; encounter and immutable event write atomically."""
+    def __init__(self, path: str | Path, *, fail_before_commit: bool = False):
+        self.path = Path(path)
+        self.fail_before_commit = fail_before_commit
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        with self._connect() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("PRAGMA synchronous=FULL")
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS encounters(
+                    encounter_id TEXT PRIMARY KEY,
+                    revision INTEGER NOT NULL,
+                    snapshot_json TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS events(
+                    encounter_id TEXT NOT NULL,
+                    phase_id TEXT NOT NULL,
+                    event_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    request_json TEXT NOT NULL,
+                    result_json TEXT NOT NULL,
+                    snapshot_json TEXT NOT NULL,
+                    payload_sha256 TEXT NOT NULL,
+                    PRIMARY KEY(encounter_id,phase_id,event_id)
+                );
+            """)
+
+    def _connect(self) -> sqlite3.Connection:
+        db = sqlite3.connect(self.path, timeout=3.0, isolation_level=None)
+        db.row_factory = sqlite3.Row
+        return db
+
+    def create(self, snapshot: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+        db = self._connect()
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            old = db.execute("SELECT snapshot_json FROM encounters WHERE encounter_id=?",
+                             (snapshot["encounter_id"],)).fetchone()
+            if old:
+                db.execute("ROLLBACK")
+                return json.loads(old[0]), False
+            db.execute("INSERT INTO encounters VALUES(?,?,?)", (
+                snapshot["encounter_id"], snapshot["revision"], canonical(snapshot)))
+            db.execute("COMMIT")
+        except sqlite3.Error as exc:
+            if db.in_transaction:
+                db.execute("ROLLBACK")
+            raise PersistenceError(str(exc)) from exc
+        finally:
+            db.close()
+        readback = self.snapshot(snapshot["encounter_id"])
+        if readback != snapshot:
+            raise PersistenceError("initial snapshot read-back mismatch")
+        return readback, True
+
+    def snapshot(self, encounter_id: str) -> dict[str, Any] | None:
+        with self._connect() as db:
+            row = db.execute("SELECT snapshot_json FROM encounters WHERE encounter_id=?",
+                             (encounter_id,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def latest_event(self, encounter_id: str) -> dict[str, Any] | None:
+        with self._connect() as db:
+            row = db.execute("SELECT * FROM events WHERE encounter_id=? ORDER BY revision DESC LIMIT 1",
+                             (encounter_id,)).fetchone()
+        return self._decode_event(row) if row else None
+
+    def event(self, identity: tuple[str, str, str]) -> dict[str, Any] | None:
+        with self._connect() as db:
+            row = db.execute("SELECT * FROM events WHERE encounter_id=? AND phase_id=? AND event_id=?",
+                             identity).fetchone()
+        return self._decode_event(row) if row else None
+
+    def _decode_event(self, row: sqlite3.Row) -> dict[str, Any]:
+        request = json.loads(row["request_json"])
+        result = json.loads(row["result_json"])
+        snapshot = json.loads(row["snapshot_json"])
+        digest = hashlib.sha256(canonical(request).encode("utf-8")).hexdigest()
+        if digest != row["payload_sha256"]:
+            raise PersistenceError("stored request hash/readback mismatch")
+        if snapshot.get("revision") != row["revision"]:
+            raise PersistenceError("stored event snapshot/revision mismatch")
+        # Only materialize POST_COMMIT flags after independent readback verifies
+        # both rows and request identity. They are never trusted from resolver data.
+        verified = dict(result)
+        verified.update(persisted=True, storage_receipt_valid=True)
+        verified.update(encounter_id=request["encounter_id"], phase_id=request["phase_id"],
+                        event_id=request["event_id"], revision=request["revision"],
+                        fixture_id=request["fixture_id"], intervention=request["intervention"])
+        return {"request": request, "result": verified, "snapshot": snapshot,
+                "payload_sha256": digest}
+
+    def count(self) -> tuple[int, int]:
+        with self._connect() as db:
+            e = db.execute("SELECT COUNT(*) FROM encounters").fetchone()[0]
+            v = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        return int(e), int(v)
+
+    def commit_once(self, request: dict[str, Any], result_factory: Any,
+                    before_snapshot: dict[str, Any], *, fault: str | None = None,
+                    trace: list[str] | None = None) -> tuple[dict[str, Any], str, list[str]]:
+        """Return (verified event, status, trace); detect replay before resolution."""
+        trace = trace if trace is not None else []
+        trace.append("transaction_begin")
+        key = tuple(request[k] for k in KEY_FIELDS)
+        request_json = canonical(request)
+        digest = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
+        db = self._connect()
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            old = db.execute("SELECT * FROM events WHERE encounter_id=? AND phase_id=? AND event_id=?",
+                             key).fetchone()
+            if old:
+                if old["request_json"] != request_json or old["revision"] != request["revision"]:
+                    raise ConflictError("event identity has different request/revision")
+                db.execute("ROLLBACK")
+                event = self.event(key)
+                if not event:
+                    raise PersistenceError("identical replay readback missing")
+                trace.append("readback_ok")
+                return event, "replay", trace
+
+            live = db.execute("SELECT revision,snapshot_json FROM encounters WHERE encounter_id=?",
+                              (request["encounter_id"],)).fetchone()
+            if not live:
+                raise ConflictError("encounter not initialized")
+            live_snapshot = json.loads(live["snapshot_json"])
+            if (live["revision"] != before_snapshot["revision"]
+                    or live["revision"] + 1 != request["revision"]
+                    or live_snapshot != before_snapshot
+                    or live_snapshot.get("stage") != "PRE_DECISION"):
+                raise ConflictError("stale revision or encounter is no longer PRE_DECISION")
+            trace.append("resolve_start")
+            result = result_factory() if callable(result_factory) else result_factory
+            after = dict(before_snapshot)
+            after.update(revision=request["revision"], stage="POST_COMMIT", phase_id="POST_COMMIT",
+                         last_event_id=request["event_id"], resolved_action=result["resolved_action"])
+            stored_result = dict(result, persisted=False, storage_receipt_valid=False)
+            db.execute("UPDATE encounters SET revision=?,snapshot_json=? WHERE encounter_id=?",
+                       (request["revision"], canonical(after), request["encounter_id"]))
+            db.execute("INSERT INTO events VALUES(?,?,?,?,?,?,?,?)", (
+                request["encounter_id"], request["phase_id"], request["event_id"],
+                request["revision"], request_json, canonical(stored_result), canonical(after), digest))
+            if fault == "before_commit" or self.fail_before_commit:
+                raise OSError("injected pre-commit failure")
+            db.execute("COMMIT")
+            trace.append("commit_ok")
+            if fault == "crash_after_commit":
+                import os
+                os._exit(75)
+        except ConflictError:
+            if db.in_transaction:
+                db.execute("ROLLBACK")
+            raise
+        except (sqlite3.Error, OSError) as exc:
+            if db.in_transaction:
+                db.execute("ROLLBACK")
+            raise PersistenceError(str(exc)) from exc
+        finally:
+            db.close()
+
+        event = self.event(key)
+        snapshot = self.snapshot(request["encounter_id"])
+        if not event or not snapshot or snapshot != after or event["snapshot"] != after:
+            raise PersistenceError("commit readback did not match event and encounter rows")
+        if event["payload_sha256"] != digest:
+            raise PersistenceError("request hash/readback mismatch")
+        trace.append("readback_ok")
+        return event, "ok", trace
