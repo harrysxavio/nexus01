@@ -2,11 +2,17 @@
 
 Fecha: 2026-12-09. NEXUS Studio es una herramienta operativa de lectura, revisión y prototipos. **No tiene autoridad sobre canon, reglas, propiedad de disciplinas, aprobación de arte, estado de PR ni fusión. RB10 continúa dirigiendo RuneMotion.**
 
-## Primera versión
+## Estado de la biblioteca
 
-La carga inicial corresponde únicamente al paquete privado `RB11-Ola5-L1-visual-review-20261209.zip` (4.920.013 bytes; SHA-256 `ba384c60b71e5458490d7f73688e5aac91a84d4c413f98114b4a2fd73bd628ee`). Contiene siete recursos reales, manifiesto, HTML offline y capturas A/B/O del CLI RM09. Los hashes de los siete recursos se validan al importar. Los binarios y las capturas se alojan fuera de GitHub.
+El paquete privado `RB11-Ola5-L1-visual-review-20261209.zip` se conserva como una fuente separada con sus siete recursos, manifiesto, HTML offline y capturas A/B/O. Sus binarios permanecen fuera de GitHub.
 
-El portal ofrece Dashboard, módulos RB01–RB08/RB10/RB11, Simulador RuneMotion, Descargas e Historial. Módulos sin recursos permanecen vacíos y lo dicen expresamente. Biblioteca visual, búsqueda, filtros, comparador, vista por hash, controles GIF, evidencias y registro de observaciones/estado se limitan a lo importado.
+El catálogo derivado combina el `main` verificado de GitHub, el espejo privado de Drive RuneBoy y el paquete de revisión. La actualización real más reciente del 2026-12-09 encontró 378 archivos versionados en GitHub, 643 archivos en Drive (662.660.520 bytes, aproximadamente 632 MiB) y 7 entradas del paquete: 1.028 referencias de catálogo y 668.084.924 bytes en total. Las cifras cuentan referencias/archivos, no recursos lógicos únicos.
+
+Por disciplina: RB01 111, RB02 144, RB03 47, RB04 457, RB05 38, RB06 14, RB07 27, RB08 14, RB10 146, RB11 23; siete referencias sin disciplina confirmada. El índice observó 532 imágenes, 139 recursos animados, 489 miniaturas y 1.009 referencias sin estado confirmado. Hay 29 grupos con SHA idéntico entre rutas (30 referencias extra) y 52 grupos de nombres repetidos (172 referencias extra); nombres iguales no se consideran duplicados binarios. Clasificación y estado se derivan solo de evidencia disponible, y los registros desconocidos siguen visibles.
+
+El portal ofrece Dashboard, módulos RB01–RB08/RB10/RB11, Simulador RuneMotion, Descargas e Historial. Incluye búsqueda y filtros paginados, vistas de personajes y bestiario, recursos visuales reales, comparación, detalles de imagen/animación, documentación escapada como texto, manifiesto normalizado, evidencia y revisión humana. Los módulos muestran el contenido real del catálogo, no datos inventados.
+
+El catálogo se actualiza manualmente desde la interfaz y mediante una unidad de usuario programable diariamente. El sincronizador actualiza GitHub y consulta Drive en solo lectura, verifica los recursos ya espejados, recupera únicamente rutas nuevas, conserva divergencias y genera catálogo/miniaturas derivados fuera del repo. La unidad ejecuta con prioridad baja, un job a la vez, y límites de recursos; no corre cargas intensivas continuamente.
 
 ## Estado del contenido inicial
 
@@ -24,7 +30,7 @@ El servicio está diseñado como unidad systemd de usuario (`harrys`) en loopbac
 
 La autenticación compara `Tailscale-User-Login` que Tailscale Serve inserta en la solicitud con una identidad allowlisted del propietario. La unidad systemd del usuario se ejecuta sin root, con límites CPU/RAM/tareas y `NoNewPrivileges`; este gestor de usuario no permitió el sandbox de mount/capabilities, por lo que la unidad no reclama aislamiento filesystem. El API solo entrega rutas fijas del catálogo y no acepta rutas arbitrarias. La app solo confía esos encabezados porque escucha en localhost; exige mismo origen para comentarios/estados y no habilita CORS. El registro en SQLite se guarda fuera de Git, bajo el directorio privado de salida; los binarios se leen en solo lectura. Serve retira encabezados de identidad falsificados antes de pasarlos al backend y solo los añade al tráfico privado Serve, según [Tailscale Serve: identity headers](https://tailscale.com/docs/features/tailscale-serve).
 
-URL prevista: `<ruta privada tailnet>/studio/`. La ruta existente `/` se conserva para Ovis en `127.0.0.1:7317`; el portal no debe cambiar ni sustituirla. La ruta aditiva `/studio/` requiere autorización separada para modificar la configuración Serve. Hasta entonces solo son verificables el servicio loopback y el código; la URL tailnet no está activa.
+El propietario confirmó acceso privado desde computador y autorizó la ruta aditiva `/studio/`. Serve conserva `/` → Ovis `127.0.0.1:7317` y enruta `/studio/` al servicio local `127.0.0.1:7318`, dentro de Tailscale. No se utiliza Funnel ni se exponen puertos públicos.
 
 ## Incorporación de futuras entregas RB01–RB11
 
@@ -34,7 +40,7 @@ URL prevista: `<ruta privada tailnet>/studio/`. La ruta existente `/` se conserv
 4. El importador escribe solamente en la salida privada. El PR entrega código, manifiestos de publicación autorizados, pruebas y documentación; no agrega binarios salvo autorización de publicación expresa.
 5. RB10/propietario revisa en Studio y registra comentarios/decisiones. Este registro no edita la fuente ni fusiona el PR. La fuente de verdad permanece en los documentos y ramas revisados del proyecto.
 
-La versión inicial admite solamente el esquema del paquete Ola 5. Un nuevo formato de lote o disciplinas debe incorporarse mediante cambio revisable del portal, no habilitando imports arbitrarios.
+El catálogo generalizado indexa fuentes con adaptadores de solo lectura; no se ofrecen imports arbitrarios. Nuevas reglas de clasificación requieren evidencia y cambios revisables. Las observaciones y solicitudes quedan en SQLite privado, separadas de las decisiones oficiales, y se pueden exportar sin modificar archivos fuente.
 
 ## Mantenimiento y verificación
 
@@ -45,13 +51,15 @@ La versión inicial admite solamente el esquema del paquete Ola 5. Un nuevo form
 - Pruebas: `python3 -m unittest discover -s tests/nexus_studio -v`; con acceso al paquete real, definir `NEXUS_STUDIO_SOURCE_ZIP` para comprobar importación, SHA, cuadros GIF y API.
 - Recuperación: systemd reinicia ante fallo; los estados de revisión y bases fixture usan SQLite `synchronous=FULL`. Para actualizar, registrar el commit revisado y preservar datos privados. No borrar datos al actualizar.
 
-## Pendientes
+## Verificación ampliada (2026-12-09)
 
-- Autorización específica recibida para Tailscale Serve `/studio/`; cambio pendiente de privilegios administrativos. Respaldo de Serve guardado y validado antes del intento. La ruta Ovis no cambió.
-- Revisión del portal y del paquete por RB10; revisar layout/R2 con RB07 y las puertas de H01/H02 con RB05/RB08.
-- UI headless verificada con Playwright 1.65.3 + Chromium Headless Shell 159.0.8154.6 desde loopback `/studio/`: escritorio y 390 px móvil, navegación, filtros, comparación, siete imágenes/SHA, GIF nativo y cuadros, descarga SHA, simulador RM09 con persistencia/skip/reanudación; sin errores de consola. Instalada solo en salida privada. HTTPS `/` de Ovis devolvió 200. La ruta HTTPS `/studio/` aún no pudo validarse: aplicar el comando `sudo tailscale serve --bg --set-path=/studio http://127.0.0.1:7318` en el host, después de conservar el respaldo privado previo. El intento sin sudo fue rechazado y no modificó Serve.
-- PR separado [#39](https://github.com/harrysxavio/nexus01/pull/39), abierto a revisión de RB10; no fusionado automáticamente.
+- El espejo Drive contiene 643/643 archivos presentes y verificados; la actualización más reciente no requirió recopiarlos. GitHub estaba en `d0f02414a8f4421596f326667e34986c777457d9` (378 archivos rastreados).
+- Playwright 1.65.3 + Chromium Headless Shell 159.0.8154.6 validó escritorio y móvil, paginación, SHA real, RB01, RB05, 139 GIF/animaciones reales, navegación por cuadros, comparación, documentos, observaciones persistentes, exportación y simulador RM09 fixture; no se registraron errores de consola.
+- Pruebas actuales: 13 del portal (incluida importación/hash/GIF del ZIP privado) y 12 de aceptación/adaptador RM09; Python compile y `git diff --check` PASS. El importador verifica la versión histórica exacta del layout v004 del paquete mediante el blob de Git; no la sustituye por la revisión actual.
+- HTTPS privado respondió 200 para Studio y salud; Ovis `/` respondió 200. En loopback, Studio responde 401 sin el encabezado de identidad Serve, como exige el diseño.
+- Quedan siete referencias sin disciplina confirmada y 1.006 con estado desconocido. La disponibilidad o importación de un recurso no equivale a aprobación. Las decisiones oficiales de H01/H02 y RuneMotion no se cambian en el portal.
+- Capturas, SQLite, espejo, catálogo y resultados del navegador permanecen privados y no se agregan al repositorio.
 
 
 ## Actualización RB10 — plataforma oficial (2026-12-09)
-El propietario confirma personalmente el acceso privado desde su PC. Esto sustituye estados históricos NOT_VERIFIED de ruta/acceso; RB10 no comprobó el host. PR #38/#39 fusionados. Mantener acceso existente y no reconfigurar Serve. [Estándar operativo v001](RB10_NEXUS_STUDIO_STANDARD_V001.md) rige generalización incremental de este portal: manifiestos/adaptadores, catálogo por recurso/revisión, eventos humanos separados de aprobación fuente, migración preservando siete assets, observaciones y sesiones. El importador actual admite solo Ola5; la ampliación es encargo RB11, no afirmación de implementación. R2 erratum #35, K0 gate #36/#37 habilitado para candidato H01; H02 v005 permanece bloqueada. Mantener evidencia histórica de paquete, actualizar vista actual. No segundo portal, no cambios de infraestructura. URL privada no se vuelve a publicar en documentación pública.
+El propietario confirma personalmente el acceso privado desde su PC. PR #38/#39 fusionados. Mantener acceso existente y no reconfigurar Serve. [Estándar operativo v001](RB10_NEXUS_STUDIO_STANDARD_V001.md) rige el catálogo derivado por recurso/revisión y los eventos humanos separados de la aprobación fuente. R2 erratum #35, K0 gate #36/#37 habilitado para candidato H01; H02 v005 permanece bloqueada. No segundo portal ni URL privada en documentación pública.

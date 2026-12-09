@@ -1,6 +1,22 @@
 # NEXUS Studio
 
-Portal privado de producción y revisión. La primera carga solo acepta el paquete privado **RuneMotion M0.1 · Ola 5**; no indexa por heurística ni inventa entregas para módulos vacíos.
+Portal privado de producción y revisión. La aplicación existente conserva el paquete privado **RuneMotion M0.1 · Ola 5** e incorpora un índice derivado e incremental de GitHub `main`, el espejo privado de Drive RuneBoy y ese paquete. Los recursos que no tienen clasificación sustentada permanecen visibles como pendientes; indexar un archivo no lo aprueba.
+
+## Catálogo de la biblioteca
+
+`build_catalog.py` crea un catálogo privado paginado y un índice normalizado de entrega v001. Recalcula SHA-256 leyendo los artefactos, conserva sus rutas lógicas y procedencia, y aplica solo referencias verificables para disciplina, categoría, entidad, versión y estado. Los recursos de Drive nunca se copian al repositorio. Miniaturas y metadatos de GIF se guardan en cache privada. SVG/HTML/JavaScript no se ejecutan ni se presentan como contenido activo.
+
+`sync_catalog.py` actualiza el worktree fuente dedicado desde `origin/main`, consulta el espejo remoto con `rclone` en modo de listado/lectura, verifica archivos existentes y copia solo rutas ausentes. Una ruta divergente se conserva y se reporta; nunca se sobrescribe. El sincronizador no borra ni escribe en Drive. La unidad `nexus-studio-sync.timer` programa una ejecución diaria con baja prioridad y límites; el botón de actualización ejecuta el mismo proceso. El estado de cada ejecución se consulta desde Studio.
+
+La instalación del servicio ofrece opcionalmente el timer:
+
+```sh
+python3 tools/nexus-studio/deploy/install_user_service.py
+systemctl --user daemon-reload
+systemctl --user enable --now nexus-studio.service nexus-studio-sync.timer
+```
+
+El instalador conserva copias privadas de la configuración reemplazada. Revisar `systemctl --user status nexus-studio-sync.timer` y `journalctl --user -u nexus-studio-sync.service` para operación. El job no corre continuamente y se limita a una ejecución a la vez.
 
 ## Ejecutar pruebas
 
@@ -8,7 +24,7 @@ Desde la raíz del repositorio, con Python 3.12 del sistema y FFmpeg ya disponib
 
 ```sh
 NEXUS_STUDIO_SOURCE_ZIP="${PRIVATE_O5_ZIP}" python3 -m unittest discover -s tests/nexus_studio -v
-python3 -m py_compile tools/nexus-studio/app.py tools/nexus-studio/import_package.py tools/nexus-studio/rm09_bridge.py
+python3 -m py_compile tools/nexus-studio/app.py tools/nexus-studio/build_catalog.py tools/nexus-studio/sync_catalog.py tools/nexus-studio/import_package.py tools/nexus-studio/rm09_bridge.py
 git diff --check
 ```
 
@@ -53,7 +69,10 @@ Cada sesión usa namespace `fixture:` y una base local independiente. No escribe
 
 - PNG, JPEG y GIF se sirven por hash desde el directorio privado. Los cuadros derivados se guardan aparte; los originales quedan intactos.
 - El panel registra comentarios y cambios de estado en SQLite con identidad y fecha. No edita recursos originales, Drive, manifests del juego, PR ni ramas. Un estado del portal no equivale por sí solo a una aprobación técnica o artística.
-- Los módulos sin recursos muestran “Aún no hay recursos indexados”. Filtros y comparaciones solo usan los recursos disponibles; no se asume que dos imágenes sean versiones equivalentes.
+- Los módulos organizan registros reales por disciplina, raza/casta y entidad cuando hay evidencia, y ofrecen búsqueda, estado, origen, versión, categoría y tipo. Un mismo hash puede aparecer en varias rutas de origen; el catálogo conserva esas referencias. Las comparaciones no implican que dos imágenes sean versiones equivalentes.
+- El Animation Lab filtra imágenes animadas reales y ofrece reproducción nativa, pausa, velocidad, repetición, navegación por cuadros cuando hay metadatos extraíbles, fondo transparente/claro/oscuro, ampliación y vista 410×502. Una imagen fija no se etiqueta como animación.
+- La actualización manual muestra estado y marca de tiempo; la actualización diaria es configurable y usa el mismo sincronizador limitado. No se descargan nuevamente recursos ya verificados.
+- El panel exporta observaciones y solicitudes de corrección por separado de las aprobaciones oficiales. Los eventos son append-only y se vinculan al hash exacto del recurso; no cambian fuentes, Drive, manifiestos oficiales ni PR.
 - No hay conexión con modelos, APIs externas ni escritura remota. Los datos privados no entran en Git.
 - Salud local: `curl -fsS http://127.0.0.1:7318/healthz`. Logs de servicio: `journalctl --user -u nexus-studio.service`; el portal no registra cuerpos de comentario, identidad ni query strings.
 - Para detener/reiniciar: `systemctl --user stop|restart nexus-studio.service`. Para actualizar el código, usar un PR y desplegar el commit revisado en el worktree de servicio; no fusionar automáticamente.

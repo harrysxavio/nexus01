@@ -1,0 +1,18 @@
+[Unit]
+Description=Incremental read-only NEXUS catalogue refresh
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/nice -n 10 /usr/bin/python3 __APP_DIR__/sync_catalog.py --repo __SOURCE_REPO__ --drive-remote nexusdrive:RuneBoy --drive-mirror __DRIVE_ROOT__ --data-dir __DATA_DIR__ --catalog __CATALOG_PATH__ --thumbnails __THUMBNAIL_DIR__ --package-catalog __PACKAGE_CATALOG__
+Nice=10
+CPUQuota=30%
+MemoryHigh=768M
+MemoryMax=1G
+TasksMax=16
+NoNewPrivileges=yes
+UMask=0077
+StandardOutput=null
+StandardError=null

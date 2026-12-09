@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily incremental NEXUS catalogue refresh
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=15m
+Persistent=true
+Unit=nexus-studio-sync.service
+
+[Install]
+WantedBy=timers.target
