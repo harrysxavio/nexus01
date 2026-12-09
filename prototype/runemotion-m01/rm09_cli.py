@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -43,8 +44,9 @@ def response(status: str, snapshot: dict[str, Any] | None, event: dict[str, Any]
 
 
 def initial_snapshot(fixture: str) -> dict[str, Any]:
+    namespace = "lab" if fixture == "MVP-01" else "fixture"
     return {
-        "encounter_id": f"fixture:A20.S04:{fixture.lower()}",
+        "encounter_id": f"{namespace}:A20.S04:{fixture.lower()}",
         "fixture_id": fixture,
         "phase_id": "A20.S04",
         "revision": 0,
@@ -58,6 +60,48 @@ def initial_snapshot(fixture: str) -> dict[str, Any]:
 
 def fixture_result(snapshot: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
     """A/B fixtures are locked examples, not a combat resolver or gameplay rules."""
+    if snapshot["fixture_id"] == "MVP-01":
+        # Same HOLD state for every run. Suggestions affect only the candidate
+        # score; observe has no bonus and the stable tie-break is evade.
+        # Scene geometry has no accepted contact/cover anchors, so this lab
+        # records the selected action without asserting physical outcomes.
+        scores = {"evade": 1, "defend": 1}
+        if request["intervention"] == "A":
+            scores["evade"] += 2
+        elif request["intervention"] == "B":
+            scores["defend"] += 2
+        actual = "evade" if scores["evade"] >= scores["defend"] else "defend"
+        result = {
+            "fixture_id": "MVP-01", "encounter_id": request["encounter_id"],
+            "phase_id": request["phase_id"], "event_id": request["event_id"],
+            "revision": request["revision"], "intervention": request["intervention"],
+            "resolved_action": actual,
+            "intent_before": {"A": "suggest_evade", "B": "suggest_defend", "O": "undecided"}[request["intervention"]],
+            "reason_code": "lab_candidate_score_policy", "scores": scores,
+            "actor_position_before": snapshot["actor_position"],
+            "actor_position_after": snapshot["actor_position"],
+            "enemy_position_before": snapshot["enemy_position"],
+            "enemy_position_after": snapshot["enemy_position"],
+            "condition_before": snapshot["condition"], "condition_after": snapshot["condition"],
+            "damage_applied": 0, "actor_hit_confirmed": False,
+            "ground_contact": False, "cover_reached": False,
+            "defense_confirmed": False, "counter_confirmed": False,
+            "barrier_applied": False, "mitigation_confirmed": False,
+            "safe_anchor_confirmed": False, "route_verified": False,
+            "persisted": False, "threat_executed": False,
+            "evade_success": False, "evade_failed": False, "defense_failed": False,
+            "guard_enter_confirmed": False, "deflected_confirmed": False,
+            "stone_fragments_confirmed": False, "column_between_confirmed": None,
+            "actor_recovery_confirmed": False, "enemy_recovery_confirmed": False,
+            "safe_anchor_metadata_valid": False, "position_matches_safe_anchor": False,
+            "route_metadata_valid": False, "storage_receipt_valid": False,
+            "fixture_namespace_only": True, "campaign_write": False, "cost_applied": 0,
+        }
+        required = load_rm02()["result_contract"]["required"]
+        missing = sorted(set(required) - result.keys())
+        if missing:
+            raise ValueError(f"MVP result missing RM02 fields: {missing}")
+        return result
     is_evade = snapshot["fixture_id"] == "RM09_A"
     actual = "evade" if is_evade else "defend"
     result: dict[str, Any] = {
@@ -123,12 +167,22 @@ def director(facts: dict[str, Any], *, announce: bool = False) -> dict[str, Any]
     return project_reference(data)
 
 
+def active_state(store: EventStore) -> tuple[dict[str, Any], dict[str, Any] | None] | None:
+    """Return the one verified legacy fixture state, if exactly one exists."""
+    found = []
+    for fixture in ("RM09_A", "RM09_B", "MVP-01"):
+        snapshot, event = store.read_state(initial_snapshot(fixture)["encounter_id"])
+        if snapshot is not None:
+            found.append((snapshot, event))
+    return found[0] if len(found) == 1 else None
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True, help="private SQLite fixture database")
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init")
-    init.add_argument("--fixture", choices=("RM09_A", "RM09_B"), required=True)
+    init.add_argument("--fixture", choices=("RM09_A", "RM09_B", "MVP-01"), required=True)
     announce = sub.add_parser("announce")
     announce.add_argument("--elapsed-ms", type=int, default=0)
     submit = sub.add_parser("submit")
@@ -157,45 +211,73 @@ def main(argv: list[str] | None = None) -> int:
             emit({"status": "rejected"})
             return 0
 
-    store = EventStore(args.db, fail_before_commit=(
-        args.command == "submit" and args.fault == "before_commit"))
+    try:
+        store = EventStore(args.db, fail_before_commit=(
+            args.command == "submit" and args.fault == "before_commit"))
+    except (PersistenceError, OSError, sqlite3.Error) as exc:
+        print(f"RM09 store open failed: {type(exc).__name__}", file=sys.stderr)
+        emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+        return 0
     if args.command == "init":
         requested = initial_snapshot(args.fixture)
         try:
             snapshot, created = store.create(requested)
-            emit(response("ok" if created else "replay", snapshot, None,
-                          ["readback_ok"], choices=["A", "B", "O"]))
+            current, event = store.read_state(snapshot["encounter_id"])
+            if current is None:
+                raise PersistenceError("init read-back did not return an encounter")
+            if event:
+                projection = director(event["result"])
+                emit(response("replay", current, event["result"], ["readback_ok"],
+                              result=projection["result"], boundary=projection["boundary"], fallback=True))
+            else:
+                emit(response("ok" if created else "replay", current, None,
+                              ["readback_ok"], choices=["A", "B", "O"]))
         except PersistenceError as exc:
             print(str(exc), file=sys.stderr)
             emit(response("save_error", requested, None, []))
         return 0
 
     if args.command == "announce":
-        snapshots = [store.snapshot(initial_snapshot(f)["encounter_id"]) for f in ("RM09_A", "RM09_B")]
-        snapshots = [s for s in snapshots if s]
-        snapshot = snapshots[0] if len(snapshots) == 1 else None
-        if snapshot is None:
+        try:
+            state = active_state(store)
+        except PersistenceError as exc:
+            print(str(exc), file=sys.stderr)
+            emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+            return 0
+        if state is None:
             emit(response("rejected", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+            return 0
+        snapshot, event = state
+        if event is not None or snapshot.get("stage") != "PRE_DECISION":
+            projection = director(event["result"]) if event else {}
+            emit(response("replay", snapshot, event["result"] if event else None,
+                          ["readback_ok"], result=projection.get("result"),
+                          boundary="TECH_CHECKPOINT", fallback=True))
             return 0
         facts = {"ordinary_cover_valid": True, "ordinary_defense_valid": True}
         projection = director(facts, announce=True)
-        emit(response("ok", snapshot, None, [], choices=projection["choices"],
+        emit(response("ok", snapshot, None, ["readback_ok"], choices=projection["choices"],
                       logical_cues=projection["cues"], text_id=projection["text"]))
         return 0
 
     if args.command == "submit":
         # The only encounter accepted by the fixture store is read from its
         # verified local snapshot; request facts never choose the resolved action.
-        snapshots = []
-        for fixture in ("RM09_A", "RM09_B"):
-            candidate = store.snapshot(initial_snapshot(fixture)["encounter_id"])
-            if candidate:
-                snapshots.append(candidate)
-        if len(snapshots) != 1:
-            emit(response("rejected", snapshots[0] if snapshots else None, None, [],
+        try:
+            state = active_state(store)
+        except PersistenceError as exc:
+            print(str(exc), file=sys.stderr)
+            emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+            return 0
+        if state is None:
+            emit(response("rejected", None, None, [],
                           boundary="TECH_CHECKPOINT", fallback=True))
             return 0
-        before = snapshots[0]
+        before, current_event = state
+        if current_event is None and before.get("stage") != "PRE_DECISION":
+            emit(response("rejected", before, None, ["readback_ok"],
+                          boundary="TECH_CHECKPOINT", fallback=True))
+            return 0
         request = {
             "encounter_id": before["encounter_id"], "phase_id": "A20.S04",
             "event_id": args.event_id, "revision": args.revision,
@@ -232,19 +314,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command in ("resume", "skip"):
-        snapshots = []
-        for fixture in ("RM09_A", "RM09_B"):
-            candidate = store.snapshot(initial_snapshot(fixture)["encounter_id"])
-            if candidate:
-                snapshots.append(candidate)
-        if len(snapshots) != 1:
-            emit(response("rejected", snapshots[0] if snapshots else None, None, [],
+        try:
+            state = active_state(store)
+        except PersistenceError as exc:
+            print(str(exc), file=sys.stderr)
+            emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+            return 0
+        if state is None:
+            emit(response("rejected", None, None, [],
                           boundary="TECH_CHECKPOINT", fallback=True))
             return 0
-        snapshot = snapshots[0]
+        snapshot, record = state
         try:
-            record = store.latest_event(snapshot["encounter_id"])
-            trace = ["readback_ok"] if record else []
+            # A verified PRE_DECISION snapshot is also a successful coherent
+            # read-back; clients must not infer success from HTTP status.
+            trace = ["readback_ok"]
             if args.command == "skip":
                 event = record["result"] if record else None
                 emit(response("ok", snapshot, event, trace,
@@ -252,6 +336,10 @@ def main(argv: list[str] | None = None) -> int:
                               fallback=bool(record)))
                 return 0
             if not record:
+                if snapshot.get("stage") != "PRE_DECISION":
+                    emit(response("save_error", snapshot, None, trace,
+                                  boundary="TECH_CHECKPOINT", fallback=True))
+                    return 0
                 emit(response("ok", snapshot, None, trace, choices=["A", "B", "O"]))
                 return 0
             projection = director(record["result"])

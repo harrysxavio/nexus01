@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import mimetypes
 import os
 import re
@@ -67,6 +68,15 @@ class StudioApplication:
         self.sync_thread: threading.Thread | None = None
         self.catalog_cache: dict[str, Any] | None = None
         self.catalog_mtime_ns = -1
+        build_hash = hashlib.sha256()
+        for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
+                       STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py"):
+            try:
+                build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
+                build_hash.update(source.read_bytes())
+            except (OSError, ValueError):
+                build_hash.update(b"unavailable")
+        self.build_id = build_hash.hexdigest()
         self.initialize_database()
 
     def connect(self) -> sqlite3.Connection:
@@ -130,6 +140,13 @@ class StudioApplication:
                 CREATE TABLE IF NOT EXISTS simulator_sessions (
                     session_id TEXT PRIMARY KEY,
                     fixture_id TEXT NOT NULL CHECK(fixture_id IN ('RM09_A','RM09_B')),
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    last_status TEXT NOT NULL DEFAULT 'created',
+                    last_response TEXT NOT NULL DEFAULT '{}'
+                );
+                CREATE TABLE IF NOT EXISTS mvp_sessions (
+                    session_id TEXT PRIMARY KEY,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     last_status TEXT NOT NULL DEFAULT 'created',
@@ -398,6 +415,8 @@ class StudioApplication:
                           json.dumps(response, ensure_ascii=False), session_id))
 
     def start_session(self, fixture: str) -> tuple[str, dict[str, Any]]:
+        if not isinstance(fixture, str):
+            raise ValueError("fixture must be text")
         if fixture not in {"RM09_A", "RM09_B"}:
             raise ValueError("fixture must be RM09_A or RM09_B")
         session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
@@ -405,8 +424,47 @@ class StudioApplication:
         with self.connect() as conn:
             conn.execute("INSERT INTO simulator_sessions(session_id,fixture_id,created_at,updated_at) VALUES(?,?,?,?)",
                          (session_id, fixture, now, now))
-        response = self.bridge.start(session_id, fixture)
-        self.update_session_response(session_id, response)
+        try:
+            response = self.bridge.start(session_id, fixture)
+        except EngineError:
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"choices": [], "result": None,
+                        "boundary": "TECH_CHECKPOINT", "fallback": True, "played_cues": []}}
+        try:
+            self.update_session_response(session_id, response)
+        except sqlite3.Error:
+            # The session ID remains stable; clients can reconcile via RM09.
+            pass
+        return session_id, response
+
+    def mvp_session_row(self, session_id: str) -> dict[str, Any] | None:
+        if not SESSION_RE.fullmatch(session_id):
+            return None
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM mvp_sessions WHERE session_id=?", (session_id,)).fetchone()
+        return dict(row) if row else None
+
+    def update_mvp_response(self, session_id: str, response: dict[str, Any]) -> None:
+        with self.connect() as conn:
+            conn.execute("UPDATE mvp_sessions SET updated_at=?, last_status=?, last_response=? WHERE session_id=?",
+                         (utc_now(), str(response.get("status", "unknown")),
+                          json.dumps(response, ensure_ascii=False), session_id))
+
+    def start_mvp_session(self) -> tuple[str, dict[str, Any]]:
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO mvp_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        # If this bridge call fails, retain and return the ID so the browser
+        # can reconcile that same RM09 database instead of orphaning it.
+        try:
+            response = self.bridge.start(session_id, "MVP-01")
+            self.update_mvp_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"choices": [], "result": None,
+                        "boundary": "TECH_CHECKPOINT", "fallback": True, "played_cues": []}}
         return session_id, response
 
 
@@ -557,6 +615,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/catalog/summary":
             self.send_json(HTTPStatus.OK, self.app.catalog_summary())
             return
+        if path == "/api/v1/build":
+            self.send_json(HTTPStatus.OK, {"build_id": self.app.build_id,
+                                           "runtime": "nexus-studio-rm09-mvp",
+                                           "engine": "prototype/runemotion-m01/rm09_cli.py",
+                                           "campaign_write": False})
+            return
         if path == "/api/v1/sync/status":
             self.send_json(HTTPStatus.OK, self.app.sync_status())
             return
@@ -630,6 +694,31 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 rows = conn.execute("SELECT session_id,fixture_id,created_at,updated_at,last_status FROM simulator_sessions ORDER BY updated_at DESC LIMIT 20").fetchall()
             self.send_json(HTTPStatus.OK, {"sessions": [dict(r) for r in rows]})
             return
+        if path == "/api/v1/mvp/sessions":
+            with self.app.connect() as conn:
+                rows = conn.execute("SELECT session_id,created_at,updated_at,last_status FROM mvp_sessions ORDER BY updated_at DESC LIMIT 20").fetchall()
+            self.send_json(HTTPStatus.OK, {"sessions": [dict(r) for r in rows]})
+            return
+        if path.startswith("/api/v1/mvp/sessions/"):
+            session_id = path.rsplit("/", 1)[-1]
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.resume(session_id)
+                except EngineError:
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+                try:
+                    self.app.update_mvp_response(session_id, response)
+                except sqlite3.Error:
+                    # The RM09 Store read-back is authoritative; a metadata
+                    # cache failure must not fabricate or hide that receipt.
+                    pass
+                self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
+            return
         if path.startswith("/api/v1/simulator/sessions/"):
             session_id = path.rsplit("/", 1)[-1]
             with self.app.session_lock(session_id):
@@ -639,9 +728,15 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 try:
                     response = self.app.bridge.resume(session_id)
                 except EngineError as exc:
-                    self.send_json(HTTPStatus.BAD_GATEWAY, {"error": str(exc)})
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
                     return
-                self.app.update_session_response(session_id, response)
+                try:
+                    self.app.update_session_response(session_id, response)
+                except sqlite3.Error:
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
                 self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
             return
         self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
@@ -824,7 +919,59 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             except (ValueError, EngineError) as exc:
                 self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
-            self.send_json(HTTPStatus.CREATED, {"session_id": session_id, "result": response})
+            valid = (response.get("status") == "ok" and isinstance(response.get("snapshot"), dict)
+                     and response["snapshot"].get("stage") == "PRE_DECISION"
+                     and response.get("event") is None and "readback_ok" in response.get("trace", []))
+            self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
+                           {"session_id": session_id, "result": response,
+                            **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
+            return
+        if path == "/api/v1/mvp/start":
+            try:
+                session_id, response = self.app.start_mvp_session()
+            except sqlite3.Error:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"state": "unconfirmed"})
+                return
+            valid = (response.get("status") == "ok" and isinstance(response.get("snapshot"), dict)
+                     and response["snapshot"].get("stage") == "PRE_DECISION"
+                     and response.get("event") is None and "readback_ok" in response.get("trace", []))
+            self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
+                           {"session_id": session_id, "result": response,
+                            **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
+            return
+        if path.startswith("/api/v1/mvp/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:4] != ["api", "v1", "mvp", "sessions"]:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
+                return
+            session_id, action = parts[4], parts[5]
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida no encontrada."})
+                    return
+                if action != "submit":
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Acción no encontrada."})
+                    return
+                intervention = data.get("intervention")
+                if not isinstance(intervention, str) or intervention not in {"A", "B", "O"}:
+                    self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Intervención inválida."})
+                    return
+                try:
+                    response = self.app.bridge.submit(session_id, intervention)
+                except (ValueError, EngineError):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+                try:
+                    self.app.update_mvp_response(session_id, response)
+                except sqlite3.Error:
+                    # Preserve the Store-confirmed result; expose cache trouble
+                    # in the response so it can be reconciled after refresh.
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
             return
         if path.startswith("/api/v1/simulator/sessions/"):
             parts = path.strip("/").split("/")

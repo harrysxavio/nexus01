@@ -196,6 +196,62 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(b["presentation"]["result"],"DEFEND_OK_NO_COUNTER")
         self.assertEqual(status,200)
 
+    def test_mvp_common_state_persists_once_replays_and_rejects_changed_choice(self):
+        status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
+        self.assertEqual(status,201)
+        first=json.loads(raw);sid=first["session_id"];initial=first["result"]
+        self.assertEqual(initial["snapshot"]["fixture_id"],"MVP-01")
+        self.assertEqual(initial["snapshot"]["stage"],"PRE_DECISION")
+        self.assertIsNone(initial["event"])
+        self.assertIn("readback_ok",initial["trace"])
+        self.assertEqual(initial["presentation"]["choices"],["A","B","O"])
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"A"})
+        self.assertEqual(status,200);a=json.loads(raw)["result"]
+        self.assertEqual(a["event"]["resolved_action"],"evade")
+        self.assertEqual(a["presentation"]["boundary"],"TECH_CHECKPOINT")
+        self.assertTrue(a["event"]["persisted"]);self.assertTrue(a["event"]["storage_receipt_valid"])
+        self.assertFalse(a["event"]["campaign_write"])
+        db=self.app.bridge.database_for(sid)
+        def counts():
+            with sqlite3.connect(db) as conn:
+                return conn.execute("SELECT (SELECT COUNT(*) FROM encounters),(SELECT COUNT(*) FROM events)").fetchone()
+        self.assertEqual(counts(),(1,1))
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"A"})
+        self.assertEqual(status,200);replay=json.loads(raw)["result"]
+        self.assertEqual(replay["status"],"replay");self.assertEqual(replay["event"],a["event"])
+        self.assertEqual(counts(),(1,1))
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"B"})
+        self.assertEqual(status,409);self.assertEqual(counts(),(1,1))
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}")
+        reopened=json.loads(raw)["result"]
+        self.assertEqual(status,200);self.assertEqual(reopened["event"],a["event"])
+        self.assertEqual(reopened["status"],"replay")
+        status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
+        sid_b=json.loads(raw)["session_id"]
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid_b}/submit",method="POST",body={"intervention":"B"})
+        b=json.loads(raw)["result"]
+        self.assertEqual(status,200)
+        self.assertEqual(b["snapshot"]["encounter_id"],a["snapshot"]["encounter_id"])
+        self.assertEqual(b["event"]["resolved_action"],"defend")
+        self.assertNotEqual(b["event"]["resolved_action"],a["event"]["resolved_action"])
+        self.assertEqual(b["event"]["scores"],{"evade":1,"defend":3})
+        status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
+        sid_o=json.loads(raw)["session_id"]
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid_o}/submit",method="POST",body={"intervention":"O"})
+        observed=json.loads(raw)["result"]["event"]
+        self.assertEqual(status,200)
+        self.assertEqual(observed["scores"],{"evade":1,"defend":1})
+        self.assertEqual(observed["resolved_action"],"evade")  # stable tie-break; O has no bonus
+
+    def test_mvp_rejects_non_string_choices_and_keeps_startup_unambiguous(self):
+        status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
+        sid=json.loads(raw)["session_id"]
+        for value in ([],{},None,True):
+            with self.subTest(value=value):
+                status,_,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":value})
+                self.assertEqual(status,400)
+        self.assertEqual(self.call("/api/v1/simulator/start",method="POST",body={"fixture":[]})[0],400)
+
 
 class ImportSafetyTests(unittest.TestCase):
     def test_archive_paths_reject_parent_traversal_and_absolute_names(self):
