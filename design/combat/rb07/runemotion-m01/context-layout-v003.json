@@ -1,0 +1,316 @@
+{
+  "schema": "rm07-context-layout-v003",
+  "owner": "RB07",
+  "milestone": "M0.1",
+  "wave": 3,
+  "scene_id": "A20.S04",
+  "camera": "CONTEXTO",
+  "status": "single_work_layout_candidate_not_world_geometry",
+  "supersedes": "context-layout-v002.json",
+  "canvas": [
+    410,
+    502
+  ],
+  "origin": "top_left_x_right_y_down",
+  "scene_rect": [
+    24,
+    50,
+    386,
+    278
+  ],
+  "background": {
+    "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+    "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "native_size": [
+      410,
+      502
+    ],
+    "source_crop_xyxy": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "transform": "identity; crop at same screen coords; no scaling",
+    "approval": "candidate_pending_owner"
+  },
+  "ui": {
+    "header": [
+      24,
+      12,
+      386,
+      46
+    ],
+    "action_rects": [
+      [
+        24,
+        290,
+        199,
+        378
+      ],
+      [
+        211,
+        290,
+        386,
+        378
+      ]
+    ],
+    "navigation_rect": [
+      24,
+      390,
+      386,
+      478
+    ],
+    "min_touch_px": [
+      88,
+      88
+    ],
+    "gap_px": 12,
+    "margin_px": 24,
+    "G01_visible": false
+  },
+  "actors": {
+    "Tovan": {
+      "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "view": "3/4 screen right no mirror",
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "start": [
+        104,
+        274
+      ],
+      "top_left": [
+        8,
+        58
+      ],
+      "visible_bbox_start": [
+        40,
+        66,
+        156,
+        274
+      ],
+      "historical_idle_envelope": [
+        28,
+        66,
+        160,
+        274
+      ],
+      "actual_K0_projected_alpha_support_rects": [
+        [
+          76,
+          272,
+          98,
+          274
+        ],
+        [
+          128,
+          272,
+          146,
+          274
+        ]
+      ],
+      "pelvis_landmark_px_source": [
+        51,
+        69
+      ],
+      "pelvis_projected_approx": [
+        110,
+        196
+      ],
+      "foot_contact_status": "alpha pixels verified; physical contact not verified",
+      "root_motion": [
+        0,
+        0
+      ]
+    },
+    "RB05-055": {
+      "view": "V08 3/4 screen left no mirror",
+      "reserved_visible_rect": [
+        206,
+        99,
+        386,
+        254
+      ],
+      "start": [
+        296,
+        246
+      ],
+      "support_reservation": [
+        216,
+        232,
+        376,
+        254
+      ],
+      "scale": null,
+      "pivot": null,
+      "cell": null,
+      "actual_footprint": null,
+      "leg_contacts": null,
+      "pose_rgba": null,
+      "status": "proxy only pending RB05 K0-K2 raster; no anatomical ratio inferred"
+    }
+  },
+  "anchors": {
+    "C.start": [
+      104,
+      274
+    ],
+    "C.threat": [
+      296,
+      246
+    ],
+    "C.column_cover": null,
+    "C.ground_impact": null,
+    "C.exit_to_G": null,
+    "C.safe_checkpoint": null,
+    "C.retreat_safe": null
+  },
+  "floor": {
+    "polygon_manual": [
+      [
+        24,
+        244
+      ],
+      [
+        42,
+        228
+      ],
+      [
+        64,
+        222
+      ],
+      [
+        85,
+        230
+      ],
+      [
+        114,
+        231
+      ],
+      [
+        137,
+        235
+      ],
+      [
+        145,
+        222
+      ],
+      [
+        203,
+        217
+      ],
+      [
+        260,
+        218
+      ],
+      [
+        300,
+        222
+      ],
+      [
+        350,
+        226
+      ],
+      [
+        386,
+        232
+      ],
+      [
+        386,
+        300
+      ],
+      [
+        24,
+        300
+      ]
+    ],
+    "status": "RB02 approximate manual polygon, not navigation"
+  },
+  "column": {
+    "support_polygon_manual": [
+      [
+        141,
+        243
+      ],
+      [
+        181,
+        243
+      ],
+      [
+        187,
+        250
+      ],
+      [
+        194,
+        260
+      ],
+      [
+        194,
+        265
+      ],
+      [
+        179,
+        269
+      ],
+      [
+        140,
+        268
+      ],
+      [
+        130,
+        264
+      ],
+      [
+        135,
+        254
+      ]
+    ],
+    "mask_required_L1": false,
+    "mask_status": "no separate mask needed for fixed Tovan in front of baked column; verify with real enemy pose; future occlusion NOT_VERIFIED"
+  },
+  "layers": [
+    "background_native_crop",
+    "ground_shadows_if_source_separate_verified",
+    "enemy_on_right_when_validated",
+    "Tovan_foreground_fixed_L1",
+    "column_mask_if_required_by_verified_pose",
+    "HUD"
+  ],
+  "routes": {
+    "logical_return": [
+      "C",
+      "G",
+      "U",
+      "E"
+    ],
+    "route_verified": false,
+    "safe_anchor_confirmed": false,
+    "status": "deferred; no L2/L3 movement/contact"
+  },
+  "active_lot": [
+    "T01",
+    "H01",
+    "H02"
+  ],
+  "hold": "H02 maintained without attack",
+  "G01": "hidden",
+  "vfx": "none",
+  "qa": "qa-ola3-v003.json",
+  "evidence_directory": "design/combat/rb07/runemotion-m01/ola3/",
+  "constraints": [
+    "no new perspective",
+    "no new actor or background",
+    "no T07/L2/L3",
+    "no per-pose scaling",
+    "no world movement or damage",
+    "no firmware"
+  ]
+}
