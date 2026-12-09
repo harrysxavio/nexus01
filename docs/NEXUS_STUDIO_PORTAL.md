@@ -47,7 +47,7 @@ La versión inicial admite solamente el esquema del paquete Ola 5. Un nuevo form
 
 ## Pendientes
 
-- Aprobación específica y aditiva para Tailscale Serve `/studio/`; no se modificó la configuración de Serve durante la implementación inicial.
+- Autorización específica recibida para Tailscale Serve `/studio/`; cambio pendiente de privilegios administrativos. Respaldo de Serve guardado y validado antes del intento. La ruta Ovis no cambió.
 - Revisión del portal y del paquete por RB10; revisar layout/R2 con RB07 y las puertas de H01/H02 con RB05/RB08.
-- La interfaz se prueba por integración HTTP/CLI headless en DON-SERVER; no hay navegador gráfico instalado en el host. Validar un navegador real en computador y móvil una vez activa la ruta privada.
+- UI headless verificada con Playwright 1.65.3 + Chromium Headless Shell 159.0.8154.6 desde loopback `/studio/`: escritorio y 390 px móvil, navegación, filtros, comparación, siete imágenes/SHA, GIF nativo y cuadros, descarga SHA, simulador RM09 con persistencia/skip/reanudación; sin errores de consola. Instalada solo en salida privada. HTTPS `/` de Ovis devolvió 200. La ruta HTTPS `/studio/` aún no pudo validarse: aplicar el comando `sudo tailscale serve --bg --set-path=/studio http://127.0.0.1:7318` en el host, después de conservar el respaldo privado previo. El intento sin sudo fue rechazado y no modificó Serve.
 - PR separado [#39](https://github.com/harrysxavio/nexus01/pull/39), abierto a revisión de RB10; no fusionado automáticamente.
