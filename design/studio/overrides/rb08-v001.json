@@ -1,0 +1,105 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "provisional:drive:design/characters/ursak/bambu/tovan/qa/rm08-l1-ola3-t01",
+      "resource_id": null,
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Tovan — estudio preliminar de respiración, anterior a T01 oficial",
+      "revision": null,
+      "classification": "proposed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "unknown",
+        "scope": "art",
+        "authority": null,
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "rm08-t01-preview.gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-ola3-t01/rm08-t01-preview.gif",
+          "sha256": "b2e42651b5c87ea5fe64731a13ed538a33da9d251a58ff87093db66eb5184c98",
+          "bytes": 196732,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/gif"
+        },
+        {
+          "artifact_id": "rm08-t01-candidate.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-ola3-t01/rm08-t01-candidate.png",
+          "sha256": "2ae9e2b13ef710c16b14bd267f2443f2f147c86b923c52ebb0a00caf027fc23a",
+          "bytes": 30612,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "rm08-t01-keys.png",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-ola3-t01/rm08-t01-keys.png",
+          "sha256": "7727eb8086d6dede298ffcc8156979e12f9d1a9a7c457decbdffa85aa789d2e8",
+          "bytes": 21524,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB08_NEXUS_STUDIO_L1_REVIEW_V001.md",
+          "section": "Relaciones de clasificación"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+          "section": "Candidato oficial distinto"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "25"
+        }
+      ],
+      "acceptance_criteria": [],
+      "qa": {
+        "technical": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "No revisión nueva de los bytes preliminares en este turno"
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "No revisión nueva de los bytes preliminares en este turno"
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "No revisión nueva de los bytes preliminares en este turno"
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": null,
+        "blocker": "Estudio preliminar sin revisión oficial; no sustituye #25"
+      },
+      "notes": [
+        "Rutas y tamaños confirmados en listado Drive; SHA declarado por metadata, no byte-verificado en esta revisión.",
+        "No transferir aprobación ni crear otro clip T01. RB11 debe reconciliar aliases provisionales existentes sin perder eventos; no borrar ni importar como vigente."
+      ]
+    }
+  ]
+}
