@@ -1,0 +1,289 @@
+{
+  "revision": "001",
+  "date": "2026-12-08",
+  "owner": "RB05",
+  "deliverable": "RM-05",
+  "milestone": "M0.1",
+  "scene": "A20.S04",
+  "status": "IN_REVIEW_INTAKE_FINAL_BLOCKED",
+  "actor_id": "RB05-055",
+  "source": {
+    "path": "design/enemies/hilandera-negra-turnaround-360.png",
+    "revision": "approved_master_2026-12-02",
+    "bytes": 1554876,
+    "width": 1916,
+    "height": 821,
+    "mode": "RGB",
+    "sha256_original": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+    "sha256_drive_download": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+    "drive_list_verified": true,
+    "drive_download_hash_matches": true,
+    "git_binary_located": false,
+    "approval": "visual_owner_2026-12-02",
+    "sprite_ready": false,
+    "source_alpha": false,
+    "shadow_baked": true
+  },
+  "coordinates": {
+    "space": "source pixels, x right, y down",
+    "roi_semantics": "manual approximate inspection windows [x0,y0,x1,y1), not crop/export rectangles, not measured silhouette bounds",
+    "views": [
+      {
+        "id": "V01",
+        "view": "front",
+        "roi": [
+          0,
+          255,
+          250,
+          492
+        ]
+      },
+      {
+        "id": "V02",
+        "view": "front_three_quarter_faces_screen_right",
+        "roi": [
+          250,
+          255,
+          475,
+          492
+        ]
+      },
+      {
+        "id": "V03",
+        "view": "profile_faces_screen_right",
+        "roi": [
+          475,
+          255,
+          714,
+          492
+        ]
+      },
+      {
+        "id": "V04",
+        "view": "rear_three_quarter",
+        "roi": [
+          714,
+          255,
+          958,
+          492
+        ]
+      },
+      {
+        "id": "V05",
+        "view": "rear",
+        "roi": [
+          958,
+          255,
+          1195,
+          492
+        ]
+      },
+      {
+        "id": "V06",
+        "view": "opposite_rear_three_quarter",
+        "roi": [
+          1195,
+          255,
+          1437,
+          492
+        ]
+      },
+      {
+        "id": "V07",
+        "view": "profile_faces_screen_left",
+        "roi": [
+          1437,
+          255,
+          1664,
+          492
+        ]
+      },
+      {
+        "id": "V08",
+        "view": "front_three_quarter_faces_screen_left",
+        "roi": [
+          1664,
+          255,
+          1916,
+          492
+        ]
+      }
+    ],
+    "view_angles_verified": false,
+    "asymmetry_verified": false,
+    "front_visible_tip_estimate": [
+      [
+        18,
+        465
+      ],
+      [
+        50,
+        478
+      ],
+      [
+        77,
+        459
+      ],
+      [
+        187,
+        458
+      ],
+      [
+        215,
+        478
+      ],
+      [
+        242,
+        465
+      ]
+    ],
+    "tip_semantics": "Six apparent terminal tips on V01, manual approx; not certified world contacts, leg identities or segmentation. Hidden limbs unresolved."
+  },
+  "anatomy": {
+    "expected_leg_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "naming": "anatomical sides; index anterior to posterior; not screen sides",
+    "body_parts": [
+      "cephalothorax",
+      "abdomen",
+      "pedipalps",
+      "chelicerae"
+    ],
+    "leg_identity_map": null,
+    "ground_pivot": null,
+    "body_center": null,
+    "threat_front_legs": null,
+    "footprint": null,
+    "render_scale": null,
+    "cell": null,
+    "per_pose_contacts": null,
+    "occlusion": "unresolved; do not invent hidden limbs or count mouthparts as legs",
+    "qa": "NOT_VERIFIED eight-leg continuity and scale"
+  },
+  "demands": [
+    {
+      "id": "H01",
+      "status": "FALTANTE",
+      "source_views": [
+        "V01",
+        "V02",
+        "V08"
+      ],
+      "key_poses": [
+        "K0 neutral support"
+      ],
+      "fallback": "only approved static pose; otherwise truthful text"
+    },
+    {
+      "id": "H02",
+      "status": "FALTANTE",
+      "source_views": [
+        "V01",
+        "V02",
+        "V08"
+      ],
+      "key_poses": [
+        "K1 compression",
+        "K2 front leg raise hold"
+      ],
+      "fallback": "static pose approved for anticipation or text; no impact"
+    },
+    {
+      "id": "H03",
+      "status": "FALTANTE",
+      "source_views": [
+        "V02",
+        "V03",
+        "V07",
+        "V08"
+      ],
+      "key_poses": [
+        "K2 anticipation",
+        "K3 push/advance",
+        "K4 contact per outcome"
+      ],
+      "fallback": "truthful state/text; no fabricated hit"
+    },
+    {
+      "id": "H04",
+      "status": "FALTANTE",
+      "source_views": [
+        "V02",
+        "V03",
+        "V07",
+        "V08"
+      ],
+      "key_poses": [
+        "K4 actual ground impact only"
+      ],
+      "reuse_candidate": "H03 contact phase",
+      "fallback": "no impact VFX unless confirmed and bound"
+    },
+    {
+      "id": "H05",
+      "status": "FALTANTE",
+      "source_views": [
+        "V02",
+        "V03",
+        "V07",
+        "V08"
+      ],
+      "key_poses": [
+        "K5 recovery"
+      ],
+      "reuse_candidate": "H03 final phase if QA",
+      "fallback": "approved stable pose or text"
+    }
+  ],
+  "npc_reserve": [
+    {
+      "id": "RB05-056",
+      "name": "Edris",
+      "path": "design/npcs/edris-turnaround-360.png",
+      "bytes": 2116101,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256_local": "c1cc9ea765711a9ba3ad98341e93b9a60e680ace09fd428cc51cdeeb7aa63f52",
+      "drive_list_verified": true,
+      "remote_hash_verified": false,
+      "required": false
+    },
+    {
+      "id": "RB05-057",
+      "name": "Fen",
+      "path": "design/npcs/fen-turnaround-360.png",
+      "bytes": 1912791,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256_local": "2c1b2ead628025216bc8c398bf88cf0c39247cff56a6a84ea450d05c4c1cf664",
+      "drive_list_verified": true,
+      "remote_hash_verified": false,
+      "required": false
+    }
+  ],
+  "dependencies": [
+    "RM-02 PR #8 provisional",
+    "RM-03 PR #7 provisional",
+    "RM-04 Tovan v0.14 scale",
+    "RM-07 storyboard and cue binding",
+    "RM-08 PR #6 anatomy handoff and animation QA",
+    "RM-06 optional ground dust/contact VFX",
+    "RM-01/RB10 G-A/G-B and micro-lot approval"
+  ],
+  "production_authorized_now": false,
+  "new_art_count": 0,
+  "new_clips_count": 0,
+  "board_validated": false
+}
