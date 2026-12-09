@@ -1,0 +1,764 @@
+{
+  "revision": "001",
+  "status": "candidate_editorial_handoff",
+  "owner": "RB03",
+  "implementation_owner": "RB11",
+  "production_authorized": false,
+  "source": [
+    {
+      "path": "docs/RB10_MVP_JUGABLE_01.md",
+      "blob_sha": "7369d3f2d800ff2772968e59f7ec264714a80c6b"
+    },
+    {
+      "path": "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+      "blob_sha": "defc32cb347affdcb800d1492ea61e343183ccf9"
+    },
+    {
+      "path": "docs/adventures/RB03/RM02_A20_M01.json",
+      "blob_sha": "29df30eceb3c6fc765637629273937e589176219"
+    },
+    {
+      "path": "docs/RB06_NEXUS_STUDIO_RM09_REVIEW_V001.md",
+      "blob_sha": "6c5cc423fe58774a104e284978dcb9d4fe47f111"
+    },
+    {
+      "path": "docs/RB02_RM03_M01_OLA3_V001.md",
+      "blob_sha": "17b149073cddcb2bbe320f5621538be34bce27ca"
+    }
+  ],
+  "contract": {
+    "scope": "Selección de texto y transiciones existentes; no nueva aventura, rama, final, canon, AST ejecutable, nuevo resolver ni aprobación de producción. Selectores de passages son locales, no IDs canónicos. RB06 define predicados de S05–S10 después del gate B.",
+    "text": "Solo extractos literales, sustitución [R]→Tovan y paginado por frases. Si condición no confirmada, omitir fragmento y mostrar hechos/objetivo reales en UI. No generar prosa alternativa ni revelar notas de autor, predicados, futuros finales o spoilers. Mostrar solo alternativa correspondiente al resultado confirmado; etiquetas de botones son UI, no diálogo.",
+    "edition": "Tovan y Hilandera RB05-055. Sin Edris/Fen ni rescate, arma/don obligatorios, IA/red/cooperación. Selección sin NPC al amparo de RB10: en S01 solo ambientación e interacción A/O, se omite condición/diálogo dependiente de Edris para esta edición, no se cambia manuscrito. Si RB10 exige S01 íntegra, bloquear hasta validar NPC; no inventar motivo. Objetivo existente: Asegurar la salida. Sin pista END, recompensa, saga ni R01.",
+    "geometry": "E grieta, U transición, G galería, C CONTEXTO v004/R2 (244,239); no Santuario en ruta seleccionada, R/S no jugables, sin nuevos fondos. MVP transición rotulada si anclas/movimiento no validados; no afirmar navegación física. B exige validación real E-U-G-C y regreso C-G-U-E, columna/cobertura, hilo, corredor lateral de retirada de criatura dentro del escenario existente y ancla segura recuperable. RB02/RB07, no inferir de PNG. A02 activa en zona impide B.",
+    "agency": "A/B/C sugerencias, O observación sin influencia, G01 sustituye intervención local; una por pulso. Mostrar intención/objetivo/condición real, dos botones grandes por página. Si solo una acción viable, ofrecer observar/continuar sin falsa elección. No garantizar acción/éxito por botón. HOLD sin daño por reloj.",
+    "persist": "Mismo Store/resolver/director. Guardar escena, fase, identidad/revisión, intervención, acción real, hechos, posición, condición, reserva, resultado y recibo antes de presentar/transitar. Movimiento separado confirmado. Mismo ID/payload/revisión replay, conflicto/guardado incierto pausa técnica y relectura antes de retry. No nuevo daño/coste ni falso éxito por render/skip/reload. Null no es cero. Q01–46 y F01–F05/W01–W04 obligatorios. Instancias MVP, fixtures históricos y futura partida B aisladas; nueva partida ID nuevo, continuar lee previo.",
+    "fallback": "Clip sin binding válido: pose compatible aprobada o texto elegible/etiquetas reales. T05 por contacto actor confirmado independientemente del daño; H03 por ataque ejecutado, H04 por contacto suelo, recuperación individual T06/H05; no efecto por reloj, no T07, R04 ni daño inventado. K0/H01+última frase literal de threat si H02 no válida (deuda H02 explícita), no representar compresión inexistente."
+  },
+  "passages": {
+    "forest": {
+      "source_scene": "A20.S01",
+      "text": "La Arboleda de las Costillas tenía sus propios sonidos. Bajo los árboles, algo removía las hojas; el agua descendía por los troncos y, en los lugares donde el metal antiguo sobresalía de la tierra, el viento encontraba una manera distinta de silbar.\n\nPero junto a la grieta, no se oía nada.",
+      "show_only_if": "E bosque/grieta visible y contexto correspondiente; en MVP rotular laboratorio."
+    },
+    "entrance_sound": {
+      "source_scene": "A20.S01",
+      "text": "Tovan miró la abertura. Desde dentro llegó un ruido leve, como el de una rama al romperse.",
+      "show_only_if": "Mirada/abertura/ruido confirmados; no inferir Fen."
+    },
+    "thread_examined": {
+      "source_scene": "A20.S01",
+      "text": "Tovan rozó una hoja cercana. El hilo se movió aunque la hoja no llegó a tocarlo",
+      "show_only_if": "Resultado S01.A, ambos hechos confirmados."
+    },
+    "gallery_light": {
+      "source_scene": "A20.S02",
+      "text": "La luz de la entrada se hizo estrecha a su espalda.",
+      "show_only_if": "G alcanzada y luz/posición coherentes."
+    },
+    "gallery_detail": {
+      "source_scene": "A20.S02",
+      "text": "Tovan avanzó hasta una galería en la que el suelo estaba cubierto de envoltorios blancos. Algunos eran pequeños, otros del tamaño de una cesta. Una gota cayó desde lo alto y desapareció en una de las telas sin llegar a tocar el suelo.",
+      "show_only_if": "Avance confirmado y detalles realmente autorizados; no por transición ficticia."
+    },
+    "chalk": {
+      "source_scene": "A20.S02",
+      "text": "Había señales de que alguien había pasado por allí. En una piedra se distinguía una marca trazada con tiza.",
+      "show_only_if": "Marca visible; no identidad inferida."
+    },
+    "chalk_examined": {
+      "source_scene": "A20.S02",
+      "text": "Tovan comparó la marca con la entrada. Recordó el punto desde el que podría regresar",
+      "show_only_if": "S02.A, comparación y referencia comprobadas; no abre ruta."
+    },
+    "p2_intro": {
+      "source_scene": "A20.S05",
+      "text": "La Hilandera retrocedió alrededor de la columna. Un hilo salió de la oscuridad y se tensó sobre el suelo.",
+      "show_only_if": "Retroceso, columna e hilo tensado confirmados al anunciar pulso."
+    },
+    "p2_clear": {
+      "source_scene": "A20.S05",
+      "text": "El hilo cedió. Tovan señaló el hueco libre",
+      "show_only_if": "Despeje y hueco libre efectivos."
+    },
+    "p2_blocked": {
+      "source_scene": "A20.S05",
+      "text": "El hilo siguió tenso; el espacio no era transitable",
+      "show_only_if": "Fallo, hilo tenso y bloqueo confirmados."
+    },
+    "p2_flank": {
+      "source_scene": "A20.S05",
+      "text": "La criatura giró para cambiar de posición. Durante un instante dejó expuesto un flanco",
+      "show_only_if": "Giro y flanco temporal confirmados."
+    },
+    "p2_covered": {
+      "source_scene": "A20.S05",
+      "text": "La Hilandera mantuvo el cuerpo protegido detrás de la columna",
+      "show_only_if": "Fallo B y posición protegida confirmados."
+    },
+    "p3_intro": {
+      "source_scene": "A20.S06",
+      "text": "Una de las telas cedió junto a la repisa. La Hilandera giró hacia el ruido.",
+      "show_only_if": "Variante sin Fen; tela, repisa y giro confirmados."
+    },
+    "p3_exit": {
+      "source_scene": "A20.S06",
+      "text": "Tovan alcanzó el tramo despejado",
+      "show_only_if": "S06.A sin Fen: llegada real."
+    },
+    "p4_intro": {
+      "source_scene": "A20.S07",
+      "text": "Algo cayó desde lo alto. Tovan vio una sombra moverse sobre las telas y, detrás de ellas, la abertura que comunicaba con la galería.",
+      "show_only_if": "Caída, sombra y abertura confirmadas; no golpe previo inventado."
+    },
+    "p4_access": {
+      "source_scene": "A20.S07",
+      "text": "Tovan alcanzó el acceso a la galería",
+      "show_only_if": "S07.A sin Fen, acceso alcanzado, no exterior."
+    },
+    "p4_fail": {
+      "source_scene": "A20.S07",
+      "text": "El paso volvió a quedar bajo amenaza. Tovan retrocedió hasta una posición firme",
+      "show_only_if": "Fallo A, amenaza y retroceso firme confirmados."
+    },
+    "p4_repel": {
+      "source_scene": "A20.S07",
+      "text": "La Hilandera se apartó de la galería y buscó la oscuridad del fondo",
+      "show_only_if": "S07.C, desplazamiento/ventana confirmado; no expulsión definitiva."
+    },
+    "p4_repel_fail": {
+      "source_scene": "A20.S07",
+      "text": "La criatura permaneció entre los hilos",
+      "show_only_if": "Fallo C y ubicación confirmados."
+    },
+    "p5_intro": {
+      "source_scene": "A20.S08",
+      "text": "Tovan vio el espacio que aún quedaba para actuar.",
+      "show_only_if": "Jefe activo y oportunidad viable."
+    },
+    "p5_repel": {
+      "source_scene": "A20.S08",
+      "text": "La Hilandera retrocedió hacia el fondo. Sus patas desaparecieron una a una detrás de los velos",
+      "show_only_if": "Expulsión definitiva y desaparición visual confirmadas."
+    },
+    "p5_repel_fail": {
+      "source_scene": "A20.S08",
+      "text": "La criatura mantuvo el paso bajo amenaza",
+      "show_only_if": "Fallo de expulsión y amenaza confirmados."
+    },
+    "p5_gallery": {
+      "source_scene": "A20.S08",
+      "text": "Tovan dejó atrás la columna y alcanzó la galería.",
+      "show_only_if": "Tramo C→G efectivamente recorrido; no exterior."
+    },
+    "end_repel": {
+      "source_scene": "A20.S09B",
+      "text": "En el último lugar seguro, Tovan miró hacia la abertura. Los hilos seguían allí. No se veía a la criatura.",
+      "show_only_if": "E seguro alcanzado, abertura/hilos visibles y criatura fuera de vista confirmados."
+    },
+    "end_repel_memory": {
+      "source_scene": "A20.S09B",
+      "text": "Tovan conservó el estado de la criatura para comunicarlo más adelante.",
+      "show_only_if": "Expulsión confirmada, sin Edris."
+    },
+    "end_escape": {
+      "source_scene": "A20.S09C",
+      "text": "La luz de la entrada apareció entre las raíces, primero como una línea y después como un espacio por el que podía pasar.\nTovan volvió a respirar el aire del bosque.",
+      "show_only_if": "Exterior E alcanzado desde interior, luz coherente, amenaza no neutralizada."
+    },
+    "end_escape_short": {
+      "source_scene": "A20.S09C",
+      "text": "Tovan volvió a respirar el aire del bosque.",
+      "show_only_if": "Exterior E alcanzado desde interior; alternativa a end_escape si luz no verificada."
+    },
+    "end_retreat": {
+      "source_scene": "A20.S09D",
+      "text": "Desde el último lugar seguro alcanzado, Tovan conservó los tramos que había podido comprobar",
+      "show_only_if": "E seguro alcanzado, retirada/defer/derrota, referencias comprobadas."
+    },
+    "end_defer": {
+      "source_scene": "A20.S09D",
+      "text": "La abertura seguía allí. No había razón para fingir que conocían su interior",
+      "show_only_if": "No entró y abertura visible en E."
+    },
+    "checkpoint": {
+      "source_scene": "A20.S10",
+      "text": "Tovan permaneció en el tramo firme. La salida seguía siendo una pregunta pendiente",
+      "show_only_if": "Posición segura real confirmada, S10 persistido, salida pendiente."
+    },
+    "epilogue": {
+      "source_scene": "A20.END",
+      "text": "El bosque recuperaba sus ruidos. Tovan se quedó un momento escuchándolos.",
+      "show_only_if": "E exterior seguro y ambiente bosque confirmados; cierre sin pista."
+    }
+  },
+  "rm02_reuse": {
+    "path": "docs/adventures/RB03/RM02_A20_M01.json",
+    "text_keys": [
+      "gallery",
+      "chamber",
+      "reveal",
+      "threat",
+      "evade",
+      "evade_short",
+      "evade_failed",
+      "deflected_only",
+      "defense_failed",
+      "barrier"
+    ],
+    "choices_ref": "flow[DECIDE].choices",
+    "result_ref": "results y modifiers; predicados y recibo v002",
+    "note": "No usar counter. Esquiva: evade o evade_short por sus gates, fallo evade_failed. Defensa: deflected_only solo desvío real, defense_failed solo sus hechos; si no, etiquetas reales. barrier solo mitigación antes del actor confirmada. O despacha resultado real; G01 condicionado. RM02 permanece intacto; su límite de demo no se interpreta como transición de B."
+  },
+  "mvp": {
+    "objective": "Asegurar la salida",
+    "ui": [
+      "Jugar MVP",
+      "Nueva prueba",
+      "Continuar",
+      "FIN DE PRUEBA"
+    ],
+    "sequence": [
+      {
+        "scene": "A20.S01",
+        "location": "E",
+        "texts": [
+          "forest"
+        ],
+        "ui": "Continuar",
+        "next": "A20.S02",
+        "condition": "Transición E-U-G confirmada como escena de laboratorio; walk v014 solo anclas/trayectoria verificadas, si no transición rotulada. No NPC ni interacción adicional."
+      },
+      {
+        "scene": "A20.S02",
+        "location": "G",
+        "rm02_texts": [
+          "gallery"
+        ],
+        "ui": "Continuar",
+        "next": "A20.S03",
+        "condition": "Transición a C confirmada como escena laboratorio. No voz, piedra caída ni marca no observada."
+      },
+      {
+        "scene": "A20.S03",
+        "location": "C",
+        "rm02_texts": [
+          "chamber",
+          "reveal"
+        ],
+        "ui": "Continuar",
+        "next": "A20.S04",
+        "condition": "C visible, encuentro preparado, amenaza activa. Omitir descenso/golpe de S03 y grito."
+      },
+      {
+        "scene": "A20.S04",
+        "location": "C",
+        "rm02_texts": [
+          "threat"
+        ],
+        "choices": [
+          "A",
+          "B",
+          "O",
+          "G01"
+        ],
+        "choices_ref": "RM02.flow.DECIDE.choices",
+        "condition": "A/B/O elegibles desde mismo estado inicial, política determinista explícita RB10; no selector fixture A/B ni resolver JS. G01 elegible y binding validado solo namespace MVP. Cobertura no implica seguridad.",
+        "result_ref": "RM02.results/modifiers, proyección exacta",
+        "next": "TECH_CHECKPOINT"
+      }
+    ],
+    "boundary": {
+      "when": "S04 comprometido y recibo verificado, presentación terminada u omitida.",
+      "label": "FIN DE PRUEBA",
+      "failure": "TECH_CHECKPOINT / guardado no confirmado; no FIN DE PRUEBA exitoso; reanudar mismo ID.",
+      "never": "CHECKPOINT seguro, S05, S09, S10, END, retorno seguro, victoria, rescate, a20_seen, recompensa o campaña."
+    },
+    "power": "G01/BARRIER existente, rm06-m01-vfx-binding-v002.json, RB04/RB11 verifican ancla/capa/timing/elegibilidad. Parámetros exclusivos laboratorio: 1 carga, coste 1 solo aplicado, mitigación 2 de 3 unidades de daño B solo defensa/contacto confirmados; G01 no fuerza defensa. Comparar B vs G01 mismo estado. Si no elegible ocultar, capacidad pendiente; no alterar fixtures históricos ni RM02.",
+    "gate": "M0–M4 RB10: reparar F/W, probar A/B desde mismo estado, O, G01, movimiento real, persistencia, reload/error/skip, fin técnico. Gate web y propietario pendientes; transición de escena no cierra movimiento."
+  },
+  "jugable01": {
+    "status": "Selección de papel; B no se implementa antes de gate MVP o autorización expresa RB10.",
+    "objective": "Asegurar la salida",
+    "sequence": [
+      {
+        "scene": "A20.S01",
+        "location": "E",
+        "texts": [
+          "forest",
+          "entrance_sound"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Examinar hilo",
+            "eligible": "Hilo accesible desde zona firme; acción ordinaria viable.",
+            "success_text": "thread_examined",
+            "failure_text": null,
+            "fact": "a20_thread_warning_seen solo observación confirmada"
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S02",
+            "condition": "Entrada válida y E-U-G realmente recorrido; decisión autónoma."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Aplaza/no desea entrar o acceso inválido; E seguro confirmado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retorno pendiente desde ancla segura confirmada según grafo."
+          }
+        ],
+        "excluded": "B requiere Edris."
+      },
+      {
+        "scene": "A20.S02",
+        "location": "G",
+        "texts": [
+          "gallery_light",
+          "gallery_detail",
+          "chalk"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Examinar marcas",
+            "eligible": "Marca y referencia visibles; comparación viable.",
+            "success_text": "chalk_examined",
+            "failure_text": null,
+            "fact": "a20_gallery_reference_seen solo comparación comprobada"
+          },
+          {
+            "id": "C",
+            "label": "Volver a E",
+            "eligible": "Retorno ordinario permitido, ruta verificada.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S03",
+            "condition": "C accesible y movimiento confirmado."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Aplaza/retorno, E alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retorno pendiente, ancla segura confirmada."
+          }
+        ],
+        "rm02_texts": [
+          "gallery"
+        ],
+        "excluded": "B requiere Fen audible."
+      },
+      {
+        "scene": "A20.S03",
+        "location": "C",
+        "texts": [],
+        "choices": [],
+        "next": [
+          {
+            "to": "A20.S04",
+            "condition": "Encuentro habilitado, enemigo activo, ruta y recuperación comprobadas."
+          }
+        ],
+        "rm02_texts": [
+          "chamber",
+          "reveal"
+        ],
+        "ui": "Continuar lectura; no golpe/descenso/grito inventado. Gate fallido: pausa técnica, no crear rama."
+      },
+      {
+        "scene": "A20.S04",
+        "location": "C",
+        "texts": [],
+        "choices": [
+          "A",
+          "B",
+          "O",
+          "G01"
+        ],
+        "next": [
+          {
+            "to": "A20.S05",
+            "condition": "Pulso comprometido, jefe activo, continuidad viable."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Retirada/derrota confirmada y E seguro alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retirada/derrota o continuación no viable, ancla segura confirmada y recuperación pendiente."
+          }
+        ],
+        "pulse": 1,
+        "rm02_texts": [
+          "threat"
+        ],
+        "choices_ref": "RM02.flow.DECIDE.choices",
+        "result_ref": "RM02.results/modifiers, sin counter",
+        "note": "G01 solo probado en MVP y coste/elegibilidad B autorizados separadamente; no transferir números laboratorio. a20_cover_established solo cobertura confirmada en partida local; nunca copiar hecho de fixture. Usar transición A20, no cambiar límite demo RM02."
+      },
+      {
+        "scene": "A20.S05",
+        "location": "C",
+        "texts": [
+          "p2_intro"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Despejar corredor",
+            "eligible": "Hilo en paso, acción ordinaria compatible desde zona firme.",
+            "success_text": "p2_clear",
+            "failure_text": "p2_blocked",
+            "fact": "a20_corridor_clear solo paso libre"
+          },
+          {
+            "id": "B",
+            "label": "Mantener cobertura",
+            "eligible": "Cobertura válida y observación posible.",
+            "success_text": "p2_flank",
+            "failure_text": "p2_covered",
+            "fact": "a20_flank_exposed solo ventana real temporal"
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S06",
+            "condition": "Pulso comprometido y continuación viable."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Retirada/derrota confirmada y E seguro alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retirada/derrota o continuación no viable, ancla segura confirmada y recuperación pendiente."
+          }
+        ],
+        "pulse": 2
+      },
+      {
+        "scene": "A20.S06",
+        "location": "C",
+        "texts": [
+          "p3_intro"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Proteger la salida",
+            "eligible": "Sin Fen, corredor propio y posición válidos.",
+            "success_text": "p3_exit",
+            "failure_text": null,
+            "fact": "a20_self_exit_ready solo llegada real"
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S07",
+            "condition": "Pulso comprometido y continuación viable."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Retirada/derrota confirmada y E seguro alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retirada/derrota o continuación no viable, ancla segura confirmada y recuperación pendiente."
+          }
+        ],
+        "pulse": 3,
+        "excluded": "B ofensiva y SPIRIT_ASSIST. Si A no viable, retirada/checkpoint; sin falsa elección."
+      },
+      {
+        "scene": "A20.S07",
+        "location": "C",
+        "texts": [
+          "p4_intro"
+        ],
+        "choices": [
+          {
+            "id": "A",
+            "label": "Cubrir salida",
+            "eligible": "Acceso G y posición firme comprobados.",
+            "success_text": "p4_access",
+            "failure_text": "p4_fail",
+            "fact": "a20_escape_corridor_ready solo corredor efectivamente listo"
+          },
+          {
+            "id": "C",
+            "label": "Sugerir expulsión",
+            "eligible": "Defensa sostenida compatible y corredor lateral de criatura comprobado.",
+            "success_text": "p4_repel",
+            "failure_text": "p4_repel_fail",
+            "fact": "a20_driveoff_window solo ventana real"
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S08",
+            "condition": "Pulso comprometido, jefe activo, continuación viable."
+          },
+          {
+            "to": "A20.S09B",
+            "condition": "Expulsión definitiva ya confirmada; no reactivar."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Retirada/derrota confirmada y E seguro alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Retirada/derrota o continuación no viable, ancla segura confirmada y recuperación pendiente."
+          }
+        ],
+        "pulse": 4,
+        "excluded": "B ofensiva, HEAL."
+      },
+      {
+        "scene": "A20.S08",
+        "location": "C",
+        "texts": [
+          "p5_intro"
+        ],
+        "choices": [
+          {
+            "id": "B",
+            "label": "Sugerir expulsión",
+            "eligible": "Ventana vigente y corredor de retirada de criatura compatible.",
+            "success_text": "p5_repel",
+            "failure_text": "p5_repel_fail",
+            "fact": "a20_boss_driven_off solo expulsión definitiva y criatura viva retirada"
+          },
+          {
+            "id": "C",
+            "label": "Sugerir escape",
+            "eligible": "Corredor propio válido; para S09C requiere C-G-U-E efectivamente recorrido.",
+            "success_text": "p5_gallery",
+            "failure_text": null,
+            "fact": "a20_escape_completed solo E alcanzado con amenaza no neutralizada"
+          },
+          {
+            "id": "O",
+            "label": "Observar",
+            "eligible": "Existe acción viable; sin influencia; resolver decide.",
+            "success_text": null,
+            "failure_text": null,
+            "fact": null
+          }
+        ],
+        "next": [
+          {
+            "to": "A20.S09B",
+            "condition": "Expulsión definitiva confirmada."
+          },
+          {
+            "to": "A20.S09C",
+            "condition": "Escape efectivo a E, amenaza no neutralizada."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Fallo B/retirada y E seguro alcanzado."
+          },
+          {
+            "to": "A20.S10",
+            "condition": "Fallo B/C o ninguna resolución viable, posición segura comprobada."
+          }
+        ],
+        "pulse": 5,
+        "excluded": "A golpe decisivo/S09A. No sexto pulso."
+      },
+      {
+        "scene": "A20.S09B",
+        "location": "E",
+        "texts": [
+          "end_repel",
+          "end_repel_memory"
+        ],
+        "choices": [],
+        "next": [
+          {
+            "to": "A20.END",
+            "condition": "E exterior seguro, resultado persistido."
+          }
+        ],
+        "entry": "Criatura viva retirada confirmada. Traslado ordinario C-G-U-E real; antes de llegada conservar resultado y escena pendiente, sin prosa de exterior. Interrupción del retorno: pausa técnica y reanudar evento de retorno, no inventar S10→S09B ni cambiar familia.",
+        "fact": "a20_boss_driven_off"
+      },
+      {
+        "scene": "A20.S09C",
+        "location": "E",
+        "texts": [
+          "end_escape",
+          "end_escape_short"
+        ],
+        "choices": [],
+        "next": [
+          {
+            "to": "A20.END",
+            "condition": "E seguro, resultado persistido."
+          }
+        ],
+        "entry": "Exterior alcanzado, amenaza no neutralizada. Mostrar end_escape si elegible, si no end_escape_short; nunca ambos.",
+        "fact": "a20_escape_completed"
+      },
+      {
+        "scene": "A20.S09D",
+        "location": "E",
+        "texts": [
+          "end_retreat",
+          "end_defer"
+        ],
+        "choices": [],
+        "next": [
+          {
+            "to": "A20.END",
+            "condition": "E seguro, resultado persistido."
+          }
+        ],
+        "entry": "Aplazamiento/retirada/derrota y E alcanzado (o no entrada desde E); no inventar lesión, atención ni escape.",
+        "fact": "a20_retreat_or_defer con motivo real"
+      },
+      {
+        "scene": "A20.S10",
+        "location": "C/G, última ancla segura confirmada",
+        "texts": [
+          "checkpoint"
+        ],
+        "choices": [],
+        "next": [
+          {
+            "to": "A20.S09C",
+            "condition": "Recuperación confirmada; E alcanzado en escape S08.C pendiente, amenaza no neutralizada."
+          },
+          {
+            "to": "A20.S09D",
+            "condition": "Recuperación confirmada; E alcanzado por retirada/derrota/defer."
+          }
+        ],
+        "entry": "Antes de familia terminal, salida pendiente, ancla segura verificada. Guardar condición/ruta/amenaza/intención/fase/recibo. Sin recuperación validada no habilitar B. Sin ancla/recibo: TECH_CHECKPOINT sin prosa S10.",
+        "resume": "Continuar relee estado. Intento ordinario seguro por ruta validada, movimiento separado y confirmado; sin reset, reloj, sexto pulso ni arista de retorno a S04–S08. Si no llega, mantener S10 verificable o pausa técnica si guardado incierto."
+      },
+      {
+        "scene": "A20.END",
+        "location": "E",
+        "texts": [
+          "epilogue"
+        ],
+        "choices": [],
+        "next": [],
+        "entry": "S09B/C/D concluida, E seguro alcanzado y estado persistido; solo versión sin pista.",
+        "fact": "a20_seen una vez por instancia local; no a20_travel_mark_account sin Edris/testimonio; no recompensa ni saga."
+      }
+    ],
+    "primary_endings": [
+      {
+        "route": "S01→S02→S03→S04→S05.A→S06.A→S07.C→S08.B→S09B→END",
+        "requires": "S04 A/B real, continuidad; despeje/paso real; S06 tramo; ventana S07.C; S08.B expulsión definitiva; retorno C-G-U-E real.",
+        "facts": "a20_boss_driven_off, criatura viva retirada; no boss_defeated ni escape_completed."
+      },
+      {
+        "route": "S01→S02→S03→S04→S05.A→S06.A→S07.A→S08.C→S09C→END",
+        "requires": "S04 A/B real, continuidad; despeje/paso real; S06 tramo; S07.A corredor listo; S08.C traslado C-G-U-E real, amenaza no neutralizada.",
+        "facts": "a20_escape_completed, amenaza no neutralizada; no boss_driven_off ni boss_defeated."
+      }
+    ],
+    "recovery_example": "S08.C no llega E → S10 guardado en C/G seguro → recarga → movimiento ordinario validado y confirmado hasta E → S09C si escape real o S09D si retirada real → END. Sin llegada no hay final.",
+    "precedence": "Sin recibo o inconsistencia: pausa técnica. Expulsión definitiva temprana prevalece (S04–S07→S09B permitido por grafo, no reactivar). Derrota ofensiva no se ofrece; si motor produce resultado fuera de selección, elevar RB06/RB10, no reclasificarlo. Retirada/derrota real→S09D si E; S10 si ancla segura y recuperación pendiente. Sin ancla/recibo, pausa técnica. Ventana no es expulsión, G no es E, texto/clip no prueba resultado.",
+    "gate": "Después del gate MVP: RB11/RB06 dos partidas reales completas S09B y S09C, distinta amenaza/estado, END, y prueba S10 guardada/reanudada hasta S09C/D. Si corredor lateral o recuperación no verificables, bloqueo RB10, no inventar final. Aprobación assets/lectura/placa/paquete separadas. S09A y ramas no seleccionadas se conservan en fuente."
+  },
+  "dependencies": [
+    {
+      "owner": "RB02/RB07",
+      "need": "MVP anclas E/G/C, CONTEXTO v004/R2, movimiento; B hilo, cobertura, retorno C-G-U-E, corredor lateral de criatura y ancla recuperable. RM03 Ola3 no certifica navegación; no marcar true por layout."
+    },
+    {
+      "owner": "RB06/RB11",
+      "need": "Mismo Store/resolver/director, corregir F01–F05/W01–W04, preservar Q01–46, política determinista MVP, predicados S05–S10 tras gate B."
+    },
+    {
+      "owner": "RB04/RB11",
+      "need": "G01 binding y aplicación funcional MVP, coste B separado; R04 no impacto ordinario."
+    },
+    {
+      "owner": "RB07/RB08/RB05/RB01",
+      "need": "Recursos mínimos compatibles aprobados para su uso; no abrir producción B ahora."
+    },
+    {
+      "owner": "RB10",
+      "need": "Revisar selección sin NPC y desenlaces; aprobar gate MVP y transición B; pruebas humanas/físicas independientes."
+    }
+  ],
+  "qa": {
+    "cases": [
+      "MVP A/B/O mismo estado, fin técnico, G01 elegibilidad/coste/recibo, no S05.",
+      "MVP fallo/timeout/retry/reload/skip sin falso guardado.",
+      "B S09B→END con retirada viva y E real; ventana no basta.",
+      "B S09C→END con amenaza no neutralizada y E real; G no basta.",
+      "B S10→recarga→retorno real→S09C/D→END, sin reset.",
+      "Sin NPC no diálogos/rescate/pista; desconocido suprime texto y acción inelegible.",
+      "Clip/geom faltantes: fallback visual o bloqueo, sin inventar contacto/ruta."
+    ],
+    "observed": {
+      "literal_excerpts": 31,
+      "rm02_references": 10,
+      "scene_ids": 13,
+      "missing_texts": 0,
+      "missing_scene_ids": 0,
+      "orphan_targets": 0,
+      "unknown_choices": 0,
+      "method": "Exact substring within source section, [R] substitution; RM02 references verified; source headings, choice lines and target IDs verified. O with or without period. Documentary validation only; no execution, geometry, persistence or hardware test."
+    }
+  }
+}
