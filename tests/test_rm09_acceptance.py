@@ -84,6 +84,9 @@ class RM09Acceptance(unittest.TestCase):
         required = json.loads(RM02.read_text(encoding="utf-8"))["result_contract"]["required"]
         self.assertFalse(set(required) - set(e))
         self.assertEqual(out["presentation"]["boundary"], "TECH_CHECKPOINT")
+        self.assertEqual(out["presentation"]["result"],
+                         "EVADE_OK" if expected_action == "evade" else "DEFEND_OK_NO_COUNTER")
+        self.assertEqual(out["presentation"]["choices"], [])
         self.assertEqual(out["presentation"]["mode"], "technical_fixture")
         self.assertTrue(set(out["presentation"]["played_cues"]) <= L1)
         self.assertNotIn(out["presentation"]["text_id"], {"checkpoint", "retreat", "counter", "barrier"})
@@ -121,6 +124,7 @@ class RM09Acceptance(unittest.TestCase):
             self.assertIsNone(out["event"])
             self.assertIsNone(out["presentation"]["boundary"])
             self.assertEqual(out["presentation"]["logical_cues"], ["T01", "H01", "H02"])
+            self.assertEqual(out["presentation"]["choices"], ["A", "B", "O"])
             self.assertNotIn("present_start", out["trace"])
 
     def test_a_commit_before_presentation_missing_asset(self):
@@ -130,7 +134,7 @@ class RM09Acceptance(unittest.TestCase):
         self.assertIs(e["actor_hit_confirmed"], False)
         self.assertIs(e["cover_reached"], True)
         self.assertNotIn("T05", out["presentation"]["logical_cues"])
-        self.assert_order(out, ["resolve_start", "transaction_begin", "commit_ok",
+        self.assert_order(out, ["transaction_begin", "resolve_start", "commit_ok",
                                 "readback_ok", "present_start"])
         self.assertIs(out["presentation"]["fallback"], True)
         self.assertEqual(out["presentation"]["played_cues"], [])
