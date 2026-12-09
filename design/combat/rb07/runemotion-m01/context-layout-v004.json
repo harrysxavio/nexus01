@@ -283,7 +283,7 @@
             250
           ],
           "R2": [
-            243,
+            244,
             239
           ],
           "R3": [
@@ -311,7 +311,7 @@
             250
           ],
           "R2": [
-            243,
+            244,
             239
           ],
           "R3": [
@@ -336,7 +336,7 @@
         "K2": {
           "R1": null,
           "R2": [
-            243,
+            244,
             239
           ],
           "R3": [
@@ -360,7 +360,34 @@
       "root_motion": [
         0,
         0
-      ]
+      ],
+      "reference_errata": {
+        "R2": {
+          "local": [
+            62,
+            159
+          ],
+          "projected": [
+            244,
+            239
+          ],
+          "applies_to": [
+            "K0",
+            "K1",
+            "K2"
+          ],
+          "supersedes_local": [
+            61,
+            159
+          ],
+          "supersedes_projected": [
+            243,
+            239
+          ],
+          "authority": "docs/RB10_RUNEMOTION_M01_OLA5.md#p0-e--ajuste-de-registro-y-cierre",
+          "scope": "annotation only; no asset, pivot, anchor or scale change; RM05 source manifest and Ola4 QA retained historically"
+        }
+      }
     }
   },
   "anchors": {
