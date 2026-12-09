@@ -50,4 +50,4 @@ La versión inicial admite solamente el esquema del paquete Ola 5. Un nuevo form
 - Aprobación específica y aditiva para Tailscale Serve `/studio/`; no se modificó la configuración de Serve durante la implementación inicial.
 - Revisión del portal y del paquete por RB10; revisar layout/R2 con RB07 y las puertas de H01/H02 con RB05/RB08.
 - La interfaz se prueba por integración HTTP/CLI headless en DON-SERVER; no hay navegador gráfico instalado en el host. Validar un navegador real en computador y móvil una vez activa la ruta privada.
-- PR de portal separado, abierto, no fusionado automáticamente.
+- PR separado [#39](https://github.com/harrysxavio/nexus01/pull/39), abierto a revisión de RB10; no fusionado automáticamente.

@@ -26,4 +26,4 @@ Fecha: 2026-12-09. Trabajo: `RB11-NEXUS-STUDIO-01`. Base: `e47365efd09e9314b53a1
 - T01/Cámara C/CONTEXTO v004 son candidatos de revisión; K0 es estática, H01 no terminada; H02 bloqueada; fixtures RM09 no son reglas del juego ni escriben campaña; G01 permanece oculto.
 - El layout v004 sigue mostrando R2 `(243,239)` mientras raster proyecta `(244,239)`; revisión RB07.
 - Navegador real en escritorio/móvil: NOT_VERIFIED (no hay navegador/GUI/Playwright instalado; no se instalaron dependencias). La interfaz sí pasó pruebas HTTP/API headless.
-- PR incremental de portal: pendiente de publicación; RB10 revisa; no auto-merge.
+- PR incremental: [#39](https://github.com/harrysxavio/nexus01/pull/39), abierto para RB10; no auto-merge.
