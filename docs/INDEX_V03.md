@@ -50,3 +50,7 @@ No existe firmware funcional ni backend. Los artefactos v0.2 son históricos. Si
 
 - [HOSTING_PLAN](HOSTING_PLAN.md): alternativa Hostinger VPS y pasos de despliegue futuro.
 - [NEXT_STEPS](NEXT_STEPS.md): secuencia de preproducción y responsabilidades.
+
+## Herramienta de producción (no normativa)
+
+- [NEXUS Studio](NEXUS_STUDIO_PORTAL.md): portal privado de revisión de entregas y adaptador del prototipo existente; no cambia reglas, autoridad ni aprobación.

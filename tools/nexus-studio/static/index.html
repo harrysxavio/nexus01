@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101519">
+  <base href="__STUDIO_BASE__/">
+  <title>NEXUS Studio</title>
+  <link rel="stylesheet" href="./static/app.css">
+  <script defer src="./static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div><strong>NEXUS <span>Studio</span></strong><small>Producción y validación</small></div>
+        <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Cerrar navegación">×</button>
+      </div>
+      <nav class="primary-nav" id="primary-nav"></nav>
+      <div class="sidebar-footer"><span class="online-dot"></span><span>Privado · Tailscale</span><span class="version">v0.1</span></div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Abrir navegación"><span class="menu-glyph">☰</span></button>
+        <div class="breadcrumb"><span>NEXUS Studio</span><span class="crumb-sep">/</span><strong id="crumb-current">Dashboard</strong></div>
+        <div class="topbar-right"><span class="private-tag"><span class="online-dot"></span>Sesión privada</span><button class="top-avatar" aria-label="Sesión autenticada">N</button></div>
+      </header>
+      <main id="main" tabindex="-1" class="main-content">
+        <div class="loading-state" role="status">Cargando recursos verificados…</div>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</body>
+</html>
