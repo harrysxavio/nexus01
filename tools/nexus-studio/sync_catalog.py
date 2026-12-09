@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Incrementally refresh the private NEXUS catalogue from read-only sources."""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+
+from build_catalog import build
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def md5_file(path: Path) -> str:
+    digest = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def safe_remote_path(raw: str) -> str:
+    path = PurePosixPath(raw)
+    if not raw or path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+        raise ValueError("remote inventory contains an unsafe path")
+    if "\\" in raw or "\x00" in raw:
+        raise ValueError("remote inventory contains an unsafe path")
+    return path.as_posix()
+
+
+def run(args: argparse.Namespace) -> dict:
+    state_dir = args.data_dir.resolve()
+    state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    state_path = state_dir / "sync-status.json"
+    lock_path = state_dir / "sync.lock"
+    lock = lock_path.open("a+")
+    os.chmod(lock_path, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise RuntimeError("A catalogue update is already in progress")
+
+    result = {"started_at": now(), "finished_at": None, "state": "running",
+              "drive_detected": None, "drive_copied": 0, "drive_verified": 0,
+              "drive_divergent": 0, "github_commit": None, "catalog_records": None,
+              "message": "Actualización incremental en ejecución."}
+    state_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+    os.chmod(state_path, 0o600)
+    try:
+        drive_root = args.drive_mirror.resolve()
+        drive_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        source_repo = args.repo.resolve()
+        status = subprocess.run(["git", "-C", str(source_repo), "status", "--porcelain"],
+                                capture_output=True, text=True, timeout=15, check=True)
+        if status.stdout.strip():
+            raise RuntimeError("The canonical Git source snapshot has local changes; update stopped safely")
+        subprocess.run(["git", "-C", str(source_repo), "fetch", "--quiet", "origin", "main"],
+                       capture_output=True, text=True, timeout=120, check=True,
+                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        subprocess.run(["git", "-C", str(source_repo), "checkout", "--quiet", "--detach", "FETCH_HEAD"],
+                       capture_output=True, text=True, timeout=60, check=True)
+        result["github_commit"] = subprocess.check_output(
+            ["git", "-C", str(source_repo), "rev-parse", "HEAD"], text=True, timeout=10).strip()
+
+        remote = subprocess.run(["rclone", "lsjson", args.drive_remote, "--recursive", "--hash", "--files-only",
+                                 "--checkers", "1", "--transfers", "1"], capture_output=True,
+                                text=True, timeout=300, check=True)
+        entries = json.loads(remote.stdout)
+        by_path = {}
+        for entry in entries:
+            rel = safe_remote_path(entry.get("Path", ""))
+            if rel in by_path:
+                raise RuntimeError("Drive inventory contains a repeated path; update stopped safely")
+            by_path[rel] = entry
+        result["drive_detected"] = len(by_path)
+        result["drive_divergent_paths"] = []
+        for rel, entry in by_path.items():
+            target = (drive_root / rel).resolve()
+            if not target.is_relative_to(drive_root):
+                raise RuntimeError("Drive inventory resolved outside the private mirror")
+            if target.exists():
+                hashes = entry.get("Hashes") or {}
+                expected_md5 = hashes.get("md5")
+                if target.is_file() and target.stat().st_size == int(entry.get("Size", -1)) and expected_md5 and md5_file(target) == expected_md5:
+                    result["drive_verified"] += 1
+                else:
+                    result["drive_divergent"] += 1
+                    result["drive_divergent_paths"].append(rel)
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            if target.exists():
+                raise RuntimeError("Drive target appeared during reconciliation; no overwrite attempted")
+            temporary = target.with_name(f".{target.name}.rb11-{uuid.uuid4().hex}.part")
+            try:
+                subprocess.run(["rclone", "copyto", f"{args.drive_remote}/{rel}", str(temporary),
+                                "--transfers", "1", "--checkers", "1", "--retries", "1"],
+                               capture_output=True, text=True, timeout=180, check=True)
+            except BaseException:
+                temporary.unlink(missing_ok=True)
+                raise
+            hashes = entry.get("Hashes") or {}
+            if (not temporary.is_file() or temporary.stat().st_size != int(entry.get("Size", -1))
+                    or not hashes.get("md5") or md5_file(temporary) != hashes["md5"]):
+                temporary.unlink(missing_ok=True)
+                raise RuntimeError("Copied Drive item failed byte or MD5 verification")
+            if target.exists():
+                temporary.unlink(missing_ok=True)
+                raise RuntimeError("Drive target appeared before atomic install; no overwrite attempted")
+            temporary.replace(target)
+            os.chmod(target, 0o600)
+            result["drive_copied"] += 1
+            result["drive_verified"] += 1
+
+        summary = build(argparse.Namespace(repo=source_repo, drive_mirror=drive_root,
+                                           output=args.catalog, thumbnails=args.thumbnails,
+                                           package_catalog=args.package_catalog,
+                                           package_root=args.package_catalog.parent,
+                                           generate_thumbnails=True))
+        result.update(state="complete", finished_at=now(), catalog_records=summary["total_records"],
+                      catalog_summary=summary, message="Catálogo actualizado; discrepancias locales preservadas.")
+    except subprocess.CalledProcessError as exc:
+        result.update(state="failed", finished_at=now(), message="Una fuente no pudo verificarse; revisar logs locales.",
+                      failure_class="source_command_failed", return_code=exc.returncode)
+    except Exception as exc:
+        result.update(state="failed", finished_at=now(), message=str(exc)[:240],
+                      failure_class=type(exc).__name__)
+    finally:
+        temp = state_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        os.chmod(temp, 0o600)
+        temp.replace(state_path)
+        lock.close()
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--drive-remote", default="nexusdrive:RuneBoy")
+    parser.add_argument("--drive-mirror", type=Path, required=True)
+    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--catalog", type=Path, required=True)
+    parser.add_argument("--thumbnails", type=Path, required=True)
+    parser.add_argument("--package-catalog", type=Path, required=True)
+    args = parser.parse_args()
+    outcome = run(args)
+    safe = {k: v for k, v in outcome.items() if k != "drive_divergent_paths"}
+    print(json.dumps(safe, ensure_ascii=False))
+    if outcome["state"] != "complete":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

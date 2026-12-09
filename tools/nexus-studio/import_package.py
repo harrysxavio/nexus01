@@ -85,15 +85,41 @@ def _load_layout_spec(layout: dict[str, Any]) -> dict[str, Any] | None:
     path = (REPO_ROOT / rel).resolve(strict=True)
     if not path.is_relative_to(REPO_ROOT.resolve()):
         raise PackageError("layout source resolves outside the repository")
+    expected_hash = str(layout.get("sha256", ""))
     raw = path.read_bytes()
-    if sha256(raw) != layout.get("sha256"):
-        raise PackageError("CONTEXTO v004 layout SHA-256 does not match the package")
+    source_commit = None
+    if sha256(raw) != expected_hash:
+        # Review packages may intentionally reference the exact historical
+        # layout used to render them. Verify that blob from repository history;
+        # never silently substitute the current layout or its coordinates.
+        try:
+            history = subprocess.run(
+                ["/usr/bin/git", "-C", str(REPO_ROOT), "log", "--all", "--format=%H",
+                 "--", rel], capture_output=True, text=True, timeout=15, check=True,
+            ).stdout.splitlines()[:64]
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise PackageError("cannot verify the package's historical CONTEXTO v004 source") from exc
+        for commit in history:
+            try:
+                candidate = subprocess.run(
+                    ["/usr/bin/git", "-C", str(REPO_ROOT), "show", f"{commit}:{rel}"],
+                    capture_output=True, timeout=5, check=True,
+                ).stdout
+            except (OSError, subprocess.SubprocessError):
+                continue
+            if sha256(candidate) == expected_hash:
+                raw = candidate
+                source_commit = commit
+                break
+        if source_commit is None:
+            raise PackageError("CONTEXTO v004 layout SHA-256 does not match a verified repository revision")
     spec = json.loads(raw)
     if spec.get("schema") != "rm07-context-layout-v004" or spec.get("owner") != "RB07":
         raise PackageError("layout source is not the RB07 v004 contract")
     if spec.get("canvas") != [410, 502] or spec.get("ui", {}).get("G01_visible") is not False:
         raise PackageError("layout canvas or hidden G01 contract is invalid")
-    return {"source_path": rel, "sha256": sha256(raw), "spec": spec}
+    return {"source_path": rel, "source_commit": source_commit,
+            "sha256": sha256(raw), "spec": spec}
 
 
 def _run_ffprobe(path: Path) -> list[int] | None:

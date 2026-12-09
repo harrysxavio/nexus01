@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import threading
 import urllib.parse
@@ -24,8 +26,16 @@ STATIC_DIR = APP_DIR / "static"
 REPO_ROOT = APP_DIR.parents[1]
 DEFAULT_CLI = REPO_ROOT / "prototype/runemotion-m01/rm09_cli.py"
 HEX_RE = re.compile(r"^[0-9a-f]{64}$")
-STATUSES = {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto"}
+STATUSES = {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto", "Histórico", "Sin clasificación confirmada"}
+PORTAL_REVIEW_STATUSES = STATUSES - {"Aprobado", "Rechazado"}
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif"}
+TEXT_MIME = {".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8",
+             ".json": "application/json; charset=utf-8", ".csv": "text/csv; charset=utf-8",
+             ".py": "text/x-python; charset=utf-8", ".html": "text/html; charset=utf-8",
+             ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+             ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
+             ".xml": "application/xml; charset=utf-8", ".yaml": "text/yaml; charset=utf-8",
+             ".yml": "text/yaml; charset=utf-8", ".toml": "text/plain; charset=utf-8", ".ini": "text/plain; charset=utf-8"}
 
 
 def utc_now() -> str:
@@ -34,10 +44,15 @@ def utc_now() -> str:
 
 class StudioApplication:
     def __init__(self, data_dir: Path, *, base_path: str = "/studio",
-                 allowed_users: set[str] | None = None, cli: Path | None = None):
+                 allowed_users: set[str] | None = None, cli: Path | None = None,
+                 catalog_path: Path | None = None, repo_root: Path | None = None,
+                 drive_root: Path | None = None, thumbnail_dir: Path | None = None):
         self.data_dir = data_dir.resolve()
         self.package_dir = self.data_dir / "package-ola5"
-        self.catalog_path = self.package_dir / "catalog.json"
+        self.catalog_path = (catalog_path or self.data_dir / "package-ola5/catalog.json").resolve()
+        self.repo_root = (repo_root or REPO_ROOT).resolve()
+        self.drive_root = (drive_root or self.data_dir / "drive-mirror").resolve()
+        self.thumbnail_dir = (thumbnail_dir or self.data_dir / "catalog-thumbnails").resolve()
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
         self.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -47,6 +62,11 @@ class StudioApplication:
         self.bridge = RM09Bridge(self.data_dir, cli=cli or DEFAULT_CLI)
         self.session_locks: dict[str, threading.RLock] = {}
         self.session_locks_guard = threading.Lock()
+        self.frame_extract_lock = threading.Lock()
+        self.sync_guard = threading.Lock()
+        self.sync_thread: threading.Thread | None = None
+        self.catalog_cache: dict[str, Any] | None = None
+        self.catalog_mtime_ns = -1
         self.initialize_database()
 
     def connect(self) -> sqlite3.Connection:
@@ -58,7 +78,7 @@ class StudioApplication:
 
     def initialize_database(self) -> None:
         if not self.catalog_path.is_file() or not self.evidence_path.is_file():
-            raise RuntimeError("Ola 5 package is not imported; run import_package.py first")
+            raise RuntimeError("NEXUS Studio catalogue and Ola 5 evidence must be available")
         self.data_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         with self.connect() as conn:
             conn.execute("PRAGMA journal_mode=WAL")
@@ -69,10 +89,44 @@ class StudioApplication:
                     kind TEXT NOT NULL CHECK(kind IN ('comment','status')),
                     value TEXT NOT NULL,
                     principal TEXT NOT NULL,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    artifact_sha256 TEXT,
+                    source_path TEXT,
+                    source TEXT,
+                    revision TEXT,
+                    prior_value TEXT
                 );
                 CREATE INDEX IF NOT EXISTS review_asset_idx
                     ON review_events(asset_id, id DESC);
+                CREATE TABLE IF NOT EXISTS correction_requests (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    asset_id TEXT NOT NULL,
+                    value TEXT NOT NULL,
+                    principal TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    artifact_sha256 TEXT,
+                    source_path TEXT,
+                    source TEXT,
+                    revision TEXT
+                );
+                CREATE INDEX IF NOT EXISTS correction_asset_idx
+                    ON correction_requests(asset_id, id DESC);
+                CREATE TABLE IF NOT EXISTS review_decisions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    asset_id TEXT NOT NULL,
+                    artifact_sha256 TEXT NOT NULL,
+                    source_path TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    revision TEXT,
+                    decision TEXT NOT NULL CHECK(decision IN ('pending','candidate','approved','rejected')),
+                    scope TEXT NOT NULL CHECK(scope IN ('art','narrative','functional','technical','reference','not_applicable','unknown')),
+                    justification TEXT NOT NULL,
+                    evidence_reference TEXT,
+                    prior_decision_id INTEGER,
+                    principal TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS decision_asset_idx ON review_decisions(asset_id, artifact_sha256, id DESC);
                 CREATE TABLE IF NOT EXISTS simulator_sessions (
                     session_id TEXT PRIMARY KEY,
                     fixture_id TEXT NOT NULL CHECK(fixture_id IN ('RM09_A','RM09_B')),
@@ -82,37 +136,167 @@ class StudioApplication:
                     last_response TEXT NOT NULL DEFAULT '{}'
                 );
             """)
+            self.migrate_review_metadata(conn)
         os.chmod(self.db_path, 0o600)
 
+    def migrate_review_metadata(self, conn: sqlite3.Connection) -> None:
+        required = {
+            "review_events": {"artifact_sha256":"TEXT", "source_path":"TEXT", "source":"TEXT",
+                              "revision":"TEXT", "prior_value":"TEXT"},
+            "correction_requests": {"artifact_sha256":"TEXT", "source_path":"TEXT", "source":"TEXT",
+                                    "revision":"TEXT"},
+        }
+        missing = {table: [(name, sql) for name, sql in fields.items()
+                           if name not in {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}]
+                   for table, fields in required.items()}
+        missing = {table: fields for table, fields in missing.items() if fields}
+        if not missing:
+            return
+        backup_path = self.state_dir / f"studio.sqlite3.pre-metadata-{int(datetime.now().timestamp())}.bak"
+        target = sqlite3.connect(backup_path)
+        try:
+            conn.backup(target)
+        finally:
+            target.close()
+        os.chmod(backup_path, 0o600)
+        for table, fields in missing.items():
+            for name, sql in fields:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {sql}")
+        conn.commit()
+
+    def catalog(self) -> dict[str, Any]:
+        mtime = self.catalog_path.stat().st_mtime_ns
+        if self.catalog_cache is None or mtime != self.catalog_mtime_ns:
+            self.catalog_cache = json.loads(self.catalog_path.read_text(encoding="utf-8"))
+            self.catalog_mtime_ns = mtime
+        return self.catalog_cache
+
     def assets(self) -> list[dict[str, Any]]:
-        return json.loads(self.catalog_path.read_text(encoding="utf-8"))["assets"]
+        data = self.catalog()
+        return data.get("assets", data.get("resources", []))
+
+    def catalog_summary(self) -> dict[str, Any]:
+        data = self.catalog()
+        if isinstance(data.get("summary"), dict):
+            return data["summary"]
+        assets = self.assets()
+        by_discipline: dict[str, int] = {}
+        by_status: dict[str, int] = {}
+        by_type: dict[str, int] = {}
+        for asset in assets:
+            for key, group in (("discipline", by_discipline), ("status", by_status), ("resource_type", by_type)):
+                value = str(asset.get(key) or "Sin clasificación confirmada")
+                group[value] = group.get(value, 0) + 1
+        return {"total_records": len(assets), "total_bytes": sum(int(a.get("size_bytes", a.get("bytes", 0))) for a in assets),
+                "by_discipline": by_discipline, "by_status": by_status, "by_type": by_type,
+                "versions": sorted({str(a["version"]) for a in assets if a.get("version")}),
+                "duplicate_hash_groups": 0, "duplicate_extra_records": 0}
 
     def asset(self, asset_id: str) -> dict[str, Any] | None:
         if not HEX_RE.fullmatch(asset_id):
             return None
-        return next((a for a in self.assets() if a["id"] == asset_id), None)
+        return next((a for a in self.assets() if a.get("id") == asset_id), None)
 
-    def effective_status(self, asset_id: str, initial: str) -> str:
+    def effective_status(self, asset: dict[str, Any]) -> str:
         with self.connect() as conn:
-            row = conn.execute("SELECT value FROM review_events WHERE asset_id=? AND kind='status' ORDER BY id DESC LIMIT 1",
-                               (asset_id,)).fetchone()
-        return row["value"] if row else initial
+            row = conn.execute("SELECT value FROM review_events WHERE asset_id=? AND artifact_sha256=? AND kind='status' ORDER BY id DESC LIMIT 1",
+                               (asset["id"], asset.get("sha256"))).fetchone()
+        return row["value"] if row else asset.get("status", "Sin clasificación confirmada")
 
-    def asset_list(self) -> list[dict[str, Any]]:
+    def portal_statuses(self) -> dict[tuple[str, str], str]:
+        with self.connect() as conn:
+            rows = conn.execute("SELECT asset_id,artifact_sha256,value FROM review_events WHERE kind='status' AND artifact_sha256 IS NOT NULL ORDER BY id DESC").fetchall()
+        result = {}
+        for row in rows:
+            key = (row["asset_id"], row["artifact_sha256"])
+            result.setdefault(key, row["value"])
+        return result
+
+    def asset_list(self, *, q: str = "", discipline: str = "", category: str = "", status: str = "",
+                   source: str = "", kind: str = "", version: str = "", race: str = "", caste: str = "", entity: str = "",
+                   animated: str = "", page: int = 1, page_size: int = 24) -> dict[str, Any]:
+        all_assets = self.assets()
+        portal_status = self.portal_statuses()
+        q = q.casefold().strip()
+        filtered = []
+        for asset in all_assets:
+            if discipline and asset.get("discipline") != discipline:
+                continue
+            if category and asset.get("category") != category:
+                continue
+            local_status = portal_status.get((asset["id"], asset.get("sha256")), asset.get("status", "Sin clasificación confirmada"))
+            if status and local_status != status:
+                continue
+            if source and asset.get("source") != source:
+                continue
+            if kind and asset.get("resource_type") != kind:
+                continue
+            if version and str(asset.get("version") or "") != version:
+                continue
+            if race and str(asset.get("race") or "") != race:
+                continue
+            if caste and str(asset.get("caste") or "") != caste:
+                continue
+            if entity and str(asset.get("entity") or "") != entity:
+                continue
+            if animated:
+                animated_image = asset.get("resource_type") == "image" and int(asset.get("frame_count") or 0) > 1
+                if animated_image != (animated == "true"):
+                    continue
+            if q:
+                haystack = " ".join(str(asset.get(k) or "") for k in ("name", "label", "source_path", "discipline_name", "version", "status", "category", "entity", "race", "sha256")).casefold()
+                if q not in haystack:
+                    continue
+            filtered.append(asset)
+        page_size = max(1, min(page_size, 60))
+        page = max(1, page)
+        start = (page - 1) * page_size
         result = []
-        for asset in self.assets():
+        for asset in filtered[start:start + page_size]:
             item = dict(asset)
-            item["status"] = self.effective_status(item["id"], item["status"])
+            item["source_status"] = item["status"]
+            item["status"] = portal_status.get((item["id"], item.get("sha256")), item["status"])
             item["url"] = f"{self.base_path}/api/v1/assets/{item['id']}/file"
+            item["thumbnail_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/thumbnail" if item.get("thumbnail") else item["url"]
+            if item.get("extension") == ".svg" and not item.get("thumbnail"):
+                item["thumbnail_url"] = None
+                item["preview_unavailable"] = True
+            item["content_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/content"
+            item["download_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/download"
+            frame_count = int(item.get("frame_count") or 0)
             if item.get("frame_dir"):
                 item["frame_urls"] = [
                     f"{self.base_path}/api/v1/assets/{item['id']}/frames/frame-{n:03d}.png"
                     for n in range(1, len(item.get("frame_delays_ms") or []) + 1)
                 ]
+            elif (frame_count > 1 and frame_count <= 120
+                  and max(int(item.get("width_px") or 0), int(item.get("height_px") or 0)) <= 2048):
+                item["frame_urls"] = [
+                    f"{self.base_path}/api/v1/assets/{item['id']}/frames/frame-{n:03d}.png"
+                    for n in range(1, min(frame_count, 120) + 1)
+                ]
             else:
                 item["frame_urls"] = []
+            item["frame_controls_available"] = bool(item["frame_urls"])
             result.append(item)
-        return result
+        return {"assets": result, "total": len(filtered), "page": page, "page_size": page_size,
+                "pages": max(1, (len(filtered) + page_size - 1) // page_size)}
+
+    def resource_path(self, asset: dict[str, Any]) -> Path | None:
+        source = asset.get("source")
+        root = self.repo_root if source == "github" else self.drive_root if source == "drive" else self.package_dir if source == "package" else None
+        rel = asset.get("storage_path") if source == "package" else asset.get("source_path")
+        if root is None or not isinstance(rel, str) or not rel or "\\" in rel:
+            return None
+        candidate = (root / rel).resolve()
+        return candidate if candidate.is_relative_to(root) and candidate.is_file() else None
+
+    def thumbnail_path(self, asset: dict[str, Any]) -> Path | None:
+        thumb = asset.get("thumbnail")
+        if not isinstance(thumb, str) or not re.fullmatch(r"[0-9a-f]{64}\.png", thumb):
+            return None
+        candidate = (self.thumbnail_dir / thumb).resolve()
+        return candidate if candidate.is_relative_to(self.thumbnail_dir) and candidate.is_file() else None
 
     def review_events(self, asset_id: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
         with self.connect() as conn:
@@ -122,6 +306,79 @@ class StudioApplication:
             else:
                 rows = conn.execute("SELECT * FROM review_events ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
         return [dict(row) for row in rows]
+
+    def corrections(self, asset_id: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            if asset_id:
+                rows = conn.execute("SELECT * FROM correction_requests WHERE asset_id=? ORDER BY id DESC LIMIT ?",
+                                    (asset_id, limit)).fetchall()
+            else:
+                rows = conn.execute("SELECT * FROM correction_requests ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(row) for row in rows]
+
+    def decisions(self, asset_id: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            if asset_id:
+                rows = conn.execute("SELECT * FROM review_decisions WHERE asset_id=? ORDER BY id DESC LIMIT ?",
+                                    (asset_id, limit)).fetchall()
+            else:
+                rows = conn.execute("SELECT * FROM review_decisions ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(row) for row in rows]
+
+    @staticmethod
+    def review_projection(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        projected = []
+        for event in events:
+            item = dict(event)
+            item["role"] = "owner" if item.pop("principal", None) else "unknown"
+            item["record_id"] = item.get("asset_id")
+            projected.append(item)
+        return projected
+
+    def sync_status(self) -> dict[str, Any]:
+        status_path = self.data_dir / "sync-status.json"
+        if not status_path.is_file():
+            return {"state": "not_run", "message": "Aún no hay una sincronización registrada."}
+        try:
+            status = json.loads(status_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {"state": "unavailable", "message": "El estado de sincronización no se pudo leer."}
+        return {key: value for key, value in status.items() if key != "drive_divergent_paths"}
+
+    def start_sync(self) -> bool:
+        with self.sync_guard:
+            if self.sync_thread and self.sync_thread.is_alive():
+                return False
+            status_path = self.data_dir / "sync-status.json"
+            status_path.write_text(json.dumps({"state": "running", "started_at": utc_now(),
+                                               "finished_at": None, "message": "Actualización incremental en ejecución."}),
+                                   encoding="utf-8")
+            os.chmod(status_path, 0o600)
+            script = APP_DIR / "sync_catalog.py"
+            command = [sys.executable, str(script), "--repo", str(self.repo_root),
+                       "--drive-remote", "nexusdrive:RuneBoy", "--drive-mirror", str(self.drive_root),
+                       "--data-dir", str(self.data_dir), "--catalog", str(self.catalog_path),
+                       "--thumbnails", str(self.thumbnail_dir),
+                       "--package-catalog", str(self.package_dir / "catalog.json")]
+
+            def worker() -> None:
+                try:
+                    with open(os.devnull, "wb") as sink:
+                        completed = subprocess.run(command, cwd=APP_DIR, stdin=subprocess.DEVNULL,
+                                                   stdout=sink, stderr=sink, timeout=3600, check=False)
+                    if completed.returncode != 0 and self.sync_status().get("state") == "running":
+                        failed = {"state": "failed", "started_at": None, "finished_at": utc_now(),
+                                  "message": "No se pudo completar la actualización; revisar logs locales."}
+                        temporary = status_path.with_suffix(".tmp")
+                        temporary.write_text(json.dumps(failed), encoding="utf-8")
+                        os.chmod(temporary, 0o600)
+                        temporary.replace(status_path)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+
+            self.sync_thread = threading.Thread(target=worker, name="nexus-catalog-sync", daemon=True)
+            self.sync_thread.start()
+            return True
 
     def session_lock(self, session_id: str) -> threading.RLock:
         with self.session_locks_guard:
@@ -238,7 +495,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
-        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
@@ -280,7 +537,28 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             self.send_bytes(HTTPStatus.OK, asset.read_bytes(), content_type, cache="private, max-age=300")
             return
         if path == "/api/v1/assets":
-            self.send_json(HTTPStatus.OK, {"assets": self.app.asset_list()})
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                page = int(query.get("page", ["1"])[0])
+                page_size = int(query.get("page_size", ["24"])[0])
+            except ValueError:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Paginación inválida."})
+                return
+            result = self.app.asset_list(q=query.get("q", [""])[0], discipline=query.get("discipline", [""])[0],
+                                         category=query.get("category", [""])[0], status=query.get("status", [""])[0],
+                                         source=query.get("source", [""])[0], kind=query.get("kind", [""])[0],
+                                         version=query.get("version", [""])[0], race=query.get("race", [""])[0],
+                                         caste=query.get("caste", [""])[0], entity=query.get("entity", [""])[0],
+                                         animated=query.get("animated", [""])[0],
+                                         page=page, page_size=page_size)
+            result["catalog_summary"] = self.app.catalog_summary()
+            self.send_json(HTTPStatus.OK, result)
+            return
+        if path == "/api/v1/catalog/summary":
+            self.send_json(HTTPStatus.OK, self.app.catalog_summary())
+            return
+        if path == "/api/v1/sync/status":
+            self.send_json(HTTPStatus.OK, self.app.sync_status())
             return
         if path == "/api/v1/evidence":
             evidence = json.loads(self.app.evidence_path.read_text(encoding="utf-8"))
@@ -295,7 +573,37 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             if asset_id and not self.app.asset(asset_id):
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
                 return
-            self.send_json(HTTPStatus.OK, {"events": self.app.review_events(asset_id=asset_id, limit=200)})
+            events = self.app.review_events(asset_id=asset_id, limit=200)
+            events += [{**event, "kind": "correction_request"}
+                       for event in self.app.corrections(asset_id=asset_id, limit=200)]
+            events += [{**event, "kind": "owner_decision",
+                        "value": f"{event['decision']} · {event['scope']} · {event['justification']}"}
+                       for event in self.app.decisions(asset_id=asset_id, limit=200)]
+            events.sort(key=lambda event: (event["created_at"], event["id"]), reverse=True)
+            self.send_json(HTTPStatus.OK, {"events": self.app.review_projection(events[:200])})
+            return
+        if path == "/api/v1/reviews/export.json":
+            self.send_json(HTTPStatus.OK, {"exported_at": utc_now(), "project_approval": False,
+                                           "observations": self.app.review_projection(self.app.review_events(limit=10000)),
+                                           "correction_requests": self.app.review_projection(self.app.corrections(limit=10000)),
+                                           "owner_decisions": self.app.review_projection(self.app.decisions(limit=10000))})
+            return
+        if path == "/api/v1/catalog/download.json":
+            try:
+                payload = self.app.catalog_path.read_bytes()
+            except OSError:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Catálogo no disponible."})
+                return
+            self.send_bytes(HTTPStatus.OK, payload, "application/json; charset=utf-8")
+            return
+        if path == "/api/v1/catalog/delivery-v001.json":
+            target = self.app.catalog_path.with_name("delivery-index.json")
+            try:
+                payload = target.read_bytes()
+            except OSError:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Índice de intercambio no disponible."})
+                return
+            self.send_bytes(HTTPStatus.OK, payload, "application/json; charset=utf-8")
             return
         if path == "/api/v1/downloads/ola5-package.zip":
             target = (self.app.package_dir / "original.zip").resolve()
@@ -348,6 +656,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if not item:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
             return
+        if item.get("source") in {"github", "drive", "package"}:
+            self.serve_catalog_resource(item, parts[4:])
+            return
         package = self.app.package_dir.resolve()
         if len(parts) == 5 and parts[4] == "file":
             target = (package / item["file"]).resolve()
@@ -367,6 +678,116 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         self.send_bytes(HTTPStatus.OK, target.read_bytes(), MIME.get(ext, "application/octet-stream"),
                         cache="private, max-age=3600, immutable")
 
+    def send_file(self, target: Path, content_type: str, *, attachment: bool = False) -> None:
+        try:
+            size = target.stat().st_size
+            stream = target.open("rb")
+        except OSError:
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Archivo no disponible."})
+            return
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", "private, max-age=300" if not attachment else "private, no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
+        self.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
+        if attachment:
+            filename = urllib.parse.quote(target.name, safe="._-")
+            self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{filename}")
+        self.end_headers()
+        try:
+            if self.command != "HEAD":
+                while block := stream.read(64 * 1024):
+                    self.wfile.write(block)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            stream.close()
+
+    def serve_catalog_resource(self, item: dict[str, Any], tail: list[str]) -> None:
+        if len(tail) != 1:
+            if len(tail) != 2 or tail[0] != "frames" or not re.fullmatch(r"frame-\d{3}\.png", tail[1]):
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+                return
+            target = self.catalog_frame_path(item, int(tail[1][6:9]))
+            if target is None:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Cuadro no disponible para este recurso."})
+                return
+            self.send_file(target, "image/png")
+            return
+        action = tail[0]
+        if action == "thumbnail":
+            target = self.app.thumbnail_path(item)
+            if target is None:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Miniatura no disponible."})
+                return
+            self.send_file(target, "image/png" if target.suffix.lower() == ".png" else item.get("mime", "application/octet-stream"))
+            return
+        source = self.app.resource_path(item)
+        if source is None:
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Origen no disponible."})
+            return
+        if action == "content":
+            if source.suffix.lower() not in TEXT_MIME or source.stat().st_size > 1024 * 1024:
+                self.send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Vista de texto no disponible para este formato o tamaño."})
+                return
+            try:
+                body = source.read_bytes()
+                body.decode("utf-8")
+            except (OSError, UnicodeDecodeError):
+                self.send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "El archivo no contiene texto UTF-8 legible."})
+                return
+            self.send_bytes(HTTPStatus.OK, body, "text/plain; charset=utf-8")
+            return
+        if action in {"file", "download"}:
+            if action == "file" and item.get("resource_type") in {"image", "media"} and source.suffix.lower() != ".svg":
+                content_type = item.get("mime") or mimetypes.guess_type(source.name)[0] or "application/octet-stream"
+                self.send_file(source, content_type)
+            else:
+                self.send_file(source, item.get("mime") or "application/octet-stream", attachment=True)
+            return
+        self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+
+    def catalog_frame_path(self, item: dict[str, Any], frame: int) -> Path | None:
+        if (not 1 <= frame <= 120 or int(item.get("frame_count") or 0) <= 1
+                or max(int(item.get("width_px") or 0), int(item.get("height_px") or 0)) > 2048):
+            return None
+        cache = self.app.thumbnail_dir / "frames" / item["id"]
+        cache.mkdir(parents=True, exist_ok=True, mode=0o700)
+        target = cache / f"frame-{frame:03d}.png"
+        if target.is_file():
+            return target
+        source = self.app.resource_path(item)
+        if source is None or source.suffix.lower() != ".gif":
+            return None
+        with self.app.frame_extract_lock:
+            if target.is_file():
+                return target
+            count = min(int(item.get("frame_count") or 0), 120)
+            if count <= 0 or frame > count:
+                return None
+            temp_dir = cache / ".frames-tmp"
+            temp_dir.mkdir(mode=0o700, exist_ok=True)
+            try:
+                subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-i", str(source),
+                                "-vsync", "0", "-frames:v", str(count), "-f", "image2",
+                                str(temp_dir / "frame-%03d.png")], check=True, timeout=90,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                for n in range(1, count + 1):
+                    output = temp_dir / f"frame-{n:03d}.png"
+                    if output.is_file():
+                        os.chmod(output, 0o600)
+                        output.replace(cache / output.name)
+                os.chmod(cache / f"frame-{frame:03d}.png", 0o600)
+            except (OSError, subprocess.SubprocessError):
+                return None
+            finally:
+                for output in temp_dir.glob("*"):
+                    output.unlink(missing_ok=True)
+                temp_dir.rmdir()
+        return target if target.is_file() else None
+
     def do_POST(self) -> None:
         path = self.route_path()
         if path is None:
@@ -382,6 +803,19 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/v1/reviews":
             self.post_review(data)
+            return
+        if path == "/api/v1/sync":
+            started = self.app.start_sync()
+            if not started:
+                self.send_json(HTTPStatus.CONFLICT, {"error": "Ya hay una actualización en curso."})
+                return
+            self.send_json(HTTPStatus.ACCEPTED, {"state": "running", "message": "Actualización iniciada."})
+            return
+        if path == "/api/v1/corrections":
+            self.post_correction(data)
+            return
+        if path == "/api/v1/decisions":
+            self.post_decision(data)
             return
         if path == "/api/v1/simulator/start":
             fixture = data.get("fixture")
@@ -432,14 +866,79 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if kind == "comment" and (not value or len(value) > 4000):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "El comentario debe tener entre 1 y 4000 caracteres."})
             return
-        if kind == "status" and value not in STATUSES:
+        if kind == "status" and value not in PORTAL_REVIEW_STATUSES:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Estado de revisión inválido."})
+            return
+        asset = self.app.asset(asset_id)
+        previous = self.app.effective_status(asset) if kind == "status" else None
+        with self.app.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT INTO review_events(asset_id,kind,value,principal,created_at,artifact_sha256,source_path,source,revision,prior_value) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                         (asset_id, kind, value, self.principal(), utc_now(), asset.get("sha256"),
+                          asset.get("source_path"), asset.get("source"), asset.get("version"), previous))
+        self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id, "kind": kind, "value": value})
+
+    def post_correction(self, data: dict[str, Any]) -> None:
+        asset_id = data.get("asset_id")
+        value = data.get("value")
+        if not isinstance(asset_id, str) or not self.app.asset(asset_id):
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+            return
+        if not isinstance(value, str) or not value.strip() or len(value.strip()) > 4000:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La solicitud debe tener entre 1 y 4000 caracteres."})
             return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            conn.execute("INSERT INTO review_events(asset_id,kind,value,principal,created_at) VALUES(?,?,?,?,?)",
-                         (asset_id, kind, value, self.principal(), utc_now()))
-        self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id, "kind": kind, "value": value})
+            asset = self.app.asset(asset_id)
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision) VALUES(?,?,?,?,?,?,?,?)",
+                         (asset_id, value.strip(), self.principal(), utc_now(), asset.get("sha256"),
+                          asset.get("source_path"), asset.get("source"), asset.get("version")))
+        self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id,
+                                           "kind": "correction_request", "value": value.strip()})
+
+    def post_decision(self, data: dict[str, Any]) -> None:
+        asset_id = data.get("asset_id")
+        asset = self.app.asset(asset_id) if isinstance(asset_id, str) else None
+        if not asset:
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+            return
+        decision, scope = data.get("decision"), data.get("scope")
+        justification = data.get("justification")
+        evidence = data.get("evidence_reference")
+        allowed_decisions = {"pending", "candidate", "approved", "rejected"}
+        allowed_scopes = {"art", "narrative", "functional", "technical", "reference", "not_applicable", "unknown"}
+        if decision not in allowed_decisions or scope not in allowed_scopes:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Decisión o alcance inválido."})
+            return
+        if not isinstance(justification, str) or not justification.strip() or len(justification.strip()) > 4000:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La justificación debe tener entre 1 y 4000 caracteres."})
+            return
+        if not isinstance(evidence, str):
+            evidence = ""
+        evidence = evidence.strip()
+        if decision in {"approved", "rejected"} and (scope in {"unknown", "not_applicable"} or not evidence):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Aprobación/rechazo requiere alcance concreto y referencia de evidencia."})
+            return
+        if data.get("confirmed") is not True or data.get("artifact_sha256") != asset.get("sha256"):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Confirma la decisión para el SHA-256 exacto mostrado."})
+            return
+        previous_id = data.get("prior_decision_id")
+        if previous_id is not None:
+            with self.app.connect() as conn:
+                prior = conn.execute("SELECT id FROM review_decisions WHERE id=? AND asset_id=? AND artifact_sha256=?",
+                                     (previous_id, asset_id, asset["sha256"])).fetchone()
+            if not prior:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La decisión anterior no coincide con este recurso y hash."})
+                return
+        with self.app.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT INTO review_decisions(asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,evidence_reference,prior_decision_id,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                         (asset_id, asset["sha256"], asset.get("source_path") or asset.get("file") or "legacy-package",
+                          asset.get("source") or "package", asset.get("version"),
+                          decision, scope, justification.strip(), evidence or None, previous_id,
+                          self.principal(), utc_now()))
+        self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id, "decision": decision, "scope": scope,
+                                           "artifact_sha256": asset["sha256"], "project_approval_changed": False})
 
 
 class LimitedThreadingHTTPServer(ThreadingHTTPServer):
@@ -478,7 +977,11 @@ def main() -> None:
     if not allowed:
         raise SystemExit("NEXUS_STUDIO_ALLOWED_USERS must contain an exact Tailscale user login")
     app = StudioApplication(data_dir, base_path=os.environ.get("NEXUS_STUDIO_BASE_PATH", "/studio"),
-                           allowed_users=allowed)
+                           allowed_users=allowed,
+                           catalog_path=Path(os.environ["NEXUS_STUDIO_CATALOG_PATH"]) if os.environ.get("NEXUS_STUDIO_CATALOG_PATH") else None,
+                           repo_root=Path(os.environ["NEXUS_STUDIO_REPO_ROOT"]) if os.environ.get("NEXUS_STUDIO_REPO_ROOT") else None,
+                           drive_root=Path(os.environ["NEXUS_STUDIO_DRIVE_ROOT"]) if os.environ.get("NEXUS_STUDIO_DRIVE_ROOT") else None,
+                           thumbnail_dir=Path(os.environ["NEXUS_STUDIO_THUMBNAIL_DIR"]) if os.environ.get("NEXUS_STUDIO_THUMBNAIL_DIR") else None)
     host = os.environ.get("NEXUS_STUDIO_HOST", "127.0.0.1")
     port = int(os.environ.get("NEXUS_STUDIO_PORT", "7318"))
     if host not in {"127.0.0.1", "::1", "localhost"} or not 1024 <= port <= 65535:

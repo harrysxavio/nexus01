@@ -9,6 +9,9 @@ import unittest
 import urllib.error
 import urllib.request
 import os
+import subprocess
+import argparse
+import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +19,8 @@ sys.path.insert(0, str(ROOT / "tools/nexus-studio"))
 
 from app import LimitedThreadingHTTPServer, StudioApplication  # noqa: E402
 from import_package import PackageError, import_package, safe_member_name  # noqa: E402
+from sync_catalog import safe_remote_path  # noqa: E402
+from build_catalog import build as build_catalog  # noqa: E402
 
 
 OWNER = "owner@example.invalid"
@@ -114,11 +119,50 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(next(x for x in listing if x["id"]==asset["id"])["status"],"Bloqueado")
         self.assertEqual((self.package/asset["file"]).read_bytes(),original)
 
+    def test_correction_requests_persist_and_export_separately(self):
+        asset=self.assets[2]
+        status,_,_,_=self.call("/api/v1/corrections",method="POST",
+                               body={"asset_id":asset["id"],"value":"Revisar la escala junto al borde."})
+        self.assertEqual(status,201)
+        events=json.loads(self.call(f"/api/v1/reviews?asset_id={asset['id']}")[1])["events"]
+        self.assertEqual(events[0]["kind"],"correction_request")
+        export=json.loads(self.call("/api/v1/reviews/export.json")[1])
+        self.assertFalse(export["project_approval"])
+        self.assertEqual(export["correction_requests"][0]["asset_id"],asset["id"])
+
+    def test_portal_decision_requires_scope_evidence_confirmation_and_exact_hash(self):
+        asset=self.assets[2]
+        body={"asset_id":asset["id"],"artifact_sha256":asset["sha256"],"decision":"approved",
+              "scope":"art","justification":"Apruebo únicamente la referencia visual revisada.",
+              "evidence_reference":"PR #38 · manifiesto", "confirmed":False}
+        self.assertEqual(self.call("/api/v1/decisions",method="POST",body=body)[0],400)
+        body["confirmed"]=True;body["artifact_sha256"]="0"*64
+        self.assertEqual(self.call("/api/v1/decisions",method="POST",body=body)[0],400)
+        body["artifact_sha256"]=asset["sha256"]
+        status,raw,_,_=self.call("/api/v1/decisions",method="POST",body=body)
+        self.assertEqual(status,201);self.assertFalse(json.loads(raw)["project_approval_changed"])
+        exported=json.loads(self.call("/api/v1/reviews/export.json")[1])["owner_decisions"][0]
+        self.assertEqual(exported["artifact_sha256"],asset["sha256"])
+        self.assertNotIn("principal",exported)
+
+    def test_portal_status_does_not_carry_to_a_new_artifact_hash(self):
+        asset=self.assets[0]
+        self.assertEqual(self.call("/api/v1/reviews",method="POST",body={"asset_id":asset["id"],"kind":"status","value":"Pendiente"})[0],201)
+        self.assertEqual(self.app.effective_status(asset),"Pendiente")
+        catalog=json.loads(self.app.catalog_path.read_text())
+        catalog["assets"][0]["sha256"]="f"*64
+        self.app.catalog_path.write_text(json.dumps(catalog))
+        os.utime(self.app.catalog_path,None)
+        changed=self.app.asset(asset["id"])
+        self.assertEqual(self.app.effective_status(changed),asset["status"])
+
     def test_write_requires_same_origin_and_rejects_unknown_states(self):
         asset=self.assets[0]
         body={"asset_id":asset["id"],"kind":"status","value":"Canon"}
         self.assertEqual(self.call("/api/v1/reviews",method="POST",body=body,origin=False)[0],403)
         body["value"]="Aprobado"
+        self.assertEqual(self.call("/api/v1/reviews",method="POST",body=body)[0],400)
+        body["value"]="Pendiente"
         self.assertEqual(self.call("/api/v1/reviews",method="POST",body=body)[0],201)
         self.assertEqual(self.call("/api/v1/reviews",method="POST",body={"asset_id":"../etc/passwd","kind":"comment","value":"x"})[0],404)
 
@@ -159,6 +203,46 @@ class ImportSafetyTests(unittest.TestCase):
             with self.subTest(name=name),self.assertRaises(PackageError):
                 safe_member_name(name)
 
+    def test_drive_sync_rejects_path_traversal(self):
+        for name in ("../escape", "/absolute", "folder/../../escape", "folder\\escape"):
+            with self.subTest(name=name),self.assertRaises(ValueError):
+                safe_remote_path(name)
+        self.assertEqual(safe_remote_path("design/characters/tovan.png"),"design/characters/tovan.png")
+
+    def test_catalog_builder_emits_schema_v001_and_verified_artifact_hashes(self):
+        with tempfile.TemporaryDirectory(prefix="nexus-studio-catalog-") as temp:
+            root=Path(temp);repo=root/"repo";drive=root/"drive";out=root/"out"
+            repo.mkdir();drive.mkdir();(repo/"docs").mkdir()
+            (repo/"docs"/"reference.md").write_text("A real project document.")
+            (drive/"unclassified.png").write_bytes(b"real-byte-fixture")
+            subprocess.run(["git","-C",str(repo),"init","-q"],check=True)
+            subprocess.run(["git","-C",str(repo),"add","docs/reference.md"],check=True)
+            subprocess.run(["git","-C",str(repo),"-c","user.name=RB11 test","-c","user.email=rb11@example.invalid","commit","-qm","fixture"],check=True)
+            summary=build_catalog(argparse.Namespace(repo=repo,drive_mirror=drive,output=out/"catalog.json",
+                thumbnails=out/"thumbs",package_catalog=None,package_root=None,generate_thumbnails=False))
+            catalog=json.loads((out/"catalog.json").read_text())
+            delivery=json.loads((out/"delivery-index.json").read_text())
+            self.assertEqual(summary["total_records"],2)
+            self.assertEqual(delivery["schema"],"nexus-studio-delivery-v001")
+            self.assertEqual(len(delivery["records"]),2)
+            asset=next(r["artifacts"][0] for r in delivery["records"] if r["artifacts"][0]["store"]=="drive")
+            self.assertEqual(asset["integrity"],"verified")
+            self.assertEqual(asset["sha256"],hashlib.sha256(b"real-byte-fixture").hexdigest())
+            self.assertEqual(catalog["summary"]["by_source"],{"drive":1,"github":1})
+
+    def test_review_schema_migration_keeps_consistent_backup(self):
+        with tempfile.TemporaryDirectory(prefix="nexus-studio-migrate-") as temp:
+            data=Path(temp);write_fixture_package(data);state=data/"state";state.mkdir()
+            db=sqlite3.connect(state/"studio.sqlite3")
+            db.executescript("""
+                CREATE TABLE review_events(id INTEGER PRIMARY KEY,asset_id TEXT NOT NULL,kind TEXT NOT NULL,value TEXT NOT NULL,principal TEXT NOT NULL,created_at TEXT NOT NULL);
+                CREATE TABLE correction_requests(id INTEGER PRIMARY KEY,asset_id TEXT NOT NULL,value TEXT NOT NULL,principal TEXT NOT NULL,created_at TEXT NOT NULL);
+            """);db.commit();db.close()
+            StudioApplication(data,base_path="/studio",allowed_users={OWNER})
+            columns={row[1] for row in sqlite3.connect(state/"studio.sqlite3").execute("PRAGMA table_info(review_events)")}
+            self.assertIn("artifact_sha256",columns)
+            self.assertEqual(len(list(state.glob("studio.sqlite3.pre-metadata-*.bak"))),1)
+
     def test_real_ola5_package_hashes_and_frames_when_path_is_supplied(self):
         source=os.environ.get("NEXUS_STUDIO_SOURCE_ZIP")
         if not source:
@@ -172,6 +256,7 @@ class ImportSafetyTests(unittest.TestCase):
             self.assertEqual(len(manifest["manifest"]["assets"]),7)
             self.assertFalse(manifest["manifest"]["G01_visible"])
             self.assertEqual(manifest["layout_spec"]["spec"]["ui"]["header"],[24,12,386,46])
+            self.assertEqual(manifest["layout_spec"]["source_commit"],"2cb21cde272f4488a64d029d37f9f538b10eff10")
             app=StudioApplication(Path(temp),base_path="/studio",allowed_users={OWNER})
             server=LimitedThreadingHTTPServer(("127.0.0.1",0),app)
             thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
