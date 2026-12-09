@@ -45,3 +45,6 @@ Leer AGENTS, este plan, .agents/skills/rune-boy-runemotion-director/SKILL.md, .a
 
 ### Registro de control inicial RB10
 RM-01 en curso: plan rector y skill publicados en main; contrato detallado de cues y matriz consolidada pendientes de reconciliar con RM-02/07. RM-02 a RM-10: por verificar contra evidencia actual, no porcentajes inferidos. RM-11: pendiente de puertas. Próximo control: recibir RM-02, RM-07 y RM-08-A; revisar dependencias y priorizar un único micro-lote de combate. No abrir M0.2 ni expansión editorial/artística.
+
+## Revisión 003 — RB11 y DON-SERVER
+El propietario incorpora RB11 — Nexus Integration Lab como ejecutor técnico mediante Codex en DON-SERVER. [Orden Ola 4](RB10_RUNEMOTION_M01_OLA4_RB11.md) actualiza el reparto operativo, rutas, seguridad, dependencias y criterios de cierre a partir de PR #21–26 fusionados. RB11 ejecuta tareas RB11-01–09 vinculadas a RM existentes, no abre catálogo ni autoridad paralela. RB06 conserva arquitectura/contratos, RB07 layout, RB08 método y QA de clips, RB01/RB02/RB05 custodia; RB10 dirige y propietario aprueba. Prioridad L1 y prototipo offline, sin L2/L3, firmware ni placa. Estado de servidor declarado por propietario, operación real a verificar por RB11; Drive bloqueado hasta rotación OAuth confirmada. PR obligatorio, no auto-merge.
