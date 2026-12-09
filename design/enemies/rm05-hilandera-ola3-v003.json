@@ -1,0 +1,353 @@
+{
+  "schema": "rm05-wave3-raster-v003",
+  "owner": "RB05",
+  "milestone": "M0.1",
+  "lot": "L1",
+  "scene": "A20.S04",
+  "actor": "RB05-055",
+  "view": "V08 three-quarter left, no mirror",
+  "status": "PARTIAL_MATERIAL_HANDOFF_K0_CANDIDATE_H02_BLOCKED",
+  "master": {
+    "path": "design/enemies/hilandera-negra-turnaround-360.png",
+    "sha256": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+    "size": [
+      1916,
+      821
+    ],
+    "bytes": 1554876,
+    "unchanged": true,
+    "crop_xyxy": [
+      1650,
+      255,
+      1916,
+      492
+    ],
+    "manual_alpha_bbox_in_crop": [
+      13,
+      18,
+      251,
+      224
+    ]
+  },
+  "references": {
+    "wave2": "design/enemies/rm05-hilandera-ola2-v002.json",
+    "wave3": "docs/RB10_RUNEMOTION_M01_OLA3.md",
+    "layout": "design/combat/rb07/runemotion-m01/context-layout-v003.json",
+    "layout_blob": "d9d3c62f961aaa4a4f267f54a469aaeafe39feec"
+  },
+  "assets": [
+    {
+      "id": "K0",
+      "file": "hilandera-k0-v003.png",
+      "bytes": 40087,
+      "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "bbox": [
+        23,
+        20,
+        201,
+        174
+      ],
+      "alpha_pixels": 14854,
+      "status": "CANDIDATE_SOURCE_REVIEW",
+      "remote_sha256_match": true,
+      "visible_supports": [
+        "R1",
+        "R2",
+        "R3",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "method": "original V08 source extraction, manual silhouette mask refined with GrabCut, shadow excluded; nearest-neighbor to fixed cell; not new artwork",
+      "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "size": [
+        224,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "border_transparent": true,
+      "visual_owner_approved": false,
+      "production_export": false
+    },
+    {
+      "id": "K1",
+      "file": "hilandera-k1-v003.png",
+      "bytes": 38360,
+      "sha256": "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+      "bbox": [
+        23,
+        27,
+        201,
+        174
+      ],
+      "alpha_pixels": 14090,
+      "status": "DIAGNOSTIC_CANDIDATE_ANATOMY_PENDING",
+      "remote_sha256_match": true,
+      "visible_supports": [
+        "R1",
+        "R2",
+        "R3",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "method": "whole raster vertical displacement with fixed lower rows; no proof of segment length conservation",
+      "path": "design/enemies/rm05-qa/hilandera-k1-v003.png",
+      "size": [
+        224,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "border_transparent": true,
+      "visual_owner_approved": false,
+      "production_export": false
+    },
+    {
+      "id": "K2",
+      "file": "hilandera-k2-v003.png",
+      "bytes": 35558,
+      "sha256": "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6",
+      "bbox": [
+        18,
+        25,
+        202,
+        167
+      ],
+      "alpha_pixels": 13125,
+      "status": "QA_BLOCKED_LOCAL_REPAIR_REQUIRED",
+      "remote_sha256_match": true,
+      "visible_supports": [
+        "R2",
+        "R3",
+        "L2",
+        "L3"
+      ],
+      "method": "local reconstruction using master texture remapped over continuous limb envelopes; two anterior tips raised; visible support patches preserved; angular joins/occlusions need redraw before clip",
+      "path": "design/enemies/rm05-qa/hilandera-k2-v003.png",
+      "size": [
+        224,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "border_transparent": true,
+      "visual_owner_approved": false,
+      "production_export": false
+    }
+  ],
+  "anatomy": {
+    "ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "id_assignments": "tentative visual correspondence; R4/L4 hidden hypothesis not proven, R3 side and root not proven; no fabricated coordinates",
+    "mouthparts_separate": true,
+    "tips_K0_K1": {
+      "R1": [
+        30,
+        170
+      ],
+      "R2": [
+        61,
+        159
+      ],
+      "R3": [
+        128,
+        157
+      ],
+      "R4": null,
+      "L1": [
+        153,
+        173
+      ],
+      "L2": [
+        185,
+        166
+      ],
+      "L3": [
+        196,
+        157
+      ],
+      "L4": null
+    },
+    "tips_K2_ground": {
+      "R1": null,
+      "R2": [
+        61,
+        159
+      ],
+      "R3": [
+        128,
+        157
+      ],
+      "R4": null,
+      "L1": null,
+      "L2": [
+        185,
+        166
+      ],
+      "L3": [
+        196,
+        157
+      ],
+      "L4": null
+    },
+    "K2_front_raised": [
+      "L1",
+      "R1"
+    ],
+    "support_counts_expected": [
+      8,
+      8,
+      6
+    ],
+    "visible_support_counts": [
+      6,
+      6,
+      4
+    ],
+    "root_mapping_verified": false,
+    "hidden_surfaces_verified": false,
+    "anatomical_segment_lengths_verified": false,
+    "shadow_baked": false,
+    "shadow_path": null,
+    "shadow_note": "compositor may omit; no independent shadow asset required for review; no VFX"
+  },
+  "qa": {
+    "pixel_format": "PASS",
+    "same_canvas": "PASS",
+    "transparent_border": "PASS",
+    "K0_K1_rows_y153_to191_rgba_exact": "PASS",
+    "K2_four_retained_11px_wide_patches_y153_to191_rgba_exact": "PASS",
+    "source_identity": "K0 direct extraction, K1/K2 retain body pattern; K2 joint geometry FAIL for production",
+    "K0_minor_edge_gray": "REVIEW",
+    "visual_occlusion": "NOT_VERIFIED",
+    "animation": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "remote_pose_hashes": "PASS downloaded all 3 and compared SHA256",
+    "evidence_remote_hashes": "NOT_VERIFIED, listed names and sizes"
+  },
+  "layout_test": {
+    "owner": "RB07",
+    "method": "diagnostic projection into current v003 only; no competing layout",
+    "local_pivot_candidate": [
+      112,
+      166
+    ],
+    "anchor_current": [
+      296,
+      246
+    ],
+    "offset": [
+      184,
+      80
+    ],
+    "scale": 1,
+    "projected_bbox": {
+      "K0": [
+        207,
+        100,
+        385,
+        254
+      ],
+      "K1": [
+        207,
+        107,
+        385,
+        254
+      ],
+      "K2": [
+        202,
+        105,
+        386,
+        247
+      ]
+    },
+    "projected_tips_K0_K1": {
+      "R1": [
+        214,
+        250
+      ],
+      "R2": [
+        245,
+        239
+      ],
+      "R3": [
+        312,
+        237
+      ],
+      "L1": [
+        337,
+        253
+      ],
+      "L2": [
+        369,
+        246
+      ],
+      "L3": [
+        380,
+        237
+      ]
+    },
+    "floor_manual_6_of_6": true,
+    "column_intersections_at_visible_tips": 0,
+    "reserved_visible_rect": [
+      206,
+      99,
+      386,
+      254
+    ],
+    "K2_left_overflow_px": 4,
+    "viewport_clipping": false,
+    "actual_footprint_verified": false,
+    "final_pivot": null,
+    "notes": "R1 and L3 outside the x extent of support reservation by 2 and 4 px respectively; inside manual floor. K2 is blocked regardless. RB07 owns update."
+  },
+  "evidence": [
+    {
+      "path": "design/enemies/rm05-qa/rm05-poses-comparativa-v003.png",
+      "size": [
+        1344,
+        432
+      ],
+      "bytes": 120885,
+      "sha256": "2c03684c62ab2a62e1970b22cbc37202afef8c529c1f97e0c952d653e0171dbb"
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-anatomia-raster-v003.png",
+      "size": [
+        1480,
+        900
+      ],
+      "bytes": 222151,
+      "sha256": "d16faada335751fb35e5bc359f4d6e6618e9babcb8f0e81fb86b15eefca8333e"
+    }
+  ],
+  "handoff": {
+    "H01": "K0 available for RB08 source review; static neutral and small secondary motion only if source, occlusion and contour checks pass; no claim of validated H01",
+    "H02": "blocked: K1 deformation and K2 angular reconstructed joints must be repaired/reviewed; confirm hidden roots/local redraw; H02 transition once to HOLD, never executes attack",
+    "RB07": "use actual bbox and candidate pivot for v003 review, decide one common revision; do not use K2 as approved",
+    "RB10": "review partial material handoff, no L2/L3"
+  },
+  "new_clips": 0,
+  "production_exported": false,
+  "integrated": false,
+  "board_validated": false
+}
