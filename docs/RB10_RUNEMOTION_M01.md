@@ -52,3 +52,7 @@ El propietario incorpora RB11 — Nexus Integration Lab como ejecutor técnico m
 
 ## Revisión 004 — NEXUS Studio oficial
 El propietario confirma NEXUS Studio operativo desde su computador; RB11 mantiene la plataforma privada existente (#39) como canal de revisión, catálogo y simulación técnica, sin autoridad sobre canon ni reglas. [Estándar operativo v001](RB10_NEXUS_STUDIO_STANDARD_V001.md) y [esquema de entrega](../design/studio/delivery-schema-v001.json) actualizan reparto, indexación y gates tras #34–39. RuneMotion P0: T01 conservar, H01 fuente/máscara #36/#37 habilitadas para candidato, H02 K2 v005 aún bloqueada, CONTEXTO v004 con erratum R2, RM09 fixture web con mismo CLI. No aprobación artística automática. Catálogo P1 independiente, no bloquear L1 ni abrir L2/L3, firmware, campaña o placa. RB10 mantiene dirección y propietario aprueba. No otro portal.
+
+
+## Revisión 005 — Convergencia MVP y primera aventura jugable
+Aplicar [orden MVP → Jugable-01 → Expansiones](RB10_MVP_JUGABLE_01.md). Priorizar experiencia web conectada y salida física por gate, no cierre documental ni catálogo. MVP laboratorio A20.S01–S04, capacidades y fin de prueba; Jugable-01 aventura A20 completa hasta END después del gate MVP; expansiones congeladas. Excepciones acotadas de candidatos de movimiento/combate/G01 solo en laboratorio, sin promover canon ni cerrar L1 automáticamente. RB11 único escritor, reparar #41, preservar #43, H02 simplificada un intento, hardware con autorización específica.

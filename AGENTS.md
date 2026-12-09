@@ -88,3 +88,7 @@ RB11 puede mantener el portal privado NEXUS Studio en DON-SERVER, únicamente co
 
 ### RB10 — NEXUS Studio oficial (2026-12-09)
 El propietario confirmó acceso privado desde su PC. Aplicar [estándar de operación y entrega v001](docs/RB10_NEXUS_STUDIO_STANDARD_V001.md) y [esquema de intercambio](design/studio/delivery-schema-v001.json). RB11 mantiene el portal existente e indexa recursos reales de GitHub/Drive RuneBoy; custodios confirman semántica y RB10/propietario decisiones. No duplicar manifiestos históricos, no aprobar por hash ni por importación, no regenerar recursos. Eventos humanos por recurso/revisión/hash, exportación sanitizada por PR; no cambios automáticos de fuentes. H01 gate fuente/máscara #36/#37 habilitado para candidato, H02 v005 aún bloqueada; L1 P0, catálogo P1 paralelo, L2/L3/firmware/placa congelados. No crear otro portal ni cambiar red/servicios Don.
+
+
+### Mandato RB10 — MVP y Jugable-01
+Leer [orden de convergencia](docs/RB10_MVP_JUGABLE_01.md), que reemplaza prioridades anteriores dentro del slice delimitado. MVP de capacidades, después primera aventura completa compartible, luego expansiones. No más inventarios generales ni trabajo creativo fuera del camino crítico. RB11 único escritor runtime/Studio; catálogo existente se conserva ocultando ruido por defecto. No declarar H02/L1 aprobados ni iniciar firmware físico sin gate del propietario. Mantener canon, pruebas, seguridad y servicios Don.
