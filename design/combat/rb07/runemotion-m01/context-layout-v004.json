@@ -1,0 +1,550 @@
+{
+  "schema": "rm07-context-layout-v004",
+  "owner": "RB07",
+  "milestone": "M0.1",
+  "wave": 4,
+  "scene_id": "A20.S04",
+  "camera": "CONTEXTO",
+  "status": "single_work_layout_candidate_manifest_geometry_checked_raster_composition_pending_RB11",
+  "supersedes": "context-layout-v003.json",
+  "canvas": [
+    410,
+    502
+  ],
+  "origin": "top_left_x_right_y_down",
+  "scene_rect": [
+    24,
+    50,
+    386,
+    278
+  ],
+  "background": {
+    "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+    "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "native_size": [
+      410,
+      502
+    ],
+    "source_crop_xyxy": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "transform": "identity; crop at same screen coords; no scaling",
+    "approval": "candidate_pending_owner"
+  },
+  "ui": {
+    "header": [
+      24,
+      12,
+      386,
+      46
+    ],
+    "action_rects": [
+      [
+        24,
+        290,
+        199,
+        378
+      ],
+      [
+        211,
+        290,
+        386,
+        378
+      ]
+    ],
+    "navigation_rect": [
+      24,
+      390,
+      386,
+      478
+    ],
+    "min_touch_px": [
+      88,
+      88
+    ],
+    "gap_px": 12,
+    "margin_px": 24,
+    "G01_visible": false
+  },
+  "actors": {
+    "Tovan": {
+      "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "view": "3/4 screen right no mirror",
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "start": [
+        104,
+        274
+      ],
+      "top_left": [
+        8,
+        58
+      ],
+      "visible_bbox_start": [
+        40,
+        66,
+        156,
+        274
+      ],
+      "historical_idle_envelope": [
+        28,
+        66,
+        160,
+        274
+      ],
+      "actual_K0_projected_alpha_support_rects": [
+        [
+          76,
+          272,
+          98,
+          274
+        ],
+        [
+          128,
+          272,
+          146,
+          274
+        ]
+      ],
+      "pelvis_landmark_px_source": [
+        51,
+        69
+      ],
+      "pelvis_projected_approx": [
+        110,
+        196
+      ],
+      "foot_contact_status": "T01 metadata reports invariant sole pixels; projection verified arithmetically; binary and mask rerun RB11 pending",
+      "root_motion": [
+        0,
+        0
+      ],
+      "clip_candidate": {
+        "id": "tovan-combat-idle-l1-candidate-v001",
+        "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
+        "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+        "bytes": 14260,
+        "metadata": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+        "metadata_blob": "0e1652147291e1856c7561701c8db5f0a3b87692",
+        "atlas_size": [
+          384,
+          112
+        ],
+        "cell_rects": [
+          [
+            0,
+            0,
+            96,
+            112
+          ],
+          [
+            96,
+            0,
+            96,
+            112
+          ],
+          [
+            192,
+            0,
+            96,
+            112
+          ],
+          [
+            288,
+            0,
+            96,
+            112
+          ]
+        ],
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          1
+        ],
+        "frame_durations_ms": [
+          560,
+          240,
+          240,
+          480,
+          320,
+          320
+        ],
+        "cycle_ms": 2160,
+        "loop": true,
+        "in_place": true,
+        "projected_bbox_union": [
+          40,
+          66,
+          156,
+          274
+        ],
+        "projected_support_points": [
+          [
+            86,
+            274
+          ],
+          [
+            136,
+            274
+          ]
+        ],
+        "status": "candidate_not_approved; RB11 verifies binary/scene; RB08 perceptual review"
+      }
+    },
+    "RB05-055": {
+      "view": "V08 3/4 screen left no mirror",
+      "reserved_visible_rect": [
+        198,
+        98,
+        386,
+        256
+      ],
+      "start": [
+        294,
+        246
+      ],
+      "support_reservation": [
+        210,
+        234,
+        381,
+        256
+      ],
+      "scale": 1,
+      "pivot": [
+        112,
+        166
+      ],
+      "cell": [
+        224,
+        192
+      ],
+      "actual_footprint": null,
+      "leg_contacts": null,
+      "pose_rgba": {
+        "K0": {
+          "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+          "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+          "status": "candidate static reference only; H01 only after RB05/RB08 source gate"
+        },
+        "K1": {
+          "path": "design/enemies/rm05-qa/hilandera-k1-v003.png",
+          "sha256": "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+          "status": "diagnostic only, anatomy pending"
+        },
+        "K2": {
+          "path": "design/enemies/rm05-qa/hilandera-k2-v003.png",
+          "sha256": "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6",
+          "status": "blocked anatomy; never interpolate or include in playable loop"
+        }
+      },
+      "status": "fixed work registration 1x; visible tips are tentative manifest annotations, not certified contacts; no physical footprint or hidden root claims",
+      "top_left": [
+        182,
+        80
+      ],
+      "projected_pose_bounds": {
+        "K0": [
+          205,
+          100,
+          383,
+          254
+        ],
+        "K1": [
+          205,
+          107,
+          383,
+          254
+        ],
+        "K2": [
+          200,
+          105,
+          384,
+          247
+        ]
+      },
+      "projected_visible_tip_candidates": {
+        "K0": {
+          "R1": [
+            212,
+            250
+          ],
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": [
+            335,
+            253
+          ],
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        },
+        "K1": {
+          "R1": [
+            212,
+            250
+          ],
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": [
+            335,
+            253
+          ],
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        },
+        "K2": {
+          "R1": null,
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": null,
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        }
+      },
+      "support_diagnostic_radius_px": 2,
+      "root_motion": [
+        0,
+        0
+      ]
+    }
+  },
+  "anchors": {
+    "C.start": [
+      104,
+      274
+    ],
+    "C.threat": [
+      294,
+      246
+    ],
+    "C.column_cover": null,
+    "C.ground_impact": null,
+    "C.exit_to_G": null,
+    "C.safe_checkpoint": null,
+    "C.retreat_safe": null
+  },
+  "floor": {
+    "polygon_manual": [
+      [
+        24,
+        244
+      ],
+      [
+        42,
+        228
+      ],
+      [
+        64,
+        222
+      ],
+      [
+        85,
+        230
+      ],
+      [
+        114,
+        231
+      ],
+      [
+        137,
+        235
+      ],
+      [
+        145,
+        222
+      ],
+      [
+        203,
+        217
+      ],
+      [
+        260,
+        218
+      ],
+      [
+        300,
+        222
+      ],
+      [
+        350,
+        226
+      ],
+      [
+        386,
+        232
+      ],
+      [
+        386,
+        300
+      ],
+      [
+        24,
+        300
+      ]
+    ],
+    "status": "RB02 approximate manual polygon, not navigation",
+    "mask": {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-floor-mask-L1.png",
+      "bytes": 612,
+      "sha256": "055182ae5c70584abcbe4dfe7c33453079d6155701e68b5d81c73acee94782a9",
+      "mode": "L",
+      "dimensions": [
+        410,
+        502
+      ],
+      "selected_value": 255,
+      "usage": "QA only, no foreground occlusion"
+    },
+    "mask_use": "binary floor for QA, subtract column base, intersect viewport; evaluate support sample regions only, not entire elevated actor silhouette"
+  },
+  "column": {
+    "support_polygon_manual": [
+      [
+        141,
+        243
+      ],
+      [
+        181,
+        243
+      ],
+      [
+        187,
+        250
+      ],
+      [
+        194,
+        260
+      ],
+      [
+        194,
+        265
+      ],
+      [
+        179,
+        269
+      ],
+      [
+        140,
+        268
+      ],
+      [
+        130,
+        264
+      ],
+      [
+        135,
+        254
+      ]
+    ],
+    "mask_required_L1": false,
+    "mask_status": "base mask only QA; NOT foreground silhouette; no apply to actor pixels; no separate occluder expected from fixed projected bounds; RB11 visually verify and report RB02/RB07 if necessary",
+    "base_mask": {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-column-base-mask-L1.png",
+      "bytes": 455,
+      "sha256": "eb74c971ad2d3bd63fae09d36584b81c05a3915471b98315b63247d858bb0455",
+      "mode": "L",
+      "dimensions": [
+        410,
+        502
+      ],
+      "selected_value": 255,
+      "usage": "QA only, no foreground occlusion"
+    }
+  },
+  "layers": [
+    "background_native_crop",
+    "enemy_flat_rgba_K0_static_or_validated_H01_H02",
+    "Tovan_flat_rgba_T01",
+    "HUD"
+  ],
+  "routes": {
+    "logical_return": [
+      "C",
+      "G",
+      "U",
+      "E"
+    ],
+    "route_verified": false,
+    "safe_anchor_confirmed": false,
+    "status": "deferred; no L2/L3 movement/contact"
+  },
+  "active_lot": [
+    "T01",
+    "H01",
+    "H02"
+  ],
+  "hold": "H02 maintained without attack",
+  "G01": "hidden",
+  "vfx": "none",
+  "qa": "qa-ola4-v004.json",
+  "evidence_directory": "design/combat/rb07/runemotion-m01/ola4/ (logical destination; RB11 private out package per OAuth policy, no new Drive or public binary yet)",
+  "constraints": [
+    "no new perspective",
+    "no new actor or background",
+    "no T07/L2/L3",
+    "no per-pose scaling",
+    "no world movement or damage",
+    "no firmware"
+  ],
+  "source_snapshot": "165f542cf89695bd124155e5591bb1fbfb2a2b1c",
+  "revision_reason": "actual declared K0/K1 tips outside v003 support reservation; K2 left bbox overflow and zero right clearance; retain one common camera and shift enemy -2px x at fixed 1x",
+  "shadow_policy": "omit; RB05 shadow excluded and no independent verified asset; no fabricated shadow",
+  "rb11_handoff": "docs/RB07_RM07_M01_OLA4.md",
+  "acceptance": "pending actual RGBA composition 410x502, mask and perceptual review; K2 geometry PASS does not release H02",
+  "geometry_verified_scope": "declared bbox/visible tips and manual polygons only; no independent binary reads in Ola4"
+}

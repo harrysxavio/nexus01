@@ -28,3 +28,7 @@ No IDs privados Drive en repo, no duplicar binarios en GitHub. Dos PNG del mismo
 - RB08: usar H01/H02 solo con referencias válidas, transición única K1→K2 y HOLD sin ataque. No generar L2/L3.
 - RB06: usar layout para preview opcional; mantener TECH_CHECKPOINT, sin ruta segura/ataque/damage antes de resolver y persistir; demo independiente con proxy autorizada.
 Estado: candidato material y transferido; aprobación visual NO; exportación productiva NO; integración NO; placa NO. Siguiente mínimo RB05 entrega K0–K2, RB08 devuelve T01 candidato, RB07 reconcilia esas poses una vez con C v003 y actualiza si necesario. No esperar para producción individual ni prototipo offline. 
+
+
+## Actualización Ola 4
+Para integración de los candidatos #25/#26 prevalece [RM-07 Ola 4](RB07_RM07_M01_OLA4.md) y context-layout-v004.json tras fusión. Las reservas y estado de poses de v003 quedan históricos.

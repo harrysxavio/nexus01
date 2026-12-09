@@ -1,0 +1,448 @@
+{
+  "schema": "rm07-ola4-v004-metadata-qa",
+  "status": "PASS_MANIFEST_PROJECTION_ONLY",
+  "source_snapshot": "165f542cf89695bd124155e5591bb1fbfb2a2b1c",
+  "sources": [
+    {
+      "path": "design/combat/rb07/runemotion-m01/context-layout-v003.json",
+      "blob": "d9d3c62f961aaa4a4f267f54a469aaeafe39feec"
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+      "blob": "0e1652147291e1856c7561701c8db5f0a3b87692"
+    },
+    {
+      "path": "design/enemies/rm05-hilandera-ola3-v003.json",
+      "blob": "3ba3f9feaa45b1c8e6c85f8d724c2d002d23f378"
+    },
+    {
+      "path": "design/environments/rm03-m01-ola3-floor-qa-v001.json",
+      "blob": "c6f607db7932ef9fa1f0a391d0c36b739b8c445a"
+    }
+  ],
+  "method": "Executed JS arithmetic on merged metadata: x_screen=anchor_x+scale*(x_local-pivot_x), y likewise. Half-open XYXY, point-in-polygon and minimum Euclidean distance to polygon segments. Rect containment in floor checked on corners and top polygon breakpoints within x span; manual polygon floor is x-monotone over support reserve. No PNG/mask bytes downloaded; no visual/perceptual tests run. RB11 runs actual checks.",
+  "tests": [
+    {
+      "id": "T01 four projected cells within viewport",
+      "status": "PASS"
+    },
+    {
+      "id": "T01 bbox constant",
+      "status": "PASS"
+    },
+    {
+      "id": "T01 declared sole runs invariant",
+      "status": "PASS"
+    },
+    {
+      "id": "T01 six sequence entries total 2160ms",
+      "status": "PASS"
+    },
+    {
+      "id": "K0 K1 K2 declared alpha bounds within reserve and viewport",
+      "status": "PASS"
+    },
+    {
+      "id": "right viewport clearance at least 2px",
+      "status": "PASS"
+    },
+    {
+      "id": "16 declared visible tip instances clear floor and column by >=2px and fit support reserve",
+      "status": "PASS"
+    },
+    {
+      "id": "support rectangle fits manual floor and clears column",
+      "status": "PASS"
+    },
+    {
+      "id": "minimum actual T01 bbox gap 44px",
+      "status": "PASS"
+    },
+    {
+      "id": "touch controls >=88 and gap12",
+      "status": "PASS"
+    }
+  ],
+  "results": {
+    "tovan_frames": [
+      {
+        "index": 0,
+        "bbox": [
+          40,
+          66,
+          156,
+          274
+        ]
+      },
+      {
+        "index": 1,
+        "bbox": [
+          40,
+          66,
+          156,
+          274
+        ]
+      },
+      {
+        "index": 2,
+        "bbox": [
+          40,
+          66,
+          156,
+          274
+        ]
+      },
+      {
+        "index": 3,
+        "bbox": [
+          40,
+          66,
+          156,
+          274
+        ]
+      }
+    ],
+    "hilandera_poses": [
+      {
+        "id": "K0",
+        "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+        "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+        "bytes": 40087,
+        "source_bbox": [
+          23,
+          20,
+          201,
+          174
+        ],
+        "projected_bbox": [
+          205,
+          100,
+          383,
+          254
+        ],
+        "margin_right": 3,
+        "tips_projected": {
+          "R1": [
+            212,
+            250
+          ],
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": [
+            335,
+            253
+          ],
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        },
+        "tip_checks": [
+          {
+            "id": "R1",
+            "p": [
+              212,
+              250
+            ],
+            "clearance_floor_px": 32.837,
+            "clearance_column_px": 20.591,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "R2",
+            "p": [
+              243,
+              239
+            ],
+            "clearance_floor_px": 21.295,
+            "clearance_column_px": 53.31,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "R3",
+            "p": [
+              310,
+              237
+            ],
+            "clearance_floor_px": 14.155,
+            "clearance_column_px": 118.258,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L1",
+            "p": [
+              335,
+              253
+            ],
+            "clearance_floor_px": 28.11,
+            "clearance_column_px": 141.174,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L2",
+            "p": [
+              367,
+              246
+            ],
+            "clearance_floor_px": 16.933,
+            "clearance_column_px": 173.566,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L3",
+            "p": [
+              378,
+              237
+            ],
+            "clearance_floor_px": 6.247,
+            "clearance_column_px": 185.432,
+            "inside_reserve_radius2": true
+          }
+        ],
+        "source_status": "CANDIDATE_SOURCE_REVIEW"
+      },
+      {
+        "id": "K1",
+        "path": "design/enemies/rm05-qa/hilandera-k1-v003.png",
+        "sha256": "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+        "bytes": 38360,
+        "source_bbox": [
+          23,
+          27,
+          201,
+          174
+        ],
+        "projected_bbox": [
+          205,
+          107,
+          383,
+          254
+        ],
+        "margin_right": 3,
+        "tips_projected": {
+          "R1": [
+            212,
+            250
+          ],
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": [
+            335,
+            253
+          ],
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        },
+        "tip_checks": [
+          {
+            "id": "R1",
+            "p": [
+              212,
+              250
+            ],
+            "clearance_floor_px": 32.837,
+            "clearance_column_px": 20.591,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "R2",
+            "p": [
+              243,
+              239
+            ],
+            "clearance_floor_px": 21.295,
+            "clearance_column_px": 53.31,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "R3",
+            "p": [
+              310,
+              237
+            ],
+            "clearance_floor_px": 14.155,
+            "clearance_column_px": 118.258,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L1",
+            "p": [
+              335,
+              253
+            ],
+            "clearance_floor_px": 28.11,
+            "clearance_column_px": 141.174,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L2",
+            "p": [
+              367,
+              246
+            ],
+            "clearance_floor_px": 16.933,
+            "clearance_column_px": 173.566,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L3",
+            "p": [
+              378,
+              237
+            ],
+            "clearance_floor_px": 6.247,
+            "clearance_column_px": 185.432,
+            "inside_reserve_radius2": true
+          }
+        ],
+        "source_status": "DIAGNOSTIC_CANDIDATE_ANATOMY_PENDING"
+      },
+      {
+        "id": "K2",
+        "path": "design/enemies/rm05-qa/hilandera-k2-v003.png",
+        "sha256": "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6",
+        "bytes": 35558,
+        "source_bbox": [
+          18,
+          25,
+          202,
+          167
+        ],
+        "projected_bbox": [
+          200,
+          105,
+          384,
+          247
+        ],
+        "margin_right": 2,
+        "tips_projected": {
+          "R1": null,
+          "R2": [
+            243,
+            239
+          ],
+          "R3": [
+            310,
+            237
+          ],
+          "R4": null,
+          "L1": null,
+          "L2": [
+            367,
+            246
+          ],
+          "L3": [
+            378,
+            237
+          ],
+          "L4": null
+        },
+        "tip_checks": [
+          {
+            "id": "R2",
+            "p": [
+              243,
+              239
+            ],
+            "clearance_floor_px": 21.295,
+            "clearance_column_px": 53.31,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "R3",
+            "p": [
+              310,
+              237
+            ],
+            "clearance_floor_px": 14.155,
+            "clearance_column_px": 118.258,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L2",
+            "p": [
+              367,
+              246
+            ],
+            "clearance_floor_px": 16.933,
+            "clearance_column_px": 173.566,
+            "inside_reserve_radius2": true
+          },
+          {
+            "id": "L3",
+            "p": [
+              378,
+              237
+            ],
+            "clearance_floor_px": 6.247,
+            "clearance_column_px": 185.432,
+            "inside_reserve_radius2": true
+          }
+        ],
+        "source_status": "QA_BLOCKED_LOCAL_REPAIR_REQUIRED"
+      }
+    ],
+    "tip_instances": 16,
+    "unique_visible_K0_K1": 6,
+    "unique_visible_K2": 4,
+    "minimum_tip_floor_clearance_px": 6.247,
+    "minimum_tip_column_clearance_px": 20.591,
+    "support_reserve_min_corner_or_breakpoint_floor_clearance_px": 2.795,
+    "minimum_T01_enemy_bbox_gap_px": 44,
+    "minimum_historical_idle_envelope_gap_px": 40,
+    "old_v003_K0_tips_outside_reserve": [
+      "R1",
+      "L3"
+    ],
+    "old_v003_K2_left_reservation_overflow_px": 4,
+    "new_K2_left_reservation_overflow_px": 0
+  },
+  "not_verified": [
+    "binary bytes/alpha of T01 atlas and K0/K1/K2 in this turn",
+    "actual pixel mask sample checks",
+    "K0 edge gray/hidden leg root and occlusion review",
+    "K1 flexion and K2 anatomical joints",
+    "actual rendered composition and GIF",
+    "C approval",
+    "hardware"
+  ],
+  "blocked": [
+    "H02",
+    "K2 interpolation",
+    "K1 animation until RB05/RB08 review"
+  ],
+  "expected_RB11_outputs": [
+    "scene-t01-k0-review-410x502.png",
+    "scene-t01-k0-review-410x502.gif",
+    "scene-t01-k0-overlay-410x502.png",
+    "scene-k1-diagnostic-410x502.png (optional diagnostic only)",
+    "scene-k2-blocked-diagnostic-410x502.png (optional diagnostic only)",
+    "qa-context-v004.json"
+  ]
+}
