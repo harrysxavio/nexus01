@@ -1,7 +1,7 @@
 {
-  "schema": "rb03-rm02-candidate-v001",
+  "schema": "rb03-rm02-candidate-v002",
   "rm_id": "RM-02",
-  "status": "editorial_review",
+  "status": "ola2_contract_review",
   "runtime_authorized": false,
   "canon": false,
   "source": {
@@ -47,8 +47,8 @@
     ],
     "max_backgrounds": 4,
     "background_groups": [
-      "optional_santuario",
-      "E_U",
+      "SAN_optional",
+      "E",
       "G",
       "C"
     ],
@@ -59,11 +59,23 @@
       "C.safe_checkpoint",
       "C.exit_to_G",
       "G.exit_to_U",
-      "U.exit_to_E"
+      "U.exit_to_E",
+      "C.ground_impact"
     ],
     "authority": "RM-03",
     "validated": false,
-    "gate": "No canonical travel or physical movement without validated anchors and return. Neutral fixture only for explicitly labeled noncanonical preview."
+    "gate": "No canonical travel. For fixture, explicitly tagged proxy geometry may demonstrate semantics; only validated fixture anchor permits a fixture-safe boundary, never canonical safety. No teleport. R/S reserved.",
+    "anchor_aliases": {
+      "C.start": "C.tovan_start",
+      "C.column_cover": "C.cover_near_column",
+      "C.threat": "C.hilandera_start",
+      "C.safe_checkpoint": "C.retreat_safe",
+      "C.exit_to_G": "C.exit_to_G",
+      "G.exit_to_U": "G.back_to_U",
+      "U.exit_to_E": null,
+      "C.ground_impact": "C.ground_impact"
+    },
+    "anchor_aliases_status": "candidate crosswalk to RM03 v001; U is logical transition; coordinate and traversability validation pending RM03; null is unresolved"
   },
   "texts": {
     "intro": {
@@ -108,34 +120,44 @@
       "scene": "A20.S04",
       "text": "La Hilandera se encogió. Por un instante, el cuerpo quedó casi inmóvil.\n\nTovan vio cómo cambiaba el peso de sus patas.\n\nEstaba a punto de lanzarse.",
       "requires": [
-        "enemy_active",
-        "threat_announced"
+        "announce"
       ]
     },
     "evade": {
       "scene": "A20.S04.A",
       "text": "Tovan se apartó. Las patas golpearon el suelo, levantando fragmentos de piedra. La columna quedó entre ambos",
       "requires": [
+        "committed",
+        "resolved_action_evade",
         "evade_success",
+        "threat_executed",
         "ground_contact",
         "stone_fragments_confirmed",
         "cover_reached",
-        "damage_zero"
+        "column_between_confirmed",
+        "damage_zero",
+        "actor_not_hit"
       ]
     },
     "evade_short": {
       "scene": "A20.S04.A",
       "text": "Tovan se apartó.",
       "requires": [
+        "committed",
+        "resolved_action_evade",
         "evade_success",
-        "damage_zero"
+        "damage_zero",
+        "actor_not_hit"
       ]
     },
     "evade_failed": {
       "scene": "A20.S04.A",
       "text": "El salto cerró el espacio. Tovan buscó apoyo antes de que la criatura volviera a girarse",
       "requires": [
+        "committed",
+        "resolved_action_evade",
         "evade_failed",
+        "threat_executed",
         "space_closed",
         "support_sought",
         "enemy_turn_confirmed"
@@ -145,7 +167,8 @@
       "scene": "A20.S04.B",
       "text": "Tovan desvió el ataque y respondió cuando quedó espacio. La Hilandera se replegó un instante",
       "requires": [
-        "deflected",
+        "committed",
+        "deflected_confirmed",
         "counter_confirmed",
         "enemy_recoil_confirmed"
       ],
@@ -155,41 +178,52 @@
       "scene": "A20.S04.B",
       "text": "La criatura resistió la acción y recuperó su posición",
       "requires": [
+        "committed",
+        "resolved_action_defend",
         "defense_failed",
         "enemy_resisted",
-        "enemy_position_recovered"
+        "enemy_position_recovered",
+        "enemy_recovery_confirmed"
       ]
     },
     "barrier": {
       "scene": "A20.S04.BARRIER",
       "text": "El impacto perdió fuerza antes de alcanzar a Tovan",
       "requires": [
-        "barrier_applied",
+        "committed",
+        "support_confirmed",
         "mitigation_confirmed",
-        "impact_confirmed"
+        "impact_confirmed",
+        "mitigation_before_actor_confirmed"
       ]
     },
     "retreat": {
       "scene": "A20.S09D",
       "text": "Desde el último lugar seguro alcanzado, Tovan conservó los tramos que había podido comprobar",
       "requires": [
-        "safe_arrival_confirmed",
-        "references_checked",
-        "retreat_or_defer_confirmed"
+        "committed",
+        "retreat_committed",
+        "references_checked"
       ]
     },
     "checkpoint": {
       "scene": "A20.S10",
       "text": "Tovan permaneció en el tramo firme. La salida seguía siendo una pregunta pendiente",
       "requires": [
+        "committed",
         "safe_anchor_confirmed"
-      ]
+      ],
+      "boundary_override": "A verified separate persisted retreat can establish current safe anchor; boundary uses authoritative latest position, not pre-retreat state."
     },
     "deflected_only": {
       "scene": "A20.S04.B",
       "text": "Tovan desvió el ataque",
       "requires": [
-        "deflected"
+        "committed",
+        "resolved_action_defend",
+        "defense_confirmed",
+        "counter_not_confirmed",
+        "deflected_confirmed"
       ]
     }
   },
@@ -205,14 +239,16 @@
     {
       "id": "ANNOUNCE",
       "next": [
-        "DECIDE"
+        "DECIDE",
+        "TECH_CHECKPOINT"
       ],
       "demands": [
         "T01",
         "H01",
         "H02"
       ],
-      "mutation": false
+      "mutation": false,
+      "notes": "H02 HOLD indefinitely: no attack, mutation, timer or charge; only pre-decision snapshot. If no viable ordinary action, use technical checkpoint rather than offer false decision."
     },
     {
       "id": "DECIDE",
@@ -240,13 +276,13 @@
         {
           "id": "G01",
           "label": "Barrera",
-          "eligible": "mapping_valid && learned_active && target_valid && reserve_valid && effect_valid",
+          "eligible": "g01_eligible",
           "optional": true,
           "default_enabled": false
         }
       ],
       "max_local_interventions": 1,
-      "notes": "Suggestions only; O motor chooses; G01 replaces suggestion; two large buttons/page."
+      "notes": "A/B suggestions filtered by affordance; O no influence and dispatch actual result; G01 replaces suggestion and defaults hidden. Two large buttons per page."
     },
     {
       "id": "RESOLVE",
@@ -261,7 +297,7 @@
         "PRESENT",
         "TECH_CHECKPOINT"
       ],
-      "notes": "Atomic result+state+event_id before consequence animation; failure blocks playback."
+      "notes": "Atomic result+state+event_id/revision before consequence animation; verified receipt/readback required. Failed or uncertain save -> technical pause, no consequences."
     },
     {
       "id": "PRESENT",
@@ -278,165 +314,96 @@
         "CHECKPOINT",
         "TECH_CHECKPOINT"
       ],
-      "notes": "Separate ordinary traversal C-G-U-E only when validated; stop at confirmed safe anchor."
+      "notes": "Separate ordinary traversal C-G-U-E only when validated and actually committed; no teleport. Offer only if route verified; boundary only on separate receipt. No A20 completion."
     },
     {
       "id": "CHECKPOINT",
       "next": [],
       "terminal": "demo_only",
-      "notes": "Safe anchor required for S10 prose; no chapter completion, reward, rescue or victory."
+      "notes": "Safe anchor metadata and resulting position both verified, committed state; no campaign writes."
     },
     {
       "id": "TECH_CHECKPOINT",
       "next": [],
       "terminal": "demo_only",
-      "notes": "Technical pause only; no in-world safety claim."
+      "notes": "Technical pause: last valid committed snapshot or initial snapshot on save failure; no S10/retreat prose or safety claim; no repeat consequences."
     }
   ],
   "results": [
     {
       "id": "EVADE_OK",
       "requires": [
+        "committed",
         "resolved_action_evade",
+        "evade_success",
         "cover_reached",
         "damage_zero",
-        "ground_contact"
+        "ground_contact",
+        "threat_executed",
+        "actor_not_hit"
       ],
       "fixture_facts": [
         "a20_cover_established"
-      ],
-      "demands": [
-        "T03",
-        "H03",
-        "H04",
-        "T06",
-        "H05"
       ],
       "text_candidates": [
         "evade",
         "evade_short"
       ],
-      "next_allowed": [
-        "CHECKPOINT",
-        "RETREAT",
-        "TECH_CHECKPOINT"
-      ],
-      "fallback": "pose/text/state; no T05"
+      "fallback": "actual labels if no eligible text"
     },
     {
       "id": "EVADE_FAIL",
       "requires": [
+        "committed",
         "resolved_action_evade",
         "evade_failed"
       ],
       "fixture_facts": [],
-      "demands": [
-        "H03",
-        "T06",
-        "H05"
-      ],
-      "conditional_demands": [
-        {
-          "id": "T05",
-          "if": "actor_hit_confirmed"
-        }
-      ],
       "text_candidates": [
         "evade_failed"
       ],
-      "next_allowed": [
-        "CHECKPOINT",
-        "RETREAT",
-        "TECH_CHECKPOINT"
-      ],
-      "fallback": "actual position/condition labels"
+      "fallback": "actual labels"
     },
     {
       "id": "DEFEND_OK_NO_COUNTER",
       "requires": [
+        "committed",
         "resolved_action_defend",
         "defense_confirmed",
         "counter_not_confirmed"
       ],
       "fixture_facts": [],
-      "demands": [
-        "T02",
-        "T04",
-        "H03",
-        "T06",
-        "H05"
-      ],
-      "conditional_demands": [
-        {
-          "id": "T05",
-          "if": "actor_hit_confirmed"
-        }
-      ],
       "text_candidates": [
         "deflected_only"
       ],
-      "next_allowed": [
-        "CHECKPOINT",
-        "RETREAT",
-        "TECH_CHECKPOINT"
-      ],
-      "fallback": "Only source clause if deflected confirmed; otherwise existing UI condition/action/position labels; never imply counter."
+      "fallback": "actual labels unless deflected explicitly confirmed"
     },
     {
       "id": "DEFEND_FAIL",
       "requires": [
+        "committed",
         "resolved_action_defend",
-        "defense_failed"
+        "defense_failed",
+        "counter_not_confirmed"
       ],
       "fixture_facts": [],
-      "demands": [
-        "T02",
-        "T04",
-        "H03",
-        "T06",
-        "H05"
-      ],
-      "conditional_demands": [
-        {
-          "id": "T05",
-          "if": "actor_hit_confirmed"
-        }
-      ],
       "text_candidates": [
         "defense_failed"
       ],
-      "next_allowed": [
-        "CHECKPOINT",
-        "RETREAT",
-        "TECH_CHECKPOINT"
-      ],
-      "fallback": "actual labels; no automatic damage"
+      "fallback": "actual labels unless enemy resistance and recovery confirmed"
     },
     {
-      "id": "BARRIER_MODIFIER",
+      "id": "PARTIAL_CONFIRMED",
       "requires": [
-        "g01_validated",
-        "barrier_applied",
-        "mitigation_confirmed"
+        "committed"
       ],
       "fixture_facts": [],
-      "demands": [],
-      "optional_vfx": [
-        "G01"
-      ],
-      "text_candidates": [
-        "barrier"
-      ],
-      "next_allowed": [
-        "CHECKPOINT",
-        "RETREAT",
-        "TECH_CHECKPOINT"
-      ],
-      "fallback": "disable choice without mapping; if persisted effect but no graphic use text/state; no cast gesture"
+      "text_candidates": [],
+      "fallback": "confirmed beats only and actual labels; not a failure/victory inferred from unknown; no new narrative"
     }
   ],
   "result_contract": {
-    "owner": "RB06; proposed fields, not approved engine schema",
+    "owner": "RB06/RB10 RM-01 v001; reconciliation candidate, not production",
     "required": [
       "fixture_id",
       "encounter_id",
@@ -462,7 +429,22 @@
       "mitigation_confirmed",
       "safe_anchor_confirmed",
       "route_verified",
-      "persisted"
+      "persisted",
+      "enemy_position_before",
+      "threat_executed",
+      "evade_success",
+      "evade_failed",
+      "defense_failed",
+      "guard_enter_confirmed",
+      "deflected_confirmed",
+      "stone_fragments_confirmed",
+      "column_between_confirmed",
+      "actor_recovery_confirmed",
+      "enemy_recovery_confirmed",
+      "safe_anchor_metadata_valid",
+      "position_matches_safe_anchor",
+      "route_metadata_valid",
+      "storage_receipt_valid"
     ],
     "null_policy": "unknown != true; missing proof suppresses text and cue",
     "dedup": "encounter_id+phase_id+event_id; reject changed payload for same id; replay presentation only",
@@ -478,7 +460,40 @@
       "new_power",
       "a20_first_counter_confirmed"
     ],
-    "notes": "Required fields are interface proposal for RB06; all requires/eligible entries are semantic predicates, not independently settable flags or executable expression strings. Derive from authoritative resolver and validated scene metadata. Missing predicates false. Mapping to motor enum/booleans pending RM-09/RM-07; no damage formulas here. Every fixture fact is isolated and cannot write to campaign. Checkpoint allowed only safe anchor confirmed; RETREAT only validated path/actual movement; otherwise TECH_CHECKPOINT. Actor hit reaction requires actual actor_hit_confirmed, not damage alone; H04 only confirmed ground_contact, T03 only actual evade; defense and G01 modifiers never imply impact. T06/H05 use only real resulting poses and positions. All cue demands are whitelisted P0 demand IDs, not final runtime cue IDs."
+    "notes": "Use authoritative resolver and metadata; semantic fields must be explicit or null; unknown never counts as false or true. Store immutable event payload+result before presentation. Same key and same payload/revision returns stored event; changed payload/revision rejects. No duplicate costs, movement, damage or rewards on skip/reload. No rules, scores or damage calculation added. Fixture-only facts cannot escape namespace.",
+    "conditional": [
+      "space_closed",
+      "support_sought",
+      "enemy_turn_confirmed",
+      "enemy_resisted",
+      "enemy_position_recovered",
+      "impact_confirmed",
+      "mitigation_before_actor_confirmed",
+      "g01_authorized_at_resolution",
+      "retreat_record_persisted",
+      "retreat_separate_event",
+      "retreat_traversal_confirmed",
+      "safe_arrival_confirmed",
+      "arrival_matches_safe_anchor",
+      "references_checked",
+      "retreat_arrival_anchor_valid",
+      "retreat_save_failed"
+    ],
+    "persistence_policy": {
+      "authority": "RB06/RM-09; contract only",
+      "key": [
+        "encounter_id",
+        "phase_id",
+        "event_id"
+      ],
+      "new_event": "resolve once; commit result, state, revision and identity atomically; only verified receipt/readback releases consequence presentation",
+      "identical_replay": "read stored result and present/skip; never call resolver or charge again",
+      "changed_payload_or_revision": "reject conflicting event key, technical pause; do not overwrite stored state",
+      "failed_save": "technical pause with last verified snapshot; no consequence animation or new damage/effect/cost; recheck storage before retry if commit uncertain",
+      "presentation": "skip/missing clip/decode failure/reduced motion/resume changes presentation only; no event mutation; actual confirmed labels when matching asset or text unavailable",
+      "retreat": "separate key and receipt; validate route and actual ordered traversal; failed save retains last committed position; no claim of safe arrival",
+      "boundary": "safe checkpoint only with verified result and safe position metadata; otherwise technical checkpoint, no S10 prose"
+    }
   },
   "qa_vectors": [
     {
@@ -541,5 +556,2142 @@
       "given": "A suggested but motor defends",
       "expect": "defense result; show actual action/motive under rules"
     }
-  ]
+  ],
+  "reconciliation": {
+    "authority": "docs/RB10_RUNEMOTION_M01_OLA2.md",
+    "blob_sha": "9071536fdeb502c852bc0a319f075dea5717345c",
+    "central_contract": "RM-01 v001",
+    "previous_blob": "b71697aba5599bd976b95a4010bd4ef4f6ac0b93",
+    "previous_pr": 8,
+    "composition": "CONTEXTO",
+    "canvas": [
+      410,
+      502
+    ],
+    "perspectives": 1,
+    "context_frame_optional": true,
+    "production_authorized": false,
+    "active_animation_lot": [
+      "T01",
+      "H01",
+      "H02"
+    ],
+    "reserved_demands": [
+      "T03",
+      "H03",
+      "H04",
+      "T02",
+      "T04",
+      "T05",
+      "T06",
+      "H05"
+    ],
+    "note": "L2/L3 are semantic coverage only, not authorization to produce clips."
+  },
+  "predicate_contract": {
+    "revision": "RM02-OLA2-v002",
+    "evaluation": "Strict structural operators eq, all, any, not, nonnegative_number, negative_or_invalid_number. eq is strict typed equality; missing/null never matches true or false. not is logical negation of an explicit test, used only for fail-closed authorization, not to infer factual failure. No eval or executable strings. PRE_DECISION reads only pre-decision authority, ignores stale result data; POST_COMMIT requires verified immutable persisted snapshot and receipt bound to event identity and revision. Predicates derive from authoritative resolver/store/scene metadata, never UI input; fixture metadata cannot establish canonical geometry.",
+    "definitions": {
+      "ordinary_cover_valid": {
+        "eq": [
+          "ordinary_cover_valid",
+          true
+        ]
+      },
+      "ordinary_defense_valid": {
+        "eq": [
+          "ordinary_defense_valid",
+          true
+        ]
+      },
+      "viable_action_exists": {
+        "any": [
+          {
+            "eq": [
+              "ordinary_cover_valid",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "ordinary_defense_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "g01_eligible": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "g01_fixture_enabled",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_mapping_validated",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_binding_validated",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_learned_active",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_target_valid",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_reserve_valid",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "g01_effect_valid",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "ordinary_cover_valid",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "ordinary_defense_valid",
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "committed": {
+        "all": [
+          {
+            "eq": [
+              "stage",
+              "POST_COMMIT"
+            ]
+          },
+          {
+            "eq": [
+              "persisted",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "storage_receipt_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "announce": {
+        "all": [
+          {
+            "eq": [
+              "stage",
+              "PRE_DECISION"
+            ]
+          },
+          {
+            "eq": [
+              "persisted",
+              false
+            ]
+          },
+          {
+            "eq": [
+              "enemy_active",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "threat_announced",
+              true
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "ordinary_cover_valid",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "ordinary_defense_valid",
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "resolved_action_evade": {
+        "eq": [
+          "resolved_action",
+          "evade"
+        ]
+      },
+      "resolved_action_defend": {
+        "eq": [
+          "resolved_action",
+          "defend"
+        ]
+      },
+      "evade_success": {
+        "eq": [
+          "evade_success",
+          true
+        ]
+      },
+      "evade_failed": {
+        "eq": [
+          "evade_failed",
+          true
+        ]
+      },
+      "defense_confirmed": {
+        "eq": [
+          "defense_confirmed",
+          true
+        ]
+      },
+      "defense_failed": {
+        "eq": [
+          "defense_failed",
+          true
+        ]
+      },
+      "counter_not_confirmed": {
+        "eq": [
+          "counter_confirmed",
+          false
+        ]
+      },
+      "deflected_confirmed": {
+        "eq": [
+          "deflected_confirmed",
+          true
+        ]
+      },
+      "threat_executed": {
+        "eq": [
+          "threat_executed",
+          true
+        ]
+      },
+      "ground_contact": {
+        "eq": [
+          "ground_contact",
+          true
+        ]
+      },
+      "actor_hit_confirmed": {
+        "eq": [
+          "actor_hit_confirmed",
+          true
+        ]
+      },
+      "actor_not_hit": {
+        "eq": [
+          "actor_hit_confirmed",
+          false
+        ]
+      },
+      "damage_known": {
+        "nonnegative_number": "damage_applied"
+      },
+      "damage_zero": {
+        "eq": [
+          "damage_applied",
+          0
+        ]
+      },
+      "cover_reached": {
+        "eq": [
+          "cover_reached",
+          true
+        ]
+      },
+      "guard_enter_confirmed": {
+        "eq": [
+          "guard_enter_confirmed",
+          true
+        ]
+      },
+      "actor_recovery_confirmed": {
+        "eq": [
+          "actor_recovery_confirmed",
+          true
+        ]
+      },
+      "enemy_recovery_confirmed": {
+        "eq": [
+          "enemy_recovery_confirmed",
+          true
+        ]
+      },
+      "stone_fragments_confirmed": {
+        "eq": [
+          "stone_fragments_confirmed",
+          true
+        ]
+      },
+      "column_between_confirmed": {
+        "eq": [
+          "column_between_confirmed",
+          true
+        ]
+      },
+      "space_closed": {
+        "eq": [
+          "space_closed",
+          true
+        ]
+      },
+      "support_sought": {
+        "eq": [
+          "support_sought",
+          true
+        ]
+      },
+      "enemy_turn_confirmed": {
+        "eq": [
+          "enemy_turn_confirmed",
+          true
+        ]
+      },
+      "enemy_resisted": {
+        "eq": [
+          "enemy_resisted",
+          true
+        ]
+      },
+      "enemy_position_recovered": {
+        "eq": [
+          "enemy_position_recovered",
+          true
+        ]
+      },
+      "barrier_applied": {
+        "eq": [
+          "barrier_applied",
+          true
+        ]
+      },
+      "mitigation_confirmed": {
+        "eq": [
+          "mitigation_confirmed",
+          true
+        ]
+      },
+      "impact_confirmed": {
+        "eq": [
+          "impact_confirmed",
+          true
+        ]
+      },
+      "mitigation_before_actor_confirmed": {
+        "eq": [
+          "mitigation_before_actor_confirmed",
+          true
+        ]
+      },
+      "support_confirmed": {
+        "all": [
+          {
+            "eq": [
+              "intervention",
+              "G01"
+            ]
+          },
+          {
+            "eq": [
+              "g01_authorized_at_resolution",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "barrier_applied",
+              true
+            ]
+          }
+        ]
+      },
+      "safe_anchor_confirmed": {
+        "all": [
+          {
+            "eq": [
+              "safe_anchor_confirmed",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "safe_anchor_metadata_valid",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "position_matches_safe_anchor",
+              true
+            ]
+          }
+        ]
+      },
+      "route_verified": {
+        "all": [
+          {
+            "eq": [
+              "route_verified",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "route_metadata_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "retreat_committed": {
+        "all": [
+          {
+            "all": [
+              {
+                "eq": [
+                  "route_verified",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "route_metadata_valid",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "retreat_record_persisted",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "retreat_separate_event",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "retreat_traversal_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "safe_arrival_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "arrival_matches_safe_anchor",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "eq": [
+              "retreat_arrival_anchor_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "references_checked": {
+        "eq": [
+          "references_checked",
+          true
+        ]
+      },
+      "retreat_or_defer_confirmed": {
+        "eq": [
+          "retreat_traversal_confirmed",
+          true
+        ]
+      },
+      "safe_arrival_confirmed": {
+        "eq": [
+          "safe_arrival_confirmed",
+          true
+        ]
+      },
+      "context_bosque": {
+        "eq": [
+          "context_bosque",
+          true
+        ]
+      },
+      "position_G_or_gallery_fixture": {
+        "eq": [
+          "position_G_or_gallery_fixture",
+          true
+        ]
+      },
+      "fen_absent": {
+        "eq": [
+          "fen_absent",
+          true
+        ]
+      },
+      "event_stone_confirmed": {
+        "eq": [
+          "event_stone_confirmed",
+          true
+        ]
+      },
+      "position_C_or_chamber_fixture": {
+        "eq": [
+          "position_C_or_chamber_fixture",
+          true
+        ]
+      },
+      "column_visible": {
+        "eq": [
+          "column_visible",
+          true
+        ]
+      },
+      "enemy_visible": {
+        "eq": [
+          "enemy_visible",
+          true
+        ]
+      },
+      "enemy_active": {
+        "eq": [
+          "enemy_active",
+          true
+        ]
+      },
+      "threat_announced": {
+        "eq": [
+          "threat_announced",
+          true
+        ]
+      },
+      "deflected": {
+        "eq": [
+          "deflected_confirmed",
+          true
+        ]
+      },
+      "counter_confirmed": {
+        "eq": [
+          "counter_confirmed",
+          true
+        ]
+      },
+      "enemy_recoil_confirmed": {
+        "eq": [
+          "enemy_recoil_confirmed",
+          true
+        ]
+      },
+      "g01_presentation_binding": {
+        "eq": [
+          "g01_binding_validated",
+          true
+        ]
+      }
+    },
+    "source_roles": {
+      "ordinary_cover_valid": "resolver + validated ordinary route affordance",
+      "ordinary_defense_valid": "resolver + ordinary physical action",
+      "g01_eligible": "RB04 mapping/eligibility + RB06 fixture permission; false by default",
+      "resolved_action": "actual executed action enum evade/defend, not requested suggestion",
+      "evade_success": "resolver success, not inferred from T03",
+      "evade_failed": "explicit resolver failure, not negation of unknown",
+      "defense_confirmed": "resolver confirmed defense success; not necessarily deflection or zero damage",
+      "defense_failed": "explicit resolver failure",
+      "guard_enter_confirmed": "actual guard entry, not merely intention",
+      "threat_executed": "resolver confirmed enemy attack executed",
+      "ground_contact": "confirmed attack-to-ground event, independent of actor contact",
+      "actor_hit_confirmed": "confirmed attack-to-actor contact, independent of damage",
+      "damage_applied": "numeric nonnegative damage from committed resolver, zero known vs null unknown; never derived from clip",
+      "deflected_confirmed": "explicit deflection fact, not equivalent to defense success",
+      "actor_recovery_confirmed": "actor recovered into verified resulting pose/state",
+      "enemy_recovery_confirmed": "enemy recovered into verified resulting pose/state, independent",
+      "enemy_position_recovered": "explicit fact for failure prose; distinct from merely having a pose",
+      "stone_fragments_confirmed": "actual fragments in committed scene outcome, not implied by ground contact or decorative dust",
+      "column_between_confirmed": "validated position geometry between actors, not just column existence",
+      "safe_anchor_metadata_valid": "RM03 validated geometry or labeled validated fixture geometry",
+      "position_matches_safe_anchor": "authoritative resulting position matches safe anchor",
+      "route_metadata_valid": "RM03 or labeled fixture validated route",
+      "retreat_record_persisted": "separate committed movement event bound to original encounter, phase/revision and destination",
+      "retreat_separate_event": "distinct movement event ID verified by store",
+      "retreat_traversal_confirmed": "actual ordered traversal, not plan",
+      "arrival_matches_safe_anchor": "arrival in verified safe position",
+      "g01_authorized_at_resolution": "immutable eligibility decision at resolver time; binding may later be missing for presentation",
+      "mitigation_before_actor_confirmed": "actual mitigation before reaching actor, not inferred from positive/zero damage",
+      "storage_receipt_valid": "verified store receipt or readback for identical committed event key, revision and immutable payload; never caller UI flag",
+      "g01_presentation_binding": "currently verified presentation binding for committed effect and asset revision; does not recheck pre-cast reserve, learned/active or selection",
+      "retreat_arrival_anchor_valid": "metadata validates actual destination of separately persisted retreat; position and receipt match"
+    }
+  },
+  "modifiers": [
+    {
+      "id": "BARRIER_MODIFIER",
+      "requires": [
+        "committed",
+        "support_confirmed"
+      ],
+      "text_candidates": [
+        "barrier"
+      ],
+      "vfx": "G01",
+      "vfx_requires": [
+        "g01_presentation_binding"
+      ],
+      "note": "G01 is modifier to actual result. UI uses pre-resolution g01_eligible; after commit use immutable authorization/applied effect and current verified presentation binding only, never re-check remaining reserve/learned/active. Missing binding -> eligible exact text/actual labels; no repeat effect or charge."
+    }
+  ],
+  "beats": [
+    {
+      "event": "ANNOUNCE",
+      "demands": [
+        "T01",
+        "H01",
+        "H02"
+      ],
+      "requires": [
+        "announce"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L1",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion",
+      "hold": "H02 HOLD indefinite until decision; do not autoplay H03"
+    },
+    {
+      "event": "SUPPORT",
+      "demands": [
+        "G01"
+      ],
+      "requires": [
+        "committed",
+        "support_confirmed",
+        "g01_presentation_binding"
+      ],
+      "view": "CONTEXTO",
+      "lot": "OPTIONAL",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    },
+    {
+      "event": "RAIDER_EVADE",
+      "demands": [
+        "T03"
+      ],
+      "requires": [
+        "committed",
+        "resolved_action_evade"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L2",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion",
+      "note": "Actual action may fail; clip must match actual path/outcome or fallback"
+    },
+    {
+      "event": "RAIDER_GUARD_ENTER",
+      "demands": [
+        "T02"
+      ],
+      "requires": [
+        "committed",
+        "resolved_action_defend",
+        "guard_enter_confirmed"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L3",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    },
+    {
+      "event": "RAIDER_DEFEND",
+      "demands": [
+        "T04"
+      ],
+      "requires": [
+        "committed",
+        "resolved_action_defend"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L3",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    },
+    {
+      "event": "ENEMY_ATTACK",
+      "demands": [
+        "H03"
+      ],
+      "requires": [
+        "committed",
+        "threat_executed"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L2",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    },
+    {
+      "event": "GROUND_CONTACT",
+      "demands": [
+        "H04"
+      ],
+      "requires": [
+        "committed",
+        "threat_executed",
+        "ground_contact"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L2",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion",
+      "vfx": "omit neutral dust unless compatible asset verified; R04 forbidden as ordinary contact"
+    },
+    {
+      "event": "ACTOR_CONTACT",
+      "demands": [
+        "T05"
+      ],
+      "requires": [
+        "committed",
+        "threat_executed",
+        "actor_hit_confirmed"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L3",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion",
+      "note": "T05 independent of damage value (0 allowed); no contact inferred from damage"
+    },
+    {
+      "event": "RECOVERY_ACTOR",
+      "demands": [
+        "T06"
+      ],
+      "requires": [
+        "committed",
+        "actor_recovery_confirmed"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L3",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    },
+    {
+      "event": "RECOVERY_ENEMY",
+      "demands": [
+        "H05"
+      ],
+      "requires": [
+        "committed",
+        "enemy_recovery_confirmed"
+      ],
+      "view": "CONTEXTO",
+      "lot": "L3",
+      "clip_id": null,
+      "clip_revision": null,
+      "anchor": null,
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "layer": null,
+      "motion": null,
+      "approval": "pending_binding",
+      "fallback": "approved matching pose or exact eligible text/actual labels; never fake contact or motion"
+    }
+  ],
+  "boundary": {
+    "precedence": [
+      "TECH_CHECKPOINT on failed/invalid/unverified commit",
+      "RETREAT then CHECKPOINT when separate retreat committed and arrival verified",
+      "CHECKPOINT when current committed safe anchor verified",
+      "TECH_CHECKPOINT otherwise"
+    ],
+    "retreat_offer": [
+      "committed",
+      "route_verified"
+    ],
+    "technical_label": "Checkpoint técnico",
+    "safe_text_id": "checkpoint",
+    "retreat_text_id": "retreat",
+    "note": "No S05, victory, escape, rescue, reward or campaign. An offered route or valid route alone does not establish arrival. Failed separate retreat save stays at last committed snapshot with technical pause. Resume reads stored result, no new resolver call. Retreat arrival metadata, actual traversal and its distinct verified receipt are all required."
+  },
+  "consistency_checks": [
+    {
+      "id": "C01",
+      "when": {
+        "eq": [
+          "counter_confirmed",
+          true
+        ]
+      },
+      "reason": "T07/counter outside scope"
+    },
+    {
+      "id": "C02",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "evade_success",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "evade_failed",
+              true
+            ]
+          }
+        ]
+      },
+      "reason": "conflicting evade result"
+    },
+    {
+      "id": "C03",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "defense_confirmed",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "defense_failed",
+              true
+            ]
+          }
+        ]
+      },
+      "reason": "conflicting defense result"
+    },
+    {
+      "id": "C04",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "threat_executed",
+              false
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "ground_contact",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "actor_hit_confirmed",
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "contact with explicitly unexecuted threat"
+    },
+    {
+      "id": "C06",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "barrier_applied",
+              true
+            ]
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "eq": [
+                    "intervention",
+                    "G01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "g01_authorized_at_resolution",
+                    true
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "reason": "barrier applied without explicit stored authorization and single G01 intervention; fail closed"
+    },
+    {
+      "id": "C07",
+      "when": {
+        "negative_or_invalid_number": "damage_applied"
+      },
+      "reason": "invalid known damage"
+    },
+    {
+      "id": "C08",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "resolved_action",
+              "evade"
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "defense_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "defense_failed",
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "incompatible action/result"
+    },
+    {
+      "id": "C09",
+      "when": {
+        "all": [
+          {
+            "eq": [
+              "resolved_action",
+              "defend"
+            ]
+          },
+          {
+            "any": [
+              {
+                "eq": [
+                  "evade_success",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "evade_failed",
+                  true
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "incompatible action/result"
+    }
+  ],
+  "qa_reference": {
+    "method": "Strict predicate evaluator over JSON definitions; compare expected subset of output; no game resolver, disk persistence, animation or board executed.",
+    "base": {
+      "stage": "POST_COMMIT",
+      "persisted": true,
+      "intervention": "A",
+      "resolved_action": "evade",
+      "evade_success": true,
+      "evade_failed": false,
+      "defense_confirmed": false,
+      "defense_failed": false,
+      "counter_confirmed": false,
+      "threat_executed": true,
+      "ground_contact": true,
+      "actor_hit_confirmed": false,
+      "damage_applied": 0,
+      "cover_reached": true,
+      "actor_recovery_confirmed": true,
+      "enemy_recovery_confirmed": true,
+      "safe_anchor_confirmed": true,
+      "safe_anchor_metadata_valid": true,
+      "position_matches_safe_anchor": true,
+      "route_verified": false,
+      "route_metadata_valid": false,
+      "barrier_applied": false,
+      "storage_receipt_valid": true
+    },
+    "tests": [
+      {
+        "id": "Q01",
+        "description": "H02 HOLD; no consequences",
+        "patch": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true
+        },
+        "expected": {
+          "cues": [
+            "T01",
+            "H01",
+            "H02"
+          ],
+          "text": "threat",
+          "choices": [
+            "A",
+            "B",
+            "O"
+          ],
+          "boundary": null
+        }
+      },
+      {
+        "id": "Q02",
+        "description": "G01 all gates true",
+        "patch": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "expected": {
+          "choices": [
+            "A",
+            "B",
+            "O",
+            "G01"
+          ]
+        }
+      },
+      {
+        "id": "Q03",
+        "description": "G01 binding null",
+        "patch": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": null,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "expected": {
+          "choices": [
+            "A",
+            "B",
+            "O"
+          ]
+        }
+      },
+      {
+        "id": "Q04",
+        "description": "evade main no fragments",
+        "patch": {},
+        "expected": {
+          "result": "EVADE_OK",
+          "cues": [
+            "T03",
+            "H03",
+            "H04",
+            "T06",
+            "H05"
+          ],
+          "text": "evade_short",
+          "boundary": "CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q05",
+        "description": "evade full text only with fragments and column",
+        "patch": {
+          "stone_fragments_confirmed": true,
+          "column_between_confirmed": true
+        },
+        "expected": {
+          "text": "evade"
+        }
+      },
+      {
+        "id": "Q06",
+        "description": "fragment without column",
+        "patch": {
+          "stone_fragments_confirmed": true,
+          "column_between_confirmed": null
+        },
+        "expected": {
+          "text": "evade_short"
+        }
+      },
+      {
+        "id": "Q07",
+        "description": "defense with real contact and damage",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "result": "DEFEND_OK_NO_COUNTER",
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "text": null,
+          "damageKnown": true
+        }
+      },
+      {
+        "id": "Q08",
+        "description": "defense contact zero damage",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 0,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "damageKnown": true
+        }
+      },
+      {
+        "id": "Q09",
+        "description": "defense contact null damage",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": null,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "damageKnown": false
+        }
+      },
+      {
+        "id": "Q10",
+        "description": "defense no contact but deflection confirmed",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": true
+        },
+        "expected": {
+          "text": "deflected_only",
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q11",
+        "description": "H03 independent of H04",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": null,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q12",
+        "description": "unknown attack and contact must suppress H03/H04/T05",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": null,
+          "actor_hit_confirmed": null,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "threat_executed": null
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q13",
+        "description": "actor recovery false enemy true",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "actor_recovery_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q14",
+        "description": "enemy recovery unknown actor true",
+        "patch": {
+          "enemy_recovery_confirmed": null
+        },
+        "expected": {
+          "cues": [
+            "T03",
+            "H03",
+            "H04",
+            "T06"
+          ]
+        }
+      },
+      {
+        "id": "Q15",
+        "description": "O dispatches actual evade",
+        "patch": {
+          "intervention": "O"
+        },
+        "expected": {
+          "result": "EVADE_OK"
+        }
+      },
+      {
+        "id": "Q16",
+        "description": "A suggested but actual defense",
+        "patch": {
+          "intervention": "A",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "result": "DEFEND_OK_NO_COUNTER"
+        }
+      },
+      {
+        "id": "Q17",
+        "description": "explicit evade failure without supporting text",
+        "patch": {
+          "evade_success": false,
+          "evade_failed": true,
+          "cover_reached": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 4
+        },
+        "expected": {
+          "result": "EVADE_FAIL",
+          "text": null,
+          "cues": [
+            "T03",
+            "H03",
+            "H04",
+            "T05",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q18",
+        "description": "explicit failed defense with confirmed prose",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "enemy_resisted": true,
+          "enemy_position_recovered": true
+        },
+        "expected": {
+          "result": "DEFEND_FAIL",
+          "text": "defense_failed"
+        }
+      },
+      {
+        "id": "Q19",
+        "description": "unknown defense success and failure",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": null,
+          "defense_failed": null,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "result": "PARTIAL_CONFIRMED",
+          "text": null
+        }
+      },
+      {
+        "id": "Q20",
+        "description": "unknown counter is not false",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "counter_confirmed": null
+        },
+        "expected": {
+          "result": "PARTIAL_CONFIRMED",
+          "text": null
+        }
+      },
+      {
+        "id": "Q21",
+        "description": "counter true outside scope",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "counter_confirmed": true
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q22",
+        "description": "persist failure",
+        "patch": {
+          "persisted": false
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "text": null,
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q23",
+        "description": "safe flag but missing matching geometry",
+        "patch": {
+          "safe_anchor_metadata_valid": null
+        },
+        "expected": {
+          "boundary": "TECH_CHECKPOINT",
+          "boundaryText": null
+        }
+      },
+      {
+        "id": "Q24",
+        "description": "route available not arrival",
+        "patch": {
+          "safe_anchor_confirmed": false,
+          "route_verified": true,
+          "route_metadata_valid": true
+        },
+        "expected": {
+          "boundary": "TECH_CHECKPOINT",
+          "retreatOffer": true,
+          "boundaryText": null
+        }
+      },
+      {
+        "id": "Q25",
+        "description": "separate committed retreat with actual arrival",
+        "patch": {
+          "safe_anchor_confirmed": false,
+          "route_verified": true,
+          "route_metadata_valid": true,
+          "retreat_record_persisted": true,
+          "retreat_separate_event": true,
+          "retreat_traversal_confirmed": true,
+          "safe_arrival_confirmed": true,
+          "arrival_matches_safe_anchor": true,
+          "references_checked": true,
+          "retreat_arrival_anchor_valid": true
+        },
+        "expected": {
+          "boundary": "RETREAT_THEN_CHECKPOINT",
+          "boundaryText": "retreat"
+        }
+      },
+      {
+        "id": "Q26",
+        "description": "retreat save fails",
+        "patch": {
+          "retreat_save_failed": true
+        },
+        "expected": {
+          "boundary": "TECH_CHECKPOINT",
+          "boundaryText": null
+        }
+      },
+      {
+        "id": "Q27",
+        "description": "G01 confirmed support overlay",
+        "patch": {
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "barrier_applied": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "expected": {
+          "result": "DEFEND_OK_NO_COUNTER",
+          "cues": [
+            "G01",
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "supportText": "barrier"
+        }
+      },
+      {
+        "id": "Q28",
+        "description": "historical G01 binding now missing",
+        "patch": {
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": false,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "barrier_applied": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "expected": {
+          "result": "DEFEND_OK_NO_COUNTER",
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "supportText": "barrier"
+        }
+      },
+      {
+        "id": "Q29",
+        "description": "G01 no evidence mitigation before actor",
+        "patch": {
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "barrier_applied": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": null
+        },
+        "expected": {
+          "supportText": null
+        }
+      },
+      {
+        "id": "Q30",
+        "description": "double intervention invalid",
+        "patch": {
+          "barrier_applied": true,
+          "g01_authorized_at_resolution": true
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q31",
+        "description": "contradictory attack/contact",
+        "patch": {
+          "threat_executed": false
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q32",
+        "description": "negative damage",
+        "patch": {
+          "damage_applied": -1
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q33",
+        "description": "defense guard not actually entered",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": false,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q34",
+        "description": "G01 no viable action has no ordinary observe",
+        "patch": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": false,
+          "ordinary_defense_valid": false
+        },
+        "expected": {
+          "choices": [],
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q35",
+        "description": "EVADE_OK requires explicit no contact",
+        "patch": {
+          "actor_hit_confirmed": null
+        },
+        "expected": {
+          "result": "PARTIAL_CONFIRMED",
+          "text": null
+        }
+      },
+      {
+        "id": "Q36",
+        "description": "evade failure full original text",
+        "patch": {
+          "evade_success": false,
+          "evade_failed": true,
+          "cover_reached": false,
+          "space_closed": true,
+          "support_sought": true,
+          "enemy_turn_confirmed": true
+        },
+        "expected": {
+          "result": "EVADE_FAIL",
+          "text": "evade_failed"
+        }
+      },
+      {
+        "id": "Q37",
+        "description": "contact after evade with zero damage is not EVADE_OK; preserve confirmed partial beats",
+        "patch": {
+          "actor_hit_confirmed": true
+        },
+        "expected": {
+          "result": "PARTIAL_CONFIRMED",
+          "cues": [
+            "T03",
+            "H03",
+            "H04",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "text": null
+        }
+      },
+      {
+        "id": "Q38",
+        "description": "persisted flag without valid receipt",
+        "patch": {
+          "storage_receipt_valid": null
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q39",
+        "description": "persisted G01 after reserve consumed, binding still valid",
+        "patch": {
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": false,
+          "g01_target_valid": true,
+          "g01_reserve_valid": false,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "barrier_applied": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "expected": {
+          "result": "DEFEND_OK_NO_COUNTER",
+          "cues": [
+            "G01",
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ],
+          "supportText": "barrier"
+        }
+      },
+      {
+        "id": "Q40",
+        "description": "unauthorized G01 application with null authorization",
+        "patch": {
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": null,
+          "barrier_applied": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q41",
+        "description": "retreat receipt without verified destination",
+        "patch": {
+          "safe_anchor_confirmed": false,
+          "route_verified": true,
+          "route_metadata_valid": true,
+          "retreat_record_persisted": true,
+          "retreat_separate_event": true,
+          "retreat_traversal_confirmed": true,
+          "safe_arrival_confirmed": true,
+          "arrival_matches_safe_anchor": true,
+          "references_checked": true,
+          "retreat_arrival_anchor_valid": null
+        },
+        "expected": {
+          "boundary": "TECH_CHECKPOINT",
+          "boundaryText": null
+        }
+      },
+      {
+        "id": "Q42",
+        "description": "retreat without separate event",
+        "patch": {
+          "safe_anchor_confirmed": false,
+          "route_verified": true,
+          "route_metadata_valid": true,
+          "retreat_record_persisted": true,
+          "retreat_separate_event": false,
+          "retreat_traversal_confirmed": true,
+          "safe_arrival_confirmed": true,
+          "arrival_matches_safe_anchor": true,
+          "references_checked": true,
+          "retreat_arrival_anchor_valid": true
+        },
+        "expected": {
+          "boundary": "TECH_CHECKPOINT",
+          "boundaryText": null
+        }
+      },
+      {
+        "id": "Q43",
+        "description": "defense with positive damage but no confirmed actor contact; never infer T05",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": null,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T06",
+            "H05"
+          ],
+          "damageKnown": true
+        }
+      },
+      {
+        "id": "Q44",
+        "description": "invalid conflicting defense outcome",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "result": null,
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      },
+      {
+        "id": "Q45",
+        "description": "H04 not emitted for actor-only contact",
+        "patch": {
+          "intervention": "B",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false
+        },
+        "expected": {
+          "cues": [
+            "T02",
+            "T04",
+            "H03",
+            "T05",
+            "T06",
+            "H05"
+          ]
+        }
+      },
+      {
+        "id": "Q46",
+        "description": "G01 fixture requested without viable ordinary action",
+        "patch": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": false,
+          "ordinary_defense_valid": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "expected": {
+          "choices": [],
+          "cues": [],
+          "boundary": "TECH_CHECKPOINT"
+        }
+      }
+    ],
+    "observed": {
+      "passed": 46,
+      "failed": 0,
+      "source_fragments": 15,
+      "missing_predicates": 0,
+      "orphan_transitions": 0,
+      "p0_demands": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "pure_repeated_projection": "PASS: identical input -> identical result; input unchanged; not a persistent store test",
+      "scope": "reference evaluation only; no actual storage, resolver, animation, or board"
+    }
+  }
 }
