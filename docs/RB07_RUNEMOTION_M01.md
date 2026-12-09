@@ -46,3 +46,7 @@ RM-02: resultado/event_id, hechos, result_text_id y checkpoint por rama (especia
 Siguiente acción mínima: RB10 coteja RM-02 y RM-07, RB02 valida anclas C, RB01/05 entregan fuentes y poses, RB08 valida micro-lote T01/H01/H02; solo entonces RB07 compone el anuncio con arte real y cierra cue binding. Detener producción en este punto hasta dependencias. 
 ## 6. Publicación
 Rama feature/rm07-m01-storyboard-v001; el PR se abre para revisión RB10 conforme protocolo. No modificar main ni PR #3, no duplicar fuentes ni subir binarios. Los SVG de esta rama son adaptaciones del storyboard previo, no arte final. 
+
+
+## Actualización Ola 2
+Para M0.1 prevalece [RM-07 Ola 2](RB07_RM07_M01_OLA2.md): CONTEXTO único, L1 T01/H01/H02, matriz v002 y maqueta técnica. Los wireframes de Ola 1 se mantienen como historial; no generar nuevas vistas ni T07. 

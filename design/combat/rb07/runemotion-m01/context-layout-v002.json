@@ -1,0 +1,238 @@
+{
+  "schema": "rm07-context-layout-v002",
+  "milestone": "M0.1",
+  "wave": 2,
+  "scene_id": "A20.S04",
+  "camera": "CONTEXTO",
+  "status": "provisional_technical_mockup_not_world_geometry",
+  "canvas": [
+    410,
+    502
+  ],
+  "origin": "top_left_x_right_y_down",
+  "scene_rect": [
+    24,
+    50,
+    386,
+    278
+  ],
+  "ui": {
+    "header": [
+      24,
+      12,
+      386,
+      46
+    ],
+    "action_rects": [
+      [
+        24,
+        290,
+        199,
+        378
+      ],
+      [
+        211,
+        290,
+        386,
+        378
+      ]
+    ],
+    "navigation_rect": [
+      24,
+      390,
+      386,
+      478
+    ],
+    "min_touch_px": [
+      88,
+      88
+    ],
+    "gap_px": 12,
+    "margin_px": 24,
+    "notes": "Technical mockup: labels and arrows in scene are engineering annotations, not player HUD. Same camera in decision/observation/playback/result. Narrative and actual intent via reading page; two decisions per page; More options navigation only, then Observe/Back; G01 hidden."
+  },
+  "actors": {
+    "Tovan": {
+      "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "source_sha256_reported": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "alpha_bbox_exclusive": [
+        16,
+        4,
+        74,
+        108
+      ],
+      "candidate_scale": 2,
+      "view": "3/4 facing screen right, subject to RM-04 verification; no mirror",
+      "start": [
+        174,
+        270
+      ],
+      "cover": [
+        92,
+        270
+      ],
+      "visible_bbox_start": [
+        110,
+        62,
+        226,
+        270
+      ],
+      "visible_bbox_cover": [
+        28,
+        62,
+        144,
+        270
+      ],
+      "footprint_start": [
+        148,
+        265,
+        212,
+        275
+      ],
+      "footprint_cover": [
+        66,
+        265,
+        130,
+        275
+      ],
+      "footprint_status": "proxy from reported idle support span, depth not measured; pivot not actual individual foot contact"
+    },
+    "RB05-055": {
+      "source": "design/enemies/hilandera-negra-turnaround-360.png",
+      "source_sha256_reported": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+      "view": "V08 front three-quarter facing screen left candidate; V07 only if same composition approved before production",
+      "reserved_visible_rect": [
+        236,
+        54,
+        386,
+        231
+      ],
+      "start": [
+        310,
+        210
+      ],
+      "footprint_proxy": [
+        253,
+        195,
+        370,
+        231
+      ],
+      "scale": null,
+      "cell": null,
+      "pivot": null,
+      "leg_contacts": null,
+      "notes": "Reservation only, not anatomical size, ratio or pose. RM-05 must resolve 8 legs and actual K0-K2 envelopes; if impossible at Tovan 2x review whole camera, not rescale individual pose."
+    }
+  },
+  "anchors": {
+    "C.start": [
+      174,
+      270
+    ],
+    "C.threat": [
+      310,
+      210
+    ],
+    "C.column_cover": [
+      92,
+      270
+    ],
+    "C.ground_impact": [
+      188,
+      265
+    ],
+    "C.exit_to_G": [
+      42,
+      270
+    ],
+    "C.safe_checkpoint": null,
+    "C.retreat_safe": null
+  },
+  "column": {
+    "visible_rect": [
+      146,
+      56,
+      166,
+      247
+    ],
+    "ground_rect": [
+      143,
+      235,
+      168,
+      259
+    ],
+    "mask": "RM-03 candidate separate foreground mask if needed; no validated oclusion"
+  },
+  "floor": {
+    "region": [
+      24,
+      190,
+      386,
+      278
+    ],
+    "description": "firm floor candidate, not navigation mesh"
+  },
+  "routes": {
+    "evade_centerline": [
+      [
+        174,
+        270
+      ],
+      [
+        92,
+        270
+      ]
+    ],
+    "return_centerline": [
+      [
+        92,
+        270
+      ],
+      [
+        42,
+        270
+      ]
+    ],
+    "logical_return": [
+      "C",
+      "G",
+      "U",
+      "E"
+    ],
+    "status": "screen-space proxies, no world coordinates, collision, path, safe anchor or actual travel proof"
+  },
+  "layers": [
+    "opaque_background",
+    "optional_rear_vfx",
+    "ground_shadows",
+    "actors_depth_sorted_by_verified_ground",
+    "column_mask_if_required",
+    "optional_front_vfx_masked",
+    "hud"
+  ],
+  "constraints": [
+    "No Fen/Edris",
+    "No T07/P1/P2",
+    "No perspective changes or mirroring",
+    "No actor ratio definitive",
+    "No extra background",
+    "No playable geometry until RM-03/RM-04/RM-05/RM-08 reconcile"
+  ],
+  "source_refs": {
+    "RM01": "docs/RB10_RUNEMOTION_M01_OLA2.md",
+    "RM02": "docs/adventures/RB03/RM02_A20_M01.json",
+    "RM03": "design/environments/rm03-m01-scene-manifest-v001.json",
+    "RM04": "design/characters/RM-04_RB01_TOVAN_INTAKE_M01.md",
+    "RM05": "design/enemies/rm05-hilandera-intake-v001.json",
+    "RM06": "design/effects/rm06-m01-vfx-binding-v001.json",
+    "RM08": "docs/RB08_RM08_A_INTAKE_V001.md"
+  }
+}
