@@ -1,0 +1,818 @@
+{
+  "revision": "002-wave2",
+  "owner": "RB05",
+  "deliverable": "RM-05",
+  "milestone": "M0.1",
+  "scene": "A20.S04",
+  "date": "2026-12-08 America/Santiago",
+  "status": "CANDIDATE_DIAGNOSTIC_NOT_PRODUCTION",
+  "source": {
+    "path": "design/enemies/hilandera-negra-turnaround-360.png",
+    "bytes": 1554876,
+    "dimensions": [
+      1916,
+      821
+    ],
+    "mode": "RGB",
+    "sha256": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+    "master_unchanged": true,
+    "source_views": {
+      "V08": [
+        1664,
+        255,
+        1916,
+        492
+      ],
+      "V07": [
+        1437,
+        255,
+        1664,
+        492
+      ]
+    },
+    "visible_terminal_points_V08": [
+      [
+        1671,
+        474
+      ],
+      [
+        1716,
+        459
+      ],
+      [
+        1803,
+        457
+      ],
+      [
+        1836,
+        479
+      ],
+      [
+        1881,
+        469
+      ],
+      [
+        1897,
+        459
+      ]
+    ],
+    "point_semantics": "approximate manually annotated source pixel tips, not leg ID assignment or measured world contacts",
+    "hidden_root_mapping_verified": false
+  },
+  "auxiliary_model": {
+    "units": "arbitrary design units, not measured anatomical lengths",
+    "axes": "x forward-negative; y left anatomical-positive; z up; L near proposed",
+    "projection": "u=x+0.38*y; v=0.28*y-z",
+    "nodes": [
+      "root",
+      "major_flexion",
+      "distal_flexion",
+      "tip"
+    ],
+    "leg_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "root_topology": "four per side on cephalothorax; mouthparts separate",
+    "symmetry": "auxiliary design only, not verified master symmetry",
+    "segment_lengths_by_pair": [
+      [
+        52,
+        51,
+        20
+      ],
+      [
+        55,
+        55,
+        20
+      ],
+      [
+        61,
+        59,
+        20
+      ],
+      [
+        70,
+        65,
+        20
+      ]
+    ],
+    "occlusion": "R far behind body, L near in front for diagnostic; per-segment painter ordering and hidden surfaces for art not verified",
+    "poses": {
+      "K0": {
+        "L1": [
+          [
+            -28,
+            12,
+            35
+          ],
+          [
+            -68.325,
+            32.77,
+            60.426
+          ],
+          [
+            -86.734,
+            42.251,
+            13.819
+          ],
+          [
+            -100,
+            48,
+            0
+          ]
+        ],
+        "L2": [
+          [
+            -19,
+            12,
+            35
+          ],
+          [
+            -35.722,
+            52.409,
+            68.354
+          ],
+          [
+            -41.899,
+            67.333,
+            15.779
+          ],
+          [
+            -48,
+            78,
+            0
+          ]
+        ],
+        "L3": [
+          [
+            -10,
+            12,
+            35
+          ],
+          [
+            17.821,
+            53.995,
+            69.4
+          ],
+          [
+            29.599,
+            71.774,
+            14.389
+          ],
+          [
+            39,
+            82,
+            0
+          ]
+        ],
+        "L4": [
+          [
+            -1,
+            12,
+            35
+          ],
+          [
+            53.514,
+            39.907,
+            68.903
+          ],
+          [
+            80.922,
+            53.938,
+            11.658
+          ],
+          [
+            96,
+            60,
+            0
+          ]
+        ],
+        "R1": [
+          [
+            -28,
+            -12,
+            35
+          ],
+          [
+            -68.325,
+            -32.77,
+            60.426
+          ],
+          [
+            -86.734,
+            -42.251,
+            13.819
+          ],
+          [
+            -100,
+            -48,
+            0
+          ]
+        ],
+        "R2": [
+          [
+            -19,
+            -12,
+            35
+          ],
+          [
+            -35.722,
+            -52.409,
+            68.354
+          ],
+          [
+            -41.899,
+            -67.333,
+            15.779
+          ],
+          [
+            -48,
+            -78,
+            0
+          ]
+        ],
+        "R3": [
+          [
+            -10,
+            -12,
+            35
+          ],
+          [
+            17.821,
+            -53.995,
+            69.4
+          ],
+          [
+            29.599,
+            -71.774,
+            14.389
+          ],
+          [
+            39,
+            -82,
+            0
+          ]
+        ],
+        "R4": [
+          [
+            -1,
+            -12,
+            35
+          ],
+          [
+            53.514,
+            -39.907,
+            68.903
+          ],
+          [
+            80.922,
+            -53.938,
+            11.658
+          ],
+          [
+            96,
+            -60,
+            0
+          ]
+        ]
+      },
+      "K1": {
+        "L1": [
+          [
+            -28,
+            12,
+            25
+          ],
+          [
+            -63.842,
+            30.461,
+            57.841
+          ],
+          [
+            -86.734,
+            42.251,
+            13.819
+          ],
+          [
+            -100,
+            48,
+            0
+          ]
+        ],
+        "L2": [
+          [
+            -19,
+            12,
+            25
+          ],
+          [
+            -33.121,
+            46.121,
+            65.76
+          ],
+          [
+            -41.899,
+            67.333,
+            15.779
+          ],
+          [
+            -48,
+            78,
+            0
+          ]
+        ],
+        "L3": [
+          [
+            -10,
+            12,
+            25
+          ],
+          [
+            14.569,
+            49.086,
+            66.737
+          ],
+          [
+            29.599,
+            71.774,
+            14.389
+          ],
+          [
+            39,
+            82,
+            0
+          ]
+        ],
+        "L4": [
+          [
+            -1,
+            12,
+            25
+          ],
+          [
+            49.398,
+            37.8,
+            66.163
+          ],
+          [
+            80.922,
+            53.938,
+            11.658
+          ],
+          [
+            96,
+            60,
+            0
+          ]
+        ],
+        "R1": [
+          [
+            -28,
+            -12,
+            25
+          ],
+          [
+            -63.842,
+            -30.461,
+            57.841
+          ],
+          [
+            -86.734,
+            -42.251,
+            13.819
+          ],
+          [
+            -100,
+            -48,
+            0
+          ]
+        ],
+        "R2": [
+          [
+            -19,
+            -12,
+            25
+          ],
+          [
+            -33.121,
+            -46.121,
+            65.76
+          ],
+          [
+            -41.899,
+            -67.333,
+            15.779
+          ],
+          [
+            -48,
+            -78,
+            0
+          ]
+        ],
+        "R3": [
+          [
+            -10,
+            -12,
+            25
+          ],
+          [
+            14.569,
+            -49.086,
+            66.737
+          ],
+          [
+            29.599,
+            -71.774,
+            14.389
+          ],
+          [
+            39,
+            -82,
+            0
+          ]
+        ],
+        "R4": [
+          [
+            -1,
+            -12,
+            25
+          ],
+          [
+            49.398,
+            -37.8,
+            66.163
+          ],
+          [
+            80.922,
+            -53.938,
+            11.658
+          ],
+          [
+            96,
+            -60,
+            0
+          ]
+        ]
+      },
+      "K2": {
+        "L1": [
+          [
+            -28,
+            12,
+            28
+          ],
+          [
+            -39.559,
+            18.312,
+            78.305
+          ],
+          [
+            -79.734,
+            40.251,
+            55.819
+          ],
+          [
+            -93,
+            46,
+            42
+          ]
+        ],
+        "L2": [
+          [
+            -19,
+            12,
+            28
+          ],
+          [
+            -33.946,
+            48.115,
+            66.695
+          ],
+          [
+            -41.899,
+            67.333,
+            15.779
+          ],
+          [
+            -48,
+            78,
+            0
+          ]
+        ],
+        "L3": [
+          [
+            -10,
+            12,
+            28
+          ],
+          [
+            15.595,
+            50.636,
+            67.663
+          ],
+          [
+            29.599,
+            71.774,
+            14.389
+          ],
+          [
+            39,
+            82,
+            0
+          ]
+        ],
+        "L4": [
+          [
+            -1,
+            12,
+            28
+          ],
+          [
+            50.694,
+            38.463,
+            67.082
+          ],
+          [
+            80.922,
+            53.938,
+            11.658
+          ],
+          [
+            96,
+            60,
+            0
+          ]
+        ],
+        "R1": [
+          [
+            -28,
+            -12,
+            28
+          ],
+          [
+            -39.559,
+            -18.312,
+            78.305
+          ],
+          [
+            -79.734,
+            -40.251,
+            55.819
+          ],
+          [
+            -93,
+            -46,
+            42
+          ]
+        ],
+        "R2": [
+          [
+            -19,
+            -12,
+            28
+          ],
+          [
+            -33.946,
+            -48.115,
+            66.695
+          ],
+          [
+            -41.899,
+            -67.333,
+            15.779
+          ],
+          [
+            -48,
+            -78,
+            0
+          ]
+        ],
+        "R3": [
+          [
+            -10,
+            -12,
+            28
+          ],
+          [
+            15.595,
+            -50.636,
+            67.663
+          ],
+          [
+            29.599,
+            -71.774,
+            14.389
+          ],
+          [
+            39,
+            -82,
+            0
+          ]
+        ],
+        "R4": [
+          [
+            -1,
+            -12,
+            28
+          ],
+          [
+            50.694,
+            -38.463,
+            67.082
+          ],
+          [
+            80.922,
+            -53.938,
+            11.658
+          ],
+          [
+            96,
+            -60,
+            0
+          ]
+        ]
+      }
+    },
+    "contacts": {
+      "K0": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "K1": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "K2": [
+        "L2",
+        "L3",
+        "L4",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    },
+    "hold": "K2 holds L1/R1 elevated; no attack, no movement event, no timer, no damage",
+    "qa": {
+      "length_drift_unrounded": 1.4210854715202004e-14,
+      "length_drift_rounded": 0.0008259831053933908,
+      "unit_tolerance_rounded": 0.003,
+      "support_counts": [
+        8,
+        8,
+        6
+      ],
+      "planted_tips_fixed": true,
+      "proxy_center_xy": [
+        12,
+        0
+      ],
+      "min_support_polygon_margin_units": {
+        "K0": 80.67,
+        "K1": 80.67,
+        "K2": 60
+      },
+      "physics_validated": false,
+      "source_hidden_anatomy_validated": false
+    }
+  },
+  "context_proxy": {
+    "canvas": [
+      410,
+      502
+    ],
+    "scene_rect": [
+      24,
+      66,
+      386,
+      311
+    ],
+    "view": "CONTEXTO single, left-facing enemy V08 candidate",
+    "tovan": {
+      "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "size": [
+        96,
+        112
+      ],
+      "bbox_exclusive": [
+        16,
+        4,
+        74,
+        108
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "candidate_scale": 1,
+      "pivot_screen": [
+        114,
+        265
+      ]
+    },
+    "hilandera": {
+      "master_crop_source": [
+        1664,
+        273,
+        1905,
+        481
+      ],
+      "master_crop_reserved_rect": [
+        185,
+        110,
+        365,
+        265
+      ],
+      "reserved_art_size": [
+        180,
+        155
+      ],
+      "auxiliary_chain_union_bounds": [
+        185.21,
+        183.82,
+        365.21,
+        265.44
+      ],
+      "auxiliary_projection_scale": 0.7593655079311508,
+      "auxiliary_origin": [
+        275,
+        248
+      ],
+      "note": "RGB crop background/shadow deliberately retained; schematic overlaid for diagnostic only; no sprite segmentation or body fit proof"
+    },
+    "column_candidate": [
+      45,
+      99,
+      76,
+      255
+    ],
+    "anchors_approved": false,
+    "collision_validated": false,
+    "scale_final": null,
+    "ground_pivot_final": null,
+    "contact_socket_final": null,
+    "body_center_final": null
+  },
+  "assets": [
+    {
+      "path": "design/enemies/rm05-qa/rm05-hilandera-anatomia-poses-v002.png",
+      "dimensions": [
+        1440,
+        1300
+      ],
+      "bytes": 309879,
+      "sha256": "843c1310da2c274c8e4460e92f870ffed507eac28f026bdabc4feda155072c86",
+      "drive_name_size_verified": true,
+      "approval": "diagnostic_candidate"
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-contexto-proxy-410x502-v002.png",
+      "dimensions": [
+        410,
+        502
+      ],
+      "bytes": 74623,
+      "sha256": "b1a0ffc268e1172690b4dfe8f2433e91962cc1f64c36c7c42eacd70d175445bf",
+      "drive_name_size_verified": true,
+      "approval": "diagnostic_candidate"
+    }
+  ],
+  "qa_assets_remote_hash_verified": false,
+  "dependencies": {
+    "RM02": "S04 no NPC; hold before resolution",
+    "RM03": "scene C, supports and route pending",
+    "RM04": "Tovan v014 source checked; 1x proposal subject to reconciliation",
+    "RM07": "single view and bounds agreement pending",
+    "RM08": "validate auxiliary anatomy and develop full master-guided poses only when cleared",
+    "RM06": "optional not blocking L1"
+  },
+  "not_produced": [
+    "new master",
+    "production RGBA poses",
+    "GIF",
+    "atlas",
+    "L2",
+    "L3",
+    "firmware"
+  ],
+  "board_validated": false
+}
