@@ -84,3 +84,7 @@ Por mandato del propietario, RB11 ejecuta materialmente recuperación, QA, proce
 
 ### NEXUS Studio (autorización del propietario, 2026-12-09)
 RB11 puede mantener el portal privado NEXUS Studio en DON-SERVER, únicamente como herramienta de visualización, revisión y adaptador del RM09 ya existente. No es backend de juego ni autoridad de reglas. Servicio user-systemd solo loopback y recursos privados; toda ruta Tailscale Serve es un cambio de red independiente sujeto a autorización específica. No fusionar PR automáticamente ni publicar binarios privados. Ver `docs/NEXUS_STUDIO_PORTAL.md`.
+
+
+### RB10 — NEXUS Studio oficial (2026-12-09)
+El propietario confirmó acceso privado desde su PC. Aplicar [estándar de operación y entrega v001](docs/RB10_NEXUS_STUDIO_STANDARD_V001.md) y [esquema de intercambio](design/studio/delivery-schema-v001.json). RB11 mantiene el portal existente e indexa recursos reales de GitHub/Drive RuneBoy; custodios confirman semántica y RB10/propietario decisiones. No duplicar manifiestos históricos, no aprobar por hash ni por importación, no regenerar recursos. Eventos humanos por recurso/revisión/hash, exportación sanitizada por PR; no cambios automáticos de fuentes. H01 gate fuente/máscara #36/#37 habilitado para candidato, H02 v005 aún bloqueada; L1 P0, catálogo P1 paralelo, L2/L3/firmware/placa congelados. No crear otro portal ni cambiar red/servicios Don.
