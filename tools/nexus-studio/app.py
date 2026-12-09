@@ -459,7 +459,7 @@ class StudioApplication:
         # If this bridge call fails, retain and return the ID so the browser
         # can reconcile that same RM09 database instead of orphaning it.
         try:
-            response = self.bridge.start(session_id, "MVP-01")
+            response = self.bridge.start(session_id, "MVP01")
             self.update_mvp_response(session_id, response)
         except (EngineError, sqlite3.Error, OSError):
             response = {"status": "save_error", "snapshot": None, "event": None,
@@ -933,7 +933,10 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"state": "unconfirmed"})
                 return
             valid = (response.get("status") == "ok" and isinstance(response.get("snapshot"), dict)
-                     and response["snapshot"].get("stage") == "PRE_DECISION"
+                     and response["snapshot"].get("mode") == "mvp01"
+                     and response["snapshot"].get("node") == "E"
+                     and response["snapshot"].get("revision") == 0
+                     and response["snapshot"].get("stage") == "ROUTE"
                      and response.get("event") is None and "readback_ok" in response.get("trace", []))
             self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
                            {"session_id": session_id, "result": response,
@@ -949,15 +952,24 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 if not self.app.mvp_session_row(session_id):
                     self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida no encontrada."})
                     return
-                if action != "submit":
+                if action not in {"advance", "announce", "submit"}:
                     self.send_json(HTTPStatus.NOT_FOUND, {"error": "Acción no encontrada."})
                     return
-                intervention = data.get("intervention")
-                if not isinstance(intervention, str) or intervention not in {"A", "B", "O"}:
-                    self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Intervención inválida."})
-                    return
                 try:
-                    response = self.app.bridge.submit(session_id, intervention)
+                    if action == "advance":
+                        expected_revision = data.get("expected_revision")
+                        if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+                            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión esperada inválida."})
+                            return
+                        response = self.app.bridge.advance(session_id, expected_revision)
+                    elif action == "announce":
+                        response = self.app.bridge.announce(session_id)
+                    else:
+                        intervention = data.get("intervention")
+                        if not isinstance(intervention, str) or intervention not in {"A", "B", "O"}:
+                            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Intervención inválida."})
+                            return
+                        response = self.app.bridge.submit(session_id, intervention)
                 except (ValueError, EngineError):
                     self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
                                    {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})

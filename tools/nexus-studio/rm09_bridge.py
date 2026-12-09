@@ -12,7 +12,7 @@ from typing import Any
 
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{32,64}$")
 CHOICES = {"A", "B", "O"}
-FIXTURES = {"RM09_A", "RM09_B", "MVP-01"}
+FIXTURES = {"RM09_A", "RM09_B", "MVP-01", "MVP01"}
 
 
 class EngineError(RuntimeError):
@@ -22,12 +22,14 @@ class EngineError(RuntimeError):
 class RM09Bridge:
     """Calls rm09_cli.py; all persistence, resolution and projection stay there."""
 
-    def __init__(self, data_dir: Path, *, cli: Path, timeout: float = 8.0):
+    def __init__(self, data_dir: Path, *, cli: Path, timeout: float = 8.0,
+                 allow_g01: bool = False):
         self.data_dir = data_dir.resolve()
         self.session_dir = self.data_dir / "simulator" / "sessions"
         self.session_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.cli = cli.resolve(strict=True)
         self.timeout = timeout
+        self.allow_g01 = allow_g01
 
     def database_for(self, session_id: str) -> Path:
         if not SESSION_RE.fullmatch(session_id):
@@ -38,7 +40,7 @@ class RM09Bridge:
         return path
 
     def call(self, session_id: str, command: str, *args: str) -> dict[str, Any]:
-        if command not in {"init", "announce", "submit", "resume", "skip"}:
+        if command not in {"init", "advance", "announce", "submit", "resume", "skip"}:
             raise ValueError("unsupported RM09 command")
         db = self.database_for(session_id)
         env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(self.cli.parent),
@@ -75,6 +77,19 @@ class RM09Bridge:
         if fixture not in FIXTURES:
             raise ValueError("unsupported RM09 namespace")
         created = self.call(session_id, "init", "--fixture", fixture)
+        if fixture == "MVP01":
+            snapshot = created.get("snapshot") or {}
+            if (created.get("status") not in {"ok", "replay"}
+                    or snapshot.get("mode") != "mvp01"
+                    or snapshot.get("node") != "E"
+                    or snapshot.get("revision") != 0
+                    or snapshot.get("finished") is not False
+                    or created.get("event") is not None
+                    or "readback_ok" not in created.get("trace", [])):
+                return {**created, "status": "rejected", "event": None,
+                        "presentation": {**created["presentation"], "choices": [],
+                                         "boundary": "TECH_CHECKPOINT", "fallback": True}}
+            return created
         if created["status"] == "replay":
             # A repeated start must reconcile the same encounter, not announce
             # another pre-decision after its immutable event was committed.
@@ -91,30 +106,102 @@ class RM09Bridge:
                 "fallback": True, "played_cues": []}}
         return announced
 
+    def advance(self, session_id: str, expected_revision: int | None = None) -> dict[str, Any]:
+        current = self.resume(session_id)
+        snapshot = current.get("snapshot")
+        if (current.get("status") not in {"ok", "replay"} or not isinstance(snapshot, dict)
+                or snapshot.get("mode") != "mvp01"
+                or snapshot.get("finished") is not False
+                or "readback_ok" not in current.get("trace", [])):
+            return {**current, "status": "rejected", "event": None,
+                    "presentation": {**current.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT", "played_cues": []}}
+        current_revision = snapshot["revision"]
+        expected_revision = current_revision if expected_revision is None else expected_revision
+        if expected_revision == current_revision - 1:
+            prior = current.get("event") or {}
+            if (snapshot.get("last_event_id") == f"move-{current_revision}"
+                    and prior.get("revision") == current_revision
+                    and prior.get("event_id") == f"move-{current_revision}"):
+                return {**current, "status": "replay",
+                        "presentation": {**current["presentation"], "played_cues": [],
+                                         "logical_cues": [], "choices": []}}
+        if expected_revision != current_revision or snapshot.get("stage") != "ROUTE" \
+                or snapshot.get("node") not in {"E", "U", "G"}:
+            return {**current, "status": "conflict", "event": None,
+                    "presentation": {**current.get("presentation", {}), "choices": [],
+                                     "logical_cues": [], "played_cues": [],
+                                     "boundary": "TECH_CHECKPOINT"}}
+        revision = expected_revision + 1
+        response = self.call(session_id, "advance", "--event-id", f"move-{revision}",
+                             "--revision", str(revision))
+        result = response.get("event") or {}
+        after = response.get("snapshot") or {}
+        if (response.get("status") not in {"ok", "replay"}
+                or (response.get("status") == "ok" and "commit_ok" not in response.get("trace", []))
+                or "readback_ok" not in response.get("trace", [])
+                or result.get("persisted") is not True
+                or result.get("storage_receipt_valid") is not True
+                or after.get("revision") != revision):
+            return {**response, "status": "rejected", "event": None,
+                    "presentation": {**response.get("presentation", {}),
+                                     "choices": [], "played_cues": []}}
+        return response
+
+    def announce(self, session_id: str) -> dict[str, Any]:
+        response = self.call(session_id, "announce", "--elapsed-ms", "0")
+        snapshot = response.get("snapshot") or {}
+        if (response.get("status") != "ok" or snapshot.get("mode") != "mvp01"
+                or snapshot.get("node") != "C" or snapshot.get("stage") != "PRE_DECISION"
+                or snapshot.get("finished") is not False or response.get("event") is not None
+                or "readback_ok" not in response.get("trace", [])):
+            return {**response, "status": "rejected", "event": None,
+                    "presentation": {**response.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT", "played_cues": []}}
+        # The binding has no approved runtime anchor/timing yet. Do not expose
+        # G01 through this browser-facing bridge.
+        response["presentation"]["choices"] = [c for c in response["presentation"]["choices"]
+                                                   if c != "G01"]
+        return response
+
     def submit(self, session_id: str, intervention: str) -> dict[str, Any]:
-        if not isinstance(intervention, str) or intervention not in CHOICES:
+        if not isinstance(intervention, str) or (intervention not in CHOICES and not
+                                                   (intervention == "G01" and self.allow_g01)):
             raise ValueError("intervention must be A, B or O")
         current = self.call(session_id, "resume", "--asset-mode", "missing")
         snapshot = current.get("snapshot")
-        event_id = f"studio-{session_id[:20]}"
+        is_mvp = isinstance(snapshot, dict) and snapshot.get("mode") == "mvp01"
+        event_id = "pulse-1" if is_mvp else f"studio-{session_id[:20]}"
+        revision = 4 if is_mvp else 1
         if current["status"] == "replay":
             event = current.get("event") or {}
-            if (event.get("event_id") == event_id and event.get("revision") == 1
+            if (event.get("event_id") == event_id and event.get("revision") == revision
                     and event.get("intervention") == intervention
                     and event.get("persisted") is True
                     and event.get("storage_receipt_valid") is True):
                 return current
             return {**current, "status": "conflict", "event": None,
+                    "trace": [item for item in current.get("trace", []) if item == "readback_ok"],
                     "presentation": {**current["presentation"], "choices": [],
-                                     "boundary": "TECH_CHECKPOINT", "played_cues": []}}
+                                     "result": None, "text_id": None, "logical_cues": [],
+                                     "boundary": "TECH_CHECKPOINT", "fallback": True,
+                                     "played_cues": []}}
         if (current["status"] != "ok" or not isinstance(snapshot, dict)
-                or snapshot.get("stage") != "PRE_DECISION" or current.get("event") is not None
-                or "readback_ok" not in current.get("trace", [])
-                or intervention not in current["presentation"].get("choices", [])):
+                or snapshot.get("stage") != "PRE_DECISION"
+                or "readback_ok" not in current.get("trace", [])):
+            return current
+        if is_mvp:
+            if snapshot.get("node") != "C" or snapshot.get("finished") is not False:
+                return {**current, "status": "rejected", "event": None}
+            announced = self.announce(session_id)
+            if (announced.get("status") != "ok"
+                    or intervention not in announced["presentation"].get("choices", [])):
+                return {**announced, "status": "rejected", "event": None}
+        elif (current.get("event") is not None
+              or intervention not in current["presentation"].get("choices", [])):
             return current
         # This fixture phase has one immutable request. A retry keeps the same
         # ID, payload, and expected revision; Store returns replay without resolve.
-        revision = 1
         return self.call(session_id, "submit", "--event-id", event_id,
                          "--revision", str(revision), "--intervention", intervention,
                          "--asset-mode", "missing")

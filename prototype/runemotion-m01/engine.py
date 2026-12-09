@@ -46,6 +46,34 @@ def _equal(a: Any, b: Any) -> bool:
     return type(a) is type(b) and a == b
 
 
+def _validate_confirmed_result(request: dict[str, Any], result: Any,
+                               before_snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Reject resolver contradictions before a state/event can be committed."""
+    if not isinstance(result, dict) or not isinstance(result.get("resolved_action"), str):
+        raise PersistenceError("resolver returned an invalid result object")
+    for key in ("encounter_id", "phase_id", "event_id", "revision", "fixture_id", "intervention"):
+        if key in result and not _equal(result[key], request[key]):
+            raise ConflictError(f"resolver result {key} does not match request")
+    for key in ("persisted", "storage_receipt_valid", "campaign_write", "barrier_applied",
+                "actor_hit_confirmed", "ground_contact", "cover_reached", "defense_confirmed",
+                "counter_confirmed", "safe_anchor_confirmed", "route_verified"):
+        if key in result and type(result[key]) is not bool:
+            raise PersistenceError(f"resolver result {key} must be boolean")
+    for key in ("damage_applied", "cost_applied"):
+        value = result.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise PersistenceError(f"resolver result {key} must be a nonnegative integer")
+    for before, after in (("actor_position", "actor_position_after"),
+                          ("enemy_position", "enemy_position_after"),
+                          ("condition", "condition_after")):
+        if before in before_snapshot and after in result and result[after] is None:
+            raise PersistenceError(f"resolver result {after} is missing")
+    invalid = consistency_error(result)
+    if invalid:
+        raise ConflictError(f"resolver result violates RM02 consistency: {invalid}")
+    return result
+
+
 def evaluate(expression: dict[str, Any], facts: dict[str, Any]) -> bool:
     """Evaluate only the structural RM02 predicate AST; never evaluate strings."""
     if "eq" in expression:
@@ -84,6 +112,63 @@ def consistency_error(facts: dict[str, Any], rm02: dict[str, Any] | None = None)
         if evaluate(item["when"], facts):
             return item["reason"]
     return None
+
+
+def resolve_mvp_policy(intervention: str, facts: dict[str, Any]) -> dict[str, Any]:
+    """Pure M0 laboratory score policy. Inputs are explicit; no persistence or IO."""
+    if intervention not in {"A", "B", "O", "G01"} or not isinstance(facts, dict):
+        return {"rejected": True}
+    base, viable = facts.get("base_scores"), facts.get("viable")
+    if not isinstance(base, dict) or not isinstance(viable, dict):
+        return {"rejected": True}
+    scores: dict[str, int] = {}
+    for action in ("evade", "defend"):
+        score, can = base.get(action), viable.get(action)
+        if type(can) is not bool or (isinstance(score, bool) or not isinstance(score, int)):
+            return {"rejected": True}
+        if can:
+            scores[action] = score
+    if intervention == "A" and "evade" not in scores:
+        return {"rejected": True}
+    if intervention == "B" and "defend" not in scores:
+        return {"rejected": True}
+    if intervention == "G01" and (
+        facts.get("g01_eligible") is not True
+        or isinstance(facts.get("reserve"), bool)
+        or not isinstance(facts.get("reserve"), int)
+        or facts["reserve"] < 1
+    ):
+        return {"rejected": True}
+    if not scores:
+        return {"boundary": "TECH_CHECKPOINT", "action": None, "scores": scores}
+    if intervention == "A":
+        scores["evade"] += 2
+    elif intervention == "B":
+        scores["defend"] += 2
+    # Stable tie order comes from the RB06 portable contract.
+    action = max(("defend", "evade"), key=lambda item: (scores.get(item, -2**31), item == "defend"))
+    return {"action": action, "scores": scores, "rejected": False}
+
+
+def resolve_mvp_effect(intervention: str, facts: dict[str, Any]) -> dict[str, Any]:
+    """Pure candidate effect policy, gated by explicit verified inputs."""
+    reserve, damage = facts.get("reserve"), facts.get("base_damage")
+    result = {"barrier_applied": False, "cost_applied": 0,
+              "reserve_after": reserve, "damage_applied": damage,
+              "mitigation_confirmed": False}
+    if intervention != "G01":
+        return result
+    if facts.get("g01_eligible") is not True or reserve != 1 or type(reserve) is not int:
+        return {**result, "rejected": True}
+    # Missing contact/damage facts fail closed and spend nothing.
+    if (facts.get("g01_authorized_at_resolution") is not True
+            or facts.get("defense_confirmed") is not True
+            or facts.get("actor_hit_confirmed") is not True
+            or isinstance(damage, bool) or not isinstance(damage, int) or damage < 0):
+        return result
+    result.update(barrier_applied=True, cost_applied=1, reserve_after=reserve-1,
+                  damage_applied=max(damage-2, 0), mitigation_confirmed=True)
+    return result
 
 
 def project_reference(facts: dict[str, Any]) -> dict[str, Any]:
@@ -256,7 +341,7 @@ class EventStore:
         revision = request["revision"]
         if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
             raise ConflictError("request revision is invalid")
-        if request["intervention"] not in {"A", "B", "O", "G01"}:
+        if request["intervention"] not in {"A", "B", "O", "G01", "ADVANCE"}:
             raise ConflictError("request intervention is invalid")
         try:
             canonical(request)
@@ -278,6 +363,10 @@ class EventStore:
                 if current is None:
                     raise PersistenceError("existing encounter disappeared during read-back")
                 return current, False
+            occupied = db.execute("SELECT encounter_id FROM encounters LIMIT 1").fetchone()
+            if occupied:
+                db.execute("ROLLBACK")
+                raise ConflictError("database already belongs to a different encounter")
             db.execute("INSERT INTO encounters VALUES(?,?,?)", (
                 snapshot["encounter_id"], snapshot["revision"], canonical(snapshot)))
             db.execute("COMMIT")
@@ -312,18 +401,20 @@ class EventStore:
         if snapshot.get("encounter_id") != encounter_id or snapshot.get("revision") != encounter["revision"]:
             raise PersistenceError("encounter row identity/revision mismatch")
         event = self._decode_event(latest) if latest else None
-        if snapshot.get("stage") == "PRE_DECISION":
-            if event is not None or encounter["revision"] != 0:
-                raise PersistenceError("PRE_DECISION snapshot conflicts with committed event history")
-        elif snapshot.get("stage") == "POST_COMMIT":
+        if snapshot.get("stage") not in {"ROUTE", "PRE_DECISION", "POST_COMMIT"}:
+            raise PersistenceError("encounter stage is not recognized")
+        if encounter["revision"] == 0:
+            if event is not None or snapshot.get("last_event_id") is not None:
+                raise PersistenceError("revision zero conflicts with event history")
+        else:
             if event is None:
-                raise PersistenceError("POST_COMMIT snapshot has no committed event")
+                raise PersistenceError("committed snapshot has no event history")
             if (event["snapshot"] != snapshot
                     or event["request"].get("event_id") != snapshot.get("last_event_id")
                     or event["request"].get("revision") != encounter["revision"]):
-                raise PersistenceError("POST_COMMIT snapshot/event identity mismatch")
-        else:
-            raise PersistenceError("encounter stage is not recognized")
+                raise PersistenceError("snapshot/event identity mismatch")
+        if snapshot.get("stage") == "POST_COMMIT" and snapshot.get("finished") is False:
+            raise PersistenceError("terminal snapshot is marked unfinished")
         return snapshot, event
 
     def snapshot(self, encounter_id: str) -> dict[str, Any] | None:
@@ -364,13 +455,17 @@ class EventStore:
                 or request["event_id"] != row["event_id"]
                 or request["revision"] != row["revision"]):
             raise PersistenceError("stored event identity/revision mismatch")
+        for key in ("encounter_id", "phase_id", "event_id", "revision", "fixture_id", "intervention"):
+            if key in result and not _equal(result[key], request[key]):
+                raise PersistenceError(f"stored event result {key} does not match request identity")
         digest = hashlib.sha256(canonical(request).encode("utf-8")).hexdigest()
         if digest != row["payload_sha256"]:
             raise PersistenceError("stored request hash/readback mismatch")
+        expected_stages = {"ROUTE", "PRE_DECISION"} if request["intervention"] == "ADVANCE" else {"POST_COMMIT"}
         if (snapshot.get("revision") != row["revision"]
                 or snapshot.get("encounter_id") != row["encounter_id"]
                 or snapshot.get("last_event_id") != row["event_id"]
-                or snapshot.get("stage") != "POST_COMMIT"):
+                or snapshot.get("stage") not in expected_stages):
             raise PersistenceError("stored event snapshot/revision mismatch")
         # Only materialize POST_COMMIT flags after independent readback verifies
         # both rows and request identity. They are never trusted from resolver data.
@@ -421,18 +516,45 @@ class EventStore:
             if not live:
                 raise ConflictError("encounter not initialized")
             live_snapshot = self._json(live["snapshot_json"], "encounter snapshot")
+            is_advance = request["intervention"] == "ADVANCE"
+            allowed_stage = "ROUTE" if is_advance else "PRE_DECISION"
             if (live["revision"] != before_snapshot["revision"]
                     or live["revision"] + 1 != request["revision"]
                     or live_snapshot != before_snapshot
-                    or live_snapshot.get("stage") != "PRE_DECISION"):
-                raise ConflictError("stale revision or encounter is no longer PRE_DECISION")
+                    or live_snapshot.get("stage") != allowed_stage
+                    or live_snapshot.get("finished") is True):
+                raise ConflictError("stale revision or encounter is not at the required stage")
             trace.append("resolve_start")
             result = result_factory() if callable(result_factory) else result_factory
-            if not isinstance(result, dict) or not isinstance(result.get("resolved_action"), str):
-                raise PersistenceError("resolver returned an invalid result object")
-            after = dict(before_snapshot)
-            after.update(revision=request["revision"], stage="POST_COMMIT", phase_id="POST_COMMIT",
-                         last_event_id=request["event_id"], resolved_action=result["resolved_action"])
+            if is_advance:
+                if not isinstance(result, dict) or result.get("node_before") != before_snapshot.get("node"):
+                    raise PersistenceError("advance result does not match current node")
+                after = dict(before_snapshot)
+                patch = result.get("snapshot_patch")
+                if not isinstance(patch, dict):
+                    raise PersistenceError("advance result has no snapshot patch")
+                after.update(patch)
+                if after.get("node") == before_snapshot.get("node"):
+                    raise ConflictError("advance did not change the node")
+                expected_node = {"E": "U", "U": "G", "G": "C"}.get(before_snapshot.get("node"))
+                if after.get("node") != expected_node:
+                    raise ConflictError("advance did not follow the next MVP node")
+                if not isinstance(after.get("campaign_write"), bool) or after["campaign_write"]:
+                    raise PersistenceError("advance cannot write campaign state")
+                after.update(revision=request["revision"], last_event_id=request["event_id"])
+                after["phase_id"] = "A20.S04" if after["node"] == "C" else "MVP01.ROUTE"
+            else:
+                result = _validate_confirmed_result(request, result, before_snapshot)
+                after = dict(before_snapshot)
+                after.update(revision=request["revision"], stage="POST_COMMIT", phase_id="POST_COMMIT",
+                             last_event_id=request["event_id"], resolved_action=result["resolved_action"])
+                if before_snapshot.get("mode") == "mvp01":
+                    after["finished"] = True
+                    if "reserve_after" in result:
+                        reserve_after = result["reserve_after"]
+                        if isinstance(reserve_after, bool) or not isinstance(reserve_after, int) or reserve_after < 0:
+                            raise PersistenceError("MVP01 resolver returned an invalid reserve")
+                        after["reserve"] = reserve_after
             for source, target in (("actor_position_after", "actor_position"),
                                    ("enemy_position_after", "enemy_position"),
                                    ("condition_after", "condition")):
@@ -455,7 +577,7 @@ class EventStore:
             if db.in_transaction:
                 db.execute("ROLLBACK")
             raise
-        except (sqlite3.Error, OSError, ValueError, TypeError) as exc:
+        except (PersistenceError, sqlite3.Error, OSError, ValueError, TypeError) as exc:
             if db.in_transaction:
                 try:
                     db.execute("ROLLBACK")

@@ -1,80 +1,177 @@
 {
   "schema": "nexus-rm-mvp-01-asset-manifest-v001",
-  "namespace": "MVP-01",
+  "namespace": "MVP01",
   "scope": "private offline capability demo; references only, no binary assets copied to this repository",
-  "canvas": [410, 502],
-  "scene_route": ["E", "G", "C"],
+  "canvas": [
+    410,
+    502
+  ],
+  "scene_route": [
+    "E",
+    "U",
+    "G",
+    "C"
+  ],
   "resources": [
     {
       "id": "E",
       "name": "grieta-dia-410x502.png",
       "source_path": "design/environments/bosque/grieta/revision-v001/grieta-dia-410x502.png",
       "sha256": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e",
-      "dimensions": [410, 502],
+      "dimensions": [
+        410,
+        502
+      ],
       "format": "PNG",
-      "source_status": "Sin clasificación confirmada",
+      "source_status": "owner_approved_day_night; integration pending",
       "role": "A20.S01 outdoor background"
     },
     {
+      "id": "U",
+      "name": null,
+      "source_path": null,
+      "dimensions": null,
+      "format": null,
+      "source_status": "logical transition only",
+      "role": "E→U persisted movement boundary; no new background"
+    },
+    {
       "id": "G",
-      "name": "galeria-iluminada-revision-v001.png",
-      "source_path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-revision-v001.png",
-      "sha256": "38daac49c31c092b1650a4d3013e9c2960d65128bdc363ea11477f80eb2742ea",
-      "dimensions": [792, 992],
+      "name": "galeria-iluminada-preview-410x502.png",
+      "source_path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "dimensions": [
+        410,
+        502
+      ],
       "format": "PNG",
-      "source_status": "Sin clasificación confirmada",
-      "role": "A20.S02 gallery background; fit-contained in the 410x502 preview"
+      "source_status": "candidate_pending_owner; lab preview only",
+      "role": "A20.S02 gallery background"
     },
     {
       "id": "C",
       "name": "context-v004.png",
       "source_path": "private Ola 5 review package/context-v004.png",
       "sha256": "5b3ee1872814a252e212db7756427b4b0128587345131bbfe6afae22c217a266",
-      "dimensions": [410, 502],
+      "dimensions": [
+        410,
+        502
+      ],
       "format": "PNG",
       "source_status": "Candidato",
       "role": "A20.S03-S04 composition with T01 candidate and static Hilandera K0; HOLD only"
     },
     {
+      "id": "TOVAN_BASE_V014",
+      "name": "base-v014.png",
+      "source_path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "dimensions": [
+        96,
+        112
+      ],
+      "format": "PNG",
+      "source_status": "Sin clasificación confirmada",
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "role": "static player sprite for persisted E/G position"
+    },
+    {
       "id": "TOVAN_WALK_V014",
+      "name": "walk-v014.png",
+      "source_path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
+      "sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+      "dimensions": [
+        1152,
+        112
+      ],
+      "format": "PNG",
+      "frames": 12,
+      "cell": [
+        96,
+        112
+      ],
+      "frame_ms": 90,
+      "source_status": "existing technical pilot; contour halo known; gait/contact/perceptual review pending",
+      "role": "real 12-cell atlas animated with one 36px/1080ms candidate screen translation"
+    },
+    {
+      "id": "TOVAN_WALK_PREVIEW_V014",
       "name": "walk-v014.gif",
       "source_path": "design/characters/ursak/bambu/tovan/previews/walk-v014.gif",
       "sha256": "0bb4d304060fea032a76b95b087c72155e35fc2a11a6f2bfc573ddd9d16920be",
-      "dimensions": [288, 336],
+      "dimensions": [
+        288,
+        336
+      ],
       "format": "GIF",
       "frames": 12,
       "frame_ms": 90,
       "source_status": "technical_pilot_visual_review_pending",
-      "role": "displayed at one 96x112 cell as the E-G movement preview"
+      "role": "review asset; runtime movement uses atlas PNG"
     },
     {
       "id": "T01",
       "name": "t01-review.gif",
       "source_path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-review.gif",
       "sha256": "ea768c6858ec5f13d8367ee4847b287f839a87cd27407a009b96c1e35ba3e911",
-      "dimensions": [410, 502],
+      "dimensions": [
+        410,
+        502
+      ],
       "format": "GIF",
       "frames": 6,
-      "frame_delays_ms": [560, 240, 240, 480, 320, 320],
+      "frame_delays_ms": [
+        560,
+        240,
+        240,
+        480,
+        320,
+        320
+      ],
       "source_status": "Candidato",
-      "role": "reviewed real T01 candidate; scene preview uses the matching static context composition"
+      "role": "reviewed real T01 candidate; camera preview is the matching static composition"
     },
     {
       "id": "HILANDERA_K0",
       "name": "hilandera-k0-v003.png",
       "source_path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
       "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
-      "dimensions": [224, 192],
+      "dimensions": [
+        224,
+        192
+      ],
       "format": "PNG",
       "source_status": "En revisión",
-      "role": "source identity for the static creature visible in context-v004; not H01"
+      "role": "static K0 source visible in context-v004; not H01"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "E",
+      "via": "U",
+      "to": "G",
+      "type": "persisted_lab_transition",
+      "motion_px": 36,
+      "duration_ms": 1080,
+      "route_verified": false
+    },
+    {
+      "from": "G",
+      "to": "C",
+      "type": "persisted_lab_transition",
+      "route_verified": false
     }
   ],
   "limitations": [
-    "The scene route is a visual laboratory sequence, not validated world navigation or collision.",
-    "Hilandera is static K0; H01 and H02 are not represented as completed animation.",
-    "The RM09 MVP resolver records a candidate action but confirms no contact, damage, cost, cover, or physical displacement.",
-    "G01/BARRIER is hidden until its runtime binding and eligibility are verified.",
-    "No campaign state is read or written."
+    "The route follows RB02 display coordinates for a visual lab only; no physical navigation, collision, route safety or cover is validated.",
+    "E/G motion is persisted before animation; an already committed movement is not replayed after reload.",
+    "Hilandera is static K0; H01/H02 are not represented as completed animation.",
+    "The reduced-threat v006 pose awaits RB08 review; no blocked K1/K2 v003/v005 interpolation.",
+    "The G01 binding has no validated anchor, scale or timing; G01 remains hidden from the web UI.",
+    "The RM09 MVP resolver modifies only laboratory snapshot/effect results; no campaign state is read or written."
   ]
 }

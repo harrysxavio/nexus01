@@ -200,11 +200,39 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
         self.assertEqual(status,201)
         first=json.loads(raw);sid=first["session_id"];initial=first["result"]
-        self.assertEqual(initial["snapshot"]["fixture_id"],"MVP-01")
-        self.assertEqual(initial["snapshot"]["stage"],"PRE_DECISION")
+        self.assertEqual(initial["snapshot"]["fixture_id"],"MVP01")
+        self.assertEqual(initial["snapshot"]["mode"],"mvp01")
+        self.assertEqual(initial["snapshot"]["node"],"E")
+        self.assertEqual(initial["snapshot"]["stage"],"ROUTE")
         self.assertIsNone(initial["event"])
         self.assertIn("readback_ok",initial["trace"])
-        self.assertEqual(initial["presentation"]["choices"],["A","B","O"])
+        self.assertEqual(initial["presentation"]["choices"],[])
+        expected=[("E","U"),("U","G"),("G","C")]
+        for revision,(before,after) in enumerate(expected,1):
+            status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/advance",method="POST",
+                                     body={"expected_revision":revision-1})
+            self.assertEqual(status,200)
+            transition=json.loads(raw)["result"]
+            self.assertEqual(transition["snapshot"]["node"],after)
+            self.assertEqual(transition["event"]["node_before"],before)
+            self.assertEqual(transition["event"]["node_after"],after)
+            self.assertEqual(transition["snapshot"]["revision"],revision)
+            self.assertTrue(transition["event"]["persisted"])
+            self.assertTrue(transition["event"]["storage_receipt_valid"])
+            replay_status,replay_raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/advance",method="POST",
+                                                   body={"expected_revision":revision-1})
+            replay=json.loads(replay_raw)["result"]
+            self.assertEqual(replay_status,200)
+            self.assertEqual(replay["status"],"replay")
+            self.assertEqual(replay["snapshot"]["revision"],revision)
+            self.assertEqual(replay["presentation"]["played_cues"],[])
+        status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/announce",method="POST",body={})
+        self.assertEqual(status,200)
+        announced=json.loads(raw)["result"]
+        self.assertEqual(announced["snapshot"]["node"],"C")
+        self.assertEqual(announced["snapshot"]["stage"],"PRE_DECISION")
+        self.assertIsNone(announced["event"])
+        self.assertEqual(announced["presentation"]["choices"],["A","B","O"])
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"A"})
         self.assertEqual(status,200);a=json.loads(raw)["result"]
         self.assertEqual(a["event"]["resolved_action"],"evade")
@@ -215,33 +243,45 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         def counts():
             with sqlite3.connect(db) as conn:
                 return conn.execute("SELECT (SELECT COUNT(*) FROM encounters),(SELECT COUNT(*) FROM events)").fetchone()
-        self.assertEqual(counts(),(1,1))
+        self.assertEqual(counts(),(1,4))
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"A"})
         self.assertEqual(status,200);replay=json.loads(raw)["result"]
         self.assertEqual(replay["status"],"replay");self.assertEqual(replay["event"],a["event"])
-        self.assertEqual(counts(),(1,1))
+        self.assertEqual(counts(),(1,4))
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}/submit",method="POST",body={"intervention":"B"})
-        self.assertEqual(status,409);self.assertEqual(counts(),(1,1))
+        self.assertEqual(status,409);self.assertEqual(counts(),(1,4))
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid}")
         reopened=json.loads(raw)["result"]
         self.assertEqual(status,200);self.assertEqual(reopened["event"],a["event"])
         self.assertEqual(reopened["status"],"replay")
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
         sid_b=json.loads(raw)["session_id"]
+        for revision in range(3):
+            status,_,_,_=self.call(f"/api/v1/mvp/sessions/{sid_b}/advance",method="POST",
+                                   body={"expected_revision":revision})
+            self.assertEqual(status,200)
+        status,_,_,_=self.call(f"/api/v1/mvp/sessions/{sid_b}/announce",method="POST",body={})
+        self.assertEqual(status,200)
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid_b}/submit",method="POST",body={"intervention":"B"})
         b=json.loads(raw)["result"]
         self.assertEqual(status,200)
         self.assertEqual(b["snapshot"]["encounter_id"],a["snapshot"]["encounter_id"])
         self.assertEqual(b["event"]["resolved_action"],"defend")
         self.assertNotEqual(b["event"]["resolved_action"],a["event"]["resolved_action"])
-        self.assertEqual(b["event"]["scores"],{"evade":1,"defend":3})
+        self.assertEqual(b["event"]["scores"],{"evade":1,"defend":4})
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
         sid_o=json.loads(raw)["session_id"]
+        for revision in range(3):
+            status,_,_,_=self.call(f"/api/v1/mvp/sessions/{sid_o}/advance",method="POST",
+                                   body={"expected_revision":revision})
+            self.assertEqual(status,200)
+        status,_,_,_=self.call(f"/api/v1/mvp/sessions/{sid_o}/announce",method="POST",body={})
+        self.assertEqual(status,200)
         status,raw,_,_=self.call(f"/api/v1/mvp/sessions/{sid_o}/submit",method="POST",body={"intervention":"O"})
         observed=json.loads(raw)["result"]["event"]
         self.assertEqual(status,200)
-        self.assertEqual(observed["scores"],{"evade":1,"defend":1})
-        self.assertEqual(observed["resolved_action"],"evade")  # stable tie-break; O has no bonus
+        self.assertEqual(observed["scores"],{"evade":1,"defend":2})
+        self.assertEqual(observed["resolved_action"],"defend")  # O has no bonus; stable base score
 
     def test_mvp_rejects_non_string_choices_and_keeps_startup_unambiguous(self):
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
