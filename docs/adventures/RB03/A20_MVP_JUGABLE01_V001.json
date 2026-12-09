@@ -29,7 +29,7 @@
   "contract": {
     "scope": "Selección de texto y transiciones existentes; no nueva aventura, rama, final, canon, AST ejecutable, nuevo resolver ni aprobación de producción. Selectores de passages son locales, no IDs canónicos. RB06 define predicados de S05–S10 después del gate B.",
     "text": "Solo extractos literales, sustitución [R]→Tovan y paginado por frases. Si condición no confirmada, omitir fragmento y mostrar hechos/objetivo reales en UI. No generar prosa alternativa ni revelar notas de autor, predicados, futuros finales o spoilers. Mostrar solo alternativa correspondiente al resultado confirmado; etiquetas de botones son UI, no diálogo.",
-    "edition": "Tovan y Hilandera RB05-055. Sin Edris/Fen ni rescate, arma/don obligatorios, IA/red/cooperación. Selección sin NPC al amparo de RB10: en S01 solo ambientación e interacción A/O, se omite condición/diálogo dependiente de Edris para esta edición, no se cambia manuscrito. Si RB10 exige S01 íntegra, bloquear hasta validar NPC; no inventar motivo. Objetivo existente: Asegurar la salida. Sin pista END, recompensa, saga ni R01.",
+    "edition": "Tovan y Hilandera RB05-055. Sin Edris/Fen, rescate, IA, red ni cooperación. Arma y don no son requisitos. Selección sin NPC al amparo de RB10: en S01 solo ambientación e interacción A/O, se omite condición/diálogo dependiente de Edris para esta edición, no se cambia manuscrito. Si RB10 exige S01 íntegra, bloquear hasta validar NPC; no inventar motivo. Objetivo existente: Asegurar la salida. Sin pista END, recompensa, saga ni R01.",
     "geometry": "E grieta, U transición, G galería, C CONTEXTO v004/R2 (244,239); no Santuario en ruta seleccionada, R/S no jugables, sin nuevos fondos. MVP transición rotulada si anclas/movimiento no validados; no afirmar navegación física. B exige validación real E-U-G-C y regreso C-G-U-E, columna/cobertura, hilo, corredor lateral de retirada de criatura dentro del escenario existente y ancla segura recuperable. RB02/RB07, no inferir de PNG. A02 activa en zona impide B.",
     "agency": "A/B/C sugerencias, O observación sin influencia, G01 sustituye intervención local; una por pulso. Mostrar intención/objetivo/condición real, dos botones grandes por página. Si solo una acción viable, ofrecer observar/continuar sin falsa elección. No garantizar acción/éxito por botón. HOLD sin daño por reloj.",
     "persist": "Mismo Store/resolver/director. Guardar escena, fase, identidad/revisión, intervención, acción real, hechos, posición, condición, reserva, resultado y recibo antes de presentar/transitar. Movimiento separado confirmado. Mismo ID/payload/revisión replay, conflicto/guardado incierto pausa técnica y relectura antes de retry. No nuevo daño/coste ni falso éxito por render/skip/reload. Null no es cero. Q01–46 y F01–F05/W01–W04 obligatorios. Instancias MVP, fixtures históricos y futura partida B aisladas; nueva partida ID nuevo, continuar lee previo.",
@@ -408,6 +408,10 @@
             "condition": "Pulso comprometido, jefe activo, continuidad viable."
           },
           {
+            "to": "A20.S09B",
+            "condition": "Solo si resolver confirma expulsión definitiva mediante acción compatible ya autorada; prevalece sobre siguiente pulso. La selección no ofrece expulsión directa antes de S07; si surge resultado sin acción compatible, tratar inconsistencia, no fabricar expulsión."
+          },
+          {
             "to": "A20.S09D",
             "condition": "Retirada/derrota confirmada y E seguro alcanzado."
           },
@@ -422,7 +426,7 @@
         ],
         "choices_ref": "RM02.flow.DECIDE.choices",
         "result_ref": "RM02.results/modifiers, sin counter",
-        "note": "G01 solo probado en MVP y coste/elegibilidad B autorizados separadamente; no transferir números laboratorio. a20_cover_established solo cobertura confirmada en partida local; nunca copiar hecho de fixture. Usar transición A20, no cambiar límite demo RM02."
+        "note": "G01 solo probado en MVP y coste/elegibilidad B autorizados separadamente; no transferir números laboratorio. a20_cover_established solo con predicados EVADE_OK de RM02 satisfechos en partida local y cobertura confirmada; nunca copiar hecho de fixture. Usar transición A20, no cambiar límite demo RM02."
       },
       {
         "scene": "A20.S05",
@@ -460,6 +464,10 @@
           {
             "to": "A20.S06",
             "condition": "Pulso comprometido y continuación viable."
+          },
+          {
+            "to": "A20.S09B",
+            "condition": "Solo si resolver confirma expulsión definitiva mediante acción compatible ya autorada; prevalece sobre siguiente pulso. La selección no ofrece expulsión directa antes de S07; si surge resultado sin acción compatible, tratar inconsistencia, no fabricar expulsión."
           },
           {
             "to": "A20.S09D",
@@ -500,6 +508,10 @@
           {
             "to": "A20.S07",
             "condition": "Pulso comprometido y continuación viable."
+          },
+          {
+            "to": "A20.S09B",
+            "condition": "Solo si resolver confirma expulsión definitiva mediante acción compatible ya autorada; prevalece sobre siguiente pulso. La selección no ofrece expulsión directa antes de S07; si surge resultado sin acción compatible, tratar inconsistencia, no fabricar expulsión."
           },
           {
             "to": "A20.S09D",
@@ -706,12 +718,12 @@
       {
         "route": "S01→S02→S03→S04→S05.A→S06.A→S07.C→S08.B→S09B→END",
         "requires": "S04 A/B real, continuidad; despeje/paso real; S06 tramo; ventana S07.C; S08.B expulsión definitiva; retorno C-G-U-E real.",
-        "facts": "a20_boss_driven_off, criatura viva retirada; no boss_defeated ni escape_completed."
+        "facts": "a20_boss_driven_off; criatura viva retirada; no a20_boss_defeated ni a20_escape_completed."
       },
       {
         "route": "S01→S02→S03→S04→S05.A→S06.A→S07.A→S08.C→S09C→END",
         "requires": "S04 A/B real, continuidad; despeje/paso real; S06 tramo; S07.A corredor listo; S08.C traslado C-G-U-E real, amenaza no neutralizada.",
-        "facts": "a20_escape_completed, amenaza no neutralizada; no boss_driven_off ni boss_defeated."
+        "facts": "a20_escape_completed; amenaza no neutralizada; no a20_boss_driven_off ni a20_boss_defeated."
       }
     ],
     "recovery_example": "S08.C no llega E → S10 guardado en C/G seguro → recarga → movimiento ordinario validado y confirmado hasta E → S09C si escape real o S09D si retirada real → END. Sin llegada no hay final.",
@@ -758,7 +770,10 @@
       "missing_scene_ids": 0,
       "orphan_targets": 0,
       "unknown_choices": 0,
-      "method": "Exact substring within source section, [R] substitution; RM02 references verified; source headings, choice lines and target IDs verified. O with or without period. Documentary validation only; no execution, geometry, persistence or hardware test."
+      "method": "Exact substring within source section, [R] substitution; RM02 references verified; source headings, choice lines and target IDs verified. O with or without period. Documentary validation only; no execution, geometry, persistence or hardware test. Directed edge selection compared against source table, expanding explicit ranges and shorthand; no conditions executed.",
+      "source_transition_rows": 12,
+      "selected_edges": 32,
+      "edges_absent_from_source_graph": 0
     }
   }
 }
