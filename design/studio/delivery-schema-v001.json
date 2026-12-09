@@ -1,0 +1,600 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEXUS Studio delivery exchange v001",
+  "description": "Normalized index exchange for existing NEXUS manifests and incremental discipline deltas. Structural validation only: semantic approval, filesystem safety, hashes and provenance must be checked independently.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "records"
+  ],
+  "properties": {
+    "schema": {
+      "const": "nexus-studio-delivery-v001"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "locator"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "repo_document",
+            "repo_manifest",
+            "pull_request",
+            "commit",
+            "private_review_event",
+            "owner_decision",
+            "test_report"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "revision"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "role",
+        "store",
+        "path",
+        "sha256",
+        "bytes",
+        "integrity",
+        "availability"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "original",
+            "master",
+            "pose",
+            "sprite",
+            "spritesheet",
+            "animation",
+            "rig",
+            "map",
+            "mask",
+            "effect",
+            "audio",
+            "preview",
+            "evidence",
+            "manifest",
+            "document",
+            "graph",
+            "code",
+            "test",
+            "package",
+            "other"
+          ]
+        },
+        "store": {
+          "enum": [
+            "drive",
+            "github",
+            "server_private"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expected_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "declared",
+            "unknown",
+            "mismatch"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "missing",
+            "pending",
+            "restricted",
+            "conflict"
+          ]
+        },
+        "mime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dimensions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "frames": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "frame_delays_ms": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "integrity": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "scope",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "unknown",
+            "pending",
+            "candidate",
+            "approved",
+            "rejected",
+            "not_applicable"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "art",
+            "narrative",
+            "functional",
+            "technical",
+            "reference",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "authority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "approved",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "authority"
+            ],
+            "properties": {
+              "authority": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_verified",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "resource_id",
+        "discipline",
+        "category",
+        "title",
+        "revision",
+        "classification",
+        "lifecycle",
+        "approval",
+        "artifacts",
+        "dependencies",
+        "references",
+        "acceptance_criteria",
+        "qa",
+        "production"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "discipline": {
+          "enum": [
+            "RB01",
+            "RB02",
+            "RB03",
+            "RB04",
+            "RB05",
+            "RB06",
+            "RB07",
+            "RB08",
+            "RB09",
+            "RB10",
+            "RB11",
+            null
+          ]
+        },
+        "category": {
+          "enum": [
+            "character",
+            "portrait",
+            "npc",
+            "creature",
+            "environment",
+            "map",
+            "equipment",
+            "effect",
+            "audio",
+            "narrative",
+            "animation",
+            "rig",
+            "combat",
+            "ui",
+            "ux",
+            "integration",
+            "test",
+            "documentation",
+            "package",
+            "other",
+            null
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "confirmed",
+            "proposed",
+            "unclassified",
+            "conflict"
+          ]
+        },
+        "lifecycle": {
+          "enum": [
+            "active",
+            "candidate",
+            "historical",
+            "superseded",
+            "retired",
+            "unknown"
+          ]
+        },
+        "approval": {
+          "$ref": "#/$defs/decision"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "qa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "technical",
+            "perceptual",
+            "functional",
+            "hardware"
+          ],
+          "properties": {
+            "technical": {
+              "$ref": "#/$defs/qa"
+            },
+            "perceptual": {
+              "$ref": "#/$defs/qa"
+            },
+            "functional": {
+              "$ref": "#/$defs/qa"
+            },
+            "hardware": {
+              "$ref": "#/$defs/qa"
+            }
+          }
+        },
+        "production": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "blocked",
+            "exported",
+            "integrated"
+          ],
+          "properties": {
+            "blocked": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "exported": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "integrated": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "blocker": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "discipline": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "references": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
