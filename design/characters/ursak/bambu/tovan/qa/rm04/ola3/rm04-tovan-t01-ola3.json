@@ -1,0 +1,294 @@
+{
+  "id": "RM-04-OLA3-T01",
+  "revision": 1,
+  "scene": "A20.S04",
+  "actor": "tovan",
+  "cue": "T01",
+  "owner": "RB01",
+  "animation_owner": "RB08",
+  "layout_owner": "RB07",
+  "main_snapshot": "435f3cc1dd7045a11be00c44c43d0a17fe7bb223",
+  "status": "K0_reference_ready_for_individual_candidate",
+  "scope": "L1 only; no new sprite, atlas, GIF, rig or master",
+  "source": {
+    "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+    "bytes": 12010,
+    "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "remote_sha256_matches_local": true,
+    "cell": [
+      96,
+      112
+    ],
+    "mode": "RGBA",
+    "bbox_exclusive": [
+      16,
+      4,
+      74,
+      108
+    ],
+    "view": "3/4 facing screen right; no mirror",
+    "pose": "K0 original unchanged",
+    "pivot": [
+      48,
+      108
+    ],
+    "render_scale": 2
+  },
+  "artistic_master": {
+    "path": "design/characters/ursak/bambu/tovan/reference/tovan-turnaround-360.png",
+    "sha256": "fa8921c74fcec392597bea0afdad19e6f182aae59e185ec4c304b0186707e1e3",
+    "note": "Identity reference preserved; differences documented in Ola 2 do not block T01. Do not replace v014 or require new perspective."
+  },
+  "landmarks": [
+    {
+      "id": "pelvis",
+      "px": [
+        51,
+        69
+      ],
+      "status": "inferred_under_cloth"
+    },
+    {
+      "id": "hip_near",
+      "px": [
+        43,
+        73
+      ],
+      "status": "inferred_under_cloth"
+    },
+    {
+      "id": "hip_far",
+      "px": [
+        59,
+        73
+      ],
+      "status": "inferred_under_cloth"
+    },
+    {
+      "id": "ankle_near",
+      "px": [
+        40,
+        100
+      ],
+      "status": "inferred_under_boot"
+    },
+    {
+      "id": "ankle_far",
+      "px": [
+        58,
+        100
+      ],
+      "status": "inferred_under_boot"
+    },
+    {
+      "id": "sole_near",
+      "px": [
+        39,
+        108
+      ],
+      "status": "ground_visual"
+    },
+    {
+      "id": "sole_far",
+      "px": [
+        64,
+        108
+      ],
+      "status": "ground_visual"
+    }
+  ],
+  "supports": {
+    "row": 107,
+    "coordinate_system": "x right, y down; pixel indices zero-based; row runs inclusive; pivot is geometric baseline edge",
+    "alpha_runs_by_row": {
+      "104": [
+        [
+          35,
+          44
+        ],
+        [
+          53,
+          68
+        ]
+      ],
+      "105": [
+        [
+          34,
+          44
+        ],
+        [
+          53,
+          69
+        ]
+      ],
+      "106": [
+        [
+          34,
+          44
+        ],
+        [
+          54,
+          69
+        ]
+      ],
+      "107": [
+        [
+          34,
+          44
+        ],
+        [
+          60,
+          68
+        ]
+      ]
+    },
+    "world_contact_verified": false
+  },
+  "first_candidate_guardrails": {
+    "mode": "in_place",
+    "root_motion": [
+      0,
+      0
+    ],
+    "ground_pivot": [
+      48,
+      108
+    ],
+    "keep_head_rows_half_open": [
+      0,
+      34
+    ],
+    "keep_lower_rows_half_open": [
+      66,
+      112
+    ],
+    "secondary_work_rows_half_open": [
+      34,
+      66
+    ],
+    "method": "conservative initial candidate QA proposal; preserve visible RGBA outside work band; do not use horizontal hard cut if seam. Small local coordinated chest/shoulder/cloth motion only, preserve hands, face, ornament, scale and contacts. If justified secondary head movement is desired, RB08 may document revised guardrail; pelvis/feet remain stable. Not an anatomical segmentation or animation recipe.",
+    "no_attack_or_damage": true
+  },
+  "historical_diagnostics": {
+    "canonical_comparison": "zero RGBA for fully transparent pixels; compare any channel; alpha only for y107",
+    "K0_self": {
+      "lower_changed": 0,
+      "head_changed": 0,
+      "sole_alpha_changed": 0
+    },
+    "F0": {
+      "lower_changed": 1699,
+      "head_changed": 781,
+      "sole_alpha_changed": 8,
+      "sole_runs": [
+        [
+          36,
+          45
+        ],
+        [
+          54,
+          56
+        ],
+        [
+          59,
+          67
+        ]
+      ]
+    },
+    "F3": {
+      "lower_changed": 1801,
+      "head_changed": 811,
+      "sole_alpha_changed": 6,
+      "sole_runs": [
+        [
+          35,
+          44
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          58,
+          66
+        ]
+      ]
+    },
+    "conclusion": "Do not copy F0/F3 wholesale; diagnostics only, no proof of world sliding or anatomical failure."
+  },
+  "layout_reference": {
+    "status": "RB10 Ola3 proposal only; RB07 v003 owns common scene",
+    "viewport": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "ground_candidate": [
+      104,
+      270
+    ],
+    "scale": 2,
+    "cell_origin": [
+      8,
+      54
+    ],
+    "K0_visible_bbox": [
+      40,
+      62,
+      156,
+      270
+    ],
+    "historical_idle_envelope": [
+      28,
+      62,
+      160,
+      270
+    ],
+    "K0_support_x_intervals_half_open": [
+      [
+        76,
+        98
+      ],
+      [
+        128,
+        146
+      ]
+    ],
+    "pelvis_projected": [
+      110,
+      192
+    ],
+    "hip_near_projected": [
+      94,
+      200
+    ],
+    "hip_far_projected": [
+      126,
+      200
+    ],
+    "projection_formula": "world = ground + scale*(local - pivot); no world contact certification"
+  },
+  "evidence": {
+    "path": "design/characters/ursak/bambu/tovan/qa/rm04/ola3/t01-k0-support-reference.png",
+    "size": 82571,
+    "dimensions": [
+      960,
+      730
+    ],
+    "sha256": "4e78303e5003f2a9818bb6e353d5400ae6f05069228e2d952d606b5e2a37dfb9",
+    "drive_verification": "name,parent,size,metadata_sha256_match"
+  },
+  "qa": {
+    "source_integrity": "PASS",
+    "reference_pixel_measurement": "PASS",
+    "K0_self_check": "PASS",
+    "historical_F0_F3_exact_lock": "FAIL",
+    "pelvis_anatomical_location": "estimated",
+    "candidate_animation": "not_started_by_RB01",
+    "visual_owner_approval": "pending for T01",
+    "production_export": "not_started",
+    "integration": "not_verified",
+    "hardware": "not_tested"
+  }
+}
