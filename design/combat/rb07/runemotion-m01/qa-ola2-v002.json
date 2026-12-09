@@ -1,0 +1,269 @@
+{
+  "status": "executed_documentary_checks_not_runtime",
+  "method": "JS fixture/reference predicate evaluator and rectangle arithmetic executed during authoring. No RB06 implementation, image rasterization, sprite anatomy, collision, visual or board QA.",
+  "tests": [
+    {
+      "name": "clean evade",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "resolved_action": "evade",
+        "threat_executed": true,
+        "ground_contact": true,
+        "actor_hit_confirmed": false,
+        "damage_applied": 0
+      },
+      "expected": [
+        "T03",
+        "H03",
+        "H04"
+      ],
+      "actual": [
+        "T03",
+        "H03",
+        "H04"
+      ],
+      "pass": true
+    },
+    {
+      "name": "defense contact zero damage",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "resolved_action": "defend",
+        "threat_executed": true,
+        "actor_hit_confirmed": true,
+        "damage_applied": 0
+      },
+      "expected": [
+        "T02",
+        "T04",
+        "H03",
+        "T05"
+      ],
+      "actual": [
+        "T02",
+        "T04",
+        "H03",
+        "T05"
+      ],
+      "pass": true
+    },
+    {
+      "name": "enemy attack no contact",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "threat_executed": true,
+        "ground_contact": false,
+        "actor_hit_confirmed": false
+      },
+      "expected": [
+        "H03"
+      ],
+      "actual": [
+        "H03"
+      ],
+      "pass": true
+    },
+    {
+      "name": "ground contact independent",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "ground_contact": true
+      },
+      "expected": [
+        "H04"
+      ],
+      "actual": [
+        "H04"
+      ],
+      "pass": true
+    },
+    {
+      "name": "damage not actor contact",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "damage_applied": 7,
+        "actor_hit_confirmed": null
+      },
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "unknown flags",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "threat_executed": null,
+        "ground_contact": null,
+        "actor_hit_confirmed": null
+      },
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "observed actual defend",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "intervention": "O",
+        "resolved_action": "defend"
+      },
+      "expected": [
+        "T02",
+        "T04"
+      ],
+      "actual": [
+        "T02",
+        "T04"
+      ],
+      "pass": true
+    },
+    {
+      "name": "suggested evade actual defend",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "intervention": "A",
+        "resolved_action": "defend"
+      },
+      "expected": [
+        "T02",
+        "T04"
+      ],
+      "actual": [
+        "T02",
+        "T04"
+      ],
+      "pass": true
+    },
+    {
+      "name": "persistence failed",
+      "input": {
+        "persisted": false,
+        "resolved_action": "evade",
+        "threat_executed": true,
+        "ground_contact": true
+      },
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "recovery independent",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "actor_recovery_confirmed": true,
+        "enemy_recovery_confirmed": null
+      },
+      "expected": [
+        "T06"
+      ],
+      "actual": [
+        "T06"
+      ],
+      "pass": true
+    },
+    {
+      "name": "G01 hidden",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "barrier_applied": true,
+        "mapping_valid": false,
+        "eligible": true
+      },
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "name": "G01 valid before action",
+      "input": {
+        "persisted": true,
+        "counter_confirmed": false,
+        "barrier_applied": true,
+        "mapping_valid": true,
+        "eligible": true,
+        "resolved_action": "evade"
+      },
+      "expected": [
+        "G01",
+        "T03"
+      ],
+      "actual": [
+        "G01",
+        "T03"
+      ],
+      "pass": true
+    }
+  ],
+  "geometry": [
+    {
+      "name": "canvas native",
+      "pass": true
+    },
+    {
+      "name": "Tovan visible bbox formula start",
+      "pass": true
+    },
+    {
+      "name": "Tovan visible bbox formula cover",
+      "pass": true
+    },
+    {
+      "name": "both visible bboxes inside scene",
+      "pass": true
+    },
+    {
+      "name": "enemy reserve inside scene",
+      "pass": true
+    },
+    {
+      "name": "start / enemy reserved boxes separated",
+      "pass": true
+    },
+    {
+      "name": "cover / column ground proxy separated",
+      "pass": true
+    },
+    {
+      "name": "start / column ground proxy separated",
+      "pass": true
+    },
+    {
+      "name": "touch 88px and margins",
+      "pass": true
+    },
+    {
+      "name": "action gap 12",
+      "pass": true
+    },
+    {
+      "name": "safe anchor null",
+      "pass": true
+    },
+    {
+      "name": "L1 exact",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "not_verified": [
+    "actual sprite projections and alpha/occlusion",
+    "Hilandera footprint and ratio",
+    "feet and eight legs",
+    "route traversal and collision",
+    "SVG font rendering on board",
+    "G01 binding",
+    "RM-02 Ola 2 delta and RB06 runtime",
+    "human visual approval",
+    "hardware"
+  ]
+}

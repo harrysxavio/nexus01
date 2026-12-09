@@ -1,18 +1,18 @@
 {
-  "revision": "RM-07-v001",
-  "status": "candidate_presentation_contract_not_runtime",
+  "revision": "RM-07-v002-ola2",
+  "status": "candidate_single_context_contract_not_runtime",
   "scene_id": "A20.S04",
   "scope": "M0.1",
   "owner": "RB07",
   "animation_owner": "RB08",
-  "notes": "Demand IDs from RB07-RIG-001, not assigned clip IDs. All actual clip bindings blocked pending verification. Faltante documental is not proof of absence in Drive. No numeric timings or sockets fabricated.",
+  "notes": "All 11 P0 demands retained only as declarative coverage. L1 T01/H01/H02 active; other lots frozen. Geometry, timings, clip binding and approval unknown. Do not interpret candidate coordinate anchors as collision validation.",
   "families": [
     {
       "id": "T01",
       "actor_id": "Tovan",
       "family": "combat_idle",
-      "view": "Ojo posterior / Eco 3-4",
-      "condition": "anuncio y espera",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "unresolved snapshot; H02 raise then HOLD indefinitely; no attack/contact, cost or damage",
       "inventory": "ADAPTAR_CANDIDATO",
       "evidence": "idle v014; vista/pose/QA no verificados",
       "clip_id": null,
@@ -25,14 +25,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L1",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "T02",
       "actor_id": "Tovan",
       "family": "guard_enter/guard",
-      "view": "conjunto/frontal",
-      "condition": "defensa elegible",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "resolved_action === defend (real attempt); guard/defense animation must match confirmed action; success requires defense_confirmed === true; no counter",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "no clip en manifiesto",
       "clip_id": null,
@@ -45,16 +55,26 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L3_FROZEN",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "T03",
       "actor_id": "Tovan",
       "family": "evade_step",
-      "view": "conjunto/lateral",
-      "condition": "esquiva confirmada",
-      "inventory": "ADAPTAR_CANDIDATO",
-      "evidence": "walk v014 no equivale a evasión; validar apoyo",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "resolved_action === evade (real executed action), independent of suggestion",
+      "inventory": "FALTANTE_DOCUMENTAL",
+      "evidence": "RM-04/RM-08: walk is not evade; no validated clip",
       "clip_id": null,
       "asset_sha256": null,
       "frame_durations_ms": null,
@@ -65,14 +85,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L2_FROZEN",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "T04",
       "actor_id": "Tovan",
       "family": "defend",
-      "view": "frontal/3-4",
-      "condition": "defensa confirmada",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "resolved_action === defend (real attempt); guard/defense animation must match confirmed action; success requires defense_confirmed === true; no counter",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "sin clip validado",
       "clip_id": null,
@@ -85,14 +115,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L3_FROZEN",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "T05",
       "actor_id": "Tovan",
       "family": "hit_react",
-      "view": "frontal/3-4",
-      "condition": "contacto real con actor",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "actor_hit_confirmed === true, independently of damage_applied; never in clean EVADE_OK",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "no se activa por daño supuesto",
       "clip_id": null,
@@ -105,14 +145,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L3_FROZEN",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "T06",
       "actor_id": "Tovan",
       "family": "recover",
-      "view": "conjunto",
-      "condition": "postura/posición final real",
+      "view": "CONTEXTO; 3/4 screen right candidate",
+      "condition": "actor_recovery_confirmed === true",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "no usar recuperación ficticia",
       "clip_id": null,
@@ -125,14 +175,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L3_FROZEN",
+      "anchor": "actual projected actor ground",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "H01",
       "actor_id": "RB05-055",
       "family": "combat_idle",
-      "view": "frontal/3-4",
-      "condition": "anuncio y espera",
+      "view": "CONTEXTO; 3/4 screen left candidate",
+      "condition": "unresolved snapshot; H02 raise then HOLD indefinitely; no attack/contact, cost or damage",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "maestro aprobado no clip",
       "clip_id": null,
@@ -145,14 +205,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L1",
+      "anchor": "actual projected enemy ground/contact as applicable",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "H02",
       "actor_id": "RB05-055",
       "family": "threat_raise",
-      "view": "frontal/3-4",
-      "condition": "anuncio sin resolución",
+      "view": "CONTEXTO; 3/4 screen left candidate",
+      "condition": "unresolved snapshot; H02 raise then HOLD indefinitely; no attack/contact, cost or damage",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "mantener pose, sin impacto",
       "clip_id": null,
@@ -165,14 +235,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L1",
+      "anchor": "actual projected enemy ground/contact as applicable",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "H03",
       "actor_id": "RB05-055",
       "family": "lunge",
-      "view": "conjunto/frontal",
-      "condition": "amenaza ejecutada confirmada",
+      "view": "CONTEXTO; 3/4 screen left candidate",
+      "condition": "threat_executed === true, independent of ground_contact/actor_hit_confirmed",
       "inventory": "FALTANTE_DOCUMENTAL",
       "evidence": "contacto y anclas pendientes",
       "clip_id": null,
@@ -185,14 +265,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L2_FROZEN",
+      "anchor": "actual projected enemy ground/contact as applicable",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "H04",
       "actor_id": "RB05-055",
       "family": "ground_impact",
-      "view": "conjunto",
-      "condition": "contacto suelo confirmado",
+      "view": "CONTEXTO; 3/4 screen left candidate",
+      "condition": "ground_contact === true (actual threat contact with ground); no dust by default",
       "inventory": "ADAPTAR_CANDIDATO",
       "evidence": "reusar final H03 si validado",
       "clip_id": null,
@@ -205,14 +295,24 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L2_FROZEN",
+      "anchor": "actual projected enemy ground/contact as applicable",
+      "start_ms": null,
+      "contact_ms": null,
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     },
     {
       "id": "H05",
       "actor_id": "RB05-055",
       "family": "recover",
-      "view": "conjunto",
-      "condition": "recuperación confirmada",
+      "view": "CONTEXTO; 3/4 screen left candidate",
+      "condition": "enemy_recovery_confirmed === true",
       "inventory": "ADAPTAR_CANDIDATO",
       "evidence": "reusar final H03 si validado",
       "clip_id": null,
@@ -225,126 +325,17 @@
       "layer_order": null,
       "root_motion": null,
       "status": "blocked_binding",
-      "fallback": "approved_matching_pose_if_available_else_confirmed_text"
-    }
-  ],
-  "sequences": [
-    {
-      "id": "RM07-PRE",
-      "requires": "unresolved snapshot; no damage/commit",
-      "cues": [
-        "T01",
-        "H01",
-        "H02"
-      ],
-      "camera": "OJO",
-      "fallback": "show authored threat and actual intent, no impact"
-    },
-    {
-      "id": "RM07-EVADE",
-      "requires": "persisted event confirms evade, cover and no damage for this fixture",
-      "beats": [
-        {
-          "phase": "raider",
-          "cues": [
-            "T03"
-          ],
-          "camera": "CONTEXT"
-        },
-        {
-          "phase": "threat",
-          "cues": [
-            "H03",
-            "H04"
-          ],
-          "camera": "ECO_THREAT",
-          "condition": "ground contact confirmed"
-        },
-        {
-          "phase": "consequence",
-          "cues": [
-            "T06",
-            "H05"
-          ],
-          "camera": "CONTEXT",
-          "condition": "recovery confirmed"
-        }
-      ],
-      "forbidden": [
-        "T05",
-        "victory",
-        "escape",
-        "rescue"
-      ],
-      "text_source": "A20.S04 A success"
-    },
-    {
-      "id": "RM07-DEFEND",
-      "requires": "persisted event confirms defense or compatible action",
-      "beats": [
-        {
-          "phase": "raider",
-          "cues": [
-            "T02",
-            "T04"
-          ],
-          "camera": "ECO_RAIDER",
-          "condition": "guard/defense confirmed"
-        },
-        {
-          "phase": "threat",
-          "cues": [
-            "H03"
-          ],
-          "camera": "ECO_THREAT",
-          "condition": "threat executed"
-        },
-        {
-          "phase": "consequence",
-          "cues": [
-            "T05"
-          ],
-          "camera": "ECO_RAIDER",
-          "condition": "actor contact confirmed, not inferred from suggestion"
-        },
-        {
-          "phase": "consequence",
-          "cues": [
-            "T06",
-            "H05"
-          ],
-          "camera": "CONTEXT",
-          "condition": "recovery confirmed"
-        }
-      ],
-      "text_source": "A20.S04 B or compatible exact authored branch per RM-02",
-      "counterattack": "If actual offensive action confirmed and no P0 binding, present confirmed text; T07 frozen; escalate to RB10 if mandatory."
-    },
-    {
-      "id": "RM07-G01",
-      "requires": "validated mapping and eligibility AND confirmed persisted BARRIER; replaces local intervention, not extra",
-      "effect_id": "G01",
-      "phase": "support",
-      "camera": "OJO",
-      "anchor": "recipient.ground",
-      "binding": null,
+      "fallback": "approved_matching_pose_if_available_else_confirmed_text",
+      "lot": "L3_FROZEN",
+      "anchor": "actual projected enemy ground/contact as applicable",
+      "start_ms": null,
       "contact_ms": null,
-      "fallback": "confirmed mitigation text; hide option before resolution if mapping/eligibility unavailable"
-    },
-    {
-      "id": "RM07-OBSERVE",
-      "requires": "no local intervention; motor selects viable action",
-      "dispatch": "actual confirmed result, not suggestion"
-    },
-    {
-      "id": "RM07-FALLBACK",
-      "requires": "missing cue/asset, reduced motion, skip or resume after commit",
-      "dispatch": "validated pose/context or exact committed text; no state mutation"
-    },
-    {
-      "id": "RM07-CHECKPOINT",
-      "requires": "committed S04 result, demo boundary",
-      "dispatch": "retain next scene pointer without starting S05; S09D/S10 only if authored valid position/state; no final A20"
+      "duration_ms": null,
+      "clip_version": null,
+      "layer": null,
+      "in_place": null,
+      "result_text_id": null,
+      "approval": "not_approved"
     }
   ],
   "timing": {
@@ -352,9 +343,241 @@
       1000,
       3000
     ],
-    "predecision": "indefinite",
-    "postcommit": "ordered_confirmed_beats",
+    "H02": "HOLD; no timeout",
     "absolute_ms": null,
-    "rule": "support -> Raider -> threat -> consequences; visual contact does not cause game effects"
-  }
+    "order": "support -> raider -> threat -> consequences -> text -> boundary"
+  },
+  "supersedes": "RM-07-v001 in M0.1 only",
+  "camera": "CONTEXTO",
+  "layout": "context-layout-v002.json",
+  "active_production_lot": "L1",
+  "contract": {
+    "source": "docs/RB10_RUNEMOTION_M01_OLA2.md#contrato-central-rm-01-v001-declarativo-rb06rb07-concretan",
+    "fields": [
+      "encounter_id",
+      "phase_id",
+      "event_id",
+      "revision",
+      "fixture_id",
+      "intervention",
+      "intent_before",
+      "resolved_action",
+      "reason_code",
+      "actor_position_before",
+      "actor_position_after",
+      "enemy_position_before",
+      "enemy_position_after",
+      "condition_before",
+      "condition_after",
+      "damage_applied",
+      "actor_hit_confirmed",
+      "ground_contact",
+      "cover_reached",
+      "defense_confirmed",
+      "counter_confirmed",
+      "barrier_applied",
+      "mitigation_confirmed",
+      "safe_anchor_confirmed",
+      "route_verified",
+      "persisted",
+      "threat_executed",
+      "actor_recovery_confirmed",
+      "enemy_recovery_confirmed",
+      "deflected_confirmed",
+      "stone_fragments_confirmed"
+    ],
+    "immutable": true,
+    "dedup": [
+      "encounter_id",
+      "phase_id",
+      "event_id"
+    ],
+    "reject_changed_payload": true,
+    "strict_true": true,
+    "persistence_failure": "no consequence playback; retain last committed state or technical pause; do not imply new checkpoint was saved",
+    "damage_source": "damage_applied from resolver only",
+    "counter": "counter_confirmed must be false for permitted defense fixture; no T07; reject incompatible fixture",
+    "additional_predicates": "derive from resolver and validated metadata, not from UI or cues; RM-02 owns result_text_id and exact eligibility; unknown suppresses cue/text"
+  },
+  "beats": [
+    {
+      "id": "ANNOUNCE",
+      "demands": [
+        "T01",
+        "H01",
+        "H02"
+      ],
+      "stage": "predecision",
+      "condition": "unresolved snapshot; H02 raise then HOLD indefinitely; no attack/contact, cost or damage"
+    },
+    {
+      "id": "SUPPORT",
+      "demands": [
+        "G01"
+      ],
+      "stage": "postcommit",
+      "condition": "mapping and eligibility validated and barrier_applied === true; optional; hidden by default"
+    },
+    {
+      "id": "RAIDER_EVADE",
+      "demands": [
+        "T03"
+      ],
+      "stage": "postcommit",
+      "condition": "resolved_action === evade (real executed action), independent of suggestion"
+    },
+    {
+      "id": "RAIDER_DEFEND",
+      "demands": [
+        "T02",
+        "T04"
+      ],
+      "stage": "postcommit",
+      "condition": "resolved_action === defend (real attempt); guard/defense animation must match confirmed action; success requires defense_confirmed === true; no counter"
+    },
+    {
+      "id": "ENEMY_ATTACK",
+      "demands": [
+        "H03"
+      ],
+      "stage": "postcommit",
+      "condition": "threat_executed === true, independent of ground_contact/actor_hit_confirmed"
+    },
+    {
+      "id": "GROUND_CONTACT",
+      "demands": [
+        "H04"
+      ],
+      "stage": "postcommit",
+      "condition": "ground_contact === true (actual threat contact with ground); no dust by default"
+    },
+    {
+      "id": "ACTOR_CONTACT",
+      "demands": [
+        "T05"
+      ],
+      "stage": "postcommit",
+      "condition": "actor_hit_confirmed === true, independently of damage_applied; never in clean EVADE_OK"
+    },
+    {
+      "id": "RECOVERY_ACTOR",
+      "demands": [
+        "T06"
+      ],
+      "stage": "postcommit",
+      "condition": "actor_recovery_confirmed === true"
+    },
+    {
+      "id": "RECOVERY_ENEMY",
+      "demands": [
+        "H05"
+      ],
+      "stage": "postcommit",
+      "condition": "enemy_recovery_confirmed === true"
+    },
+    {
+      "id": "PRESENT/FALLBACK",
+      "demands": [],
+      "stage": "postcommit",
+      "condition": "exact authorized text or truthful existing UI labels; missing asset/skip/reduced motion/resume do not mutate"
+    },
+    {
+      "id": "BOUNDARY",
+      "demands": [],
+      "stage": "postcommit",
+      "condition": "TECH_CHECKPOINT by default; CHECKPOINT only with safe_anchor_confirmed === true; RETREAT only verified route AND actual traversal/arrival per RM-02; no S05"
+    }
+  ],
+  "result_texts": {
+    "source": "docs/adventures/RB03/RM02_A20_M01.json",
+    "source_blob": "b71697aba5599bd976b95a4010bd4ef4f6ac0b93",
+    "copy_text": false,
+    "selection": [
+      {
+        "result": "EVADE_OK",
+        "prefer": "evade",
+        "requires": [
+          "evade_success",
+          "ground_contact",
+          "stone_fragments_confirmed",
+          "cover_reached",
+          "damage_zero"
+        ],
+        "fallback": "evade_short only when its predicates hold, else actual UI labels"
+      },
+      {
+        "result": "EVADE_FAIL",
+        "prefer": "evade_failed",
+        "requires": [
+          "evade_failed",
+          "space_closed",
+          "support_sought",
+          "enemy_turn_confirmed"
+        ],
+        "fallback": "actual UI labels"
+      },
+      {
+        "result": "DEFEND_OK_NO_COUNTER",
+        "prefer": "deflected_only",
+        "requires": [
+          "deflected_confirmed === true"
+        ],
+        "fallback": "actual UI labels, never counter text"
+      },
+      {
+        "result": "DEFEND_FAIL",
+        "prefer": "defense_failed",
+        "requires": [
+          "defense_failed",
+          "enemy_resisted",
+          "enemy_position_recovered"
+        ],
+        "fallback": "actual UI labels"
+      },
+      {
+        "result": "BARRIER_MODIFIER",
+        "prefer": "barrier",
+        "requires": [
+          "barrier_applied",
+          "mitigation_confirmed",
+          "impact_confirmed"
+        ],
+        "fallback": "actual confirmed state; G01 optional"
+      },
+      {
+        "result": "CHECKPOINT",
+        "prefer": "checkpoint",
+        "requires": [
+          "safe_anchor_confirmed === true"
+        ],
+        "fallback": "TECH_CHECKPOINT no S10 prose"
+      },
+      {
+        "result": "RETREAT",
+        "prefer": "retreat",
+        "requires": [
+          "safe_arrival_confirmed",
+          "references_checked",
+          "retreat_or_defer_confirmed"
+        ],
+        "fallback": "TECH_CHECKPOINT if actual arrival missing"
+      }
+    ]
+  },
+  "vfx": {
+    "G01": "optional; mapping/eligibility and binding pending",
+    "R04": "excluded; visible magic",
+    "neutral_dust": "omit unless existing neutral verified"
+  },
+  "scope_exclusions": [
+    "T07",
+    "P1",
+    "P2",
+    "Fen",
+    "Edris",
+    "S05-S08",
+    "new powers",
+    "multiple perspectives"
+  ],
+  "fallback": "approved matching pose if available else exact authorized text/actual UI labels; never animate uncommitted result"
 }
