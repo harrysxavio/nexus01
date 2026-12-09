@@ -15,3 +15,7 @@ La única composición autorizada es CONTEXTO. Los siete SVG anteriores son ante
 
 ## Ola 3 — layout único vigente
 Usar exclusivamente [context-layout-v003.json](context-layout-v003.json) y [QA Ola 3](qa-ola3-v003.json). [Informe y manifiesto de PNGs Drive](../../../../docs/RB07_RM07_M01_OLA3.md). v002 y las demás propuestas son historial. C real y Tovan K0 real, Hilandera reserva provisional hasta poses RGBA. L1 únicamente, G01 oculto.
+
+
+## Ola 4 — única referencia vigente tras fusión
+[context-layout-v004.json](context-layout-v004.json) sustituye v003, que queda histórico. [QA de proyección](qa-ola4-v004.json) y [encargo verificable RB11-07](../../../../docs/RB07_RM07_M01_OLA4.md). T01 2x, Hilandera 1x, ancla (294,246); K0 estática candidata, K1 diagnóstico y K2 bloqueado. Sin nueva cámara ni animaciones; RB11 ejecuta escena/GIF/overlays y QA de píxeles tras gate OAuth.
