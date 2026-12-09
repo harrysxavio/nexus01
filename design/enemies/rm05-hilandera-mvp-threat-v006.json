@@ -1,0 +1,266 @@
+{
+  "schema": "rm05-mvp-reduced-threat-v006",
+  "date": "2026-12-09",
+  "resource_id": "RB05-055",
+  "scene": "A20.S04",
+  "owner": "RB05",
+  "motion_reviewer": "RB08",
+  "executor": "RB11",
+  "scope": "MVP-01 M2; one authorized attempt; no new rig or creature",
+  "base_commit": "d2520eb7b75e7eccd2087d4b999b6697aab85483",
+  "references": {
+    "order": "docs/RB10_MVP_JUGABLE_01.md",
+    "order_blob": "7369d3f2d800ff2772968e59f7ec264714a80c6b",
+    "previous": "design/enemies/rm05-hilandera-material-ola5-v005.json",
+    "previous_blob": "e62a377c4a1f36b434e03ec3931d4102a2cef8b4",
+    "RB08_review": "docs/RB08_NEXUS_STUDIO_L1_REVIEW_V001.md",
+    "RB08_review_pr": 42,
+    "studio": "docs/RB10_NEXUS_STUDIO_STANDARD_V001.md",
+    "layout": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+  },
+  "source": {
+    "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+    "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+    "bytes": 40087,
+    "local_sha_verified": true,
+    "unchanged": true,
+    "master_sha256": "3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568",
+    "master_local_sha_verified": true,
+    "K1_v005_sha_verified": true,
+    "K2_v005_sha_verified": true
+  },
+  "pose": {
+    "id": "K2",
+    "revision": "v006-reduced",
+    "view": "V08 no mirror",
+    "cell": [
+      224,
+      192
+    ],
+    "pivot_candidate": [
+      112,
+      166
+    ],
+    "scale": 1,
+    "root_motion": [
+      0,
+      0
+    ],
+    "anchor_v004": [
+      294,
+      246
+    ],
+    "offset": [
+      182,
+      80
+    ],
+    "bbox": [
+      15,
+      20,
+      201,
+      167
+    ],
+    "projected_bbox": [
+      197,
+      100,
+      383,
+      247
+    ],
+    "reservation_deviation_px": {
+      "left": 1
+    },
+    "viewport_clipping": false,
+    "visible_tip_elevation": {
+      "R1": {
+        "old": [
+          30,
+          170
+        ],
+        "new": [
+          18,
+          155
+        ],
+        "delta_y": -15
+      },
+      "L1": {
+        "old": [
+          153,
+          173
+        ],
+        "new": [
+          169,
+          156
+        ],
+        "delta_y": -17
+      }
+    },
+    "tip_semantics": "provisional visible raster representatives, not world contact or measured roots",
+    "four_retained_supports": [
+      [
+        62,
+        159
+      ],
+      [
+        128,
+        157
+      ],
+      [
+        185,
+        166
+      ],
+      [
+        196,
+        157
+      ]
+    ],
+    "hidden_roots": null,
+    "body_translation": [
+      0,
+      0
+    ]
+  },
+  "method": {
+    "description": "Single localized distal reconstruction on accepted K0; preserve proximal joints and flattened occlusion. Row-wise registered sampling of visible distal texture with projected foreshortening; no full-body deformation or rotation of blocked K2. R1 source x21..46,y130..173; L1 x141..163,y130..173; all edits outside actual opaque distal segments prohibited except new distal silhouette. This is an authored static pose, not an anatomical bone-length measurement.",
+    "R1": {
+      "source_y": [
+        130,
+        138,
+        146,
+        158,
+        170
+      ],
+      "target_y": [
+        130,
+        138,
+        144,
+        150,
+        155
+      ],
+      "dx": [
+        0,
+        0,
+        -3,
+        -8,
+        -12
+      ]
+    },
+    "L1": {
+      "source_y": [
+        130,
+        139,
+        150,
+        161,
+        173
+      ],
+      "target_y": [
+        130,
+        139,
+        146,
+        151,
+        156
+      ],
+      "dx": [
+        0,
+        0,
+        3,
+        10,
+        16
+      ]
+    },
+    "replacement_rule": "Verify K0 SHA256. Copy all four channels from patch at mask==255 including alpha 0; outside mask preserve original exactly. Assert equality to complete pose. No alpha composite. The full PNG and exact mask/patch are authoritative, not the row guide.",
+    "changed_pixels": 739,
+    "diff_bbox": [
+      15,
+      140,
+      172,
+      174
+    ]
+  },
+  "qa": {
+    "local_readback": "PASS",
+    "binary_alpha": "PASS",
+    "patch_reconstruction_pixel_exact": "PASS",
+    "outside_mask_exact": "PASS",
+    "upper_body_rows_0_129_exact": "PASS",
+    "protected_support_windows": "PASS",
+    "old_R1_L1_tips_clear": "PASS",
+    "opaque_components_8connected": 1,
+    "static_review": "RB05 considers viable for candidate review: proximal joints remain identical to K0; lower distal foreshortening visible, no new upper-body seam. Threat amplitude subtle, must assess native legibility and temporal continuity.",
+    "physical_contact": "NOT_VERIFIED",
+    "anatomical_lengths": "NOT_VERIFIED",
+    "motion": "NOT_RUN",
+    "art_owner": "PENDING",
+    "composition": "bbox arithmetic only; 1px beyond reservation left, inside viewport; RB07 review without moving actor"
+  },
+  "assets": [
+    {
+      "path": "design/enemies/rm05-qa/hilandera-k2-reduced-v006.png",
+      "bytes": 39630,
+      "sha256": "87533bd88516c4fcd50fae25c3eaf07ba9b4148f6a9eb6630010daf8943eaf56",
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "role": "static_pose_candidate",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k2-reduced-exact-mask-v006.png",
+      "bytes": 355,
+      "sha256": "26d65797292bca5cbdbf7f8c8bd2922d95b08ea8b81804d52001e3bd6fb077f8",
+      "mode": "L",
+      "size": [
+        224,
+        192
+      ],
+      "role": "exact_write_mask",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/k2-reduced-patch-v006.png",
+      "bytes": 1579,
+      "sha256": "e4a9ccd4a235bcb3e8431c0611084af779152f1b4aefe286e6a480364dd65eef",
+      "mode": "RGBA",
+      "size": [
+        224,
+        192
+      ],
+      "role": "replacement_patch",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false
+    },
+    {
+      "path": "design/enemies/rm05-qa/rm05-reduced-comparison-v006.png",
+      "bytes": 76027,
+      "sha256": "f416cfaa3b3e614d3b71ba85e64ebf4fd87ed745c1b1130b7633d2e00e4c9e51",
+      "mode": "RGB",
+      "size": [
+        1792,
+        840
+      ],
+      "role": "review_evidence",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false
+    }
+  ],
+  "states": {
+    "K0_H01": "unchanged, source and mask gates accepted by prior PRs; independent of H02",
+    "K1_v005": "retains static compression candidate only, no automatic use for transition",
+    "K2_v003_v005": "BLOCKED never interpolate",
+    "K2_v006": "RB05 static candidate accepted for RB08 review; not approved to animate/interpolate",
+    "H02": "BLOCKED until RB08 confirms legibility and viable complete transition poses; no auto-play. If review fails, stop this attempt and use K0/H01 + authorized textual threat HOLD, explicit debt; MVP proceeds.",
+    "new_attempts_allowed": 0,
+    "production_export": false,
+    "integrated": false,
+    "hardware": false
+  },
+  "handoff": {
+    "RB08": "Review actual v006 at 1x and equal-scale context; judge raised tips/foreshortening and leg continuity. If FAIL, reject H02 and stop; no another reconstruction. If PASS, define only minimum complete transition key poses consistent with reduced gesture; no interpolation of blocked art. Report explicitly.",
+    "RB11": "Recover four assets from existing QA folder, verify SHA and patch exactness, publish comparison in Studio, use K0/H01+text while H02 gate open. No new geometry/rig or autonomous anatomy generation. If PASS from RB08, execute only approved complete pose transition and HOLD; otherwise no H02. No server execution claimed by RB05.",
+    "RB10": "Review one authorized attempt; if no viable motion, accept nonblocking fallback and continue MVP."
+  },
+  "transfer": "4/4 new graphics uploaded by custodian connector, listed by exact unique name and byte size; SHA remote pending RB11. No server execution."
+}
