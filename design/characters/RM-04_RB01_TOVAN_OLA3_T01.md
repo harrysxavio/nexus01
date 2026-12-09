@@ -1,0 +1,29 @@
+# RM-04 · RB01 — Ola 3 | Handoff operativo T01 a RB08
+Fecha: 2026-12-08 (Santiago). **Referencia K0 lista para producción candidata individual por RB08; sin bloqueo residual de RB01.** No equivale a T01 aprobado ni a L1 integrado. Delta del PR #16 fusionado, no nuevo inventario.
+
+## Fuentes y alcance
+Main `435f3cc1dd7045a11be00c44c43d0a17fe7bb223`: [plan](../../docs/RB10_RUNEMOTION_M01.md), [Ola 2](../../docs/RB10_RUNEMOTION_M01_OLA2.md), [Ola 3](../../docs/RB10_RUNEMOTION_M01_OLA3.md), AGENTS, skills director/character-rig, estándar de creación, rig y biblia visual. Consultados [RM-04 Ola 2](RM-04_RB01_TOVAN_OLA2_T01.md) y su JSON de 22 landmarks, [RM-08 Ola 2](../../docs/RB08_RM08_L1_OLA2_V001.md), [RM-07 Ola 2](../../docs/RB07_RM07_M01_OLA2.md), [layout v002](../combat/rb07/runemotion-m01/context-layout-v002.json), [RM-03 Ola 2](../../docs/RB02_RM03_M01_OLA2_V001.md), [RM-05 Ola 2](../../docs/RB05_RM05_M01_OLA2_V002.md). Se emplean documentos fusionados, no las conclusiones de ramas antiguas. Ola 3 prevalece: RB08 autorizado para T01 individual inmediatamente, sin esperar araña, C o layout. No walk (halo), T02/T07, nuevos personajes, retratos, rigs, GIF/atlas, firmware, backend ni IA.
+
+## 1. Referencia material entregada
+K0 es el archivo existente `design/characters/ursak/bambu/tovan/sprites/base-v014.png`, no una reducción de la hoja maestra ni un nuevo sprite. Bytes locales 12010; RGBA 96×112; SHA256 `c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122`, coincide con metadato remoto Drive de esta sesión. Bbox alfa semiabierto [16,4,74,108), pivote (48,108), 3/4 derecha sin espejo, render individual 2x. Maestro artístico permanece intacto; diferencias de cara/capa/escala aparente ya registradas en Ola 2 no bloquean. SHA local del maestro y de idle coincide con #16/#18. K1=F0 y K2=F3 son diagnósticos, no poses de producción.
+ 
+- Pelvis P=(51,69), caderas próxima/lejana proyectadas (43,73)/(59,73), tobillos (40,100)/(58,100): referencias manuales estimadas bajo ropa, no articulaciones certificadas. No reclasificar como lados anatómicos.
+- Línea de suelo y=108 (borde inferior exclusivo). Fila de alfa y107: x34–44 y x60–68, extremos inclusivos. Filas 104–106 medidas en JSON; son soporte visual, no huella mundial ni física certificada.
+- Entrega gráfica: `design/characters/ursak/bambu/tovan/qa/rm04/ola3/t01-k0-support-reference.png` (960×730, 82571 B, SHA256 `4e78303e5003f2a9818bb6e353d5400ae6f05069228e2d952d606b5e2a37dfb9`). PNG anotado sobre píxeles originales ampliados 5x nearest, inspeccionado visualmente, verificado por listado y SHA256 metadato remoto idéntico. No es sprite runtime. Original K0 sigue en su ruta, no duplicado.
+
+## 2. Resolver estabilidad para T01
+QA ejecutado offline Python/Pillow/numpy con base, maestro e idle locales, hashes cotejados. Se compara RGBA visible, RGB de alfa cero normalizado. Sobre muestras históricas F0 y F3: cambios de tren inferior (filas 66–111) 1699/1801 px; cabeza (0–33) 781/811 px; diferencias de alfa de fila 107: 8/6 px. Autocomparación K0: 0/0/0. Apoyos F0 [36–45],[54–56],[59–67]; F3 [35–44],[54],[58–66]. No copiar F0/F3 completos. Cambios no prueban deslizamiento físico ni que cada píxel sea defecto.
+
+**Guía inicial conservadora para RB08:** T01 in_place, root_motion [0,0], preservar geometría, pelvis y apoyos K0. Proteger visible RGBA filas 0–33 y 66–111; trabajar movimientos secundarios locales en filas 34–65 (caja torácica/hombros/ropa, sin alterar manos ni ornamentos), sin un corte horizontal visible ni rotar el torso entero. Esto es una propuesta de guardrail de primera iteración, NO segmentación anatómica ni una obligación de bloquear un pequeño movimiento de cabeza que RB08 justifique y verifique. No sustituir respiración por desplazamiento del cuerpo. La evaluación de naturalidad, costuras, identidad y loop pertenece a RB08. No ejecutar ataque, daño, coste, defensa o avance en ANNOUNCE.
+
+[JSON operativo](ursak/bambu/tovan/qa/rm04/ola3/rm04-tovan-t01-ola3.json) y [verificador](ursak/bambu/tovan/qa/rm04/ola3/check_t01.py) permiten comprobar K0 y futuros cuadros candidatos. El verificador no crea ni modifica sprites. Desde el directorio del script, Python con Pillow y numpy:
+```sh
+python check_t01.py ../../../sprites/base-v014.png --idle ../../../sprites/idle-v014.png
+```
+Usar la ruta real local de cada PNG sincronizado si difiere del espejo del repositorio. Añadir `--candidate archivo1.png archivo2.png` para revisar muestras de 96×112 RGBA. El script reporta métricas, no aprobación artística. Los resultados históricos se reproducen en el JSON. No se ha evaluado un candidato T01 nuevo en RB01.
+
+## 3. Handoff a RB07 (sin nueva propuesta de layout)
+Sobre propuesta RB10 Ola 3: viewport [24,50,386,278), suelo (104,270), escala 2x. Origen de celda (8,54), bbox visible K0 [40,62,156,270), envolvente histórica idle [28,62,160,270), intervalos visuales de apoyo x[76,98),[128,146), suelo y270. Pelvis proyectada (110,192), caderas (94,200)/(126,200), estimadas. Fórmula pantalla=ground+2*(local-pivot). El cálculo cabe en viewport, no valida piso, contacto ni oclusión sobre C. RB07 es dueño exclusivo de v003; no producir otra composición. RB08 no espera este encuadre para candidato individual.
+
+## 4. Estado y siguiente mínimo
+Resuelto RM-04 para inicio de candidato individual: fuente/versión/hash, K0, orientación, apoyos y pelvis de referencia, controles de deriva y visual de QA. No se envió mensaje automático a otro chat: PR y rutas son handoff operativo. RB08 puede empezar T01 ahora; no esperar RB05, RB02, layout ni G01. RB08 deberá publicar candidato GIF/PNG, tiempos, QA perceptual y revisión humana; RB07 integrará preview v003 después. No se certifica fluidez, pelvis anatómica, contacto físico, aprobación visual de T01, exportación productiva, integración ni hardware. Sin nuevo sprite ni GIF. RB01 detiene su encargo aquí. No L2/L3/M0.2.
