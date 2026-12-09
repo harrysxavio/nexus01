@@ -3,6 +3,7 @@
 Fecha: 2026-12-09 (America/Santiago)
 
 Rama de entrega: `feature/rb11-rm09-prototype`
+PR de revisión (draft): [#32](https://github.com/harrysxavio/nexus01/pull/32)
 
 Base verificada: `809e678c5006ad8cb1ed9f5ae28cb9e3e64b8644` (main, PR #30)
 Orden rectora: [Ola 4 RB11](RB10_RUNEMOTION_M01_OLA4_RB11.md), [aceptación RM09 RB06](RB06_RM09_OLA4_ACCEPTANCE.md), [reparación localizada RB05](RB05_RM05_M01_OLA4_V004.md), [layout v004 RB07](RB07_RM07_M01_OLA4.md), [método RB08 PR #31](https://github.com/harrysxavio/nexus01/pull/31) y [lock L1](../design/asset-manifest-rb11-m01-l1.json).
@@ -69,4 +70,4 @@ Pruebas unitarias: 5/5 PASS. Harness independiente RB06: 9/9 PASS, incluido blac
 | RB11-08 paquete final | PARTIAL | demo reproducible; paquete v002 privado; espera insumos válidos H01/H02 y revisiones |
 | RB11-09 inventario restante | PARTIAL | catálogo completo local; reconciliación semántica por disciplinas sigue pendiente |
 
-No se afirma cierre L1, validación en placa, aprobación de arte, canon, ruta segura ni campaña completa. RB10 debe revisar el PR y solicitar las revisiones explícitas. El propietario conserva aprobación artística y de futuras puertas. No hubo cambios de sistema, servicio, red, disco o firmware.
+No se afirma cierre L1, validación en placa, aprobación de arte, canon, ruta segura ni campaña completa. RB06/RB08 revisan el contrato/QA y RB10 acepta el PR #32; el propietario conserva aprobación artística y de futuras puertas. No hubo cambios de sistema, servicio, red, disco o firmware.
