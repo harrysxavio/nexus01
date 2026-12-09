@@ -80,3 +80,7 @@ El propietario encomienda dirección y convergencia a RB10. Antes de producir en
 
 ## RB11 — Nexus Integration Lab (DON-SERVER)
 Por mandato del propietario, RB11 ejecuta materialmente recuperación, QA, procesos reproducibles e integración acotada. Leer [orden Ola 4 RB11](docs/RB10_RUNEMOTION_M01_OLA4_RB11.md) antes de ejecutar. RB10 dirige; disciplinas conservan custodia y aprobación técnica; propietario aprueba arte y futuras puertas. RB11 no sustituye criterios artísticos/funcionales, no modifica main ni fusiona PR, no publica binarios masivamente. Drive RuneBoy solo lectura tras confirmación de rotación/reautorización OAuth; no acceder a otros directorios. No alterar servicios Don, seguridad, discos, credenciales ni infraestructura. Sin firmware/compilación/placa/backend/IA hasta autorización explícita. Reusar herramientas, entregar evidencia material, no duplicar trabajo. RB03/RB04 en reserva, L2/L3 bloqueados.
+
+
+### NEXUS Studio (autorización del propietario, 2026-12-09)
+RB11 puede mantener el portal privado NEXUS Studio en DON-SERVER, únicamente como herramienta de visualización, revisión y adaptador del RM09 ya existente. No es backend de juego ni autoridad de reglas. Servicio user-systemd solo loopback y recursos privados; toda ruta Tailscale Serve es un cambio de red independiente sujeto a autorización específica. No fusionar PR automáticamente ni publicar binarios privados. Ver `docs/NEXUS_STUDIO_PORTAL.md`.

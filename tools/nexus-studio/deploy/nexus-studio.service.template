@@ -1,0 +1,30 @@
+[Unit]
+Description=NEXUS Studio private development and review portal
+After=default.target
+StartLimitIntervalSec=60s
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__ENV_FILE__
+Environment=NEXUS_STUDIO_DATA_DIR=__DATA_DIR__
+Environment=NEXUS_STUDIO_HOST=127.0.0.1
+Environment=NEXUS_STUDIO_PORT=7318
+Environment=NEXUS_STUDIO_BASE_PATH=/studio
+ExecStart=/usr/bin/python3 __APP_DIR__/app.py
+Restart=on-failure
+RestartSec=3s
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+Nice=10
+CPUQuota=30%
+MemoryHigh=160M
+MemoryMax=256M
+TasksMax=16
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
