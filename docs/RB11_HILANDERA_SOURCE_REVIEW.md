@@ -14,9 +14,9 @@ The local source inspection additionally verified the K0/K1/K2 v003 sprites, V08
 ## Reproduction
 
 ```sh
-/home/harrys/nexus/.venv/bin/python tools/runemotion-m01/inspect_hilandera_source.py \
-  --mirror /home/harrys/nexus/drive-mirror \
-  --out /home/harrys/nexus/out/runemotion-m01/ola4/rb11-hilandera-source-qa-20261209
+python tools/runemotion-m01/inspect_hilandera_source.py \
+  --mirror "$MIRROR" \
+  --out "$OUT/rb11-hilandera-source-qa-20261209"
 ```
 
 Environment: Python 3.12.3, Pillow 12.3.0; no NumPy or extra package used. The script verifies locked input hashes, dimensions and binary alpha, counts the RB05 neutral-edge candidates without changing them, checks exact protected raster regions, and produces private review sheets. It never writes into the source mirror.
