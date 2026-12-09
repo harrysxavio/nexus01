@@ -22,3 +22,18 @@ La base de datos queda bajo la ruta indicada por quien ejecuta el demo. Usa WAL 
 ## Alcance de pruebas y límites
 
 Las pruebas unitarias cubren HOLD/G01, fixtures A/B, persistencia/read-back, replay sin segunda inserción, rechazo de colisión de IDs, fallo de escritura, reapertura de SQLite y proyección fail-closed. El harness independiente RB06 añade caja negra para transacciones, reinicio, contratos y Q01–Q46. Las pruebas de escritorio no validan motor, arte, percepción, hardware, comportamiento físico ni cierre de A20. Anclas y layout permanecen candidatos; toda escena es diagnostic-only.
+
+## Adaptador visual de escritorio
+
+`visual_adapter.py` dibuja los controles de CONTEXTO v004 sobre un PNG real de revisión y envía `init`, `announce`, `submit`, `resume` y `skip` al mismo `rm09_cli.py` mediante argumentos sin shell. No contiene Store, resolver ni director duplicados. La intervención solo se confirma al pulsar `CONFIRMAR`; el CLI persiste y verifica la lectura antes de devolver el resultado. La escena usa T01 candidato y K0 estática identificada como no-H01.
+
+Ejecute en un computador con Python y Tkinter disponibles, usando un archivo SQLite nuevo por fixture:
+
+```sh
+python prototype/runemotion-m01/visual_adapter.py \
+  --db "$PRIVATE_DEMO_DB" \
+  --scene "$REVIEW_PACKAGE/assets/context-v004.png" \
+  --fixture RM09_A
+```
+
+El acceso a la UI gráfica no pudo ejecutarse en DON-SERVER porque Tkinter no está instalado; no se instaló ningún paquete. La importación/compilación del adaptador y su lógica se verifican headless con `tests/test_rm09_visual_adapter.py`. El HTML del paquete Ola 5 es un visor offline con capturas A/B/O del CLI; no es gameplay interactivo. Sus botones solo alternan respuestas ya capturadas.
