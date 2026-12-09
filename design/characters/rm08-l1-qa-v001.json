@@ -155,9 +155,8 @@
       "id": "T01",
       "status": "BLOCKED",
       "requires": [
-        "RM-04 poses/landmarks",
-        "RM-07/RM-03 shared view/footprint",
-        "perceptual QA"
+        "RM-04 guide received; exact supports/pelvis and perceptual QA pending",
+        "RM-07/RM-03 shared scale/footprint agreement"
       ],
       "root_motion": "in_place",
       "clip_id": null,
@@ -168,8 +167,8 @@
       "id": "H01",
       "status": "BLOCKED",
       "requires": [
-        "RM-05 eight legs and K0",
-        "RM-07/RM-03 shared view/footprint"
+        "RM-05 K0 geometric guide received; actual roots/occlusion art correspondence pending",
+        "RM-07/RM-03 shared scale/footprint agreement"
       ],
       "root_motion": "in_place",
       "clip_id": null,
@@ -180,8 +179,8 @@
       "id": "H02",
       "status": "BLOCKED",
       "requires": [
-        "RM-05 K0/K1/K2 and eight legs",
-        "RM-07/RM-03 shared view/footprint"
+        "RM-05 K0/K1/K2 geometric guides received; actual roots/occlusion art correspondence pending",
+        "RM-07/RM-03 shared scale/footprint agreement"
       ],
       "root_motion": "in_place",
       "clip_id": null,
@@ -193,5 +192,42 @@
   "new_candidates": 0,
   "production_exports": 0,
   "integrated": 0,
-  "hardware_validated": 0
+  "hardware_validated": 0,
+  "cross_discipline": {
+    "pr14": "RM02 announce compatible, candidate",
+    "pr16": "RM04 K0/K1/K2 diagnostic guides received, invariant support FAIL",
+    "pr15": "RM05 geometric eight-chain guides received, artistic correspondence NOT_VERIFIED",
+    "pr17": "RM07 context layout candidate, common scale/footprint not reconciled",
+    "tovan_idle_envelope_relative_2x": [
+      -76,
+      -208,
+      56,
+      0
+    ],
+    "tovan_idle_start_bbox": [
+      98,
+      62,
+      230,
+      270
+    ],
+    "tovan_idle_cover_bbox": [
+      16,
+      62,
+      148,
+      270
+    ],
+    "cover_overflow_left_px": 8,
+    "start_gap_to_spider_reserve_px": 6,
+    "spider_reservation_rb05": [
+      180,
+      155
+    ],
+    "spider_reservation_rb07": [
+      150,
+      177
+    ],
+    "width_difference_px": 30,
+    "tovan_candidate_scale_rb05": 1,
+    "tovan_candidate_scale_rb07": 2
+  }
 }
