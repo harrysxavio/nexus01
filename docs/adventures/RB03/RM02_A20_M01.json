@@ -1,0 +1,545 @@
+{
+  "schema": "rb03-rm02-candidate-v001",
+  "rm_id": "RM-02",
+  "status": "editorial_review",
+  "runtime_authorized": false,
+  "canon": false,
+  "source": {
+    "path": "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+    "blob_sha": "defc32cb347affdcb800d1492ea61e343183ccf9"
+  },
+  "fixture": {
+    "actor": "Tovan",
+    "enemy": "RB05-055",
+    "scene": "A20.S04",
+    "mode": "offline_demo",
+    "onboarding": false,
+    "fen_present": false,
+    "edris_present": false,
+    "guide_power_default": null,
+    "don_required": false,
+    "weapon_required": false,
+    "coop": false,
+    "progression_enabled": false,
+    "frame": "separate_demo",
+    "santuario": "optional separate noncanonical preview; no route to A20"
+  },
+  "locations": {
+    "logical": [
+      "E",
+      "U",
+      "G",
+      "C"
+    ],
+    "candidate_edges": [
+      [
+        "E",
+        "U"
+      ],
+      [
+        "U",
+        "G"
+      ],
+      [
+        "G",
+        "C"
+      ]
+    ],
+    "max_backgrounds": 4,
+    "background_groups": [
+      "optional_santuario",
+      "E_U",
+      "G",
+      "C"
+    ],
+    "required_anchors": [
+      "C.start",
+      "C.column_cover",
+      "C.threat",
+      "C.safe_checkpoint",
+      "C.exit_to_G",
+      "G.exit_to_U",
+      "U.exit_to_E"
+    ],
+    "authority": "RM-03",
+    "validated": false,
+    "gate": "No canonical travel or physical movement without validated anchors and return. Neutral fixture only for explicitly labeled noncanonical preview."
+  },
+  "texts": {
+    "intro": {
+      "scene": "A20.S01",
+      "text": "Pero junto a la grieta, no se oía nada.",
+      "requires": [
+        "context_bosque"
+      ]
+    },
+    "gallery": {
+      "scene": "A20.S02",
+      "text": "Las raíces descendían desde el techo como dedos que hubieran olvidado cómo soltar la piedra. Entre ellas aparecían fragmentos de una superficie demasiado lisa para pertenecer a la montaña.",
+      "requires": [
+        "position_G_or_gallery_fixture"
+      ]
+    },
+    "gallery_no_fen": {
+      "scene": "A20.S02",
+      "text": "Más adelante, una piedra cayó desde un lugar que no podía ver. Tovan se detuvo",
+      "requires": [
+        "position_G_or_gallery_fixture",
+        "fen_absent",
+        "event_stone_confirmed"
+      ]
+    },
+    "chamber": {
+      "scene": "A20.S03",
+      "text": "La cámara era más grande de lo que había imaginado. Las paredes desaparecían detrás de velos de seda oscura. En el centro, una columna de piedra se elevaba hasta perderse en el techo, y en torno a ella se extendían hilos que relucían cuando alcanzaban la luz.",
+      "requires": [
+        "position_C_or_chamber_fixture",
+        "column_visible"
+      ]
+    },
+    "reveal": {
+      "scene": "A20.S03",
+      "text": "Tovan vio primero las patas.",
+      "requires": [
+        "enemy_visible"
+      ]
+    },
+    "threat": {
+      "scene": "A20.S04",
+      "text": "La Hilandera se encogió. Por un instante, el cuerpo quedó casi inmóvil.\n\nTovan vio cómo cambiaba el peso de sus patas.\n\nEstaba a punto de lanzarse.",
+      "requires": [
+        "enemy_active",
+        "threat_announced"
+      ]
+    },
+    "evade": {
+      "scene": "A20.S04.A",
+      "text": "Tovan se apartó. Las patas golpearon el suelo, levantando fragmentos de piedra. La columna quedó entre ambos",
+      "requires": [
+        "evade_success",
+        "ground_contact",
+        "stone_fragments_confirmed",
+        "cover_reached",
+        "damage_zero"
+      ]
+    },
+    "evade_short": {
+      "scene": "A20.S04.A",
+      "text": "Tovan se apartó.",
+      "requires": [
+        "evade_success",
+        "damage_zero"
+      ]
+    },
+    "evade_failed": {
+      "scene": "A20.S04.A",
+      "text": "El salto cerró el espacio. Tovan buscó apoyo antes de que la criatura volviera a girarse",
+      "requires": [
+        "evade_failed",
+        "space_closed",
+        "support_sought",
+        "enemy_turn_confirmed"
+      ]
+    },
+    "counter": {
+      "scene": "A20.S04.B",
+      "text": "Tovan desvió el ataque y respondió cuando quedó espacio. La Hilandera se replegó un instante",
+      "requires": [
+        "deflected",
+        "counter_confirmed",
+        "enemy_recoil_confirmed"
+      ],
+      "in_m01": false
+    },
+    "defense_failed": {
+      "scene": "A20.S04.B",
+      "text": "La criatura resistió la acción y recuperó su posición",
+      "requires": [
+        "defense_failed",
+        "enemy_resisted",
+        "enemy_position_recovered"
+      ]
+    },
+    "barrier": {
+      "scene": "A20.S04.BARRIER",
+      "text": "El impacto perdió fuerza antes de alcanzar a Tovan",
+      "requires": [
+        "barrier_applied",
+        "mitigation_confirmed",
+        "impact_confirmed"
+      ]
+    },
+    "retreat": {
+      "scene": "A20.S09D",
+      "text": "Desde el último lugar seguro alcanzado, Tovan conservó los tramos que había podido comprobar",
+      "requires": [
+        "safe_arrival_confirmed",
+        "references_checked",
+        "retreat_or_defer_confirmed"
+      ]
+    },
+    "checkpoint": {
+      "scene": "A20.S10",
+      "text": "Tovan permaneció en el tramo firme. La salida seguía siendo una pregunta pendiente",
+      "requires": [
+        "safe_anchor_confirmed"
+      ]
+    },
+    "deflected_only": {
+      "scene": "A20.S04.B",
+      "text": "Tovan desvió el ataque",
+      "requires": [
+        "deflected"
+      ]
+    }
+  },
+  "flow": [
+    {
+      "id": "CONTEXT",
+      "next": [
+        "ANNOUNCE",
+        "TECH_CHECKPOINT"
+      ],
+      "notes": "A20.S01-S03 eligible fragments only. No S03 impact, Fen or Edris."
+    },
+    {
+      "id": "ANNOUNCE",
+      "next": [
+        "DECIDE"
+      ],
+      "demands": [
+        "T01",
+        "H01",
+        "H02"
+      ],
+      "mutation": false
+    },
+    {
+      "id": "DECIDE",
+      "next": [
+        "RESOLVE",
+        "TECH_CHECKPOINT"
+      ],
+      "mutation": false,
+      "choices": [
+        {
+          "id": "A",
+          "label": "Sugerir esquiva",
+          "eligible": "ordinary_cover_valid"
+        },
+        {
+          "id": "B",
+          "label": "Sugerir defensa",
+          "eligible": "ordinary_defense_valid"
+        },
+        {
+          "id": "O",
+          "label": "Observar",
+          "eligible": "viable_action_exists"
+        },
+        {
+          "id": "G01",
+          "label": "Barrera",
+          "eligible": "mapping_valid && learned_active && target_valid && reserve_valid && effect_valid",
+          "optional": true,
+          "default_enabled": false
+        }
+      ],
+      "max_local_interventions": 1,
+      "notes": "Suggestions only; O motor chooses; G01 replaces suggestion; two large buttons/page."
+    },
+    {
+      "id": "RESOLVE",
+      "next": [
+        "PERSIST"
+      ],
+      "notes": "Motor or labeled deterministic fixture resolves actual action; choice never guarantees outcome."
+    },
+    {
+      "id": "PERSIST",
+      "next": [
+        "PRESENT",
+        "TECH_CHECKPOINT"
+      ],
+      "notes": "Atomic result+state+event_id before consequence animation; failure blocks playback."
+    },
+    {
+      "id": "PRESENT",
+      "next": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "notes": "Immutable result; skip/replay presentation only."
+    },
+    {
+      "id": "RETREAT",
+      "next": [
+        "CHECKPOINT",
+        "TECH_CHECKPOINT"
+      ],
+      "notes": "Separate ordinary traversal C-G-U-E only when validated; stop at confirmed safe anchor."
+    },
+    {
+      "id": "CHECKPOINT",
+      "next": [],
+      "terminal": "demo_only",
+      "notes": "Safe anchor required for S10 prose; no chapter completion, reward, rescue or victory."
+    },
+    {
+      "id": "TECH_CHECKPOINT",
+      "next": [],
+      "terminal": "demo_only",
+      "notes": "Technical pause only; no in-world safety claim."
+    }
+  ],
+  "results": [
+    {
+      "id": "EVADE_OK",
+      "requires": [
+        "resolved_action_evade",
+        "cover_reached",
+        "damage_zero",
+        "ground_contact"
+      ],
+      "fixture_facts": [
+        "a20_cover_established"
+      ],
+      "demands": [
+        "T03",
+        "H03",
+        "H04",
+        "T06",
+        "H05"
+      ],
+      "text_candidates": [
+        "evade",
+        "evade_short"
+      ],
+      "next_allowed": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "fallback": "pose/text/state; no T05"
+    },
+    {
+      "id": "EVADE_FAIL",
+      "requires": [
+        "resolved_action_evade",
+        "evade_failed"
+      ],
+      "fixture_facts": [],
+      "demands": [
+        "H03",
+        "T06",
+        "H05"
+      ],
+      "conditional_demands": [
+        {
+          "id": "T05",
+          "if": "actor_hit_confirmed"
+        }
+      ],
+      "text_candidates": [
+        "evade_failed"
+      ],
+      "next_allowed": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "fallback": "actual position/condition labels"
+    },
+    {
+      "id": "DEFEND_OK_NO_COUNTER",
+      "requires": [
+        "resolved_action_defend",
+        "defense_confirmed",
+        "counter_not_confirmed"
+      ],
+      "fixture_facts": [],
+      "demands": [
+        "T02",
+        "T04",
+        "H03",
+        "T06",
+        "H05"
+      ],
+      "conditional_demands": [
+        {
+          "id": "T05",
+          "if": "actor_hit_confirmed"
+        }
+      ],
+      "text_candidates": [
+        "deflected_only"
+      ],
+      "next_allowed": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "fallback": "Only source clause if deflected confirmed; otherwise existing UI condition/action/position labels; never imply counter."
+    },
+    {
+      "id": "DEFEND_FAIL",
+      "requires": [
+        "resolved_action_defend",
+        "defense_failed"
+      ],
+      "fixture_facts": [],
+      "demands": [
+        "T02",
+        "T04",
+        "H03",
+        "T06",
+        "H05"
+      ],
+      "conditional_demands": [
+        {
+          "id": "T05",
+          "if": "actor_hit_confirmed"
+        }
+      ],
+      "text_candidates": [
+        "defense_failed"
+      ],
+      "next_allowed": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "fallback": "actual labels; no automatic damage"
+    },
+    {
+      "id": "BARRIER_MODIFIER",
+      "requires": [
+        "g01_validated",
+        "barrier_applied",
+        "mitigation_confirmed"
+      ],
+      "fixture_facts": [],
+      "demands": [],
+      "optional_vfx": [
+        "G01"
+      ],
+      "text_candidates": [
+        "barrier"
+      ],
+      "next_allowed": [
+        "CHECKPOINT",
+        "RETREAT",
+        "TECH_CHECKPOINT"
+      ],
+      "fallback": "disable choice without mapping; if persisted effect but no graphic use text/state; no cast gesture"
+    }
+  ],
+  "result_contract": {
+    "owner": "RB06; proposed fields, not approved engine schema",
+    "required": [
+      "fixture_id",
+      "encounter_id",
+      "phase_id",
+      "event_id",
+      "revision",
+      "intervention",
+      "resolved_action",
+      "intent_before",
+      "reason_code",
+      "actor_position_before",
+      "actor_position_after",
+      "enemy_position_after",
+      "condition_before",
+      "condition_after",
+      "damage_applied",
+      "actor_hit_confirmed",
+      "ground_contact",
+      "cover_reached",
+      "defense_confirmed",
+      "counter_confirmed",
+      "barrier_applied",
+      "mitigation_confirmed",
+      "safe_anchor_confirmed",
+      "route_verified",
+      "persisted"
+    ],
+    "null_policy": "unknown != true; missing proof suppresses text and cue",
+    "dedup": "encounter_id+phase_id+event_id; reject changed payload for same id; replay presentation only",
+    "forbidden_campaign_writes": [
+      "victory",
+      "boss_defeated",
+      "fen_safe",
+      "escape_completed",
+      "a20_seen",
+      "a20_travel_mark_account",
+      "reward",
+      "saga_progress",
+      "new_power",
+      "a20_first_counter_confirmed"
+    ],
+    "notes": "Required fields are interface proposal for RB06; all requires/eligible entries are semantic predicates, not independently settable flags or executable expression strings. Derive from authoritative resolver and validated scene metadata. Missing predicates false. Mapping to motor enum/booleans pending RM-09/RM-07; no damage formulas here. Every fixture fact is isolated and cannot write to campaign. Checkpoint allowed only safe anchor confirmed; RETREAT only validated path/actual movement; otherwise TECH_CHECKPOINT. Actor hit reaction requires actual actor_hit_confirmed, not damage alone; H04 only confirmed ground_contact, T03 only actual evade; defense and G01 modifiers never imply impact. T06/H05 use only real resulting poses and positions. All cue demands are whitelisted P0 demand IDs, not final runtime cue IDs."
+  },
+  "qa_vectors": [
+    {
+      "id": "V01",
+      "given": "A; motor evade success, cover, ground contact, zero damage, safe anchor",
+      "expect": "EVADE_OK; no T05; CHECKPOINT"
+    },
+    {
+      "id": "V02",
+      "given": "B; defense confirmed, actor contact and real damage, no counter",
+      "expect": "DEFEND_OK_NO_COUNTER; T05 conditional; existing clause only if deflected, else state labels; no counter flag"
+    },
+    {
+      "id": "V03",
+      "given": "O; motor chooses evade",
+      "expect": "same outcome as V01 if same result"
+    },
+    {
+      "id": "V04",
+      "given": "G01 mapping missing",
+      "expect": "hide G01; A/B/O remain"
+    },
+    {
+      "id": "V05",
+      "given": "G01 applied and mitigation confirmed",
+      "expect": "underlying result + optional G01; text only if impact confirmed"
+    },
+    {
+      "id": "V06",
+      "given": "clip absent",
+      "expect": "approved pose/text fallback; same persisted result"
+    },
+    {
+      "id": "V07",
+      "given": "duplicate event, skip, reload",
+      "expect": "no duplicate result, cost, reward or traversal"
+    },
+    {
+      "id": "V08",
+      "given": "no valid anchor/return",
+      "expect": "canonical entry blocked; TECH_CHECKPOINT"
+    },
+    {
+      "id": "V09",
+      "given": "retreat route verified; arrival actual",
+      "expect": "RETREAT then CHECKPOINT; no escape/rescue completion"
+    },
+    {
+      "id": "V10",
+      "given": "Fen/Edris absent",
+      "expect": "no dialogue, portrait or rescue"
+    },
+    {
+      "id": "V11",
+      "given": "persistence fails",
+      "expect": "no consequence playback; TECH_CHECKPOINT"
+    },
+    {
+      "id": "V12",
+      "given": "A suggested but motor defends",
+      "expect": "defense result; show actual action/motive under rules"
+    }
+  ]
+}
