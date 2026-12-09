@@ -1,0 +1,2628 @@
+{
+  "revision": "RM-06-OLA2-v002",
+  "owner": "RB04",
+  "status": "documentary_compatible_binding_blocked_nonblocking",
+  "production_authorized": false,
+  "scope": {
+    "scene": "A20.S04",
+    "view": "CONTEXTO",
+    "canvas": [
+      410,
+      502
+    ],
+    "actors": [
+      "Tovan",
+      "RB05-055"
+    ],
+    "active_lot": [
+      "T01",
+      "H01",
+      "H02"
+    ],
+    "optional": true
+  },
+  "sources": {
+    "plan": "docs/RB10_RUNEMOTION_M01.md",
+    "order": "docs/RB10_RUNEMOTION_M01_OLA2.md",
+    "order_sha": "9071536fdeb502c852bc0a319f075dea5717345c",
+    "intake": "design/effects/rm06-m01-vfx-binding-v001.json",
+    "intake_pr": 10,
+    "rm02": {
+      "path": "docs/adventures/RB03/RM02_A20_M01.json",
+      "ref": "rb03/rm02-m01-ola2",
+      "sha": "29df30eceb3c6fc765637629273937e589176219",
+      "status": "branch candidate; recheck before merge"
+    },
+    "rm03": "design/environments/rm03-m01-scene-manifest-v001.json",
+    "rm07": "design/combat/rb07/runemotion-m01/cue-matrix.json",
+    "rm08": "docs/RB08_RM08_A_INTAKE_V001.md"
+  },
+  "mapping": {
+    "demand": "G01",
+    "effect_id": "BARRIER",
+    "cue_id": "VFX_G01",
+    "target": "Tovan",
+    "documentary": "PASS",
+    "runtime_validated": false,
+    "default_enabled": false,
+    "modifier_only": true,
+    "replaces_local_intervention": true,
+    "no_new_cost_or_magnitude": true
+  },
+  "asset": {
+    "path": "design/effects/v002/G01/G01_atlas.png",
+    "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+    "art_direction": "approved",
+    "exported": true,
+    "transferred": true,
+    "frames": 18,
+    "cell": [
+      160,
+      160
+    ],
+    "atlas": [
+      960,
+      480
+    ],
+    "frame_ms": [
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      100,
+      100,
+      100,
+      90,
+      90,
+      90,
+      100,
+      100,
+      110,
+      130,
+      150
+    ],
+    "duration_ms": 1790,
+    "pivot": [
+      80,
+      145
+    ],
+    "alpha_bbox_exclusive": [
+      1,
+      14,
+      159,
+      156
+    ],
+    "relative_alpha_bbox": [
+      -79,
+      -131,
+      79,
+      11
+    ],
+    "reference_frame": 9,
+    "reference_start_ms": 830,
+    "reference_is_not_contact": true,
+    "loop": false,
+    "runtime_candidate": "design/effects/v026/G01_rgb565a8.bin",
+    "packed_frame_bytes": 76800,
+    "integrated": false,
+    "board_validated": false
+  },
+  "predicates": {
+    "pre": {
+      "all": [
+        {
+          "all": [
+            {
+              "eq": [
+                "g01_fixture_enabled",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_mapping_validated",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_binding_validated",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_learned_active",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_target_valid",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_reserve_valid",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "g01_effect_valid",
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "eq": [
+                "ordinary_cover_valid",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ordinary_defense_valid",
+                true
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "announce": {
+      "all": [
+        {
+          "eq": [
+            "stage",
+            "PRE_DECISION"
+          ]
+        },
+        {
+          "eq": [
+            "persisted",
+            false
+          ]
+        },
+        {
+          "eq": [
+            "enemy_active",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "threat_announced",
+            true
+          ]
+        },
+        {
+          "any": [
+            {
+              "eq": [
+                "ordinary_cover_valid",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ordinary_defense_valid",
+                true
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "post_requires": [
+      "committed",
+      "support_confirmed",
+      "g01_presentation_binding"
+    ],
+    "post_definitions": {
+      "committed": {
+        "all": [
+          {
+            "eq": [
+              "stage",
+              "POST_COMMIT"
+            ]
+          },
+          {
+            "eq": [
+              "persisted",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "storage_receipt_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "support_confirmed": {
+        "all": [
+          {
+            "eq": [
+              "intervention",
+              "G01"
+            ]
+          },
+          {
+            "eq": [
+              "g01_authorized_at_resolution",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "barrier_applied",
+              true
+            ]
+          }
+        ]
+      },
+      "g01_presentation_binding": {
+        "eq": [
+          "g01_binding_validated",
+          true
+        ]
+      }
+    },
+    "text_requires": [
+      "committed",
+      "support_confirmed",
+      "mitigation_confirmed",
+      "impact_confirmed",
+      "mitigation_before_actor_confirmed"
+    ],
+    "text_definitions": {
+      "committed": {
+        "all": [
+          {
+            "eq": [
+              "stage",
+              "POST_COMMIT"
+            ]
+          },
+          {
+            "eq": [
+              "persisted",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "storage_receipt_valid",
+              true
+            ]
+          }
+        ]
+      },
+      "support_confirmed": {
+        "all": [
+          {
+            "eq": [
+              "intervention",
+              "G01"
+            ]
+          },
+          {
+            "eq": [
+              "g01_authorized_at_resolution",
+              true
+            ]
+          },
+          {
+            "eq": [
+              "barrier_applied",
+              true
+            ]
+          }
+        ]
+      },
+      "mitigation_confirmed": {
+        "eq": [
+          "mitigation_confirmed",
+          true
+        ]
+      },
+      "impact_confirmed": {
+        "eq": [
+          "impact_confirmed",
+          true
+        ]
+      },
+      "mitigation_before_actor_confirmed": {
+        "eq": [
+          "mitigation_before_actor_confirmed",
+          true
+        ]
+      }
+    },
+    "default_snapshot": {
+      "g01_fixture_enabled": false,
+      "g01_mapping_validated": false,
+      "g01_binding_validated": false
+    },
+    "authority": "resolver and verified receipt/metadata; no arbitrary UI flags",
+    "post_rule": "historical applied authorization plus current presentation binding; no recheck spent reserve",
+    "fallback": "same committed facts, exact eligible text/labels, no repeat cost",
+    "dedup": "RM01 encounter_id+phase_id+event_id, not implemented/tested here"
+  },
+  "binding": {
+    "anchor": "recipient.ground",
+    "anchor_xy": null,
+    "scale": null,
+    "start_ms": null,
+    "contact_ms": null,
+    "clip_id": null,
+    "timeline_duration_ms": null,
+    "asset_duration_ms": 1790,
+    "top_left": "projected_ground - scale*[80,145]",
+    "alpha_extents_scale_1": [
+      -79,
+      -131,
+      79,
+      11
+    ],
+    "alpha_extents_scale_2": [
+      -158,
+      -262,
+      158,
+      22
+    ],
+    "occlusion": "rear VFX -> depth sorted actor/props -> validated masked foreground -> UI; respect column; no duplicate atlas; mask pending",
+    "sync": "support precedes action; optional overlap only approved by RB07, reference start candidate contact_ms-830; otherwise sequential/fallback; no absolute timings assigned",
+    "validated": false
+  },
+  "omitted": {
+    "neutral_dust": true,
+    "R04_direct": true,
+    "new_vfx": 0,
+    "new_bin": 0
+  },
+  "qa": {
+    "method": "Executed strict JS evaluation of exact RM02 candidate predicates and consistency checks plus asset/skip guards",
+    "tuple": [
+      "choice",
+      "cue",
+      "barrier_text_eligible"
+    ],
+    "passed": 42,
+    "total": 42,
+    "cases": [
+      {
+        "id": "PRE_valid_hypothetical",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          true,
+          false,
+          false
+        ],
+        "actual": [
+          true,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_default_hidden",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": false,
+          "g01_mapping_validated": false,
+          "g01_binding_validated": false,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_fixture_enabled_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": false,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_fixture_enabled_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": null,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_fixture_enabled_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_mapping_validated_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": false,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_mapping_validated_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": null,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_mapping_validated_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_binding_validated_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": false,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_binding_validated_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": null,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_binding_validated_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_learned_active_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": false,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_learned_active_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": null,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_learned_active_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_target_valid_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": false,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_target_valid_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": null,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_target_valid_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_reserve_valid_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": false,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_reserve_valid_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": null,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_reserve_valid_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_effect_valid_false",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": false
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_effect_valid_null",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": null
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_g01_effect_valid_missing",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": true,
+          "ordinary_defense_valid": true,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "PRE_no_ordinary_action",
+        "input": {
+          "stage": "PRE_DECISION",
+          "persisted": false,
+          "intervention": "A",
+          "resolved_action": "evade",
+          "evade_success": true,
+          "evade_failed": false,
+          "defense_confirmed": false,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": true,
+          "actor_hit_confirmed": false,
+          "damage_applied": 0,
+          "cover_reached": true,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "enemy_active": true,
+          "threat_announced": true,
+          "ordinary_cover_valid": false,
+          "ordinary_defense_valid": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_valid_hypothetical",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_save_failed",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": false,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_receipt_unknown",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": null,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_receipt_false",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": false,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_not_applied",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_auth_unknown",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": null,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_double_intervention",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "A",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_binding_lost",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": false,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          true
+        ],
+        "actual": [
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_asset_missing",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": false,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          true
+        ],
+        "actual": [
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_skip",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": true,
+        "expected": [
+          false,
+          false,
+          true
+        ],
+        "actual": [
+          false,
+          false,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_mitigation_unknown",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": null,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          false
+        ],
+        "actual": [
+          false,
+          true,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_impact_unknown",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": null,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          false
+        ],
+        "actual": [
+          false,
+          true,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_before_actor_unknown",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": null
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          false
+        ],
+        "actual": [
+          false,
+          true,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_reserve_spent",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": false,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_learned_now_false",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": false,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          true,
+          true
+        ],
+        "actual": [
+          false,
+          true,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_counter_out_of_scope",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": true,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_observe_no_support",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "O",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": true,
+          "ground_contact": false,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": false,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "POST_contradictory_contact",
+        "input": {
+          "stage": "POST_COMMIT",
+          "persisted": true,
+          "intervention": "G01",
+          "resolved_action": "defend",
+          "evade_success": false,
+          "evade_failed": false,
+          "defense_confirmed": true,
+          "defense_failed": false,
+          "counter_confirmed": false,
+          "threat_executed": false,
+          "ground_contact": true,
+          "actor_hit_confirmed": true,
+          "damage_applied": 3,
+          "cover_reached": false,
+          "actor_recovery_confirmed": true,
+          "enemy_recovery_confirmed": true,
+          "safe_anchor_confirmed": true,
+          "safe_anchor_metadata_valid": true,
+          "position_matches_safe_anchor": true,
+          "route_verified": false,
+          "route_metadata_valid": false,
+          "barrier_applied": true,
+          "storage_receipt_valid": true,
+          "guard_enter_confirmed": true,
+          "deflected_confirmed": false,
+          "g01_fixture_enabled": true,
+          "g01_mapping_validated": true,
+          "g01_binding_validated": true,
+          "g01_learned_active": true,
+          "g01_target_valid": true,
+          "g01_reserve_valid": true,
+          "g01_effect_valid": true,
+          "g01_authorized_at_resolution": true,
+          "mitigation_confirmed": true,
+          "impact_confirmed": true,
+          "mitigation_before_actor_confirmed": true
+        },
+        "asset_available": true,
+        "skip": false,
+        "expected": [
+          false,
+          false,
+          false
+        ],
+        "actual": [
+          false,
+          false,
+          false
+        ],
+        "pass": true
+      }
+    ],
+    "limitations": "synthetic; no real motor, receipt/storage, geometry, animation or hardware"
+  },
+  "remaining": [
+    "RM02 final revision and mapping confirmation",
+    "RM03 C and anchors",
+    "RM07 common layout and timeline",
+    "RM08 real poses/contact only authorized lots",
+    "board validation"
+  ],
+  "next": "RB10 review; RB06 default hidden, L1 independent; validate fit/occlusion only after real composition."
+}
