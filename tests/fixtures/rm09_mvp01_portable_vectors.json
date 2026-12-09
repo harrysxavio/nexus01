@@ -1,0 +1,248 @@
+{
+  "schema": "rb06-mvp01-policy-v001",
+  "scope": "laboratory candidate, not production balance or canon",
+  "authority": "docs/RB10_MVP_JUGABLE_01.md#A",
+  "numeric_domain": "signed integer, no floating point or randomness",
+  "input": {
+    "base_scores": {
+      "evade": 1,
+      "defend": 2
+    },
+    "suggestion_bonus": 2,
+    "tie_order": [
+      "defend",
+      "evade"
+    ],
+    "viable": {
+      "evade": true,
+      "defend": true
+    },
+    "g01_eligible": true,
+    "reserve": 1
+  },
+  "rules": [
+    "filter viable actions before scoring",
+    "A/B only eligible suggestions; bonus applies to suggested viable action",
+    "O/G01 no score bonus; deterministic tie_order",
+    "G01 eligible only from all verified RM02 preconditions, never from client flag",
+    "if no viable action, TECH_CHECKPOINT with no resolution",
+    "cost one only for applied G01; B fixture defense/contact base damage 3; mitigation 2, result 1; no cost if rejected or not applied"
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "intervention": "A",
+      "expected": {
+        "action": "evade",
+        "scores": {
+          "evade": 3,
+          "defend": 2
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "intervention": "B",
+      "expected": {
+        "action": "defend",
+        "scores": {
+          "evade": 1,
+          "defend": 4
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "intervention": "O",
+      "expected": {
+        "action": "defend",
+        "scores": {
+          "evade": 1,
+          "defend": 2
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "intervention": "G01",
+      "expected": {
+        "action": "defend",
+        "scores": {
+          "evade": 1,
+          "defend": 2
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "intervention": "A",
+      "patch": {
+        "base_scores": {
+          "evade": 0,
+          "defend": 2
+        }
+      },
+      "expected": {
+        "action": "defend",
+        "scores": {
+          "evade": 2,
+          "defend": 2
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "intervention": "A",
+      "patch": {
+        "viable": {
+          "evade": false,
+          "defend": true
+        }
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "P07",
+      "intervention": "O",
+      "patch": {
+        "viable": {
+          "evade": true,
+          "defend": false
+        }
+      },
+      "expected": {
+        "action": "evade",
+        "scores": {
+          "evade": 1
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "intervention": "G01",
+      "patch": {
+        "g01_eligible": false
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "P09",
+      "intervention": "G01",
+      "patch": {
+        "reserve": 0
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "P10",
+      "intervention": "O",
+      "patch": {
+        "viable": {
+          "evade": false,
+          "defend": false
+        }
+      },
+      "expected": {
+        "boundary": "TECH_CHECKPOINT",
+        "action": null
+      }
+    },
+    {
+      "id": "P11",
+      "intervention": "O",
+      "patch": {
+        "base_scores": {
+          "evade": 2,
+          "defend": 2
+        }
+      },
+      "expected": {
+        "action": "defend",
+        "scores": {
+          "evade": 2,
+          "defend": 2
+        }
+      }
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "G01-01",
+      "intervention": "B",
+      "input": {
+        "defense_confirmed": true,
+        "actor_hit_confirmed": true,
+        "base_damage": 3,
+        "reserve": 1
+      },
+      "expected": {
+        "damage_applied": 3,
+        "cost_applied": 0,
+        "reserve_after": 1,
+        "barrier_applied": false
+      }
+    },
+    {
+      "id": "G01-02",
+      "intervention": "G01",
+      "input": {
+        "g01_eligible": true,
+        "g01_authorized_at_resolution": true,
+        "defense_confirmed": true,
+        "actor_hit_confirmed": true,
+        "base_damage": 3,
+        "reserve": 1
+      },
+      "expected": {
+        "damage_applied": 1,
+        "cost_applied": 1,
+        "reserve_after": 0,
+        "barrier_applied": true,
+        "mitigation_confirmed": true
+      }
+    },
+    {
+      "id": "G01-03",
+      "intervention": "G01",
+      "input": {
+        "g01_eligible": false,
+        "reserve": 1
+      },
+      "expected": {
+        "rejected": true,
+        "cost_applied": 0,
+        "reserve_after": 1
+      }
+    },
+    {
+      "id": "G01-04",
+      "intervention": "G01",
+      "input": {
+        "g01_eligible": true,
+        "g01_authorized_at_resolution": true,
+        "defense_confirmed": true,
+        "actor_hit_confirmed": null,
+        "base_damage": null,
+        "reserve": 1
+      },
+      "expected": {
+        "barrier_applied": false,
+        "cost_applied": 0,
+        "reserve_after": 1,
+        "damage_applied": null
+      }
+    }
+  ],
+  "notes": [
+    "P05 demonstrates suggestion is not command; P04 must match P03's action from same state.",
+    "G01-04 is a fail-closed candidate for absence of proof, not authorization to create extra effects.",
+    "Compare state excluding transport IDs, never use a separate resolver to calculate these vectors.",
+    "All test vectors are literal expected data; Python and later ESP32 implementation must be evaluated against the same data."
+  ]
+}
