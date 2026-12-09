@@ -41,7 +41,7 @@ systemctl --user status nexus-studio.service
 
 El instalador obtiene la identidad de usuario de Tailscale desde el estado local y la guarda en `studio.env` con modo `0600`; no imprime la identidad. Si existían la unidad o el archivo de entorno, guarda una copia antes de reemplazarlos. El acceso HTTP exige el encabezado de identidad que Tailscale Serve añade, compara el login con la allowlist y requiere mismo origen para las escrituras. El servicio no escucha en interfaces LAN ni tailnet.
 
-El destino previsto es `https://don-server.tail33bdb5.ts.net/studio/`. **La aplicación no configura Tailscale Serve**: la ruta `/` existente pertenece a Ovis (puerto 7317), y la incorporación `/studio/` debe hacerse como cambio aditivo separado y aprobado, preservando exactamente la ruta actual. No usar Funnel ni abrir puertos.
+El destino previsto es `<ruta privada tailnet>/studio/`. **La aplicación no configura Tailscale Serve**: la ruta `/` existente pertenece a Ovis (puerto 7317), y la incorporación `/studio/` debe hacerse como cambio aditivo separado y aprobado, preservando exactamente la ruta actual. No usar Funnel ni abrir puertos.
 
 ## Simulador RuneMotion
 
@@ -59,3 +59,7 @@ Cada sesión usa namespace `fixture:` y una base local independiente. No escribe
 - Para detener/reiniciar: `systemctl --user stop|restart nexus-studio.service`. Para actualizar el código, usar un PR y desplegar el commit revisado en el worktree de servicio; no fusionar automáticamente.
 
 La vista web puede abrirse desde computadores, teléfonos Android y tablets con navegador moderno cuando la ruta Tailscale Serve esté autorizada. Requiere que ese dispositivo esté conectado a Tailscale y sea de la identidad allowlisted. No modifica Ovis ni requiere Termux.
+
+
+## Siguiente alcance autorizado
+Ver [estándar RB10 v001](../../docs/RB10_NEXUS_STUDIO_STANDARD_V001.md) y [esquema de intercambio](../../design/studio/delivery-schema-v001.json). Acceso privado confirmado por propietario; no cambiar Serve. Generalizar importador e índice existentes de forma compatible, no otro portal. Este encargo no indica que catálogo múltiple o nueva aprobación ya estén implementados; RB11 ejecuta y prueba mediante PR.
