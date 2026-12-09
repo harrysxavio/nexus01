@@ -37,3 +37,7 @@ Textos: RM-02 IDs evade (solo todos predicados, incluidos fragmentos y cobertura
 | Validado físicamente | No |
 ## Siguiente acción mínima
 RB01/05 entregan poses guía y huellas en vista candidata; RB02 coteja C y devuelve anclas/retorno, RB03 reconcilia delta textual/predicados con RM-01 y RB06. RB08 realiza QA L1 sin fabricar clip definitivo hasta satisfacer fuentes, pose, geometría y demanda; G01 no bloquea. RB07 se detiene con esta entrega. No modificar ni fusionar PR de otros, no abrir L2/L3. 
+
+
+## Ola 3
+Prevalece [RM-07 Ola 3 / v003](RB07_RM07_M01_OLA3.md) para la única composición de trabajo; v002 histórico. No utilizar coordenadas antiguas como activas.

@@ -349,7 +349,7 @@
   },
   "supersedes": "RM-07-v001 in M0.1 only",
   "camera": "CONTEXTO",
-  "layout": "context-layout-v002.json",
+  "layout": "context-layout-v003.json",
   "active_production_lot": "L1",
   "contract": {
     "source": "docs/RB10_RUNEMOTION_M01_OLA2.md#contrato-central-rm-01-v001-declarativo-rb06rb07-concretan",
@@ -579,5 +579,7 @@
     "new powers",
     "multiple perspectives"
   ],
-  "fallback": "approved matching pose if available else exact authorized text/actual UI labels; never animate uncommitted result"
+  "fallback": "approved matching pose if available else exact authorized text/actual UI labels; never animate uncommitted result",
+  "layout_status": "single_work_layout_candidate_wave3; see RM-07 Ola3; no change to beat predicates or clip approvals",
+  "result_contract_reference": "docs/adventures/RB03/RM02_A20_M01.json (v002, receipt and semantic predicates prevail; RB06 owner)"
 }

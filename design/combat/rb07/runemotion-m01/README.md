@@ -11,3 +11,7 @@ Cada SVG tiene 410×502 y deriva de los wireframes RB07 v001 del PR #3; marcador
 
 ## Ola 2 — vigente para M0.1
 La única composición autorizada es CONTEXTO. Los siete SVG anteriores son antecedentes de Ola 1, no demanda de múltiples vistas. Ver [maqueta 410×502](context-layout-v002.svg), [coordenadas](context-layout-v002.json), [matriz vigente v002](cue-matrix.json), [QA](qa-ola2-v002.json) y [reporte](../../../../docs/RB07_RM07_M01_OLA2.md). Solo L1 T01/H01/H02; geometría provisional, sin clips ni arte definitivo.
+
+
+## Ola 3 — layout único vigente
+Usar exclusivamente [context-layout-v003.json](context-layout-v003.json) y [QA Ola 3](qa-ola3-v003.json). [Informe y manifiesto de PNGs Drive](../../../../docs/RB07_RM07_M01_OLA3.md). v002 y las demás propuestas son historial. C real y Tovan K0 real, Hilandera reserva provisional hasta poses RGBA. L1 únicamente, G01 oculto.

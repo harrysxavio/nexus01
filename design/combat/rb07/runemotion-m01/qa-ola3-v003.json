@@ -1,0 +1,61 @@
+{
+  "status": "candidate_geometry_checks_not_gameplay",
+  "checks": {
+    "source_hashes_and_dimensions": "PASS",
+    "base_bbox_matches_RM04": "PASS",
+    "base_sole_runs_match_RM04": "PASS",
+    "visible_base_and_idle_envelope_inside_view": "PASS",
+    "reserve_inside_view": "PASS",
+    "actor_reservations_separated": "PASS",
+    "tovan_alpha_supports_inside_manual_floor": "PASS",
+    "tovan_alpha_supports_clear_manual_column": "PASS",
+    "new_enemy_support_inside_manual_floor": "PASS",
+    "new_enemy_support_clear_manual_column": "PASS",
+    "enemy_anchor_inside_support_reservation": "PASS",
+    "touch_targets_preserved": "PASS"
+  },
+  "metrics": {
+    "old_enemy_reservation_outside_floor_px2": 1267.3508771929828,
+    "new_enemy_reservation_outside_floor_px2": 0,
+    "RB10_initial_tovan_support_column_overlap_px2": 0.46153846153839595,
+    "selected_tovan_support_column_overlap_px2": 0,
+    "selected_tovan_support_column_min_distance_px": 3.84489011888262,
+    "actor_envelope_gap_px": 46
+  },
+  "initial_proposal_fail": "Tovan alpha sole at y270 intersects column proxy; original enemy reserve crosses wall proxy. Corrected y274 and reserve y232..254.",
+  "not_verified": [
+    "Hilandera actual K0/K1/K2 alpha bbox, contacts, scale and occlusions",
+    "T01 new clip envelope and motion QA",
+    "floor polygon true collision/navigation",
+    "column foreground mask for future moving actors",
+    "human art approval",
+    "runtime and board"
+  ],
+  "source_sha256": {
+    "C": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "Tovan": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122"
+  },
+  "output": [
+    {
+      "name": "context-v003-preview-410x502.png",
+      "sha256": "0532241561964813185fdba09b08c76bfc156bc262fcb3e995b85af9e6853e17",
+      "bytes": 160759,
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_sha256_matches": true
+    },
+    {
+      "name": "context-v003-overlay-410x502.png",
+      "sha256": "88dddc0708282b7fd1be70250a92979854cedd1bbf97db2f69e2d541b445a24d",
+      "bytes": 161452,
+      "dimensions": [
+        410,
+        502
+      ],
+      "drive_sha256_matches": true
+    }
+  ],
+  "method": "Python Pillow alpha decoding, nearest neighbor projection, native source crop, Shapely polygon/box intersections and containment; rendered PNGs opened for visual inspection; remote SHA256/size readback matches local. Geometry manual approximations, not navigation or physical QA."
+}
