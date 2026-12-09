@@ -1,0 +1,551 @@
+{
+  "schema": "rm08-l1-motion-qa-ola4-v001",
+  "owner": "RB08",
+  "executor": "RB11",
+  "scene": "A20.S04",
+  "state": "EXECUTABLE_SPEC_READY_SERVER_RUN_PENDING",
+  "references": {
+    "order": "docs/RB10_RUNEMOTION_M01_OLA4_RB11.md",
+    "T01": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+    "RM05": "design/enemies/rm05-hilandera-repair-ola4-v004.json",
+    "RM07": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "pr": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "coordinates": "native px x right y down; xyxy half-open; image point coordinates integers; do not infer world contacts",
+  "layout": {
+    "source": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "canvas": [
+      410,
+      502
+    ],
+    "viewport": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "tovan": {
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "anchor": [
+        104,
+        274
+      ],
+      "offset": [
+        8,
+        58
+      ]
+    },
+    "enemy": {
+      "scale": 1,
+      "pivot": [
+        112,
+        166
+      ],
+      "anchor": [
+        294,
+        246
+      ],
+      "offset": [
+        182,
+        80
+      ],
+      "reservation": [
+        198,
+        98,
+        386,
+        256
+      ],
+      "support_reservation": [
+        210,
+        234,
+        381,
+        256
+      ],
+      "projected_tips": {
+        "R1": [
+          212,
+          250
+        ],
+        "R2": [
+          244,
+          239
+        ],
+        "R3": [
+          310,
+          237
+        ],
+        "R4": null,
+        "L1": [
+          335,
+          253
+        ],
+        "L2": [
+          367,
+          246
+        ],
+        "L3": [
+          378,
+          237
+        ],
+        "L4": null
+      },
+      "notes": "R2 corrected from [61,159] alpha=0 to [62,159] per PR30; projection [244,239], not stale v004 [243,239]; RB07 owns correction; unknown tips null."
+    }
+  },
+  "T01": {
+    "mode": "reproduce_existing_only",
+    "script": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/build_t01.py",
+    "source_path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+    "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "cell": [
+      96,
+      112
+    ],
+    "atlas_size": [
+      384,
+      112
+    ],
+    "pivot": [
+      48,
+      108
+    ],
+    "sequence": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "durations_ms": [
+      560,
+      240,
+      240,
+      480,
+      320,
+      320
+    ],
+    "cycle_ms": 2160,
+    "loop": true,
+    "root_motion": [
+      0,
+      0
+    ],
+    "expected_files": {
+      "t01-review.gif": {
+        "sha256": "ea768c6858ec5f13d8367ee4847b287f839a87cd27407a009b96c1e35ba3e911",
+        "bytes": 88447
+      },
+      "t01-key-poses.png": {
+        "sha256": "fd7b37705008a9f11b4a1c48b7a548278b7c4125fefb16afb25c0a6de92be9f3",
+        "bytes": 21243
+      },
+      "t01-candidate-atlas.png": {
+        "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+        "bytes": 14260
+      },
+      "t01-preview-410x502.png": {
+        "sha256": "0233683a4cc7cb4ed377c1810e3b475bb55422eea32a4c039baf5994654d12fb",
+        "bytes": 20954
+      }
+    },
+    "expected_qa": [
+      {
+        "frame": 0,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 0,
+        "changed_alpha": 0,
+        "alpha_components_sizes": [
+          3655,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 1,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 453,
+        "changed_alpha": 7,
+        "alpha_components_sizes": [
+          3660,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 2,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 595,
+        "changed_alpha": 23,
+        "alpha_components_sizes": [
+          3672,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      },
+      {
+        "frame": 3,
+        "bbox_exclusive": [
+          16,
+          4,
+          74,
+          108
+        ],
+        "changed_pixels": 623,
+        "changed_alpha": 28,
+        "alpha_components_sizes": [
+          3675,
+          1
+        ],
+        "protected_region_changed_pixels": 0
+      }
+    ],
+    "cyclic_diff_pixels": [
+      453,
+      304,
+      128,
+      128,
+      304,
+      453
+    ],
+    "protected_region": "y<=30 OR y>=55 OR (y>=48 AND (x<=40 OR x>=64)); exact RGBA vs base",
+    "soles_y107_runs": [
+      [
+        34,
+        44
+      ],
+      [
+        60,
+        68
+      ]
+    ],
+    "pelvis_inferred": [
+      51,
+      69
+    ],
+    "bbox": [
+      16,
+      4,
+      74,
+      108
+    ],
+    "expected_components": [
+      [
+        3655,
+        1
+      ],
+      [
+        3660,
+        1
+      ],
+      [
+        3672,
+        1
+      ],
+      [
+        3675,
+        1
+      ]
+    ],
+    "review": "Reproduce 4 binary outputs + JSON; compare metadata semantics (including files and timings); if encoder differs compare decoded RGBA and GIF timing/visual palette and explain byte divergence, never rewrite baseline hash. No regenerate replacement unless defect demonstrated."
+  },
+  "H01": {
+    "gate": "RB05/RB08 explicit source review of K0 after RB11-05A matte inspection/repair; no execution without gate; keep original if unchanged passes",
+    "source_candidates": [
+      "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "design/enemies/rm05-qa/hilandera-k0-v004.png"
+    ],
+    "source_sha256_v003": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+    "source_sha256_v004": null,
+    "cell": [
+      224,
+      192
+    ],
+    "pivot": [
+      112,
+      166
+    ],
+    "scale": 1,
+    "root_motion": [
+      0,
+      0
+    ],
+    "editable_polygon": [
+      [
+        95,
+        43
+      ],
+      [
+        105,
+        31
+      ],
+      [
+        126,
+        22
+      ],
+      [
+        153,
+        31
+      ],
+      [
+        169,
+        45
+      ],
+      [
+        176,
+        59
+      ],
+      [
+        168,
+        69
+      ],
+      [
+        144,
+        67
+      ],
+      [
+        115,
+        72
+      ],
+      [
+        99,
+        68
+      ],
+      [
+        90,
+        56
+      ]
+    ],
+    "method": {
+      "mask": "rasterize polygon with Pillow ImageDraw; intersect with fully opaque alpha; erode intersection 2 iterations 4-neighbor; subtract all RB05-protected actual anatomy masks including legs/face/mouth/attachment; y>=74 fixed; if cannot distinguish region, block",
+      "sampling": "inverse nearest-neighbor on K0; only use source samples in permitted mask and alpha=255; otherwise preserve original; no alpha or RGB change outside mask",
+      "weight": "w=min(1,d/4) where d is integer Manhattan distance to outside final mask; nearest sample floor(v+0.5)",
+      "dx": "0",
+      "dy": "-strength*w",
+      "strengths": [
+        0,
+        0.55,
+        1
+      ],
+      "max_displacement_px": 1,
+      "notes": "No recoloring, global warp or new silhouettes; source texels only. This is a bounded secondary-motion experiment, not a biological breathing model. If no perceptible coherent motion, no H01 pass; static K0 labeled."
+    },
+    "sequence": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "durations_ms": [
+      720,
+      360,
+      560,
+      360
+    ],
+    "cycle_ms": 2000,
+    "loop": true,
+    "visible_supports": {
+      "R1": [
+        30,
+        170
+      ],
+      "R2": [
+        62,
+        159
+      ],
+      "R3": [
+        128,
+        157
+      ],
+      "R4": null,
+      "L1": [
+        153,
+        173
+      ],
+      "L2": [
+        185,
+        166
+      ],
+      "L3": [
+        196,
+        157
+      ],
+      "L4": null
+    },
+    "protected_rows_xyxy": [
+      0,
+      153,
+      224,
+      192
+    ],
+    "alpha_exact": true,
+    "min_distinct_cells": 2,
+    "notes": "deduplicate cells and remap sequence preserving total times; require >=2 distinct actual poses and no zero-change animation marketed as motion; owner review required; if no natural result stop."
+  },
+  "H02": {
+    "gate": "RB05 and RB08 explicitly pass corrected K1/K2 new hashes and registered intermediate poses if required; v003 K1/K2 prohibited as animation inputs",
+    "blocked_input_hashes": [
+      "486e62deca71535524b6f0cd45e44f073923378c128bb63d0e050de6c04a1f14",
+      "3d32d802831ba4cd5e19ef95df064d7d5d694fe8338551140512f07a5b458ca6"
+    ],
+    "cell": [
+      224,
+      192
+    ],
+    "pivot": [
+      112,
+      166
+    ],
+    "scale": 1,
+    "root_motion": [
+      0,
+      0
+    ],
+    "sequence": [
+      {
+        "pose": "K0",
+        "duration_ms": 240
+      },
+      {
+        "pose": "K0_to_K1_mid",
+        "duration_ms": 160
+      },
+      {
+        "pose": "K1",
+        "duration_ms": 320
+      },
+      {
+        "pose": "K1_to_K2_mid",
+        "duration_ms": 160
+      },
+      {
+        "pose": "K2",
+        "duration_ms": 200
+      }
+    ],
+    "transition_ms": 1080,
+    "loop": false,
+    "hold": {
+      "pose": "K2",
+      "duration_ms": null,
+      "until": "director external transition after real resolved/persisted event or explicit cancellation/reset; never elapsed time",
+      "on_complete": "set HOLD and retain final frame only",
+      "attack": false,
+      "damage": false,
+      "cost": false,
+      "contact_event": false,
+      "state_mutation": false
+    },
+    "intermediate_policy": "complete source-backed poses with visible joints/occlusion checked by RB05/RB08; no whole-raster interpolation, blend, crossfade or tween of blocked poses; intermediate chain lift order natural with both anterior tips elevated only when source permits; if unavailable, 3-key static diagnostic only, not candidate; don't invent surface",
+    "protected_support_rects": [
+      [
+        56,
+        153,
+        67,
+        192
+      ],
+      [
+        123,
+        153,
+        134,
+        192
+      ],
+      [
+        180,
+        153,
+        191,
+        192
+      ],
+      [
+        191,
+        153,
+        202,
+        192
+      ]
+    ],
+    "all_rows_K0_K1": [
+      0,
+      153,
+      224,
+      192
+    ],
+    "retained_visible": [
+      "R2",
+      "R3",
+      "L2",
+      "L3"
+    ],
+    "lifted": [
+      "R1",
+      "L1"
+    ],
+    "hidden": [
+      "R4",
+      "L4"
+    ],
+    "raised_tip_review_windows": {
+      "R1": [
+        15,
+        89,
+        25,
+        102
+      ],
+      "L1": [
+        196,
+        86,
+        207,
+        100
+      ]
+    },
+    "gif": "one-shot GIF without Netscape loop extension; final K2 for finite review dwell 2000ms (separate from transition clock, last frame total 2200ms); actual HOLD via metadata/director indefinite. Verify no replay; browser behavior not authority. Provide separate still K2."
+  },
+  "gates": {
+    "technical": "PASS/FAIL/NOT_VERIFIED per check; source and frame gates fail closed; no approval based on connected components alone",
+    "perceptual": "NOT_VERIFIED until direct real-speed viewing by RB08/human; owner approval separate; no board test",
+    "outputs": "private out/runemotion-m01/<revision>/ with source paths and SHA, frame atlas, review GIF, key poses, 410x502 composition preview and GIF, metadata, masks/diff/edge report, versions and command, no Drive write by RB11",
+    "security": "OAuth gate per Ola4; no Drive access in this task; no production export or firmware"
+  },
+  "spec_checks": {
+    "scope": "declarative arithmetic and consistency checks only; no binary, visual or server execution",
+    "results": {
+      "T01_timing": true,
+      "T01_sequence": true,
+      "T01_four_binary_outputs": true,
+      "H01_timing": true,
+      "H01_mask_exact": true,
+      "H02_timing": true,
+      "H02_hold_indefinite": true,
+      "H02_blocked_hashes": true,
+      "layout_current": true,
+      "R2_projection": true,
+      "hidden_unknown": true,
+      "visible_tips_in_reservation": true
+    }
+  }
+}
