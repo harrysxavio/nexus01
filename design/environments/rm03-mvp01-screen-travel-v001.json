@@ -1,0 +1,271 @@
+{
+  "schema": "rb02-mvp01-screen-travel-handoff-v001",
+  "owner": "RB02",
+  "consumer": "RB11",
+  "scope": "MVP-01 M1; lab presentation only; no campaign/world navigation",
+  "status": "screen_geometry_checked_candidate",
+  "authority": {
+    "plan": "docs/RB10_MVP_JUGABLE_01.md",
+    "plan_blob": "7369d3f2d800ff2772968e59f7ec264714a80c6b",
+    "combat_layout": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "combat_layout_blob": "c0dcbcc31a7d123327a713789988a0b36d8a054f",
+    "previous_rm03": "design/environments/rm03-m01-ola3-floor-qa-v001.json",
+    "previous_anchors": "design/environments/rm03-m01-scene-manifest-v001.json"
+  },
+  "canvas": [
+    410,
+    502
+  ],
+  "coordinates": "screen pixels; top left; XYXY half open; identity background transform",
+  "regional_node": "bosque",
+  "actor": {
+    "id": "Tovan",
+    "source": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+    "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "walk_source": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
+    "walk_sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+    "clip_manifest": "design/characters/ursak/bambu/tovan/clip-manifest-v014.json",
+    "atlas_size": [
+      1152,
+      112
+    ],
+    "cell": [
+      96,
+      112
+    ],
+    "pivot": [
+      48,
+      108
+    ],
+    "scale": 2,
+    "view": "3/4 right; no mirror",
+    "origin_transform": "top_left = ground - (96,216)",
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "frame_ms": 90,
+    "cycle_ms": 1080,
+    "walk_alpha_bbox_union": [
+      6,
+      4,
+      76,
+      108
+    ],
+    "walk_plus_base_visual_offsets": [
+      -84,
+      -208,
+      56,
+      0
+    ],
+    "walk_plus_base_sole_x_offsets": [
+      -40,
+      42
+    ],
+    "walk_status": "existing technical pilot; contour halo known; gait/contact/perceptual review still required by RB08/RB11; do not promote to approved"
+  },
+  "scenes": [
+    {
+      "id": "E",
+      "scene_id": "SC-bosque-grieta",
+      "narrative": "A20.S01",
+      "path": "design/environments/bosque/grieta/revision-v001/grieta-dia-410x502.png",
+      "sha256": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e",
+      "bytes": 509645,
+      "art_status": "owner_approved_day_night; integration pending",
+      "source_doc": "design/environments/BOSQUE_GRIETA_V001.md",
+      "screen_visible_rect": [
+        24,
+        50,
+        386,
+        478
+      ],
+      "motion": {
+        "from": [
+          176,
+          442
+        ],
+        "to": [
+          212,
+          442
+        ],
+        "distance_px": 36,
+        "duration_ms": 1080,
+        "screen_sole_strip_manual": [
+          136,
+          440,
+          256,
+          442
+        ],
+        "tested_visual_bbox_union": [
+          92,
+          234,
+          268,
+          442
+        ],
+        "tested_sole_x_union": [
+          136,
+          254
+        ],
+        "sample_positions": 37,
+        "pose_count": 13,
+        "combinations_pass": 481
+      },
+      "historical_staging": [
+        205,
+        442
+      ],
+      "historical_threshold_visual": [
+        211,
+        342
+      ],
+      "threshold_not_walk_destination": true
+    },
+    {
+      "id": "G",
+      "scene_id": "SC-bosque-galeria-seda",
+      "narrative": "A20.S02",
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "bytes": 460439,
+      "art_status": "candidate_pending_owner; lab preview only",
+      "source_doc": "design/environments/BOSQUE_GALERIA_SEDA_V001.md",
+      "screen_visible_rect": [
+        24,
+        50,
+        386,
+        478
+      ],
+      "motion": {
+        "from": [
+          216,
+          438
+        ],
+        "to": [
+          252,
+          438
+        ],
+        "distance_px": 36,
+        "duration_ms": 1080,
+        "screen_sole_strip_manual": [
+          176,
+          436,
+          296,
+          438
+        ],
+        "tested_visual_bbox_union": [
+          132,
+          230,
+          308,
+          438
+        ],
+        "tested_sole_x_union": [
+          176,
+          294
+        ],
+        "sample_positions": 37,
+        "pose_count": 13,
+        "combinations_pass": 481
+      },
+      "historical_staging": [
+        205,
+        438
+      ],
+      "historical_forward_visual": [
+        204,
+        249
+      ],
+      "threshold_not_walk_destination": true
+    },
+    {
+      "id": "C",
+      "narrative": "A20.S03-S04",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "bytes": 434298,
+      "art_status": "candidate_pending_owner; lab preview only",
+      "screen_visible_rect": [
+        24,
+        50,
+        386,
+        278
+      ],
+      "motion": null,
+      "arrival_ground": [
+        104,
+        274
+      ],
+      "layout_ref": "context-layout-v004.json#/actors/Tovan",
+      "enemy_ground": [
+        294,
+        246
+      ],
+      "R2_reference": [
+        244,
+        239
+      ],
+      "floor_mask": {
+        "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-floor-mask-L1.png",
+        "sha256": "055182ae5c70584abcbe4dfe7c33453079d6155701e68b5d81c73acee94782a9",
+        "usage": "QA only"
+      },
+      "column_base_mask": {
+        "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-column-base-mask-L1.png",
+        "sha256": "eb74c971ad2d3bd63fae09d36584b81c05a3915471b98315b63247d858bb0455",
+        "usage": "QA only"
+      },
+      "K0_support_pixels_pass": 80,
+      "cover": null,
+      "ground_impact": null,
+      "retreat": null,
+      "exit": null
+    }
+  ],
+  "transitions": [
+    {
+      "from": "E",
+      "via": "U",
+      "to": "G",
+      "type": "lab_scene_transition",
+      "new_background_for_U": false
+    },
+    {
+      "from": "G",
+      "to": "C",
+      "type": "lab_scene_transition"
+    }
+  ],
+  "render_rules": [
+    "E/G use native background 410x502; keep motion visible in rectangle [24,50,386,478]; never crop E/G to combat viewport or cover feet with lower HUD. If existing interface cannot keep area visible, use labelled transition-only fallback until RB07/RB11 resolve presentation.",
+    "Use one forward screen-right cycle of existing walk atlas while translating anchor from start to end; 36px/1080ms candidate presentation speed, not calibrated gait. Interpolate x in elapsed time, fixed y, fixed scale, no extra root motion, no automatic camera pan or perspective shrink. End at destination, static base/T01 compatible pose only; no replay movement on reload if already committed.",
+    "Persist lab node/position/event once via existing Store before displaying committed move; rendering never advances story or resolves gameplay. RB11 owns implementation, RB06 validation; no second resolver.",
+    "On walk defect or absent file, use clearly labelled scene cut laboratory fallback; movement capability remains incomplete. Do not animate toward deep thresholds, walk through column, or infer a traversable passage.",
+    "C arrival uses v004 unchanged; HOLD, no move clip into enemy. Transition does not establish coverage, escape or safe arrival; TECH_CHECKPOINT only. No Fen/Edris, no new art, no world graph edit."
+  ],
+  "route_verified": false,
+  "safe_anchor_confirmed": false,
+  "physical_navigation": false,
+  "qa": {
+    "executed": "local Pillow/NumPy on existing PNGs, walk atlas, base and C masks; hashes match recorded SHA-256",
+    "source_files_verified": 7,
+    "screen_combinations_pass": 962,
+    "screen_combinations_fail": 0,
+    "sole_pixels_C_pass": 80,
+    "scope": "37 integer anchor x positions × 12 walk frames + base per E/G; check projected alpha bbox against screen visible rect and min/max of opaque source row107 against manually visually selected foreground strip. This is containment only, not physics or gait validation. C checks every projected opaque sole pixel against floor 255 and column 0.",
+    "visual_scope": "static source art and sample compositing reviewed; no continuous animation observed; no live browser or hardware test",
+    "runtime_integration": "NOT_VERIFIED",
+    "walk_perceptual": "NOT_VERIFIED; known halo",
+    "route": "NOT_VERIFIED"
+  },
+  "next_action": "RB11 consumes this handoff using existing private indexed files, implements actual translation and transitions in laboratory, records playback/reload tests and preview; RB08 addresses only critical walk halo/contact if required, RB07 preserves visible E/G region and C v004."
+}
