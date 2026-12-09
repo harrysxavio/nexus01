@@ -1,0 +1,344 @@
+{
+  "schema": "rm03-ola3-floor-qa-v001",
+  "owner": "RB02",
+  "scene": "A20.S04",
+  "micro_lot": "L1",
+  "status": "REVIEW_ONLY",
+  "layout_authority": "RB07",
+  "layout_target": "design/combat/rb07/runemotion-m01/context-layout-v003.json",
+  "layout_target_at_consultation": "not found in main; handoff delta to director initial positions; not canonical layout",
+  "prior": "design/environments/rm03-m01-ola2-contexto-v001.json",
+  "canvas": [
+    410,
+    502
+  ],
+  "viewport": [
+    24,
+    50,
+    386,
+    278
+  ],
+  "coordinate_convention": "x right y down; bounding rectangles XYXY; diagnostic only",
+  "source_refs": [
+    {
+      "path": "docs/RB10_RUNEMOTION_M01_OLA3.md",
+      "blob": "67dd482eaf99fe12686ce698773fbc2527d68e4b"
+    },
+    {
+      "path": "design/enemies/rm05-hilandera-ola2-v002.json",
+      "blob": "8bcb8abf5dff5b1a3f9853fc18bc5aaad1fab611",
+      "pr": 15
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm04/ola2/rm04-tovan-t01-ola2.json",
+      "blob": "62a12ac495830c054aecd058c35c704ea7a674d1",
+      "pr": 16
+    },
+    {
+      "path": "design/combat/rb07/runemotion-m01/context-layout-v002.json",
+      "blob": "e6b4ecffdc98eabeb5b1be5938907f941e951e7a",
+      "pr": 17
+    },
+    {
+      "path": "design/environments/rm03-m01-ola2-contexto-v001.json",
+      "blob": "9c9bcb7ff5c914d2d7ffefe66b1a1ed0457f3e3d",
+      "pr": 20
+    }
+  ],
+  "sources": [
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "bytes": 434298
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "bytes": 460439
+    },
+    {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-penumbra-preview-410x502.png",
+      "sha256": "b2fb3fc20c30e1374f80f8fa1ff7a8e7a6731d4027ae9ff0a1088ab1ffadff65",
+      "bytes": 448456
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+      "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "bytes": 12010
+    }
+  ],
+  "floor_polygon": [
+    [
+      24,
+      244
+    ],
+    [
+      42,
+      228
+    ],
+    [
+      64,
+      222
+    ],
+    [
+      85,
+      230
+    ],
+    [
+      114,
+      231
+    ],
+    [
+      137,
+      235
+    ],
+    [
+      145,
+      222
+    ],
+    [
+      203,
+      217
+    ],
+    [
+      260,
+      218
+    ],
+    [
+      300,
+      222
+    ],
+    [
+      350,
+      226
+    ],
+    [
+      386,
+      232
+    ],
+    [
+      386,
+      300
+    ],
+    [
+      24,
+      300
+    ]
+  ],
+  "column_base_polygon": [
+    [
+      141,
+      243
+    ],
+    [
+      181,
+      243
+    ],
+    [
+      187,
+      250
+    ],
+    [
+      194,
+      260
+    ],
+    [
+      194,
+      265
+    ],
+    [
+      179,
+      269
+    ],
+    [
+      140,
+      268
+    ],
+    [
+      130,
+      264
+    ],
+    [
+      135,
+      254
+    ]
+  ],
+  "mask_contract": "L grayscale 255 selected; floor clipped to viewport; subtract column base; not collision or foreground mask",
+  "tovan": {
+    "anchor": [
+      104,
+      270
+    ],
+    "scale": 2,
+    "idle_union": [
+      28,
+      62,
+      160,
+      270
+    ],
+    "sole_boundary_runs": [
+      [
+        76,
+        98
+      ],
+      [
+        128,
+        146
+      ]
+    ],
+    "clearance_to_column_px": [
+      32.558,
+      1.846
+    ],
+    "world_footprint_verified": false
+  },
+  "hilandera_delta_for_RB07": {
+    "view": "V08",
+    "reserve": [
+      205,
+      117,
+      385,
+      272
+    ],
+    "support_rect": [
+      205,
+      233,
+      385,
+      272
+    ],
+    "aux_projection_origin": [
+      295,
+      252
+    ],
+    "aux_projection_scale": 0.74,
+    "formula": "u=x+0.38*y; v=0.28*y-z",
+    "support_disk_radius_px": 2,
+    "real_actor_scale": null,
+    "real_raster": null,
+    "projected_K0_K1": {
+      "L1": [
+        234.498,
+        261.946
+      ],
+      "L2": [
+        281.414,
+        268.162
+      ],
+      "L3": [
+        346.918,
+        268.99
+      ],
+      "L4": [
+        382.912,
+        264.432
+      ],
+      "R1": [
+        207.502,
+        242.054
+      ],
+      "R2": [
+        237.546,
+        235.838
+      ],
+      "R3": [
+        300.802,
+        235.01
+      ],
+      "R4": [
+        349.168,
+        239.568
+      ]
+    },
+    "projected_K2": {
+      "L1": [
+        239.115,
+        230.451
+      ],
+      "L2": [
+        281.414,
+        268.162
+      ],
+      "L3": [
+        346.918,
+        268.99
+      ],
+      "L4": [
+        382.912,
+        264.432
+      ],
+      "R1": [
+        213.245,
+        211.389
+      ],
+      "R2": [
+        237.546,
+        235.838
+      ],
+      "R3": [
+        300.802,
+        235.01
+      ],
+      "R4": [
+        349.168,
+        239.568
+      ]
+    },
+    "K2_elevated": [
+      "L1",
+      "R1"
+    ]
+  },
+  "qa": {
+    "pass": 91,
+    "fail": 0,
+    "scope": "local source read/hash/dimensions, simple screen-space polygon/rectangle, proxy tips, mask values, actual Tovan base alpha sole lines; repeated poses are checks not independent trials",
+    "old_support_inside_floor": false,
+    "ola2_alternative_inside_floor": true,
+    "old_alternative_contains_director_initial_projected_tips": false,
+    "auxiliary_support_checks_passed": 22,
+    "real_hilandera_footprint": "NOT_VERIFIED",
+    "occlusion": "NOT_VERIFIED",
+    "tovan_minimum_clearance_warning_px": 1.846,
+    "route_verified": false,
+    "safe_anchor_confirmed": false,
+    "visual_approval": "PENDING C and G",
+    "runtime_export": false,
+    "physical": false,
+    "drive_list_sizes_verified": true,
+    "remote_sha256_verified": false,
+    "zip_crc": "PASS 11 entries"
+  },
+  "assets": [
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-contexto-L1-control-410x502.png",
+      "bytes": 187199,
+      "sha256": "ffcdd5189301adc8824c6ce61a867032d29804692996d84c1295b68c7a8c3260"
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-floor-mask-L1.png",
+      "bytes": 612,
+      "sha256": "055182ae5c70584abcbe4dfe7c33453079d6155701e68b5d81c73acee94782a9"
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/c-column-base-mask-L1.png",
+      "bytes": 455,
+      "sha256": "eb74c971ad2d3bd63fae09d36584b81c05a3915471b98315b63247d858bb0455"
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/rm03-ola3-qa.json",
+      "bytes": 10135,
+      "sha256": "4acd37a330c8578aa9efc0dc1554ba03dd159e4553b34f21886edd6fd186fe11"
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/manifest.json",
+      "bytes": 2168,
+      "sha256": "0530d2309b05533adb8e6630edd9fea6d4f9e54fa4e10fb4bff0c44e184abaa2"
+    },
+    {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/ola3-L1-qa/RM03_OLA3_evidencia_L1.zip",
+      "bytes": 1551142,
+      "sha256": "6c5792c26033edf0a10a5fda34c148f8644cd7c8469e614d34447f0cad178ecd"
+    }
+  ],
+  "next": "RB07 consume delta in v003, replace proxy with RM05 K0-K2 raster/support evidence and verify no clipping/occlusion; RB02 owner review C/G; do not block individual L1 on return or final scene."
+}
