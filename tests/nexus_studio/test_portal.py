@@ -12,6 +12,7 @@ import os
 import subprocess
 import argparse
 import sqlite3
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,6 +97,22 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(self.call("/",identity=None)[0],401)
         self.assertEqual(self.call("/",identity="other@example.invalid")[0],403)
         self.assertIn(b"NEXUS Studio",self.call("/")[1])
+
+    def test_sprite_first_animation_lab_resolves_exact_reference_and_exposes_frames(self):
+        manifest=json.loads((ROOT/"prototype/animation-lab/manifest-sprite-first-v001.json").read_text())
+        entries=[*manifest["clips"],*manifest["scenes"]]
+        catalog=[{"id":f"id-{i}","sha256":entry["sha256"],"source_path":entry["source_path"],
+                  "width_px":entry["dimensions"][0],"height_px":entry["dimensions"][1],
+                  "frame_count":entry["frames"]} for i,entry in enumerate(entries)]
+        with patch.object(self.app,"assets",return_value=catalog):
+            status,raw,_,_=self.call("/api/v1/animation-lab/manifest")
+        self.assertEqual(status,200)
+        result=json.loads(raw)
+        self.assertEqual(len(result["clips"]),8)
+        self.assertEqual(len(result["scenes"]),7)
+        self.assertEqual(result["clips"][0]["asset"]["frame_urls"][0],
+                         "/studio/api/v1/assets/id-0/frames/frame-001.png")
+        self.assertEqual(self.call("/api/v1/animation-lab/manifest",identity=None)[0],401)
 
     def test_real_resource_bytes_are_served_by_sha_and_outside_repo(self):
         asset=self.assets[2]
