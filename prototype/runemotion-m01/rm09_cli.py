@@ -12,6 +12,8 @@ from typing import Any
 from engine import (
     ConflictError, EventStore, PersistenceError, canonical, load_rm02,
     project_reference, resolve_mvp_effect, resolve_mvp_policy,
+    SANCTUARY_ACTIONS, initial_sanctuary_snapshot, resolve_sanctuary_action,
+    A01_ACTIONS, initial_a01_snapshot, resolve_a01_action,
 )
 
 
@@ -272,6 +274,18 @@ def build_parser() -> argparse.ArgumentParser:
     resume.add_argument("--asset-mode", choices=("missing", "proxy"), default="missing")
     skip = sub.add_parser("skip")
     skip.add_argument("--asset-mode", choices=("missing", "proxy"), default="missing")
+    sub.add_parser("sanctuary-init")
+    sub.add_parser("sanctuary-resume")
+    sanctuary_action = sub.add_parser("sanctuary-act")
+    sanctuary_action.add_argument("--event-id", required=True)
+    sanctuary_action.add_argument("--revision", type=int, required=True)
+    sanctuary_action.add_argument("--action", choices=sorted(SANCTUARY_ACTIONS), required=True)
+    sub.add_parser("a01-init")
+    sub.add_parser("a01-resume")
+    a01_action = sub.add_parser("a01-act")
+    a01_action.add_argument("--event-id", required=True)
+    a01_action.add_argument("--revision", type=int, required=True)
+    a01_action.add_argument("--action", choices=sorted(A01_ACTIONS), required=True)
     sub.add_parser("project-reference")
     return parser
 
@@ -294,6 +308,112 @@ def main(argv: list[str] | None = None) -> int:
     except (PersistenceError, OSError, sqlite3.Error) as exc:
         print(f"RM09 store open failed: {type(exc).__name__}", file=sys.stderr)
         emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+        return 0
+    if args.command.startswith("a01-"):
+        namespace = "a01"
+        try:
+            if args.command == "a01-init":
+                snapshot, created = store.lab_create(namespace, initial_a01_snapshot(namespace))
+                event = store.lab_latest_event(namespace)
+                emit({"status": "ok" if created else "replay", "snapshot": snapshot,
+                      "event": event["result"] if event else None, "trace": ["readback_ok"],
+                      "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
+                                       "played_cues": [], "text_id": snapshot.get("text_id"),
+                                       "boundary": None, "fallback": False}})
+                return 0
+            if args.command == "a01-resume":
+                snapshot = store.lab_state(namespace)
+                if snapshot is None:
+                    emit({"status": "rejected", "snapshot": None, "event": None, "trace": [],
+                          "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
+                                           "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True}})
+                    return 0
+                event = store.lab_latest_event(namespace)
+                emit({"status": "replay" if event else "ok", "snapshot": snapshot,
+                      "event": event["result"] if event else None, "trace": ["readback_ok"],
+                      "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
+                                       "played_cues": [], "text_id": snapshot.get("text_id"),
+                                       "boundary": None, "fallback": False}})
+                return 0
+            current = store.lab_state(namespace)
+            if current is None:
+                raise ConflictError("A01 session is not initialized")
+            request = {"namespace": namespace, "event_id": args.event_id,
+                       "revision": args.revision, "action": args.action}
+            event, status = store.lab_commit_once(
+                namespace, request, lambda before, action: resolve_a01_action(before, action))
+            emit({"status": status, "snapshot": event["snapshot"], "event": event["result"],
+                  "trace": ["transaction_begin", "resolve_start", "commit_ok", "readback_ok"],
+                  "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
+                                   "played_cues": [], "text_id": event["snapshot"].get("text_id"),
+                                   "boundary": None, "fallback": False}})
+        except (ConflictError, PersistenceError, OSError, sqlite3.Error) as exc:
+            try:
+                current = store.lab_state(namespace)
+            except (PersistenceError, sqlite3.Error):
+                current = None
+            emit({"status": "conflict" if isinstance(exc, ConflictError) else "save_error",
+                  "snapshot": current, "event": None, "trace": ["readback_ok"] if current else [],
+                  "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
+                                   "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True}})
+        return 0
+
+    if args.command.startswith("sanctuary-"):
+        namespace = "sanctuary"
+        try:
+            if args.command == "sanctuary-init":
+                snapshot, created = store.lab_create(namespace, initial_sanctuary_snapshot(namespace))
+                event = store.lab_latest_event(namespace)
+                status = "ok" if created else ("replay" if event else "replay")
+                emit({"status": status, "snapshot": snapshot,
+                      "event": event["result"] if event else None, "trace": ["readback_ok"],
+                      "presentation": {"mode": "sanctuary_lab", "choices": [],
+                                       "logical_cues": [], "played_cues": [], "result": None,
+                                       "boundary": None, "fallback": False}})
+                return 0
+            if args.command == "sanctuary-resume":
+                snapshot = store.lab_state(namespace)
+                if snapshot is None:
+                    emit({"status": "rejected", "snapshot": None, "event": None,
+                          "trace": [], "presentation": {"mode": "sanctuary_lab",
+                          "choices": [], "logical_cues": [], "played_cues": [], "result": None,
+                          "boundary": "TECH_CHECKPOINT", "fallback": True}})
+                    return 0
+                event = store.lab_latest_event(namespace)
+                emit({"status": "replay" if event else "ok", "snapshot": snapshot,
+                      "event": event["result"] if event else None, "trace": ["readback_ok"],
+                      "presentation": {"mode": "sanctuary_lab", "choices": [],
+                                       "logical_cues": [], "played_cues": [], "result": None,
+                                       "boundary": None, "fallback": False}})
+                return 0
+            current = store.lab_state(namespace)
+            if current is None:
+                emit({"status": "rejected", "snapshot": None, "event": None,
+                      "trace": [], "presentation": {"mode": "sanctuary_lab",
+                      "choices": [], "logical_cues": [], "played_cues": [], "result": None,
+                      "boundary": "TECH_CHECKPOINT", "fallback": True}})
+                return 0
+            request = {"namespace": namespace, "event_id": args.event_id,
+                       "revision": args.revision, "action": args.action}
+            event, status = store.lab_commit_once(
+                namespace, request,
+                lambda before, action: resolve_sanctuary_action(before, action))
+            emit({"status": status, "snapshot": event["snapshot"], "event": event["result"],
+                  "trace": ["transaction_begin", "resolve_start", "commit_ok", "readback_ok"],
+                  "presentation": {"mode": "sanctuary_lab", "choices": [],
+                                   "logical_cues": [], "played_cues": [], "result": None,
+                                   "boundary": None, "fallback": False}})
+        except (ConflictError, PersistenceError, OSError, sqlite3.Error) as exc:
+            state = None
+            try:
+                state = store.lab_state(namespace)
+            except (PersistenceError, sqlite3.Error):
+                pass
+            emit({"status": "conflict" if isinstance(exc, ConflictError) else "save_error",
+                  "snapshot": state, "event": None, "trace": ["readback_ok"] if state else [],
+                  "presentation": {"mode": "sanctuary_lab", "choices": [],
+                                   "logical_cues": [], "played_cues": [], "result": None,
+                                   "boundary": "TECH_CHECKPOINT", "fallback": True}})
         return 0
     if args.command == "init":
         requested = initial_snapshot(args.fixture)

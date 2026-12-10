@@ -171,6 +171,106 @@ def resolve_mvp_effect(intervention: str, facts: dict[str, Any]) -> dict[str, An
     return result
 
 
+SANCTUARY_ACTIONS = {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}
+A01_ACTIONS = {"ask_private", "examine_seal", "observe", "guard_closed", "close"}
+
+
+def initial_sanctuary_snapshot(namespace: str) -> dict[str, Any]:
+    return {"namespace": namespace, "experience": "sanctuary", "revision": 0,
+            "stage": "active", "activity": "idle", "objective": "study",
+            "position_index": 0, "position_status": "candidate_unverified", "presentation_clip": "idle",
+            "ambient": "day", "guide_suggestion": None, "finished": False,
+            "campaign_write": False, "last_event_id": None}
+
+
+def resolve_sanctuary_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Deterministic, low-stakes Sanctuary lab transition; no needs or penalties."""
+    if action not in SANCTUARY_ACTIONS or snapshot.get("experience") != "sanctuary":
+        raise ConflictError("unsupported Sanctuary action")
+    after = dict(snapshot)
+    result: dict[str, Any] = {"experience": "sanctuary", "action": action,
+                              "campaign_write": False, "world_effect": False}
+    if action == "walk":
+        after["position_index"] = 1 - int(snapshot.get("position_index", 0))
+        after["activity"] = "idle"
+        after["presentation_clip"] = "walk"
+        result.update(clip="TOVAN_WALK_V014", movement_cycle=1,
+                      anchor_status="candidate_unverified", world_effect=False)
+    elif action == "study":
+        after["activity"] = "study"
+        after["presentation_clip"] = "study"
+        after["guide_suggestion"] = None
+        result.update(clip="TOVAN_READ_V016", world_effect=False)
+    elif action == "rest":
+        after["activity"] = "rest"
+        after["presentation_clip"] = "rest"
+        after["guide_suggestion"] = None
+        result.update(clip="TOVAN_REST_V016", world_effect=False)
+    elif action == "autonomous":
+        chosen = "study" if snapshot.get("activity") == "idle" and snapshot.get("objective") == "study" else snapshot.get("activity")
+        after["activity"] = chosen
+        after["presentation_clip"] = "study" if chosen == "study" else "idle"
+        after["guide_suggestion"] = None
+        result.update(decision=chosen, clip={"study": "TOVAN_READ_V016", "rest": "TOVAN_REST_V016"}.get(chosen),
+                      autonomous=True, world_effect=False)
+    elif action == "guide_suggest":
+        after["guide_suggestion"] = "study" if snapshot.get("activity") == "idle" else snapshot.get("activity")
+        after["presentation_clip"] = {"study": "study", "rest": "rest"}.get(snapshot.get("activity"), "idle")
+        result.update(suggestion=after["guide_suggestion"], applied=False, autonomous=False)
+    elif action == "ambient_toggle":
+        after["ambient"] = "night" if snapshot.get("ambient") == "day" else "day"
+        after["presentation_clip"] = {"study": "study", "rest": "rest"}.get(snapshot.get("activity"), "idle")
+        result.update(ambient=after["ambient"], world_effect=False)
+    after["revision"] = int(snapshot["revision"]) + 1
+    return result, after
+
+
+def initial_a01_snapshot(namespace: str) -> dict[str, Any]:
+    return {"namespace": namespace, "experience": "a01", "revision": 0,
+            "stage": "S01", "scene_id": "A01.S01", "text_id": "intro",
+            "facts": [], "memory": None, "chronicle": [], "finished": False,
+            "campaign_write": False, "npc_art_approved": False,
+            "last_event_id": None}
+
+
+def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """A01 lab reducer. It commits only authored facts and never grants NPC consent."""
+    if action not in A01_ACTIONS or snapshot.get("experience") != "a01":
+        raise ConflictError("unsupported A01 lab action")
+    after = dict(snapshot)
+    facts = list(snapshot.get("facts", []))
+    result: dict[str, Any] = {"experience": "a01", "action": action,
+                              "campaign_write": False, "world_effect": False}
+    if snapshot.get("stage") == "S01" and action in {"ask_private", "examine_seal", "observe"}:
+        if action == "ask_private":
+            facts.append("letters_maela_testimony")
+        elif action == "examine_seal":
+            facts.append("letters_lintel_seen")
+        after.update(stage="S02", scene_id="A01.S02", text_id=action,
+                     facts=facts, decision="pending")
+        result.update(scene_id="A01.S02", text_id=action,
+                      fact=facts[-1] if action != "observe" else None)
+    elif snapshot.get("stage") == "S02" and action == "guard_closed":
+        facts.append("letters_guarded")
+        after.update(stage="END", scene_id="A01.END", text_id="guarded",
+                     facts=facts, decision="letters_guarded",
+                     memory="closed_envelope")
+        result.update(scene_id="A01.END", text_id="guarded",
+                      fact="letters_guarded", memory="closed_envelope",
+                      npc_consent_inferred=False)
+    elif snapshot.get("stage") == "END" and action == "close":
+        facts.append("A01_seen")
+        after.update(stage="DONE", scene_id="A01.END", text_id="closing",
+                     facts=facts, finished=True,
+                     chronicle=[*snapshot.get("chronicle", []), "letters_guarded"])
+        result.update(scene_id="A01.END", text_id="closing", fact="A01_seen",
+                      chronicle_entry="letters_guarded", finished=True)
+    else:
+        raise ConflictError("A01 action is not available in the current scene")
+    after["revision"] = int(snapshot["revision"]) + 1
+    return result, after
+
+
 def project_reference(facts: dict[str, Any]) -> dict[str, Any]:
     """Pure projection used by Q01–Q46; it never opens a store or changes facts."""
     rm02, matrix = load_rm02(), load_cue_matrix()
@@ -299,7 +399,117 @@ class EventStore:
                     payload_sha256 TEXT NOT NULL,
                     PRIMARY KEY(encounter_id,phase_id,event_id)
                 );
+                CREATE TABLE IF NOT EXISTS lab_states(
+                    namespace TEXT PRIMARY KEY,
+                    revision INTEGER NOT NULL,
+                    snapshot_json TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS lab_events(
+                    namespace TEXT NOT NULL,
+                    event_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    request_json TEXT NOT NULL,
+                    result_json TEXT NOT NULL,
+                    snapshot_json TEXT NOT NULL,
+                    payload_sha256 TEXT NOT NULL,
+                    PRIMARY KEY(namespace,event_id),
+                    UNIQUE(namespace,revision)
+                );
             """)
+
+    def lab_create(self, namespace: str, snapshot: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+        """Initialize an extensible RM09 lab namespace in the same SQLite store."""
+        if not namespace or len(namespace) > 160 or snapshot.get("namespace") != namespace:
+            raise ConflictError("lab namespace is invalid")
+        with self._connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT snapshot_json FROM lab_states WHERE namespace=?", (namespace,)).fetchone()
+            if row:
+                db.execute("ROLLBACK")
+                return self._json(row["snapshot_json"], "lab snapshot"), False
+            db.execute("INSERT INTO lab_states VALUES(?,?,?)", (namespace, 0, canonical(snapshot)))
+            db.execute("COMMIT")
+        state = self.lab_state(namespace)
+        if state != snapshot:
+            raise PersistenceError("lab initialization read-back mismatch")
+        return state, True
+
+    def lab_state(self, namespace: str) -> dict[str, Any] | None:
+        with self._connection() as db:
+            row = db.execute("SELECT revision,snapshot_json FROM lab_states WHERE namespace=?", (namespace,)).fetchone()
+        if not row:
+            return None
+        snapshot = self._json(row["snapshot_json"], "lab snapshot")
+        if snapshot.get("namespace") != namespace or snapshot.get("revision") != row["revision"]:
+            raise PersistenceError("lab snapshot identity/revision mismatch")
+        return snapshot
+
+    def lab_latest_event(self, namespace: str) -> dict[str, Any] | None:
+        with self._connection() as db:
+            row = db.execute("SELECT * FROM lab_events WHERE namespace=? ORDER BY revision DESC LIMIT 1", (namespace,)).fetchone()
+        if not row:
+            return None
+        request = self._json(row["request_json"], "lab event request")
+        result = self._json(row["result_json"], "lab event result")
+        snapshot = self._json(row["snapshot_json"], "lab event snapshot")
+        digest = hashlib.sha256(canonical(request).encode("utf-8")).hexdigest()
+        if digest != row["payload_sha256"] or snapshot.get("revision") != row["revision"]:
+            raise PersistenceError("lab event read-back mismatch")
+        result.update(persisted=True, storage_receipt_valid=True)
+        return {"request": request, "result": result, "snapshot": snapshot, "payload_sha256": digest}
+
+    def lab_commit_once(self, namespace: str, request: dict[str, Any], reducer: Any) -> tuple[dict[str, Any], str]:
+        """Commit a deterministic lab action once; replay/conflict is checked before reduction."""
+        required = {"namespace", "event_id", "revision", "action"}
+        if (not isinstance(request, dict) or set(request) != required
+                or request["namespace"] != namespace
+                or not isinstance(request["event_id"], str) or not request["event_id"]
+                or not isinstance(request["action"], str)
+                or isinstance(request["revision"], bool) or not isinstance(request["revision"], int)):
+            raise ConflictError("lab request schema is invalid")
+        request_json = canonical(request)
+        digest = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
+        with self._connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            old = db.execute("SELECT * FROM lab_events WHERE namespace=? AND event_id=?",
+                             (namespace, request["event_id"])).fetchone()
+            if old:
+                if old["request_json"] != request_json:
+                    db.execute("ROLLBACK")
+                    raise ConflictError("lab event ID has a different payload")
+                old_event = {"request": self._json(old["request_json"], "lab event request"),
+                             "result": self._json(old["result_json"], "lab event result"),
+                             "snapshot": self._json(old["snapshot_json"], "lab event snapshot"),
+                             "payload_sha256": old["payload_sha256"]}
+                db.execute("ROLLBACK")
+                if (old_event["request"] != request
+                        or hashlib.sha256(canonical(request).encode("utf-8")).hexdigest() != old_event["payload_sha256"]):
+                    raise PersistenceError("lab replay could not be reconciled")
+                old_event["result"].update(persisted=True, storage_receipt_valid=True)
+                return old_event, "replay"
+            live = db.execute("SELECT revision,snapshot_json FROM lab_states WHERE namespace=?", (namespace,)).fetchone()
+            if not live or live["revision"] + 1 != request["revision"]:
+                db.execute("ROLLBACK")
+                raise ConflictError("lab state is missing or stale")
+            before = self._json(live["snapshot_json"], "lab snapshot")
+            result, after = reducer(before, request["action"])
+            if (not isinstance(result, dict) or not isinstance(after, dict)
+                    or after.get("namespace") != namespace
+                    or after.get("revision") != request["revision"]):
+                db.execute("ROLLBACK")
+                raise PersistenceError("lab reducer returned an invalid transition")
+            after["last_event_id"] = request["event_id"]
+            db.execute("UPDATE lab_states SET revision=?,snapshot_json=? WHERE namespace=?",
+                       (request["revision"], canonical(after), namespace))
+            db.execute("INSERT INTO lab_events VALUES(?,?,?,?,?,?,?)",
+                       (namespace, request["event_id"], request["revision"], request_json,
+                        canonical(result), canonical(after), digest))
+            db.execute("COMMIT")
+        snapshot = self.lab_state(namespace)
+        event = self.lab_latest_event(namespace)
+        if snapshot != after or not event or event["payload_sha256"] != digest:
+            raise PersistenceError("lab commit read-back mismatch")
+        return event, "ok"
 
     def _connect(self) -> sqlite3.Connection:
         try:

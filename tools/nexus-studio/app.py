@@ -10,9 +10,11 @@ import re
 import sqlite3
 import subprocess
 import sys
+import struct
 import threading
 import urllib.parse
 import uuid
+import zlib
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -55,13 +57,17 @@ class StudioApplication:
         self.drive_root = (drive_root or self.data_dir / "drive-mirror").resolve()
         self.thumbnail_dir = (thumbnail_dir or self.data_dir / "catalog-thumbnails").resolve()
         self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
+        self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
+        self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
         self.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.db_path = self.state_dir / "studio.sqlite3"
         self.base_path = "/" + base_path.strip("/") if base_path.strip("/") else ""
         self.allowed_users = {u.strip().lower() for u in (allowed_users or set()) if u.strip()}
-        self.bridge = RM09Bridge(self.data_dir, cli=cli or DEFAULT_CLI)
+        self.bridge = RM09Bridge(self.data_dir, cli=cli or DEFAULT_CLI,
+                                  g01_gate=self.g01_binding_available)
         self.session_locks: dict[str, threading.RLock] = {}
         self.session_locks_guard = threading.Lock()
         self.frame_extract_lock = threading.Lock()
@@ -72,7 +78,8 @@ class StudioApplication:
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
-                       self.animation_lab_manifest_path):
+                       self.animation_lab_manifest_path, self.sanctuary_manifest_path,
+                       self.mvp_manifest_path, self.a01_manifest_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -154,6 +161,20 @@ class StudioApplication:
                     last_status TEXT NOT NULL DEFAULT 'created',
                     last_response TEXT NOT NULL DEFAULT '{}'
                 );
+                CREATE TABLE IF NOT EXISTS sanctuary_sessions (
+                    session_id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    last_status TEXT NOT NULL DEFAULT 'created',
+                    last_response TEXT NOT NULL DEFAULT '{}'
+                );
+                CREATE TABLE IF NOT EXISTS a01_sessions (
+                    session_id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    last_status TEXT NOT NULL DEFAULT 'created',
+                    last_response TEXT NOT NULL DEFAULT '{}'
+                );
             """)
             self.migrate_review_metadata(conn)
         os.chmod(self.db_path, 0o600)
@@ -212,6 +233,16 @@ class StudioApplication:
                 "duplicate_hash_groups": 0, "duplicate_extra_records": 0}
 
     def asset(self, asset_id: str) -> dict[str, Any] | None:
+        if asset_id == "rb11:tovan:curiosity-v001":
+            try:
+                item = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))["assets"]["tovanCuriosityCandidate"]
+                return {"id": asset_id, "label": "Tovan · curiosidad contenida · candidato v001",
+                        "name": "tovan-portrait-curious-candidate-v001.png", "sha256": item["sha256"],
+                        "source_path": item["path"], "source": "private_candidate", "version": "v001",
+                        "status": "Candidato · pendiente de aprobación artística y perceptual",
+                        "resource_type": "image", "category": "portrait_expression"}
+            except (OSError, KeyError, ValueError):
+                return None
         if not HEX_RE.fullmatch(asset_id):
             return None
         return next((a for a in self.assets() if a.get("id") == asset_id), None)
@@ -499,6 +530,223 @@ class StudioApplication:
                         "boundary": "TECH_CHECKPOINT", "fallback": True, "played_cues": []}}
         return session_id, response
 
+    def sanctuary_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-sanctuary-mvp-sprite-lock-v001":
+            raise RuntimeError("Santuario manifest schema is invalid")
+        for key, asset in manifest.get("assets", {}).items():
+            source = asset.get("path")
+            if not isinstance(source, str) or "\\" in source or source.startswith("/"):
+                raise RuntimeError("Santuario asset path is invalid")
+            path = (self.drive_root / source).resolve()
+            if not path.is_relative_to(self.drive_root) or not path.is_file():
+                raise RuntimeError(f"Santuario asset {key} is unavailable in the private mirror")
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest != asset.get("sha256"):
+                raise RuntimeError(f"Santuario asset {key} SHA256 mismatch")
+            asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        return manifest
+
+    def sanctuary_asset_path(self, asset_key: str) -> tuple[Path, str] | None:
+        manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
+        asset = manifest.get("assets", {}).get(asset_key)
+        if not isinstance(asset, dict):
+            return None
+        path = (self.drive_root / asset["path"]).resolve()
+        if not path.is_relative_to(self.drive_root) or not path.is_file():
+            return None
+        if hashlib.sha256(path.read_bytes()).hexdigest() != asset.get("sha256"):
+            return None
+        return path, Path(asset["path"]).suffix.lower()
+
+    def mvp_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-mvp-a20-sprite-lock-v001":
+            raise RuntimeError("MVP asset manifest schema is invalid")
+        for key, asset in manifest["assets"].items():
+            target = self.mvp_source_path(asset)
+            if target is None:
+                asset["available"] = False
+                continue
+            valid_image = self.verify_png(target, asset.get("dimensions"))
+            if not valid_image:
+                asset["available"] = False
+                continue
+            asset["available"] = True
+            asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
+            manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        manifest["g01_available"] = self.g01_binding_available()
+        return manifest
+
+    def mvp_source_path(self, asset: dict[str, Any]) -> Path | None:
+        source = asset.get("path")
+        if not isinstance(source, str) or "\\" in source or source.startswith("/"):
+            return None
+        roots = [self.data_dir] if source.startswith("mvp-assets/") else [self.drive_root, self.repo_root]
+        for root in roots:
+            path = (root / source).resolve()
+            if not path.is_relative_to(root) or not path.is_file():
+                continue
+            try:
+                if hashlib.sha256(path.read_bytes()).hexdigest() == asset.get("sha256"):
+                    return path
+            except OSError:
+                continue
+        return None
+
+    def g01_binding_available(self) -> bool:
+        try:
+            manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
+            assets = manifest.get("assets", {})
+            required = ("cameraC", "tovanT01", "hilanderaK0", "g01")
+            if manifest.get("namespace") != "MVP01" or manifest.get("schema") != "rb11-mvp-a20-sprite-lock-v001":
+                return False
+            for key in required:
+                asset = assets.get(key)
+                target = self.mvp_source_path(asset or {})
+                if target is None:
+                    return False
+                if not self.verify_png(target, asset.get("dimensions")):
+                    return False
+            binding = json.loads((self.repo_root / "design/effects/g01-mvp02-binding-v001.json").read_text(encoding="utf-8"))
+            return (binding.get("status") == "laboratory_binding_parameters_verified_offline_pending_RB11_integration"
+                    and binding.get("binding", {}).get("canvas") == [410, 502]
+                    and binding.get("binding", {}).get("recipient_ground_screen") == [104, 274]
+                    and binding.get("asset", {}).get("sha256") == assets["g01"].get("sha256"))
+        except (OSError, ValueError, KeyError, zlib.error, struct.error):
+            return False
+
+    def mvp_asset_path(self, asset_key: str) -> tuple[Path, str] | None:
+        try:
+            manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
+            asset = manifest.get("assets", {}).get(asset_key)
+            if not isinstance(asset, dict) and asset_key == "a01Posada":
+                a01 = json.loads(self.a01_manifest_path.read_text(encoding="utf-8"))
+                asset = a01.get("scene_master")
+            if not isinstance(asset, dict):
+                return None
+            path = self.mvp_source_path(asset)
+            if path is None:
+                return None
+            if not self.verify_png(path, asset.get("dimensions")):
+                return None
+            return path, Path(asset["path"]).suffix.lower()
+        except (OSError, ValueError, zlib.error, struct.error):
+            return None
+
+    def a01_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.a01_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-a01-runtime-v001":
+            raise RuntimeError("A01 runtime manifest schema is invalid")
+        scene = manifest.get("scene_master")
+        target = self.mvp_source_path(scene or {})
+        if target is None or not self.verify_png(target, scene.get("dimensions")):
+            scene["available"] = False
+        else:
+            scene["available"] = True
+            scene["url"] = f"{self.base_path}/api/v1/game-assets/a01Posada"
+        return manifest
+
+    @staticmethod
+    def verify_png(path: Path, expected_dimensions: Any) -> bool:
+        """Validate a pinned PNG using stdlib only; Chromium performs final decode/render."""
+        data = path.read_bytes()
+        if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) < 45:
+            return False
+        offset, width, height = 8, 0, 0
+        color_type = bit_depth = interlace = None
+        compressed = bytearray()
+        saw_idat = saw_iend = False
+        while offset + 12 <= len(data):
+            length = struct.unpack_from(">I", data, offset)[0]
+            end = offset + 12 + length
+            if end > len(data):
+                return False
+            kind = data[offset + 4:offset + 8]
+            payload = data[offset + 8:offset + 8 + length]
+            crc = struct.unpack_from(">I", data, offset + 8 + length)[0]
+            if zlib.crc32(kind + payload) & 0xffffffff != crc:
+                return False
+            if kind == b"IHDR":
+                if offset != 8 or length != 13:
+                    return False
+                width, height, bit_depth, color_type, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
+                if compression != 0 or filtering != 0 or interlace != 0:
+                    return False
+            elif kind == b"IDAT":
+                saw_idat = True
+                compressed.extend(payload)
+            elif kind == b"IEND":
+                saw_iend = length == 0 and end == len(data)
+                break
+            offset = end
+        if not saw_idat or not saw_iend or [width, height] != expected_dimensions:
+            return False
+        channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(color_type)
+        if channels is None or bit_depth not in {1, 2, 4, 8, 16}:
+            return False
+        row_bytes = (width * channels * bit_depth + 7) // 8
+        pixels = zlib.decompress(bytes(compressed))
+        return (len(pixels) == (row_bytes + 1) * height
+                and all(pixels[row * (row_bytes + 1)] <= 4 for row in range(height)))
+
+    def sanctuary_session_row(self, session_id: str) -> dict[str, Any] | None:
+        if not SESSION_RE.fullmatch(session_id):
+            return None
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM sanctuary_sessions WHERE session_id=?", (session_id,)).fetchone()
+        return dict(row) if row else None
+
+    def update_sanctuary_response(self, session_id: str, response: dict[str, Any]) -> None:
+        with self.connect() as conn:
+            conn.execute("UPDATE sanctuary_sessions SET updated_at=?, last_status=?, last_response=? WHERE session_id=?",
+                         (utc_now(), str(response.get("status", "unknown")),
+                          json.dumps(response, ensure_ascii=False), session_id))
+
+    def start_sanctuary_session(self) -> tuple[str, dict[str, Any]]:
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO sanctuary_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        try:
+            response = self.bridge.sanctuary_start(session_id)
+            self.update_sanctuary_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"mode": "sanctuary_lab", "choices": [],
+                        "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return session_id, response
+
+    def a01_session_row(self, session_id: str) -> dict[str, Any] | None:
+        if not SESSION_RE.fullmatch(session_id):
+            return None
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM a01_sessions WHERE session_id=?", (session_id,)).fetchone()
+        return dict(row) if row else None
+
+    def update_a01_response(self, session_id: str, response: dict[str, Any]) -> None:
+        with self.connect() as conn:
+            conn.execute("UPDATE a01_sessions SET updated_at=?, last_status=?, last_response=? WHERE session_id=?",
+                         (utc_now(), str(response.get("status", "unknown")),
+                          json.dumps(response, ensure_ascii=False), session_id))
+
+    def start_a01_session(self) -> tuple[str, dict[str, Any]]:
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO a01_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        try:
+            response = self.bridge.a01_start(session_id)
+            self.update_a01_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None, "trace": [],
+                        "presentation": {"mode": "a01_lab", "choices": [],
+                                         "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return session_id, response
+
 
 class StudioRequestHandler(BaseHTTPRequestHandler):
     server_version = "NEXUS-Studio/1"
@@ -659,6 +907,58 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             except RuntimeError as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return
+        if path == "/api/v1/sanctuary/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.sanctuary_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/mvp/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.mvp_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/a01/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.a01_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/sanctuary/sessions":
+            with self.app.connect() as conn:
+                rows = conn.execute("SELECT session_id,created_at,updated_at,last_status FROM sanctuary_sessions ORDER BY updated_at DESC LIMIT 1").fetchall()
+            self.send_json(HTTPStatus.OK, {"sessions": [dict(row) for row in rows]})
+            return
+        if path == "/api/v1/a01/sessions":
+            with self.app.connect() as conn:
+                rows = conn.execute("SELECT session_id,created_at,updated_at,last_status FROM a01_sessions ORDER BY updated_at DESC LIMIT 1").fetchall()
+            self.send_json(HTTPStatus.OK, {"sessions": [dict(row) for row in rows]})
+            return
+        if path.startswith("/api/v1/a01/sessions/"):
+            session_id = path.rsplit("/", 1)[-1]
+            with self.app.session_lock(session_id):
+                if not self.app.a01_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida A01 no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.a01_resume(session_id)
+                    self.app.update_a01_response(session_id, response)
+                except (EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/game-assets/"):
+            key = path.rsplit("/", 1)[-1]
+            asset = self.app.sanctuary_asset_path(key) or self.app.mvp_asset_path(key)
+            if asset is None:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no disponible o hash divergente."})
+                return
+            target, suffix = asset
+            self.send_file(target, MIME.get(suffix, "application/octet-stream"))
+            return
         if path == "/api/v1/sync/status":
             self.send_json(HTTPStatus.OK, self.app.sync_status())
             return
@@ -756,6 +1056,21 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     # cache failure must not fabricate or hide that receipt.
                     pass
                 self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/sanctuary/sessions/"):
+            session_id = path.rsplit("/", 1)[-1]
+            with self.app.session_lock(session_id):
+                if not self.app.sanctuary_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida de Santuario no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.sanctuary_resume(session_id)
+                    self.app.update_sanctuary_response(session_id, response)
+                except (EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
             return
         if path.startswith("/api/v1/simulator/sessions/"):
             session_id = path.rsplit("/", 1)[-1]
@@ -946,6 +1261,72 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         data = self.read_json()
         if data is None:
             return
+        if path == "/api/v1/sanctuary/start":
+            session_id, response = self.app.start_sanctuary_session()
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.SERVICE_UNAVAILABLE
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
+        if path == "/api/v1/a01/start":
+            session_id, response = self.app.start_a01_session()
+            status = HTTPStatus.CREATED if response.get("status") in {"ok", "replay"} and "readback_ok" in response.get("trace", []) else HTTPStatus.SERVICE_UNAVAILABLE
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/a01/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:4] != ["api", "v1", "a01", "sessions"] or parts[5] != "action":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta de misión A01 no encontrada."})
+                return
+            session_id = parts[4]
+            action = data.get("action")
+            expected_revision = data.get("expected_revision")
+            if action not in {"ask_private", "examine_seal", "observe", "guard_closed", "close"}:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción A01 inválida."})
+                return
+            if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión esperada inválida."})
+                return
+            with self.app.session_lock(session_id):
+                if not self.app.a01_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida A01 no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.a01_action(session_id, action, expected_revision)
+                    self.app.update_a01_response(session_id, response)
+                except (ValueError, EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} and "readback_ok" in response.get("trace", []) else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/sanctuary/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:4] != ["api", "v1", "sanctuary", "sessions"] or parts[5] != "action":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta de Santuario no encontrada."})
+                return
+            session_id = parts[4]
+            action = data.get("action")
+            expected_revision = data.get("expected_revision")
+            if action not in {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción de Santuario inválida."})
+                return
+            if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión esperada inválida."})
+                return
+            with self.app.session_lock(session_id):
+                if not self.app.sanctuary_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida de Santuario no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.sanctuary_action(session_id, action, expected_revision)
+                    self.app.update_sanctuary_response(session_id, response)
+                except (ValueError, EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
         if path == "/api/v1/reviews":
             self.post_review(data)
             return
@@ -1016,7 +1397,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                         response = self.app.bridge.announce(session_id)
                     else:
                         intervention = data.get("intervention")
-                        if not isinstance(intervention, str) or intervention not in {"A", "B", "O"}:
+                        if not isinstance(intervention, str) or intervention not in {"A", "B", "O", "G01"}:
                             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Intervención inválida."})
                             return
                         response = self.app.bridge.submit(session_id, intervention)
@@ -1070,6 +1451,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         value = data.get("value")
         if kind not in {"comment", "status"} or not isinstance(value, str):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Tipo de revisión inválido."})
+            return
+        if asset_id == "rb11:tovan:curiosity-v001" and kind != "comment":
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "El candidato admite observaciones; el portal no puede aprobar arte."})
             return
         value = value.strip()
         if kind == "comment" and (not value or len(value) > 4000):

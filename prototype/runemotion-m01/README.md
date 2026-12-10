@@ -1,4 +1,4 @@
-# RM09 / MVP-01 — laboratorio offline de A20.S04
+# RM09 — laboratorios del MVP Sprite-First
 
 El prototipo conserva las fixtures RM09 históricas y añade el namespace `MVP01` para la demostración jugable privada de NEXUS Studio. Usa el mismo `EventStore`, resolver y proyector RM02; no crea un segundo motor, API de campaña ni escritura de progreso real. No recibe credenciales, no abre puertos y no necesita un servidor gráfico.
 
@@ -22,6 +22,24 @@ python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/rm09.sqlite3 res
 La única entrada del motor sigue siendo `rm09_cli.py`. `announce` mantiene HOLD indefinidamente: sin timer, autoplay, ataque ni mutación; G01 se mantiene oculto. SQLite escribe encuentro y evento en una transacción única, detecta replay/conflicto antes del resolver y verifica hash/read-back antes de presentar. `resume` y `skip` son de solo lectura. En la interfaz, los errores y respuestas ambiguas se muestran como no confirmados y se reconcilian con el mismo ID.
 
 La base de datos queda bajo la ruta indicada por quien ejecuta el demo. Usa WAL y `synchronous=FULL`; para respaldar, detener escrituras y copiar el archivo con `sqlite3.Connection.backup()` o `VACUUM INTO` desde una instancia privada. Eliminar/reiniciar la fixture es una decisión local explícita; no hay comando de purga en el prototipo.
+
+## Santuario de los Ecos · entrega A (laboratorio candidato)
+
+Ruta privada: **NEXUS Studio → Santuario vivo**. Utiliza el fondo diurno/nocturno v002, retrato neutral derivado del maestro aprobado y spritesheets reales `idle/walk v014`, `read/rest v016`. `manifest-sanctuary-v001.json` fija paths, dimensiones y SHA-256; la app verifica cada archivo contra el espejo de solo lectura antes de servirlo.
+
+La interfaz permite entrar, caminar un ciclo, leer/estudiar, descansar, pedir una sugerencia al Guía, ejecutar la decisión autónoma de laboratorio, alternar el ambiente y reanudar. Todas las acciones se guardan mediante `EventStore.lab_commit_once` en la misma base SQLite RM09, con ID de evento, control de revisión y read-back antes de presentar. Repetir una misma carga devuelve replay; un mismo ID con payload distinto entra en conflicto. El fallo de escritura deja el snapshot anterior intacto. No crea necesidades, penalizaciones ni estado de campaña.
+
+La composición y los dos puntos de desplazamiento son diagnósticos candidatos en el piso; el manifiesto y la pantalla lo indican. RB02 aún debe aprobar anclas, oclusión y recorrido antes de considerar integración de producción. El clip walk es una sola secuencia antes de volver a reposo. Arte de escenario aprobado, clips de Tovan candidatos a revisión de integración; exportación de retrato neutral pendiente de QA de runtime.
+
+Para comprobar solo el Store de forma local, en una base aislada:
+
+```sh
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/sanctuary.sqlite3 sanctuary-init
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/sanctuary.sqlite3 sanctuary-act --event-id sanctuary-1 --revision 1 --action autonomous
+python3 prototype/runemotion-m01/rm09_cli.py --db /ruta/privada/sanctuary.sqlite3 sanctuary-resume
+```
+
+No reutilizar una base de producción para las pruebas unitarias; cada sesión web recibe una base RM09 privada e independiente.
 
 ## Alcance de pruebas y límites
 

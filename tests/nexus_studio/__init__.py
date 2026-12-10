@@ -1,0 +1,1 @@
+"""NEXUS Studio adapter tests."""

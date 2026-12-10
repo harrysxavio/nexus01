@@ -1,10 +1,12 @@
-# Estándar de rig y consistencia anatómica — v0.19
-Decisión del propietario: adoptar rig para evitar pedir consistencia repetidamente; aplicar a todos los personajes. Tovan v0.14 sigue siendo referencia aprobada. Separar arte de autoría del recurso runtime.
+# Estándar de consistencia anatómica y rig opcional — v0.20
+La decisión histórica v0.19 de aplicar rig a todos los personajes queda sustituida por la arquitectura Sprite-First vigente del MVP. Tovan v0.14 sigue siendo referencia de identidad y anatomía para sus derivados. Las poses completas aprobadas por fuente son la representación primaria de movimientos que cambian silueta, apoyo, perspectiva u oclusión. El rig es opcional, no una puerta universal, y se reserva para movimiento secundario corto y compatible. Separar arte de autoría del recurso runtime.
 
-## Arquitectura gráfica
+## Arquitectura gráfica (v0.19, historial de implementación)
 Modelo maestro por arquetipo con vistas necesarias, medidas y piezas reutilizables. Esqueleto por raza cuando compatible, no forzar idéntico cuerpo a todos los arquetipos. Piezas RGBA con pivote local, parent, orden de capas, vistas, variantes de mano/rostro, límites y máscaras. Mantener escala constante; las poses cambian articulaciones, no la identidad. Los objetos externos tienen sus propios anclajes y existen independientemente de la postura. El rig se utiliza fuera del ESP32, donde se reproducen spritesheets preexportados; no se ha aprobado ejecutar rig en placa.
 
-## Etapas y puertas
+Las piezas, el esqueleto y las etapas G-R1–G-R5 describen el laboratorio histórico de rig. Solo se aplican cuando RB08 selecciona un rig compatible; no son requisitos para crear poses completas, expresiones o secuencias Sprite-First.
+
+## Etapas y puertas del rig opcional
 G-R1: referencia, anatomía y medidas; neutral idéntico en cutout.
 G-R2: piezas ocultas, articulaciones con solape, mano abierta/cerrada/agarre, parpadeo, capa y pelo, piernas flexionadas; probar cada articulación en rango útil. Vistas adicionales cuando la acción lo requiera; revisión artística obligatoria.
 G-R3: pose neutral, sentarse, descanso sentado, levantarse, manos a boca, comer y beber con props separados. Validar puntos de contacto en toda la transición (suelo, asiento, taza, alimento). No subir una secuencia fallida a sprites/.
@@ -34,7 +36,7 @@ Esta regla actualiza el método de producción; no cambia la aprobación de arte
 ### Revisión y aprobación
 Probar a tamaño nativo (96×112 cuando corresponda) y en composición 410×502 con escala entera y sin suavizado. Revisar anatomía, cabeza/rostro, vestimenta, continuidad, contornos, píxeles, transparencia, recorte y contactos en toda la secuencia. Para loops, inspeccionar la unión entre último y primer cuadro y confirmar continuidad perceptual; que el GIF esté configurado para repetirse infinitamente no demuestra que el movimiento sea fluido. La validación geométrica y la inspección visual son puertas separadas. Entregar GIF real de revisión por clip; no declarar aprobación del usuario ni QA que no se haya observado. Solo después de aprobación visual se preparan spritesheets y metadatos de producción y se publican en rutas equivalentes de GitHub/Drive según corresponda. Esta actualización no autoriza subir pruebas rechazadas ni sustituir la base aprobada.
 
-El apartado de arquitectura, etapas y estado v0.19 describe el piloto técnico y se conserva como historial; cuando sugiera usar recortes para un movimiento primario, prevalece la regla v0.20.
+El apartado de arquitectura, etapas y estado v0.19 describe el piloto técnico y se conserva como historial; cuando sugiera usar recortes o un rig para un movimiento primario, prevalece Sprite-First v0.20.
 
 ## Puerta de movimiento antes de mostrar un GIF
 

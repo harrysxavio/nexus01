@@ -1,0 +1,213 @@
+{
+  "schema": "rb11-sanctuary-mvp-sprite-lock-v001",
+  "scene": "Santuario v002",
+  "source_document": "design/environments/SANTUARIO_V002.md",
+  "art_status": "approved_environment_candidate_integration",
+  "actor": "Tovan",
+  "actor_status": "existing_sprite_clips_pending_runtime_perceptual_review",
+  "composition_status": "candidate_unverified_until_RB02_anchor_review",
+  "native_resolution": [
+    410,
+    502
+  ],
+  "assets": {
+    "day": {
+      "path": "design/environments/santuario/v002/santuario-dia-410x502.png",
+      "sha256": "2064c47c4ad55233df1bbe8f865cd7f9cb837b0ea49181b2a260462fb5d58849",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    "night": {
+      "path": "design/environments/santuario/v002/santuario-noche-410x502.png",
+      "sha256": "ecec2024a41e9aa724786af43c75228d283111ed4b37a724f6adac57bc72fd52",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    "idle": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/idle-v014.png",
+      "sha256": "c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043",
+      "dimensions": [
+        768,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "frames": 8,
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "delays_ms": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "walk": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
+      "sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+      "dimensions": [
+        1152,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "frames": 12,
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    "study": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/read-v016.png",
+      "sha256": "03101e9291492725d5a4f7abcf5ed5fc120ecb0eff68d01cbd3c4139c991a38c",
+      "dimensions": [
+        384,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        0,
+        2,
+        3
+      ],
+      "delays_ms": [
+        1400,
+        280,
+        900,
+        150,
+        1000
+      ]
+    },
+    "rest": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/rest-v016.png",
+      "sha256": "b0714b50aa629c264b90b65b422729e46298d9f96e3ff853be763d2b46555ead",
+      "dimensions": [
+        384,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "delays_ms": [
+        1200,
+        220,
+        200,
+        1300
+      ]
+    },
+    "portrait": {
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/sprite-first-v001/tovan-portrait-neutral-128-candidate.png",
+      "sha256": "29e9fc4bb5f5481f36bf91a9f5e00abe24a52c3d7d889634e36e8265729c0826",
+      "dimensions": [
+        128,
+        128
+      ],
+      "approval": "neutral_source_art_approved; runtime_export_candidate_pending"
+    }
+  },
+  "candidate_anchors": [
+    [
+      150,
+      310
+    ],
+    [
+      260,
+      310
+    ]
+  ],
+  "anchor_warning": "Diagnostic placement only. RB02 has not approved Sanctuary anchors, collision or movement route; do not treat as physical navigation or production geometry.",
+  "protected": [
+    "identity",
+    "face",
+    "fur",
+    "ears",
+    "hair",
+    "clothing",
+    "palette",
+    "sprite scale",
+    "foot pivot"
+  ],
+  "allowed_runtime_changes": [
+    "frame selection from source spritesheet",
+    "candidate screen translation between two diagnostic floor points",
+    "independent day/night background selection"
+  ]
+}
