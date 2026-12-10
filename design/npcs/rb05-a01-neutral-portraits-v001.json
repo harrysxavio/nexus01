@@ -1,0 +1,206 @@
+{
+  "schema": "rb05-a01-neutral-portraits-v001",
+  "date": "2026-12-10",
+  "base_commit": "63a7294ea5e8c5cd1f774f57f18d255805d4ba4d",
+  "owner": "RB05",
+  "scene": "A01",
+  "supersedes_scope_of": "design/npcs/rb05-a01-sprite-first-v001.json",
+  "scope": "Only two neutral portrait master candidates; no expressions, full-body art, turnarounds or rigs. Derived same portraits and QA views only.",
+  "identity": [
+    {
+      "id": "RB05-005",
+      "name": "Maela",
+      "species_candidate": "Ruvani",
+      "role": "innkeeper",
+      "canon_state": "pending RB03 confirmation",
+      "visual_proposal": "adult russet fox, cream muzzle, tied hair, linen blouse, olive-brown apron; no mission props"
+    },
+    {
+      "id": "RB05-006",
+      "name": "Ivar",
+      "species_candidate": "Talmeri",
+      "role": "traveler",
+      "canon_state": "pending RB03 confirmation",
+      "visual_proposal": "adult tortoise, ochre scales, visible shell, weathered travel cloak and scarf; no weapon or letter"
+    }
+  ],
+  "reference_sources": [
+    {
+      "path": "docs/ATLAS_V09.md",
+      "blob": "01ead434676e4b37916a9d863e6f0e49e168ba96"
+    },
+    {
+      "path": "design/npcs/ressa-turnaround-360.png",
+      "bytes": 2131503,
+      "sha256": "37fe3f4fe36b477c917fcc76e6518fcda331589966254cfca0562f8375937bcd",
+      "verification": "downloaded, listed byte count matches; local hash measured, no earlier reference hash compared"
+    },
+    {
+      "path": "design/npcs/basto-turnaround-360.png",
+      "bytes": 2068717,
+      "sha256": "12ed54ec6195e2dafe680e833bd9e009f2e9db7c55d07478e663b95e0e8852c4",
+      "verification": "downloaded, listed byte count matches; local hash measured"
+    },
+    {
+      "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+      "bytes": 1986105,
+      "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+      "verification": "downloaded SHA matches existing portrait manifest"
+    },
+    {
+      "path": "design/environments/posada/salon/posada-salon-master-v001.png",
+      "bytes": 2835287,
+      "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+      "verification": "downloaded size matches official salon document, local SHA measured"
+    },
+    {
+      "path": "design/environments/POSADA_SALON_V001.md",
+      "blob": "1064ec547eb0d93e4e1d3a7b10b9e6c5b9519553"
+    }
+  ],
+  "generation": {
+    "tool": "native image generation actually executed once",
+    "source_sheet": {
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "bytes": 2155765,
+      "sha256": "918702aa7672e076090bde3eb22a017be422841be227d72742736076c3d2e761",
+      "storage": "local generation evidence, not additional master in Drive"
+    },
+    "crop_boxes_xyxy": {
+      "maela": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "ivar": [
+        887,
+        0,
+        1774,
+        887
+      ]
+    },
+    "derivative": "Pillow LANCZOS resize square crop to 128x128, same for Tovan; opaque portrait backgrounds preserved. No transparency claim.",
+    "qa_composition": "Pillow ImageOps.fit official salon to 410x502; diagnostic labels and three 128x128 portrait slots over lower part; not physical staging or final UI."
+  },
+  "assets": [
+    {
+      "id": "RB05-005",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png",
+      "role": "portrait_master_candidate",
+      "bytes": 1011462,
+      "sha256": "d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+      "dimensions": [
+        887,
+        887
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    },
+    {
+      "id": "RB05-006",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png",
+      "role": "portrait_master_candidate",
+      "bytes": 1020817,
+      "sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
+      "dimensions": [
+        887,
+        887
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    },
+    {
+      "id": "RB05-005",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-128-candidate-v001.png",
+      "role": "portrait_review_export",
+      "bytes": 29143,
+      "sha256": "8684fb9d454638d6ac861592c5cb5629d44ed3c087781ef2093af2fd04ba3984",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    },
+    {
+      "id": "RB05-006",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-128-candidate-v001.png",
+      "role": "portrait_review_export",
+      "bytes": 29662,
+      "sha256": "73689269b2c5e54447980d4b1acaacd5caeb6ee3ae93a70171e992f702d1473e",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    },
+    {
+      "id": "A01",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-portrait-comparison-v001.png",
+      "role": "qa_preview",
+      "bytes": 121019,
+      "sha256": "c90141f3821fb6420dacfd25e9b7c187bdbe0f1880f6b62d9bb12a141c888c5d",
+      "dimensions": [
+        792,
+        294
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    },
+    {
+      "id": "A01",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-posada-portraits-review-410x502-v001.png",
+      "role": "qa_preview",
+      "bytes": 348713,
+      "sha256": "9749f588b321bf28b1dc4b6c6193e7cd21acc29f414ac9e0be1ff2a9148efcb6",
+      "dimensions": [
+        410,
+        502
+      ],
+      "mode": "RGB",
+      "drive_unique_name_size_verified": true,
+      "remote_sha256_verified": false,
+      "approval": "pending"
+    }
+  ],
+  "review": {
+    "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Tovan background gray differs from dark NPC backgrounds; Maela ear close to upper edge and Ivar crop intentionally includes shell at left; confirm UI readability and palette with RB01. Different species not forced to identical head height. No owner art approval or scene integration.",
+    "technical": "PNG decode, square dimensions and derived exports measured; local hashes recorded, Drive six unique names and sizes verified. RGB intentionally opaque. Remote SHA pending RB11.",
+    "state": "CANDIDATE_REVIEW_PENDING"
+  },
+  "hilandera": {
+    "K0": "v003 unchanged accepted source",
+    "H01": "candidate #49, technical PASS reported, perception pending",
+    "v006": "closed non-animable per RB08 #50; no interpolation and no new attempts; K0/H01 + HOLD text fallback"
+  },
+  "handoff": {
+    "RB03": "Confirm candidate species and narrative fit only; no rewrite.",
+    "RB01": "Review actual masters beside Tovan at 128 and 410x502, approve identity/crop/style or return localized corrections, not new variants.",
+    "RB11": "Verify six hashes, ingest as candidate review in Studio, preserve original files and Tovan, show one neutral per NPC with 128 derivatives and actual salon QA. No runtime promotion or new UI beyond current portal; avoid background edits until approved.",
+    "RB10_owner": "Confirm both neutral master candidates by hash. Only after approval request expressions actually needed by A01. No body pose or full turnarounds in this stage."
+  },
+  "production": {
+    "expressions_created": 0,
+    "body_poses_created": 0,
+    "new_characters": 0,
+    "approved": false,
+    "integrated": false,
+    "hardware": false
+  }
+}
