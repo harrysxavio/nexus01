@@ -54,6 +54,7 @@ class StudioApplication:
         self.repo_root = (repo_root or REPO_ROOT).resolve()
         self.drive_root = (drive_root or self.data_dir / "drive-mirror").resolve()
         self.thumbnail_dir = (thumbnail_dir or self.data_dir / "catalog-thumbnails").resolve()
+        self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
         self.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -70,7 +71,8 @@ class StudioApplication:
         self.catalog_mtime_ns = -1
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
-                       STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py"):
+                       STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
+                       self.animation_lab_manifest_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -362,6 +364,36 @@ class StudioApplication:
             return {"state": "unavailable", "message": "El estado de sincronización no se pudo leer."}
         return {key: value for key, value in status.items() if key != "drive_divergent_paths"}
 
+    def animation_lab_manifest(self) -> dict[str, Any]:
+        try:
+            manifest = json.loads(self.animation_lab_manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError("Manifiesto acotado de Animation Lab no disponible.") from exc
+        if (manifest.get("schema") != "nexus-animation-lab-sprite-first-v001"
+                or not isinstance(manifest.get("clips"), list)
+                or not isinstance(manifest.get("scenes"), list)):
+            raise RuntimeError("Manifiesto Sprite-First inválido.")
+        assets = self.assets()
+        for entry in [*manifest["clips"], *manifest["scenes"]]:
+            matches = [asset for asset in assets
+                       if asset.get("sha256") == entry.get("sha256")
+                       and asset.get("source_path") == entry.get("source_path")]
+            if len(matches) != 1:
+                raise RuntimeError("Una referencia del Animation Lab no resuelve a un recurso único.")
+            asset = matches[0]
+            if (asset.get("width_px"), asset.get("height_px"), int(asset.get("frame_count") or 0)) != (
+                    entry["dimensions"][0], entry["dimensions"][1], entry["frames"]):
+                raise RuntimeError("Las dimensiones o cuadros de un recurso no coinciden con el manifiesto.")
+            entry["asset"] = {
+                "id": asset["id"],
+                "url": f"{self.base_path}/api/v1/assets/{asset['id']}/file",
+                "frame_urls": [
+                    f"{self.base_path}/api/v1/assets/{asset['id']}/frames/frame-{n:03d}.png"
+                    for n in range(1, entry["frames"] + 1)
+                ],
+            }
+        return manifest
+
     def start_sync(self) -> bool:
         with self.sync_guard:
             if self.sync_thread and self.sync_thread.is_alive():
@@ -621,6 +653,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                                            "engine": "prototype/runemotion-m01/rm09_cli.py",
                                            "campaign_write": False})
             return
+        if path == "/api/v1/animation-lab/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.animation_lab_manifest())
+            except RuntimeError as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
         if path == "/api/v1/sync/status":
             self.send_json(HTTPStatus.OK, self.app.sync_status())
             return
@@ -864,20 +902,32 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 return None
             temp_dir = cache / ".frames-tmp"
             temp_dir.mkdir(mode=0o700, exist_ok=True)
-            try:
-                subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-i", str(source),
-                                "-vsync", "0", "-frames:v", str(count), "-f", "image2",
-                                str(temp_dir / "frame-%03d.png")], check=True, timeout=90,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                for n in range(1, count + 1):
-                    output = temp_dir / f"frame-{n:03d}.png"
-                    if output.is_file():
+            for attempt in range(2):
+                try:
+                    for stale in temp_dir.glob("frame-*.png"):
+                        stale.unlink(missing_ok=True)
+                    subprocess.run(["ffmpeg", "-v", "error", "-cpucount", "1", "-threads", "1",
+                                    "-filter_threads", "1", "-filter_complex_threads", "1",
+                                    "-i", str(source), "-threads", "1", "-vsync", "0",
+                                    "-frames:v", str(count), "-f", "image2",
+                                    str(temp_dir / "frame-%03d.png")], check=True, timeout=90,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    outputs = [temp_dir / f"frame-{n:03d}.png" for n in range(1, count + 1)]
+                    if not all(output.is_file() and output.stat().st_size > 0 for output in outputs):
+                        raise OSError("incomplete extracted frame set")
+                    for output in outputs:
                         os.chmod(output, 0o600)
                         output.replace(cache / output.name)
-                os.chmod(cache / f"frame-{frame:03d}.png", 0o600)
-            except (OSError, subprocess.SubprocessError):
-                return None
-            finally:
+                    os.chmod(cache / f"frame-{frame:03d}.png", 0o600)
+                    break
+                except (OSError, subprocess.SubprocessError) as exc:
+                    status = f" exit={exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else ""
+                    print(f"NEXUS Studio frame extraction retry {attempt + 1}: {type(exc).__name__}{status}", file=sys.stderr)
+                    if attempt == 1:
+                        return None
+                    for output in temp_dir.glob("*"):
+                        output.unlink(missing_ok=True)
+            if temp_dir.is_dir():
                 for output in temp_dir.glob("*"):
                     output.unlink(missing_ok=True)
                 temp_dir.rmdir()
@@ -1103,7 +1153,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
 class LimitedThreadingHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
-    request_slots = threading.BoundedSemaphore(12)
+    # Leave task headroom for one bounded FFmpeg extraction under TasksMax=16.
+    request_slots = threading.BoundedSemaphore(4)
 
     def __init__(self, address: tuple[str, int], app: StudioApplication):
         self.app = app
