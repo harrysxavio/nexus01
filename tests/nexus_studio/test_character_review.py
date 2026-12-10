@@ -26,6 +26,15 @@ def png_1x1():
 
 
 class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
+    def test_review_gallery_keeps_qa_sheets_out_of_character_asset_lists(self):
+        manifest = json.loads((ROOT / "prototype/runemotion-m01/manifest-character-review-v001.json").read_text())
+        refs = [asset for character in manifest["characters"] for asset in character["assets"]]
+        self.assertEqual(len(refs), len(set(refs)))
+        self.assertNotIn("a01-portrait-comparison", refs)
+        self.assertNotIn("a01-context-review", refs)
+        self.assertNotIn("tovan-curiosity-board", refs)
+        self.assertEqual(refs.count("tovan-pose-qa"), 1)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="nexus-character-review-")
         self.addCleanup(self.temp.cleanup)

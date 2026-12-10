@@ -886,18 +886,22 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         return data
 
     def send_bytes(self, status: int, data: bytes, content_type: str, *, cache: str = "private, no-store") -> None:
-        self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", cache)
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("X-Frame-Options", "DENY")
-        self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
-        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
-        self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(data)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", cache)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # Browser navigation can cancel an outstanding lazy image request.
+            pass
 
     def send_json(self, status: int, payload: Any) -> None:
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -1608,6 +1612,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
 class LimitedThreadingHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    request_queue_size = 32
     # Leave task headroom for one bounded FFmpeg extraction under TasksMax=16.
     request_slots = threading.BoundedSemaphore(4)
 
@@ -1616,7 +1621,9 @@ class LimitedThreadingHTTPServer(ThreadingHTTPServer):
         super().__init__(address, StudioRequestHandler)
 
     def process_request(self, request: Any, client_address: Any) -> None:
-        if not self.request_slots.acquire(blocking=False):
+        # Keep the worker cap, but queue short browser image bursts instead of
+        # dropping accepted private requests and turning them into proxy 502s.
+        if not self.request_slots.acquire(timeout=5):
             request.close()
             return
         try:

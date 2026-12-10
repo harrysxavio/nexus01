@@ -14,21 +14,21 @@
       "name": "Tovan",
       "identity": "Ursak · Bambu · Raider",
       "identity_state": "confirmed_reference",
-      "assets": ["tovan-neutral-master", "tovan-neutral-export", "tovan-pose-qa", "tovan-curiosity-board"]
+      "assets": ["tovan-neutral-master", "tovan-neutral-export", "tovan-pose-qa"]
     },
     {
       "key": "maela",
       "name": "Maela",
       "identity": "Ruvani · posadera · identidad candidata adulta",
       "identity_state": "pending_RB03_and_owner",
-      "assets": ["maela-neutral-candidate-master", "maela-neutral-128", "a01-portrait-comparison", "a01-context-review"]
+      "assets": ["maela-neutral-candidate-master", "maela-neutral-128"]
     },
     {
       "key": "ivar",
       "name": "Ivar",
       "identity": "Talmeri · viajero · identidad candidata adulta",
       "identity_state": "pending_RB03_and_owner",
-      "assets": ["ivar-neutral-candidate-master", "ivar-neutral-128", "a01-portrait-comparison", "a01-context-review"]
+      "assets": ["ivar-neutral-candidate-master", "ivar-neutral-128"]
     }
   ],
   "assets": {
