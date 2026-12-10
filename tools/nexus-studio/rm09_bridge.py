@@ -40,7 +40,8 @@ class RM09Bridge:
         return path
 
     def call(self, session_id: str, command: str, *args: str) -> dict[str, Any]:
-        if command not in {"init", "advance", "announce", "submit", "resume", "skip"}:
+        if command not in {"init", "advance", "announce", "submit", "resume", "skip",
+                           "sanctuary-init", "sanctuary-resume", "sanctuary-act"}:
             raise ValueError("unsupported RM09 command")
         db = self.database_for(session_id)
         env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(self.cli.parent),
@@ -211,3 +212,18 @@ class RM09Bridge:
 
     def skip(self, session_id: str) -> dict[str, Any]:
         return self.call(session_id, "skip", "--asset-mode", "missing")
+
+    def sanctuary_start(self, session_id: str) -> dict[str, Any]:
+        return self.call(session_id, "sanctuary-init")
+
+    def sanctuary_resume(self, session_id: str) -> dict[str, Any]:
+        return self.call(session_id, "sanctuary-resume")
+
+    def sanctuary_action(self, session_id: str, action: str, expected_revision: int) -> dict[str, Any]:
+        if action not in {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}:
+            raise ValueError("unsupported Sanctuary action")
+        if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+            raise ValueError("invalid expected revision")
+        event_id = f"sanctuary-{expected_revision + 1}"
+        return self.call(session_id, "sanctuary-act", "--event-id", event_id,
+                         "--revision", str(expected_revision + 1), "--action", action)

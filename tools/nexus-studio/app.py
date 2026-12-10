@@ -55,6 +55,7 @@ class StudioApplication:
         self.drive_root = (drive_root or self.data_dir / "drive-mirror").resolve()
         self.thumbnail_dir = (thumbnail_dir or self.data_dir / "catalog-thumbnails").resolve()
         self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
+        self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
         self.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -72,7 +73,7 @@ class StudioApplication:
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
-                       self.animation_lab_manifest_path):
+                       self.animation_lab_manifest_path, self.sanctuary_manifest_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -148,6 +149,13 @@ class StudioApplication:
                     last_response TEXT NOT NULL DEFAULT '{}'
                 );
                 CREATE TABLE IF NOT EXISTS mvp_sessions (
+                    session_id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    last_status TEXT NOT NULL DEFAULT 'created',
+                    last_response TEXT NOT NULL DEFAULT '{}'
+                );
+                CREATE TABLE IF NOT EXISTS sanctuary_sessions (
                     session_id TEXT PRIMARY KEY,
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
@@ -499,6 +507,63 @@ class StudioApplication:
                         "boundary": "TECH_CHECKPOINT", "fallback": True, "played_cues": []}}
         return session_id, response
 
+    def sanctuary_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-sanctuary-mvp-sprite-lock-v001":
+            raise RuntimeError("Santuario manifest schema is invalid")
+        for key, asset in manifest.get("assets", {}).items():
+            source = asset.get("path")
+            if not isinstance(source, str) or "\\" in source or source.startswith("/"):
+                raise RuntimeError("Santuario asset path is invalid")
+            path = (self.drive_root / source).resolve()
+            if not path.is_relative_to(self.drive_root) or not path.is_file():
+                raise RuntimeError(f"Santuario asset {key} is unavailable in the private mirror")
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest != asset.get("sha256"):
+                raise RuntimeError(f"Santuario asset {key} SHA256 mismatch")
+            asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        return manifest
+
+    def sanctuary_asset_path(self, asset_key: str) -> tuple[Path, str] | None:
+        manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
+        asset = manifest.get("assets", {}).get(asset_key)
+        if not isinstance(asset, dict):
+            return None
+        path = (self.drive_root / asset["path"]).resolve()
+        if not path.is_relative_to(self.drive_root) or not path.is_file():
+            return None
+        if hashlib.sha256(path.read_bytes()).hexdigest() != asset.get("sha256"):
+            return None
+        return path, Path(asset["path"]).suffix.lower()
+
+    def sanctuary_session_row(self, session_id: str) -> dict[str, Any] | None:
+        if not SESSION_RE.fullmatch(session_id):
+            return None
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM sanctuary_sessions WHERE session_id=?", (session_id,)).fetchone()
+        return dict(row) if row else None
+
+    def update_sanctuary_response(self, session_id: str, response: dict[str, Any]) -> None:
+        with self.connect() as conn:
+            conn.execute("UPDATE sanctuary_sessions SET updated_at=?, last_status=?, last_response=? WHERE session_id=?",
+                         (utc_now(), str(response.get("status", "unknown")),
+                          json.dumps(response, ensure_ascii=False), session_id))
+
+    def start_sanctuary_session(self) -> tuple[str, dict[str, Any]]:
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO sanctuary_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        try:
+            response = self.bridge.sanctuary_start(session_id)
+            self.update_sanctuary_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"mode": "sanctuary_lab", "choices": [],
+                        "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return session_id, response
+
 
 class StudioRequestHandler(BaseHTTPRequestHandler):
     server_version = "NEXUS-Studio/1"
@@ -659,6 +724,26 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             except RuntimeError as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return
+        if path == "/api/v1/sanctuary/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.sanctuary_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/sanctuary/sessions":
+            with self.app.connect() as conn:
+                rows = conn.execute("SELECT session_id,created_at,updated_at,last_status FROM sanctuary_sessions ORDER BY updated_at DESC LIMIT 1").fetchall()
+            self.send_json(HTTPStatus.OK, {"sessions": [dict(row) for row in rows]})
+            return
+        if path.startswith("/api/v1/game-assets/"):
+            key = path.rsplit("/", 1)[-1]
+            asset = self.app.sanctuary_asset_path(key)
+            if asset is None:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no disponible o hash divergente."})
+                return
+            target, suffix = asset
+            self.send_file(target, MIME.get(suffix, "application/octet-stream"))
+            return
         if path == "/api/v1/sync/status":
             self.send_json(HTTPStatus.OK, self.app.sync_status())
             return
@@ -756,6 +841,21 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     # cache failure must not fabricate or hide that receipt.
                     pass
                 self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/sanctuary/sessions/"):
+            session_id = path.rsplit("/", 1)[-1]
+            with self.app.session_lock(session_id):
+                if not self.app.sanctuary_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida de Santuario no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.sanctuary_resume(session_id)
+                    self.app.update_sanctuary_response(session_id, response)
+                except (EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
             return
         if path.startswith("/api/v1/simulator/sessions/"):
             session_id = path.rsplit("/", 1)[-1]
@@ -945,6 +1045,39 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         data = self.read_json()
         if data is None:
+            return
+        if path == "/api/v1/sanctuary/start":
+            session_id, response = self.app.start_sanctuary_session()
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.SERVICE_UNAVAILABLE
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/sanctuary/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:4] != ["api", "v1", "sanctuary", "sessions"] or parts[5] != "action":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta de Santuario no encontrada."})
+                return
+            session_id = parts[4]
+            action = data.get("action")
+            expected_revision = data.get("expected_revision")
+            if action not in {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción de Santuario inválida."})
+                return
+            if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión esperada inválida."})
+                return
+            with self.app.session_lock(session_id):
+                if not self.app.sanctuary_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida de Santuario no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.sanctuary_action(session_id, action, expected_revision)
+                    self.app.update_sanctuary_response(session_id, response)
+                except (ValueError, EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
             return
         if path == "/api/v1/reviews":
             self.post_review(data)
