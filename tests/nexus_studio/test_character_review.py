@@ -100,6 +100,9 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         self.assertIsNone(self.app.character_review_asset_path("master"))
 
     def test_a01_manifest_pins_authored_passages_and_speaker_ids(self):
+        # The service's asset catalog root can be an older checkout; the pinned runtime
+        # narrative must come from the code checkout that contains this adapter.
+        self.app.repo_root = self.data / "older-source-tree"
         manifest = self.app.a01_manifest()
         self.assertEqual(manifest["execution_contract_blob"], "0a6b65abc766b11d8a4c99174b5d34f9e4b3f05d")
         self.assertEqual(manifest["speakers"]["RB05-005"], "Maela")

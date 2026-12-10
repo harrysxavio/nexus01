@@ -60,7 +60,7 @@ class StudioApplication:
         self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
-        self.a01_contract_path = self.repo_root / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
+        self.a01_contract_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
         self.character_review_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-character-review-v001.json"
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
@@ -688,8 +688,9 @@ class StudioApplication:
         manifest = json.loads(self.a01_manifest_path.read_text(encoding="utf-8"))
         if manifest.get("schema") != "rb11-a01-runtime-v001":
             raise RuntimeError("A01 runtime manifest schema is invalid")
-        contract_path = (self.repo_root / manifest.get("execution_contract", "")).resolve()
-        if not contract_path.is_relative_to(self.repo_root) or not contract_path.is_file():
+        contract_root = APP_DIR.parents[1].resolve()
+        contract_path = (contract_root / manifest.get("execution_contract", "")).resolve()
+        if not contract_path.is_relative_to(contract_root) or not contract_path.is_file():
             raise RuntimeError("A01 source execution contract is unavailable")
         raw_contract = contract_path.read_bytes()
         blob_digest = hashlib.sha1(b"blob " + str(len(raw_contract)).encode() + b"\0" + raw_contract).hexdigest()
