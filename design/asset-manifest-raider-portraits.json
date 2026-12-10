@@ -86,6 +86,42 @@
           },
           "qa": "25/25 cells decoded, source hashes match Drive metadata, bbox bottom exclusive 108; static review only; no approval of movement or anatomy"
         }
+      },
+      "visualLock": {
+        "revision": "v001",
+        "status": "candidate_review_pending",
+        "expression": "curiosity",
+        "artifacts": [
+          {
+            "id": "tovan-curiosity-review-v001",
+            "role": "generated_concept_review_board",
+            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-curiosity-review-v001.png",
+            "storage": "google_drive",
+            "format": "PNG",
+            "mode": "RGB",
+            "dimensions": [
+              1448,
+              1086
+            ],
+            "bytes": 2419834,
+            "sha256": "f3a2337a4f96b10a99a2190da52299a3d7e12e2f4a81ec32e79098b732389a6b",
+            "integrity": "local_bytes_match_drive_metadata_sha256",
+            "availability": "verified_in_drive",
+            "reference": {
+              "id": "RB01-P01",
+              "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+              "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+              "relation": "intended_artistic_reference_not_verified_pixel_preserving_derivation"
+            },
+            "approval": "pending",
+            "technicalIdentityQA": "not_verified",
+            "previewQA": "not_verified",
+            "exported": false,
+            "integrated": false,
+            "notes": "One generated composite with three panels; apparent master panel is not exact original, 410x502 label is illustrative, no independent portrait or native screen render. Do not use as runtime portrait or certify visual lock."
+          }
+        ],
+        "nextAction": "RB11 index this single candidate review artifact under Tovan/expressions, retain original and separate QA states; confirm actual Studio appearance. No other expression production until review."
       }
     },
     {
