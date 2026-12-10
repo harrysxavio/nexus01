@@ -12,9 +12,81 @@
       "bytes": 1986105,
       "visualApproval": true,
       "storage": "google_drive",
-      "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "verified": "downloaded_bytes_match_drive_metadata_sha256",
+      "runtimeExport": "candidate_128_review_pending",
+      "technicalIdentityQA": "pending",
+      "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+      "spriteFirst": {
+        "revision": "v001",
+        "status": "partial_material_delivery",
+        "sourceAuthority": "owner directive Sprite-First 2026-12-09; preserve approved masters and existing RuneMotion T01",
+        "priorityExpressions": [
+          "neutral",
+          "curiosity",
+          "joy",
+          "concern",
+          "determination"
+        ],
+        "approvedExpressions": [
+          "neutral"
+        ],
+        "pendingExpressions": [
+          "curiosity",
+          "joy",
+          "concern",
+          "determination"
+        ],
+        "candidateReview": "two generation attempts failed identity consistency; not transferred to Drive, not active resources",
+        "neutralExport": {
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/sprite-first-v001/tovan-portrait-neutral-128-candidate.png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "mode": "RGB",
+          "background": "original opaque background retained",
+          "bytes": 30988,
+          "sha256": "29e9fc4bb5f5481f36bf91a9f5e00abe24a52c3d7d889634e36e8265729c0826",
+          "derivedFrom": {
+            "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+            "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+          },
+          "method": "Pillow RGB LANCZOS resize, no redraw/crop",
+          "storage": "google_drive",
+          "verified": "local_bytes_match_drive_metadata_sha256",
+          "approval": "pending",
+          "technicalIdentityQA": "source_preservation_only",
+          "production": "candidate_not_integrated"
+        },
+        "poseReview": {
+          "path": "design/characters/ursak/bambu/tovan/qa/sprite-first-v001/tovan-existing-poses-review.png",
+          "role": "qa_evidence_not_atlas",
+          "dimensions": [
+            1100,
+            1995
+          ],
+          "bytes": 341826,
+          "sha256": "fdc926ae28cdcee4f3ae5f866e12de6da8ea6ece9372969723eea1d0b3d83e26",
+          "storage": "google_drive",
+          "verified": "local_bytes_match_drive_metadata_sha256",
+          "sourceCells": 25,
+          "sourceManifests": [
+            "design/characters/ursak/bambu/tovan/clip-manifest-v014.json",
+            "design/characters/ursak/bambu/tovan/clip-manifest-v016.json",
+            "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+          ],
+          "sourceHashes": {
+            "base-v014.png": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+            "rest-v016.png": "b0714b50aa629c264b90b65b422729e46298d9f96e3ff853be763d2b46555ead",
+            "read-v016.png": "03101e9291492725d5a4f7abcf5ed5fc120ecb0eff68d01cbd3c4139c991a38c",
+            "meditate-v016.png": "1e1b5e2050e17eac9f1406d884efd6ed1b6d575cac5e8cb84503eeec3d716c99",
+            "sleep-v017.png": "64309a468d3581d68c9783c2be1a14c620d07569488bdd815792495df5bc8267",
+            "listen-v017.png": "4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e",
+            "write-v017.png": "07723aff4372751ee7d5cfcd509e45d564d88e8e2e5ba1289c735df90f628c72"
+          },
+          "qa": "25/25 cells decoded, source hashes match Drive metadata, bbox bottom exclusive 108; static review only; no approval of movement or anatomy"
+        }
+      }
     },
     {
       "id": "orven",
@@ -123,7 +195,7 @@
   ],
   "pending": [],
   "expressionPlan": {
-    "status": "production_in_review",
+    "status": "deferred_bulk_plan",
     "expressions": [
       "joy",
       "sadness",
@@ -133,6 +205,7 @@
     ],
     "firstCharacter": "tovan",
     "approvedAdditional": 0,
-    "targetAdditional": 45
+    "targetAdditional": 45,
+    "activeScope": "Tovan only, four additional expressions in spriteFirst; no bulk production"
   }
 }
