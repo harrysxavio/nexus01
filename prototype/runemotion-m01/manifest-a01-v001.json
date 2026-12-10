@@ -1,0 +1,28 @@
+{
+  "schema": "rb11-a01-runtime-v001",
+  "source_document": "docs/adventures/RB03/RB-A01-posada-cartas.md",
+  "source_blob": "1bc4f9b3207446c3f7f2f4b10af6d2ef3884ed2a",
+  "scene_master": {
+    "path": "design/environments/posada/salon/posada-salon-master-v001.png",
+    "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+    "dimensions": [1122, 1402], "status": "approved_environment_master"
+  },
+  "npc_art": {"maela": null, "ivar": null, "status": "candidate_identity_unapproved_no_portrait_assets"},
+  "text": {
+    "intro": "La posada tenía siete ventanas, seis mesas y una puerta que se negaba a cerrar cuando llovía del norte. Maela decía que era por cortesía con el viento. El carpintero del pueblo sostenía una opinión menos poética.\n\n[R] había terminado la sopa cuando la posadera dejó sobre la mesa un cuenco de leche caliente.\n\n—Para el de la silla vacía —dijo.\n\n—¿Espera a alguien?\n\n—Todos esperamos a alguien. La diferencia es que aquí cobramos por adelantado.\n\nSonrió, recogió los platos y fue a buscar leña. En la silla vacía había una carta. El papel estaba seco, aunque la mesa tenía un cerco de agua. En el sello, [R] reconoció la marca de la posada, pero las letras del destinatario eran tan antiguas que apenas se distinguían.\n\nCuando volvió Maela, traía la leña y había perdido la sonrisa.\n\n—Otra vez —dijo.",
+    "ask_private": "[R] esperó a que Maela terminara de recoger las mesas. Cuando la última silla estuvo sobre su mesa, le señaló la carta.\n—¿No es la primera, verdad?\nMaela miró el fuego.\n—La primera llegó cuando mi madre todavía vivía. Ven. Será mejor que te enseñe algo.",
+    "examine_seal": "[R] acercó la lámpara sin tocar el sello. La figura parecía una puerta con tres pequeñas rayas. Levantó la mirada hacia el dintel. Allí estaba el mismo dibujo, casi oculto bajo la madera.\n—¿Quién hizo esa marca?\n—Si lo supiera, dormiría mejor —contestó Maela.",
+    "observe": "[R] permaneció junto al fuego. Maela recogió la carta sin abrirla; después de un momento, volvió a dejarla.\n—¿Sabes guardar un secreto, viajero?\nLa posadera abrió el cajón.",
+    "scene02": "Maela abrió un cajón de la recepción. Dentro había cartas atadas con cintas de todos los colores. Algunas estaban fechadas en inviernos que [R] no había vivido.\n\n—Mi madre guardaba las que nadie venía a buscar. Cuando cerramos el viejo camino, dejaron de llegar viajeros. Pero las cartas no dejaron de aparecer.\n\nUn golpe en la puerta interrumpió la conversación. Ivar entró con el abrigo empapado y una bolsa de herramientas al hombro. Vio el papel de la mesa y se quedó inmóvil.\n\n—Esa letra —dijo—. Mi hermana hacía la última raya demasiado larga. Decía que así las palabras no se quedaban solas.\n\nMaela puso una mano sobre la carta.\n\n—No lleva tu nombre.\n\nIvar tardó en contestar.\n\n—Lo sé.\n\nLa madera del dintel emitió tres golpes suaves. [R] vio entre las vetas una línea de metal tan fina como un cabello. Maela no la había visto nunca, o fingía no verla.",
+    "guarded": "Maela guardó la carta en una caja nueva y escribió la fecha en el borde del papel. Ivar observó sus manos hasta que cerró la tapa.\n\n—¿Y si nunca sé qué decía?\n\n—Entonces —dijo Maela— tendrás derecho a volver a preguntar.\n\nIvar miró la lluvia. Parecía dispuesto a marcharse, pero se quitó el abrigo y pidió una habitación. En el dintel, la línea de metal perdió su brillo.\n\nAntes de dormir, [R] encontró una hoja en blanco debajo del plato. No había sello, ni nombre, ni fecha. La dejó donde estaba.",
+    "closing": "A la mañana siguiente, la puerta seguía sin cerrar. Maela le había puesto un cartel: «Se admiten viajeros. Se ruega al viento que pague su parte».",
+    "consent": null
+  },
+  "visual_constraints": {
+    "no_scene_redraw": true,
+    "no_npc_placeholder_portraits": true,
+    "no_rain_or_fire_overlay_without_masks": true,
+    "ambient_layers_status": "pending_mask_and_integration_review",
+    "portrait_candidate_status": "awaiting_RB01_RB05_and_owner_approval"
+  }
+}

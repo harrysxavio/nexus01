@@ -172,6 +172,7 @@ def resolve_mvp_effect(intervention: str, facts: dict[str, Any]) -> dict[str, An
 
 
 SANCTUARY_ACTIONS = {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}
+A01_ACTIONS = {"ask_private", "examine_seal", "observe", "guard_closed", "close"}
 
 
 def initial_sanctuary_snapshot(namespace: str) -> dict[str, Any]:
@@ -220,6 +221,52 @@ def resolve_sanctuary_action(snapshot: dict[str, Any], action: str) -> tuple[dic
         after["ambient"] = "night" if snapshot.get("ambient") == "day" else "day"
         after["presentation_clip"] = {"study": "study", "rest": "rest"}.get(snapshot.get("activity"), "idle")
         result.update(ambient=after["ambient"], world_effect=False)
+    after["revision"] = int(snapshot["revision"]) + 1
+    return result, after
+
+
+def initial_a01_snapshot(namespace: str) -> dict[str, Any]:
+    return {"namespace": namespace, "experience": "a01", "revision": 0,
+            "stage": "S01", "scene_id": "A01.S01", "text_id": "intro",
+            "facts": [], "memory": None, "chronicle": [], "finished": False,
+            "campaign_write": False, "npc_art_approved": False,
+            "last_event_id": None}
+
+
+def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """A01 lab reducer. It commits only authored facts and never grants NPC consent."""
+    if action not in A01_ACTIONS or snapshot.get("experience") != "a01":
+        raise ConflictError("unsupported A01 lab action")
+    after = dict(snapshot)
+    facts = list(snapshot.get("facts", []))
+    result: dict[str, Any] = {"experience": "a01", "action": action,
+                              "campaign_write": False, "world_effect": False}
+    if snapshot.get("stage") == "S01" and action in {"ask_private", "examine_seal", "observe"}:
+        if action == "ask_private":
+            facts.append("letters_maela_testimony")
+        elif action == "examine_seal":
+            facts.append("letters_lintel_seen")
+        after.update(stage="S02", scene_id="A01.S02", text_id=action,
+                     facts=facts, decision="pending")
+        result.update(scene_id="A01.S02", text_id=action,
+                      fact=facts[-1] if action != "observe" else None)
+    elif snapshot.get("stage") == "S02" and action == "guard_closed":
+        facts.append("letters_guarded")
+        after.update(stage="END", scene_id="A01.END", text_id="guarded",
+                     facts=facts, decision="letters_guarded",
+                     memory="closed_envelope")
+        result.update(scene_id="A01.END", text_id="guarded",
+                      fact="letters_guarded", memory="closed_envelope",
+                      npc_consent_inferred=False)
+    elif snapshot.get("stage") == "END" and action == "close":
+        facts.append("A01_seen")
+        after.update(stage="DONE", scene_id="A01.END", text_id="closing",
+                     facts=facts, finished=True,
+                     chronicle=[*snapshot.get("chronicle", []), "letters_guarded"])
+        result.update(scene_id="A01.END", text_id="closing", fact="A01_seen",
+                      chronicle_entry="letters_guarded", finished=True)
+    else:
+        raise ConflictError("A01 action is not available in the current scene")
     after["revision"] = int(snapshot["revision"]) + 1
     return result, after
 

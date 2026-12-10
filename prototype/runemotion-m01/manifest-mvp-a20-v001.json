@@ -1,0 +1,61 @@
+{
+  "schema": "rb11-mvp-a20-sprite-lock-v001",
+  "source_binding": "design/effects/g01-mvp02-binding-v001.json",
+  "namespace": "MVP01",
+  "assets": {
+    "cameraC": {
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "dimensions": [410, 502], "role": "approved camera background"
+    },
+    "tovanT01": {
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
+      "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+      "dimensions": [384, 112], "cell": [96, 112], "frames": 4,
+      "scale": 2, "pivot": [48, 108], "top_left": [8, 58], "role": "T01 candidate"
+    },
+    "hilanderaK0": {
+      "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "dimensions": [224, 192], "top_left": [182, 80], "role": "static K0 candidate"
+    },
+    "g01": {
+      "path": "design/effects/v002/G01/G01_atlas.png",
+      "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+      "dimensions": [960, 480], "cell": [160, 160], "grid": [6, 3],
+      "frames": 18, "frame_durations_ms": [90, 90, 90, 90, 90, 90, 90, 100, 100, 100, 90, 90, 90, 100, 100, 110, 130, 150],
+      "duration_ms": 1790, "loop": false, "pivot": [80, 145],
+      "screen_cell": [200, 200], "top_left": [4, 93], "scale": 1.25,
+      "viewport": [24, 50, 386, 278], "role": "approved existing G01 atlas"
+    },
+    "hilanderaH01": {
+      "path": "mvp-assets/h01-v001/hilandera-h01-candidate-atlas.png",
+      "sha256": "dd20abbb9e7ed270047abddfe2606f1da519e11488e0573af444ca272e9c9d73",
+      "dimensions": [672, 192], "cell": [224, 192], "frames": 3,
+      "sequence": [0, 1, 2, 1], "frame_durations_ms": [720, 360, 560, 360],
+      "cycle_ms": 2000, "loop": true,
+      "source_master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "mask_sha256_raw_0_255": "d3ce8ba69a87544bc254ee8d2d22b537df2fab02f740677d2304806c8003342b",
+      "top_left": [182, 80], "role": "private H01 localized microaction candidate",
+      "perceptual": "NOT_VERIFIED", "approval": "CANDIDATE_NOT_APPROVED"
+    },
+    "tovanPortraitMaster": {
+      "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+      "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+      "dimensions": [1254, 1254], "status": "approved_master"
+    },
+    "tovanCuriosityCandidate": {
+      "path": "mvp-assets/tovan-portrait-v001/tovan-portrait-curious-candidate-v001.png",
+      "sha256": "5d63bfc8ecdd09c3f932ced09342d6e63fa90fa2585a6d2bdca84f15dd86899d",
+      "dimensions": [1254, 1254], "status": "candidate_pending_artistic_perceptual_and_owner_review"
+    }
+  },
+  "composition": {
+    "camera": "CONTEXTO v004",
+    "canvas": [410, 502],
+    "tovan_ground_anchor": [104, 274],
+    "layers": ["C background", "G01 rear clipped by T01 alpha", "Hilandera candidate", "T01 Tovan", "HUD"],
+    "actor_placement": "candidate; T01 and K0/H01 are candidates, not perceptually approved",
+    "physical_geometry": false
+  }
+}

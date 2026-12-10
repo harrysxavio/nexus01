@@ -23,13 +23,25 @@ class RM09Bridge:
     """Calls rm09_cli.py; all persistence, resolution and projection stay there."""
 
     def __init__(self, data_dir: Path, *, cli: Path, timeout: float = 8.0,
-                 allow_g01: bool = False):
+                 allow_g01: bool = False, g01_gate: Any = None):
         self.data_dir = data_dir.resolve()
         self.session_dir = self.data_dir / "simulator" / "sessions"
         self.session_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.cli = cli.resolve(strict=True)
         self.timeout = timeout
         self.allow_g01 = allow_g01
+        self.g01_gate = g01_gate
+
+    def g01_available(self, snapshot: dict[str, Any] | None = None) -> bool:
+        enabled = self.g01_gate() if callable(self.g01_gate) else self.allow_g01
+        if not enabled:
+            return False
+        if snapshot is not None:
+            return (snapshot.get("mode") == "mvp01" and snapshot.get("fixture_id") == "MVP01"
+                    and snapshot.get("node") == "C" and snapshot.get("stage") == "PRE_DECISION"
+                    and snapshot.get("finished") is False and type(snapshot.get("reserve")) is int
+                    and snapshot.get("reserve") == 1 and snapshot.get("actor_position") == [104, 274])
+        return True
 
     def database_for(self, session_id: str) -> Path:
         if not SESSION_RE.fullmatch(session_id):
@@ -41,7 +53,8 @@ class RM09Bridge:
 
     def call(self, session_id: str, command: str, *args: str) -> dict[str, Any]:
         if command not in {"init", "advance", "announce", "submit", "resume", "skip",
-                           "sanctuary-init", "sanctuary-resume", "sanctuary-act"}:
+                           "sanctuary-init", "sanctuary-resume", "sanctuary-act",
+                           "a01-init", "a01-resume", "a01-act"}:
             raise ValueError("unsupported RM09 command")
         db = self.database_for(session_id)
         env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(self.cli.parent),
@@ -159,16 +172,16 @@ class RM09Bridge:
             return {**response, "status": "rejected", "event": None,
                     "presentation": {**response.get("presentation", {}), "choices": [],
                                      "boundary": "TECH_CHECKPOINT", "played_cues": []}}
-        # The binding has no approved runtime anchor/timing yet. Do not expose
-        # G01 through this browser-facing bridge.
-        response["presentation"]["choices"] = [c for c in response["presentation"]["choices"]
-                                                   if c != "G01"]
+        # G01 is exposed only for this namespace and exact verified C state.
+        # The gate validates the source hashes, image dimensions, and decode.
+        if not self.g01_available(snapshot):
+            response["presentation"]["choices"] = [c for c in response["presentation"]["choices"]
+                                                       if c != "G01"]
         return response
 
     def submit(self, session_id: str, intervention: str) -> dict[str, Any]:
-        if not isinstance(intervention, str) or (intervention not in CHOICES and not
-                                                   (intervention == "G01" and self.allow_g01)):
-            raise ValueError("intervention must be A, B or O")
+        if not isinstance(intervention, str) or (intervention not in CHOICES and intervention != "G01"):
+            raise ValueError("intervention must be A, B, O or an eligible G01 binding")
         current = self.call(session_id, "resume", "--asset-mode", "missing")
         snapshot = current.get("snapshot")
         is_mvp = isinstance(snapshot, dict) and snapshot.get("mode") == "mvp01"
@@ -203,9 +216,20 @@ class RM09Bridge:
             return current
         # This fixture phase has one immutable request. A retry keeps the same
         # ID, payload, and expected revision; Store returns replay without resolve.
-        return self.call(session_id, "submit", "--event-id", event_id,
-                         "--revision", str(revision), "--intervention", intervention,
-                         "--asset-mode", "missing")
+        committed = self.call(session_id, "submit", "--event-id", event_id,
+                              "--revision", str(revision), "--intervention", intervention,
+                              "--asset-mode", "missing")
+        event = committed.get("event") or {}
+        result = event.get("result") if isinstance(event.get("result"), dict) else event
+        if (intervention == "G01" and committed.get("status") == "ok"
+                and "commit_ok" in committed.get("trace", [])
+                and "readback_ok" in committed.get("trace", [])
+                and event.get("persisted") is True and event.get("storage_receipt_valid") is True
+                and result.get("g01_authorized_at_resolution") is True
+                and result.get("barrier_applied") is True and result.get("mitigation_confirmed") is True
+                and self.g01_available(snapshot)):
+            committed["presentation"]["played_cues"] = ["VFX_G01"]
+        return committed
 
     def resume(self, session_id: str) -> dict[str, Any]:
         return self.call(session_id, "resume", "--asset-mode", "missing")
@@ -226,4 +250,18 @@ class RM09Bridge:
             raise ValueError("invalid expected revision")
         event_id = f"sanctuary-{expected_revision + 1}"
         return self.call(session_id, "sanctuary-act", "--event-id", event_id,
+                         "--revision", str(expected_revision + 1), "--action", action)
+
+    def a01_start(self, session_id: str) -> dict[str, Any]:
+        return self.call(session_id, "a01-init")
+
+    def a01_resume(self, session_id: str) -> dict[str, Any]:
+        return self.call(session_id, "a01-resume")
+
+    def a01_action(self, session_id: str, action: str, expected_revision: int) -> dict[str, Any]:
+        if action not in {"ask_private", "examine_seal", "observe", "guard_closed", "close"}:
+            raise ValueError("unsupported A01 action")
+        if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+            raise ValueError("invalid expected revision")
+        return self.call(session_id, "a01-act", "--event-id", f"a01-{expected_revision + 1}",
                          "--revision", str(expected_revision + 1), "--action", action)
