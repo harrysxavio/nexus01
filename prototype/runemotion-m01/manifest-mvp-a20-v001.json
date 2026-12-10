@@ -14,6 +14,14 @@
       "dimensions": [384, 112], "cell": [96, 112], "frames": 4,
       "scale": 2, "pivot": [48, 108], "top_left": [8, 58], "role": "T01 candidate"
     },
+    "tovanWalk": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
+      "sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+      "dimensions": [1152, 112], "cell": [96, 112], "frames": 12,
+      "frame_ms": 90, "scale": 2, "pivot": [48, 108],
+      "source_status": "technical_pilot_visual_review_pending",
+      "role": "movement atlas candidate; exact hash pinned for MVP route animation"
+    },
     "hilanderaK0": {
       "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
       "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",

@@ -39,6 +39,7 @@ def main() -> None:
     console_errors: list[str] = []
     failed_requests: list[str] = []
     bad_responses: list[dict[str, str | int]] = []
+    mvp_submit_results: list[dict[str, object]] = []
     checks: list[dict[str, int | str]] = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
@@ -47,6 +48,7 @@ def main() -> None:
         page.on("pageerror", lambda error: console_errors.append(str(error)))
         page.on("requestfailed", lambda request: failed_requests.append(request.url))
         page.on("response", lambda response: bad_responses.append({"status": response.status, "url": response.url}) if response.status >= 400 else None)
+        page.on("response", lambda response: mvp_submit_results.append(response.json()) if "/mvp/sessions/" in response.url and response.url.endswith("/submit") and response.status < 400 else None)
         response = page.goto(args.url, wait_until="networkidle", timeout=60000)
         assert response and response.status == 200, "private Studio did not return HTTP 200"
         page.locator("#primary-nav [data-nav='lab']").click()
@@ -96,6 +98,8 @@ def main() -> None:
         page.set_viewport_size({"width": 1440, "height": 1000})
         page.locator("#primary-nav [data-nav='mvp']").click()
         page.locator(".sim-stage").wait_for()
+        page.locator("[data-action='new-mvp']").click()
+        page.locator(".sim-stage [data-action='mvp-read-next']").wait_for()
         labels = page.locator(".sim-overlay-label")
         assert labels.evaluate("node => getComputedStyle(node).display") == "none", "technical asset labels must be hidden in normal play view"
         assert page.locator(".sim-location").evaluate("node => getComputedStyle(node).display") == "none", "scene diagnostics must be hidden in normal play view"
@@ -116,19 +120,52 @@ def main() -> None:
         page.reload(wait_until="networkidle")
         page.locator("#primary-nav [data-nav='mvp']").click()
         wait_for_text(page.locator("#mvp-session-label"), "MVP-01 persistido")
+        walk_transition = False
         for revision in (1, 2, 3):
             page.locator(".sim-stage [data-action='mvp-advance']").click()
             if revision == 1:
-                page.locator(".sim-stage .mvp-walker.is-moving").wait_for(timeout=5000)
+                page.wait_for_function("() => document.querySelector('#mvp-result-title')?.textContent.includes('revisión 1') && !!document.querySelector('.sim-stage .mvp-walker.is-moving')", timeout=60000, polling=25)
+                walk_transition = True
             wait_for_text(page.locator("#mvp-result-title"), f"revisión {revision}")
         page.locator(".sim-stage [data-action='mvp-announce']").click()
         page.locator(".sim-stage [data-mvp-choice='A']").click()
         page.locator(".sim-stage [data-action='mvp-confirm']").click()
+        evade_pose = page.locator(".sim-stage .mvp-body-action[data-body-action='evade']")
+        try:
+            page.wait_for_function("() => document.querySelector('#mvp-result-title')?.textContent === 'Tovan eligió esquivar' && !!document.querySelector('.sim-stage .mvp-body-action[data-body-action=\"evade\"]')", timeout=60000, polling=25)
+        except Exception as error:
+            page.locator(".sim-stage").screenshot(path=str(args.output_dir / "mvp-body-evade-missing-410x502.png"))
+            raise AssertionError({"wait_error": str(error), "title": page.locator("#mvp-result-title").inner_text(),
+                                 "detail": page.locator("#mvp-result-detail").inner_text(),
+                                 "stage": page.locator(".sim-stage").evaluate("e=>e.innerHTML"),
+                                 "submit_result": mvp_submit_results[-1] if mvp_submit_results else None}) from error
+        page.wait_for_timeout(230)
+        page.locator(".sim-stage").screenshot(path=str(args.output_dir / "mvp-body-evade-410x502.png"))
         page.locator(".sim-stage [data-action='finish-mvp']").wait_for(timeout=15000)
         assert page.locator(".sim-stage .mvp-action-outcome").inner_text() == "Esquiva"
         page.locator(".sim-stage [data-action='finish-mvp']").click()
         assert page.locator(".sim-stage [data-action='restart-mvp']").is_visible()
-        page.locator(".sim-stage [data-action='restart-mvp']").click()
+        page.locator("[data-action='new-mvp']").click()
+        page.locator(".sim-stage .mvp-story").wait_for()
+        for _ in range(2):
+            page.locator(".sim-stage [data-action='mvp-read-next']").click()
+        page.locator(".sim-stage [data-action='start-mvp']").click()
+        wait_for_text(page.locator("#mvp-session-label"), "MVP-01 persistido")
+        for revision in (1, 2, 3):
+            page.locator(".sim-stage [data-action='mvp-advance']").click()
+            wait_for_text(page.locator("#mvp-result-title"), f"revisión {revision}")
+        page.locator(".sim-stage [data-action='mvp-announce']").click()
+        page.locator(".sim-stage [data-mvp-choice='B']").click()
+        page.locator(".sim-stage [data-action='mvp-confirm']").click()
+        defend_pose = page.locator(".sim-stage .mvp-body-action[data-body-action='defend']")
+        page.wait_for_function("() => document.querySelector('#mvp-result-title')?.textContent === 'Tovan eligió defender' && !!document.querySelector('.sim-stage .mvp-body-action[data-body-action=\"defend\"]')", timeout=60000, polling=25)
+        page.wait_for_timeout(300)
+        page.locator(".sim-stage").screenshot(path=str(args.output_dir / "mvp-body-defend-410x502.png"))
+        page.locator(".sim-stage [data-action='finish-mvp']").wait_for(timeout=15000)
+        assert page.locator(".sim-stage .mvp-action-outcome").inner_text() == "Defensa"
+        page.locator(".sim-stage [data-action='finish-mvp']").click()
+        page.locator("[data-action='new-mvp']").click()
+        page.locator(".sim-stage .mvp-story").wait_for()
         page.set_viewport_size({"width": 390, "height": 844})
         page.locator(".sim-stage [data-action='mvp-read-next']").wait_for()
         page.locator("[data-stage-scale='fit']").click()
@@ -138,8 +175,8 @@ def main() -> None:
         page.screenshot(path=str(args.output_dir / "mvp-player-mode-mobile.png"))
         player_mode = {"default_labels_hidden": True, "diagnostics_toggle": True,
                        "authored_intro_pages_inside_screen": 3, "start_inside_screen": True,
-                       "persisted_resume": True, "full_run": "A → esquiva → TECH_CHECKPOINT",
-                       "walk_animation_on_confirmed_transition": True,
+                       "persisted_resume": True, "full_run": "A → esquiva; B → defensa → TECH_CHECKPOINT",
+                       "walk_animation_on_confirmed_transition": walk_transition,
                        "mobile": game_mobile}
         browser.close()
 

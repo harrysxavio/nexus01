@@ -59,6 +59,7 @@ class StudioApplication:
         self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
         self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        self.mvp_action_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
         self.a01_contract_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
         self.character_review_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-character-review-v001.json"
@@ -82,7 +83,7 @@ class StudioApplication:
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
-                       self.character_review_manifest_path):
+                       self.character_review_manifest_path, self.mvp_action_manifest_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -625,6 +626,15 @@ class StudioApplication:
             asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
             manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        action_manifest = json.loads(self.mvp_action_manifest_path.read_text(encoding="utf-8"))
+        if action_manifest.get("schema") != "rb11-mvp-a20-action-candidates-v001":
+            raise RuntimeError("MVP action candidate manifest schema is invalid")
+        for key, asset in action_manifest.get("assets", {}).items():
+            target = self.mvp_source_path(asset)
+            asset["available"] = target is not None and self.verify_png(target, asset.get("dimensions"))
+            if asset["available"]:
+                asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        manifest["action_candidates"] = action_manifest
         manifest["g01_available"] = self.g01_binding_available()
         return manifest
 
@@ -670,6 +680,9 @@ class StudioApplication:
         try:
             manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
             asset = manifest.get("assets", {}).get(asset_key)
+            if not isinstance(asset, dict):
+                actions = json.loads(self.mvp_action_manifest_path.read_text(encoding="utf-8"))
+                asset = actions.get("assets", {}).get(asset_key)
             if not isinstance(asset, dict) and asset_key == "a01Posada":
                 a01 = json.loads(self.a01_manifest_path.read_text(encoding="utf-8"))
                 asset = a01.get("scene_master")

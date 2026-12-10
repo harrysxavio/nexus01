@@ -49,6 +49,8 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.character_manifest = self.data / "character-review.json"
         self.app.character_review_manifest_path = self.character_manifest
+        self.action_manifest = self.data / "action-candidates.json"
+        self.app.mvp_action_manifest_path = self.action_manifest
         self.app.drive_root.mkdir(parents=True, exist_ok=True)
         asset_path = self.app.drive_root / "design/review/approved-master.png"
         asset_path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +120,29 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(manifest["speakers"]["RB05-006"], "Ivar")
         self.assertEqual(manifest["passages"]["s03a"]["lines"][2]["speaker"], "narrador")
         self.assertIn("Él asintió.", manifest["passages"]["s03a"]["lines"][2]["text"])
+
+    def test_mvp_action_candidate_is_hash_pinned_and_served_from_private_output(self):
+        relative = "mvp-assets/tovan-actions-v001/evade.png"
+        target = self.data / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = png_1x1()
+        target.write_bytes(content)
+        asset_id = "tovanEvadeAction"
+        self.action_manifest.write_text(json.dumps({
+            "schema": "rb11-mvp-a20-action-candidates-v001",
+            "assets": {asset_id: {"path": relative, "sha256": hashlib.sha256(content).hexdigest(),
+                                   "bytes": len(content), "dimensions": [1, 1]}},
+            "actions": {"evade": {"asset": asset_id, "sequence": [0, 1, 2, 1, 0],
+                                    "frame_durations_ms": [80, 120, 180, 160, 180],
+                                    "status": "candidate_pending_RB08_and_owner_perceptual_review"}}
+        }), encoding="utf-8")
+        status, payload, _, _ = self.call("/api/v1/mvp/manifest")
+        manifest = json.loads(payload)
+        self.assertEqual(status, 200)
+        self.assertTrue(manifest["action_candidates"]["assets"][asset_id]["available"])
+        self.assertEqual(manifest["action_candidates"]["actions"]["evade"]["sequence"], [0, 1, 2, 1, 0])
+        asset_status, image, content_type, _ = self.call(f"/api/v1/game-assets/{asset_id}")
+        self.assertEqual((asset_status, content_type, image), (200, "image/png", content))
 
 
 if __name__ == "__main__":

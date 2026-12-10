@@ -1,0 +1,141 @@
+{
+  "schema": "rb11-mvp-a20-action-candidates-v001",
+  "source_recipe": "docs/RB08_MVP02_MOTION_CLOSE.md · PR #50",
+  "status": "candidate_pending_RB08_and_owner_perceptual_review",
+  "visual_lock": {
+    "master": "base-v014.png",
+    "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "dimensions": [
+      96,
+      112
+    ],
+    "identity_change": "none",
+    "root_motion": [
+      0,
+      0
+    ],
+    "presentation": "MVP01 action result only after confirmed RM09 event"
+  },
+  "canvas": [
+    410,
+    502
+  ],
+  "actors": {
+    "camera_sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "hilandera_h01_candidate_sha256": "dd20abbb9e7ed270047abddfe2606f1da519e11488e0573af444ca272e9c9d73",
+    "layout": "CONTEXTO v004; no geometry or anchor override"
+  },
+  "assets": {
+    "tovanEvadeAction": {
+      "path": "mvp-assets/tovan-actions-v001/tovan-evade-candidate-atlas-v001.png",
+      "sha256": "4603b504a686967466d599278dcb2645d1e0f507dd6a5d780f1c50569ad3fe6e",
+      "bytes": 17043,
+      "dimensions": [
+        288,
+        112
+      ],
+      "format": "PNG",
+      "kind": "body_action_atlas_candidate",
+      "status": "candidate_pending_RB08_and_owner_perceptual_review",
+      "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "source_path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png"
+    },
+    "tovanDefendAction": {
+      "path": "mvp-assets/tovan-actions-v001/tovan-defend-candidate-atlas-v001.png",
+      "sha256": "1b2a18d8c0aa569e95c8d33e7d0b4b868144bd1ae747158f1b4723fb27cc77f1",
+      "bytes": 16774,
+      "dimensions": [
+        288,
+        112
+      ],
+      "format": "PNG",
+      "kind": "body_action_atlas_candidate",
+      "status": "candidate_pending_RB08_and_owner_perceptual_review",
+      "source_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "source_path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png"
+    }
+  },
+  "actions": {
+    "evade": {
+      "asset": "tovanEvadeAction",
+      "sequence": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "frame_durations_ms": [
+        80,
+        120,
+        180,
+        160,
+        180
+      ],
+      "duration_ms": 720,
+      "cell": [
+        96,
+        112
+      ],
+      "screen_cell": [
+        192,
+        224
+      ],
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "anchor": [
+        104,
+        274
+      ],
+      "state": "candidate_pending_RB08_and_owner_perceptual_review",
+      "gif_private_path": "mvp-assets/tovan-actions-v001/tovan-evade-candidate-v001.gif",
+      "gif_sha256": "0480ce5253be00b52354d28f0c4a54eb77ba3d7ff8d719b90aeb96a86fef51ad",
+      "context_png_private_path": "mvp-assets/tovan-actions-v001/context-v004-evade-candidate-410x502.png",
+      "context_png_sha256": "056cda42c2224e5ff3b9969168164127114d87778e49a561c1e207cb5de761c8"
+    },
+    "defend": {
+      "asset": "tovanDefendAction",
+      "sequence": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "frame_durations_ms": [
+        100,
+        160,
+        280,
+        180,
+        180
+      ],
+      "duration_ms": 900,
+      "cell": [
+        96,
+        112
+      ],
+      "screen_cell": [
+        192,
+        224
+      ],
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "anchor": [
+        104,
+        274
+      ],
+      "state": "candidate_pending_RB08_and_owner_perceptual_review",
+      "gif_private_path": "mvp-assets/tovan-actions-v001/tovan-defend-candidate-v001.gif",
+      "gif_sha256": "5eb2ef28274ccac57e15750a59acd4bf0c657a74dfbb0e2c5c9d7152d96021ab",
+      "context_png_private_path": "mvp-assets/tovan-actions-v001/context-v004-defend-candidate-410x502.png",
+      "context_png_sha256": "8137b280fae4e7886f9f9dbf746fff336bd3795047c641517dc060038c2445a6"
+    }
+  },
+  "presentation_gate": "RM09 committed event and verified readback only; transient visuals do not modify outcomes or replay on resume"
+}
