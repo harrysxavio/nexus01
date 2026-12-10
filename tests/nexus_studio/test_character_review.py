@@ -1,0 +1,112 @@
+import hashlib
+import json
+import struct
+import tempfile
+import threading
+import urllib.error
+import urllib.request
+import zlib
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/nexus-studio"))
+from app import LimitedThreadingHTTPServer, StudioApplication
+from .test_portal import OWNER, write_fixture_package
+
+
+def png_1x1():
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"\x00\x20\x40\x60\xff"))
+            + chunk(b"IEND", b""))
+
+
+class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="nexus-character-review-")
+        self.addCleanup(self.temp.cleanup)
+        self.data = Path(self.temp.name)
+        write_fixture_package(self.data)
+        self.app = StudioApplication(self.data, base_path="/studio", allowed_users={OWNER})
+        self.server = LimitedThreadingHTTPServer(("127.0.0.1", 0), self.app)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.addCleanup(self._stop_server)
+        self.url = f"http://127.0.0.1:{self.server.server_address[1]}/studio"
+        self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
+        self.character_manifest = self.data / "character-review.json"
+        self.app.character_review_manifest_path = self.character_manifest
+        self.app.drive_root.mkdir(parents=True, exist_ok=True)
+        asset_path = self.app.drive_root / "design/review/approved-master.png"
+        asset_path.parent.mkdir(parents=True, exist_ok=True)
+        content = png_1x1()
+        asset_path.write_bytes(content)
+        manifest = {
+            "schema": "rb11-character-review-sprite-first-v001",
+            "characters": [{"key": "test", "name": "Test", "identity": "test",
+                            "identity_state": "unconfirmed", "assets": ["master"]}],
+            "assets": {"master": {"id": "rb11:portrait:test-master", "label": "test master",
+                        "path": "design/review/approved-master.png", "sha256": hashlib.sha256(content).hexdigest(),
+                        "bytes": len(content), "dimensions": [1, 1], "format": "PNG", "kind": "portrait_master",
+                        "status": "approved_master", "source_pr": 1, "approval": "source_only"}}
+        }
+        self.character_manifest.write_text(json.dumps(manifest), encoding="utf-8")
+
+    def _stop_server(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=3)
+
+    def call(self, path, *, method="GET", body=None):
+        headers = {"Tailscale-User-Login": OWNER, "Origin": self.origin}
+        data = None if body is None else json.dumps(body).encode()
+        if data is not None:
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(self.url + path, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, response.read(), response.headers.get("Content-Type", ""), response.headers
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.read(), exc.headers.get("Content-Type", ""), exc.headers
+
+    def test_character_review_manifest_serves_only_pinned_asset_and_persists_notes(self):
+        status, payload, _, _ = self.call("/api/v1/character-review/manifest")
+        manifest = json.loads(payload)
+        self.assertEqual(status, 200)
+        self.assertTrue(manifest["assets"]["master"]["available"])
+        asset_status, image, content_type, _ = self.call("/api/v1/game-assets/character-review-master")
+        self.assertEqual((asset_status, content_type), (200, "image/png"))
+        self.assertEqual(image, png_1x1())
+        missing_status, _, _, _ = self.call("/api/v1/game-assets/character-review-unlisted")
+        self.assertEqual(missing_status, 404)
+        comment_status, _, _, _ = self.call("/api/v1/reviews", method="POST", body={
+            "asset_id": "rb11:portrait:test-master", "kind": "comment", "value": "Revisión persistida"
+        })
+        self.assertEqual(comment_status, 201)
+        review_status, review_payload, _, _ = self.call("/api/v1/reviews?asset_id=rb11%3Aportrait%3Atest-master")
+        self.assertEqual(review_status, 200)
+        self.assertEqual(json.loads(review_payload)["events"][0]["value"], "Revisión persistida")
+
+    def test_character_review_hash_or_dimension_mismatch_is_not_served(self):
+        data = json.loads(self.character_manifest.read_text())
+        data["assets"]["master"]["sha256"] = "0" * 64
+        self.character_manifest.write_text(json.dumps(data), encoding="utf-8")
+        manifest = self.app.character_review_manifest()
+        self.assertFalse(manifest["assets"]["master"]["available"])
+        self.assertIsNone(self.app.character_review_asset_path("master"))
+
+    def test_a01_manifest_pins_authored_passages_and_speaker_ids(self):
+        manifest = self.app.a01_manifest()
+        self.assertEqual(manifest["execution_contract_blob"], "0a6b65abc766b11d8a4c99174b5d34f9e4b3f05d")
+        self.assertEqual(manifest["speakers"]["RB05-005"], "Maela")
+        self.assertEqual(manifest["speakers"]["RB05-006"], "Ivar")
+        self.assertEqual(manifest["passages"]["s03a"]["lines"][2]["speaker"], "narrador")
+        self.assertIn("Él asintió.", manifest["passages"]["s03a"]["lines"][2]["text"])
+
+
+if __name__ == "__main__":
+    unittest.main()

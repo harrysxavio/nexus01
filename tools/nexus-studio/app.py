@@ -60,6 +60,8 @@ class StudioApplication:
         self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
+        self.a01_contract_path = self.repo_root / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
+        self.character_review_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-character-review-v001.json"
         self.evidence_path = self.package_dir / "evidence.json"
         self.state_dir = self.data_dir / "state"
         self.state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -79,7 +81,8 @@ class StudioApplication:
         for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
-                       self.mvp_manifest_path, self.a01_manifest_path):
+                       self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
+                       self.character_review_manifest_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -233,6 +236,19 @@ class StudioApplication:
                 "duplicate_hash_groups": 0, "duplicate_extra_records": 0}
 
     def asset(self, asset_id: str) -> dict[str, Any] | None:
+        if asset_id.startswith("rb11:portrait:"):
+            try:
+                manifest = json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
+                item = next((value for value in manifest["assets"].values()
+                             if value.get("id") == asset_id), None)
+                if item is None:
+                    return None
+                return {"id": asset_id, "label": item["label"], "name": Path(item["path"]).name,
+                        "sha256": item["sha256"], "source_path": item["path"], "source": "drive",
+                        "version": f"PR #{item['source_pr']}", "status": item["status"],
+                        "resource_type": "image", "category": item["kind"]}
+            except (OSError, KeyError, ValueError, TypeError):
+                return None
         if asset_id == "rb11:tovan:curiosity-v001":
             try:
                 item = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))["assets"]["tovanCuriosityCandidate"]
@@ -246,6 +262,39 @@ class StudioApplication:
         if not HEX_RE.fullmatch(asset_id):
             return None
         return next((a for a in self.assets() if a.get("id") == asset_id), None)
+
+    def character_review_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-character-review-sprite-first-v001":
+            raise RuntimeError("Character review manifest schema is invalid")
+        for key, asset in manifest.get("assets", {}).items():
+            target = self.character_review_asset_path(key, manifest=manifest)
+            asset["available"] = target is not None
+            if target is not None:
+                asset["url"] = f"{self.base_path}/api/v1/game-assets/character-review-{key}"
+        return manifest
+
+    def character_review_asset_path(self, asset_key: str, *, manifest: dict[str, Any] | None = None) -> Path | None:
+        try:
+            data = manifest or json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
+            asset = data.get("assets", {}).get(asset_key)
+            if not isinstance(asset, dict):
+                return None
+            source = asset.get("path")
+            if not isinstance(source, str) or not source or source.startswith("/") or "\\" in source:
+                return None
+            target = (self.drive_root / source).resolve()
+            if not target.is_relative_to(self.drive_root) or not target.is_file():
+                return None
+            if target.stat().st_size != asset.get("bytes"):
+                return None
+            if hashlib.sha256(target.read_bytes()).hexdigest() != asset.get("sha256"):
+                return None
+            if not self.verify_png(target, asset.get("dimensions")):
+                return None
+            return target
+        except (OSError, ValueError, TypeError, zlib.error, struct.error):
+            return None
 
     def effective_status(self, asset: dict[str, Any]) -> str:
         with self.connect() as conn:
@@ -639,6 +688,17 @@ class StudioApplication:
         manifest = json.loads(self.a01_manifest_path.read_text(encoding="utf-8"))
         if manifest.get("schema") != "rb11-a01-runtime-v001":
             raise RuntimeError("A01 runtime manifest schema is invalid")
+        contract_path = (self.repo_root / manifest.get("execution_contract", "")).resolve()
+        if not contract_path.is_relative_to(self.repo_root) or not contract_path.is_file():
+            raise RuntimeError("A01 source execution contract is unavailable")
+        raw_contract = contract_path.read_bytes()
+        blob_digest = hashlib.sha1(b"blob " + str(len(raw_contract)).encode() + b"\0" + raw_contract).hexdigest()
+        if blob_digest != manifest.get("execution_contract_blob"):
+            raise RuntimeError("A01 execution contract blob changed; refresh the pinned manifest before serving")
+        contract = json.loads(raw_contract)
+        manifest["passages"] = contract.get("passages", {})
+        manifest["speakers"] = {"narrador": "Narración", "Tovan": "Tovan",
+                                 "RB05-005": "Maela", "RB05-006": "Ivar"}
         scene = manifest.get("scene_master")
         target = self.mvp_source_path(scene or {})
         if target is None or not self.verify_png(target, scene.get("dimensions")):
@@ -925,6 +985,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             except (OSError, ValueError, RuntimeError) as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return
+        if path == "/api/v1/character-review/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.character_review_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
         if path == "/api/v1/sanctuary/sessions":
             with self.app.connect() as conn:
                 rows = conn.execute("SELECT session_id,created_at,updated_at,last_status FROM sanctuary_sessions ORDER BY updated_at DESC LIMIT 1").fetchall()
@@ -952,7 +1018,11 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         if path.startswith("/api/v1/game-assets/"):
             key = path.rsplit("/", 1)[-1]
-            asset = self.app.sanctuary_asset_path(key) or self.app.mvp_asset_path(key)
+            if key.startswith("character-review-"):
+                target = self.app.character_review_asset_path(key.removeprefix("character-review-"))
+                asset = (target, Path(target).suffix.lower()) if target is not None else None
+            else:
+                asset = self.app.sanctuary_asset_path(key) or self.app.mvp_asset_path(key)
             if asset is None:
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no disponible o hash divergente."})
                 return

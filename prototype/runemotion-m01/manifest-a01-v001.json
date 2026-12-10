@@ -2,6 +2,8 @@
   "schema": "rb11-a01-runtime-v001",
   "source_document": "docs/adventures/RB03/RB-A01-posada-cartas.md",
   "source_blob": "1bc4f9b3207446c3f7f2f4b10af6d2ef3884ed2a",
+  "execution_contract": "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json",
+  "execution_contract_blob": "0a6b65abc766b11d8a4c99174b5d34f9e4b3f05d",
   "scene_master": {
     "path": "design/environments/posada/salon/posada-salon-master-v001.png",
     "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
