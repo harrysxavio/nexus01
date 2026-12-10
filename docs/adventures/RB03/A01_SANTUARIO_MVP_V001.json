@@ -490,7 +490,145 @@
       "authority": "RB06/resolver valida estados; UI no solicita al usuario que decida por NPC, ni inventa aceptación a partir de sugerencia o silencio.",
       "a": "Para presentar 03A, confirmar en evento de resolución: Maela acepta mediar y girar carta cerrada; reverso visible indica Para Maela; Maela como destinataria decide por sí misma abrir y compartir parte de su recuerdo en privado; Ivar acepta quedarse/conversar. Raider se aparta. Todo antes de liberar escena; no mostrar reverso anticipadamente si no está confirmado. No representar el interior, palabras ni contenido de carta. El compartir recuerdo no concede al Raider ese contenido.",
       "b": "B o A sin consentimiento completo conduce únicamente a 03B si Maela confirma custodia cerrada real; no interpretar falta de autorización como derrota. No exigir que Ivar apruebe una lectura ni forzarlo a estar de acuerdo con la custodia: su incertidumbre se conserva; participación/diálogo solo si presente. Si no se confirma ninguna familia, mantener S02 pendiente/pausa técnica, no inventar tercera rama.",
-      "privacy": "Carta no es objeto del inventario del jugador, no lectura, copia, apropiación ni entrega forzada. No confundir Para Maela (reverso visible solo 03A) con autoría de hermana, contenido, verdad histórica o derecho de Ivar. No generar facts de consentimiento por animación; no exponer metadatos o contenido reservado."
+      "privacy": "Carta no es objeto del inventario del jugador, no lectura, copia, apropiación ni entrega forzada. No confundir Para Maela (reverso visible solo 03A) con autoría de hermana, contenido, verdad histórica o derecho de Ivar. No generar facts de consentimiento por animación; no exponer metadatos o contenido reservado.",
+      "resolution_delta": {
+        "id": "A01-CONSENT-001",
+        "status": "propuesta narrativa RB03; revisión funcional RB06 requerida; RB11 único escritor del runtime",
+        "source": {
+          "manuscript_blob": "1bc4f9b3207446c3f7f2f4b10af6d2ef3884ed2a",
+          "contract_base_blob": "0a6b65abc766b11d8a4c99174b5d34f9e4b3f05d",
+          "engine_blob": "827e9aca53f723d4fc90fd5c2e782fdd02504a53",
+          "test_blob": "1eab95fc66ecde8ddf182b5aed01dcdba2c09b7b",
+          "implemented_pr": 60,
+          "anchors": [
+            "Mi hermana hacía la última raya demasiado larga. Decía que así las palabras no se quedaban solas.",
+            "—No lleva tu nombre.",
+            "—Lo sé.",
+            "Maela giró la carta sin romper el sello. En el reverso, bajo una mancha de cera, había dos palabras: «Para Maela».",
+            "le preguntó si quería quedarse mientras la abría. Él asintió.",
+            "Maela decide compartir parte de su recuerdo con Ivar, fuera de la vista del Raider.",
+            "Maela guardó la carta en una caja nueva"
+          ]
+        },
+        "defect": "En PR60, A01_ACTIONS no incluye mediar; S02 solo resuelve guard_closed. END escribe letters_guarded de forma fija en la crónica. No basta habilitar botón ni cambiar el texto: resolver ambas familias y cerrar la familia realmente persistida.",
+        "authority": "Política autorada determinista limitada a A01.S02. El Guía sugiere A/B; el resolver determina la acción del Raider por la política existente acordada con RB06. El resolver produce las decisiones separadas de Maela e Ivar desde los hechos confirmados, no recibe consentimiento de cliente, texto, retrato, tiempo, clic ni score del Guía. No crear un modelo general de voluntad de NPC ni nuevos parámetros de personalidad.",
+        "context": "Misma instancia, revisión y escena S02, Maela e Ivar presentes, conversación voluntaria vigente, carta de misión intacta/cerrada bajo custodia de Maela. S02 ha establecido de forma autorada y verificable el reconocimiento de Ivar de la letra que le recuerda a su hermana y su reconocimiento de que la carta no lleva su nombre (—Lo sé.). Son hechos del diálogo, no prueba de autoría ni consentimiento. No exigir letters_maela_testimony ni letters_lintel_seen: P/E/O pueden llegar al mismo S02 válido. La presentación de una página no establece estos hechos; el resolver debe registrar el contexto de S02 al comprometer la entrada correspondiente. Si una sesión antigua carece de prueba, reconstruir solo hechos acreditados por transición/evento autorado de esa versión; si no es verificable, mantener pendiente o iniciar nueva prueba, no rellenar consentimientos.",
+        "policy": [
+          {
+            "step": 1,
+            "actor": "Raider",
+            "when": "Acción efectiva mediar (A), no mera intervención A, con contexto válido y posibilidad de ofrecer mediación respetuosa sin exigir lectura ni entrega.",
+            "result": "Ofrecer mediación; no es aceptación de ningún NPC."
+          },
+          {
+            "step": 2,
+            "actor": "RB05-005",
+            "when": "Contexto vigente, oferta efectiva que preserva custodia y privacidad, sin decisión incompatible de Maela registrada. Regla autorada de respuesta positiva en este contexto válido de laboratorio: Maela decide mediar y girar ella misma la carta cerrada.",
+            "result": "Decisión explícita del resolver maela_mediation_decision=accepted, giro autorizado sin romper sello; confirmar reverso fijo del manuscrito Para Maela en el plan de resolución, no inferir autoría."
+          },
+          {
+            "step": 3,
+            "actor": "RB05-005",
+            "when": "Reverso confirmado Para Maela, voluntad propia de Maela vigente, conversación privada posible; no veto/retirada registrados.",
+            "result": "Maela decide abrir su propia carta en privado y formula la invitación ya escrita para que Ivar se quede. Registrar decisión de compartir recuerdo en privado; no ejecutar apertura ni mostrar reverso al jugador hasta confirmar el conjunto y commit."
+          },
+          {
+            "step": 4,
+            "actor": "RB05-006",
+            "when": "Ivar está presente y disponible para responder, reconoció la letra y admitió que la carta no lleva su nombre; Maela es la destinataria según reverso confirmado y le formula una invitación libre para quedarse/conversar en privado. No hay rechazo, retirada ni impedimento registrado incompatible con esta respuesta. Contexto completo y explícitamente validado, no mera ausencia de rechazo.",
+            "result": "Regla autorada mínima: en ese contexto concreto Ivar elige aceptar la invitación, por su búsqueda de despedida respetando la decisión de Maela. El resolver registra ivar_invitation_decision=accepted como acción propia del NPC. La evidencia literaria de esa respuesta es «Él asintió.» en 03A. No usar «Lo sé.» como asentimiento. Si una decisión negativa está confirmada, respetarla; si falta un requisito, no producir aceptación."
+          },
+          {
+            "step": 5,
+            "actor": "resolver/Store",
+            "when": "Acción efectiva mediar, decisiones positivas separadas, giro autorizado, reverso Para Maela confirmado, invitación y voluntad de compartir privada confirmadas, retirada del Raider al hogar conforme al texto (sin afirmar movimiento físico no validado).",
+            "result": "Resolver atómicamente 03A, guardar letters_consent, memory correspondiente a una mesa para dos y selector s03a; confirmar read-back antes de proyectar. La apertura se mantiene fuera de la vista del Raider, jamás contenido de carta ni inventario. No guardar el plan parcial de apertura si no se confirma el desenlace."
+          }
+        ],
+        "evidence_fields": {
+          "note": "Nombres semánticos propuestos para RB06/RB11; mapear al esquema RM09 existente, no nuevos hechos canónicos ni flags editables por cliente. Campos de entrada son hechos/decisiones verificadas por el resolver; null/desconocido no equivale a false ni a accepted.",
+          "required_context": [
+            "scene_id=A01.S02",
+            "maela_present=true",
+            "ivar_present=true",
+            "conversation_voluntary=true",
+            "letter_sealed=true",
+            "maela_custodian=true",
+            "ivar_handwriting_recognition_confirmed=true",
+            "ivar_not_addressee_acknowledged=true",
+            "private_conversation_possible=true",
+            "npc_context_valid=true"
+          ],
+          "decisions": [
+            "actual_raider_action=mediate",
+            "maela_mediation_decision=accepted",
+            "sealed_turn_confirmed=true",
+            "reverse_addressee=Maela",
+            "maela_private_share_decision=accepted",
+            "maela_invitation_confirmed=true",
+            "ivar_invitation_decision=accepted"
+          ],
+          "negative": "Una decisión NPC rechazada/retirada o una precondición falsa bloquea la respuesta positiva; contexto/desconocido no verificable bloquea respuesta positiva. La política explícita del paso 4 puede producir accepted desde estado pendiente válido; no exigir un accepted preexistente (circular) ni tratar un null de decisión como aprobación. No sobrescribir rechazo confirmado en la misma resolución.",
+          "storage": "Mantener evidencia y decisiones de ambas partes en el evento confirmado de esta instancia (actor ID, fase, revisión, razón/contexto, decisión); conservar npc_consent_inferred=false; no escribir flags nuevos en campaña. Sin datos de carta interior. Proyectar hechos solo después de commit/recibo verificado."
+        },
+        "fallback": "Si el Raider elige custodiar o mediación no consigue consentimiento completo, resolver 03B solo con decisión autónoma de Maela de custodiar efectivamente la carta cerrada y contexto de escena válido. No exigir aceptación de Ivar a la custodia. Si falta también esa confirmación, permanecer S02 pendiente o pausa técnica; no generar tercer final, forzar lectura ni usar s03a. Rechazo/indisponibilidad no se convierte en diálogo nuevo. No mostrar reverso ni asentimiento si 03B. Si ya existe familia terminal, no volver a resolver.",
+        "facts": {
+          "unchanged": [
+            "letters_maela_testimony",
+            "letters_lintel_seen",
+            "letters_consent",
+            "letters_guarded",
+            "A01_seen"
+          ],
+          "consent": "Solo 03A guarda letters_consent, memoria una mesa para dos; no letters_guarded.",
+          "guarded": "Solo 03B guarda letters_guarded, memoria el sobre cerrado; no letters_consent.",
+          "close": "END cierra la familia persistida y agrega exactamente esa entrada a la crónica y A01_seen una vez. No hardcodear letters_guarded. Si falta familia única o recibo verificable, no cerrar.",
+          "replay": "Mismo ID+payload/revisión recupera evento confirmado, sin recalcular voluntad, nuevo asentimiento, apertura, memoria ni hechos. Colisión rechazada. Guardado fallido/incierto no libera 03A/03B; reanudar último estado comprobado."
+        },
+        "acceptance": [
+          {
+            "id": "A01-C01",
+            "scenario": "Partida nueva, S01.P/E/O autorizado, llegada S02 válida con hechos del diálogo confirmados; A sugerida y acción real mediar, ambas decisiones producidas por política autorada, reverso Para Maela e invitación válidos.",
+            "expect": "03A s03a, letters_consent único, ambas decisiones explícitas y npc_consent_inferred=false, memoria una mesa para dos; END persiste A01_seen y crónica letters_consent; no contenido carta. Ejecutar también desde O sin pistas obligatorias."
+          },
+          {
+            "id": "A01-C02",
+            "scenario": "Otra partida desde mismo contexto válido S02; B sugerida y acción real custodiar, decisión autónoma de Maela de conservar cerrada confirmada.",
+            "expect": "03B s03b, letters_guarded único, memoria el sobre cerrado; END crónica letters_guarded y A01_seen; no assentimiento, reverso ni apertura; no derrota."
+          },
+          {
+            "id": "A01-C03",
+            "scenario": "A sugerida pero Raider resuelve custodia efectiva y Maela confirma.",
+            "expect": "03B; ninguna decisión positiva de Ivar derivada de la sugerencia."
+          },
+          {
+            "id": "A01-C04",
+            "scenario": "Prueba aislada del resolver: A efectiva, Ivar tiene negativa confirmada (o no está disponible), custodia cerrada de Maela confirmada.",
+            "expect": "Nunca letters_consent; 03B únicamente si contexto de presencia/texto correspondiente es válido; si no, S02 pendiente. No diálogo de rechazo nuevo. No apertura."
+          },
+          {
+            "id": "A01-C05",
+            "scenario": "A efectiva, decisión Maela rechazada o contexto/privacidad/reverso/invitación desconocido; prueba con custodia no confirmada.",
+            "expect": "Sin 03A/03B ni END; S02 pendiente, carta cerrada, no facts terminales. Ejecutar caso ausencia de permiso de Maela aunque Ivar quiera conversar."
+          },
+          {
+            "id": "A01-C06",
+            "scenario": "A efectiva pero único indicio de voluntad de Ivar es «Lo sé.», sin invitación confirmada; o intento de cliente de enviar accepted; o dato de contexto no comprobado.",
+            "expect": "Nunca consentimiento ni apertura por ese indicio/input; rechazo de payload no autorizado o pausa/03B solo si custodia confirmada."
+          },
+          {
+            "id": "A01-C07",
+            "scenario": "Repetición mismo evento 03A/03B, doble clic, reinicio/reanudación y cierre; prueba de colisión de payload y fallo/timeout de persistencia.",
+            "expect": "Una familia única, memoria y crónica correspondientes una sola vez; replay no redecide; sin texto consecuencial antes de confirmación; no escritura campaña. Conservar pruebas PR60."
+          },
+          {
+            "id": "A01-C08",
+            "scenario": "Playtest RB11 de ambas partidas válidas desde S02 por controles normales, sin selector de resultado ni flag consentimiento en UI; capturas y estado Store independiente.",
+            "expect": "A/B son sugerencias con acción real diferenciada en escenarios válidos; texto existente exacto 03A/03B y END, nombres/speakers correctos, no secreto/diagnóstico en relato; no nuevo contenido, nuevo poder ni nueva misión."
+          }
+        ],
+        "qa": "Cotejo literal de 7 anclas del manuscrito y revisión estática de reducer/pruebas. No ejecuta motor ni navegador. Casos de aceptación propuestos para RB06/RB11, no PASS de implementación. RB06 debe confirmar el mapping y política de agencia del Raider y validar los casos; no se afirma acuerdo de RB06 hasta respuesta. RB11 adapta únicamente RM09 existente y verifica resultados, no otro resolver."
+      }
     },
     "facts": [
       {
