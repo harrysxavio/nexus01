@@ -1,0 +1,220 @@
+{
+  "schema": "rb05-a01-sprite-first-handoff-v001",
+  "date": "2026-12-09",
+  "owner": "RB05",
+  "scene": "A01",
+  "scope": "Maela RB05-005, Ivar RB05-006; reuse Hilandera RB05-055; no new NPC, full rig, turnaround or dialogue animation",
+  "base_commit": "f6ab08a4ee50086434413301c45a37b08dc86f18",
+  "references": [
+    {
+      "path": "docs/adventures/RB03/RB-A01-posada-cartas.md",
+      "blob": "1bc4f9b3207446c3f7f2f4b10af6d2ef3884ed2a"
+    },
+    {
+      "path": "docs/RB05_BESTIARIO_INVENTARIO_V002.md",
+      "blob": "1fbf16573d04be9dd675d057e714f2cb27a50ae9"
+    },
+    {
+      "path": "docs/RB08_SPRITE_FIRST_MVP_V001.md",
+      "blob": "cdd9592921a7c826ea6b725c68b2746d9b7d9407"
+    },
+    {
+      "path": "docs/RB08_MVP02_MOTION_CLOSE.md",
+      "blob": "f74e2df7265daeec167c38085e0dd9863e343077"
+    },
+    {
+      "path": ".agents/skills/rune-boy-character-rig/SKILL.md",
+      "blob": "ad6a93d15809748df69475a47ef826281915a2eb"
+    },
+    {
+      "path": ".agents/skills/rune-boy-runemotion-director/SKILL.md",
+      "blob": "3e1ac54d63f7e76126db55134207047b930f4676"
+    },
+    {
+      "repo": "openai/plugins",
+      "path": "plugins/game-studio/skills/sprite-pipeline/SKILL.md",
+      "blob": "a31ef15cf890426873a805ced1ed9b11f16a1efa"
+    },
+    {
+      "repo": "openai/plugins",
+      "path": "plugins/game-studio/references/sprite-pipeline.md",
+      "blob": "d3804a623b7c98f43051f0d1015f33364ac8c9be"
+    }
+  ],
+  "intake": {
+    "github": "inventory lists both pending; main tree has no paths named Maela/Ivar",
+    "drive": "design/npcs listed six PNGs (Ivara, Fen, Edris, niña Ruvani, Basto, Ressa); image search Maela 0; Ivar returns Ivara only; no claim of absence in unindexed/private material",
+    "same_person": false
+  },
+  "npcs": [
+    {
+      "id": "RB05-005",
+      "name": "Maela",
+      "role": "posadera; custodia correspondencia, protege intimidad",
+      "species": null,
+      "identity_state": "narrative candidate; species and visual identity pending confirmation RB03/RB10",
+      "canon_reference": "A01.S01/S02/03A/03B",
+      "source": null,
+      "proposed_files": [
+        {
+          "role": "portrait_neutral_seed",
+          "path": "design/npcs/maela-portrait-neutral-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "neutral/atenta"
+        },
+        {
+          "role": "portrait_expression",
+          "path": "design/npcs/maela-portrait-cordial-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "sonrisa cordial",
+          "cue": "S01 sonrisa explícita; optional when confirmed"
+        },
+        {
+          "role": "portrait_expression",
+          "path": "design/npcs/maela-portrait-seria-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "seria/preocupada",
+          "cue": "S01 regreso sin sonrisa; S02 protección de carta if confirmed"
+        },
+        {
+          "role": "standing_pose",
+          "path": "design/npcs/maela-standing-v001.png",
+          "size": null,
+          "expression": "neutral",
+          "cue": "pose estática de conversación si encuadre y ancla aprobados"
+        }
+      ],
+      "art_constraints": "ropa de trabajo de posadera coherente con referencia a aprobar; no carta, caja o cuenco incorporados por defecto; no nueva acción corporal"
+    },
+    {
+      "id": "RB05-006",
+      "name": "Ivar",
+      "role": "viajero con abrigo y bolsa de herramientas, busca despedida de hermana",
+      "species": null,
+      "identity_state": "narrative candidate; species and visual identity pending confirmation RB03/RB10",
+      "canon_reference": "A01.S02/03A/03B",
+      "source": null,
+      "proposed_files": [
+        {
+          "role": "portrait_neutral_seed",
+          "path": "design/npcs/ivar-portrait-neutral-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "neutral/reservado"
+        },
+        {
+          "role": "portrait_expression",
+          "path": "design/npcs/ivar-portrait-reconocimiento-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "reconocimiento contenido",
+          "cue": "S02 reconoce letra; only explicit cue"
+        },
+        {
+          "role": "portrait_expression",
+          "path": "design/npcs/ivar-portrait-incertidumbre-v001.png",
+          "size": [
+            128,
+            128
+          ],
+          "expression": "incertidumbre",
+          "cue": "S03B pregunta; only explicit cue"
+        },
+        {
+          "role": "standing_pose",
+          "path": "design/npcs/ivar-standing-v001.png",
+          "size": null,
+          "expression": "neutral",
+          "cue": "S02 llegada/diálogo estático; no animar quitar abrigo o guantes"
+        }
+      ],
+      "art_constraints": "abrigo de viaje y bolsa de herramientas conforme guion; tratar bolsa como prop cuando se necesite overlay compatible, no inventar arma; no representar contenido privado de carta"
+    }
+  ],
+  "production": {
+    "state": "BLOCKED_NEW_ART",
+    "reason": "No approved visual sources for the two NPC; no enabled native image generation in this session; no asset generated or uploaded",
+    "phase1": "RB03/RB10 confirm/propose species and appearance as candidate; RB01/RB05 approve one coherent neutral portrait seed per NPC against real approved style references; owner approval before production",
+    "phase2": "only after seed accepted, one edit pass per NPC using same portrait angle and registration for neutral + two expression variants (three expressions total incl neutral), no unrelated emotions or individual random generations; body pose guided by same identity, separately validated; new assets only if missing",
+    "body_canvas": "96x112 and 48,108 are Tovan comparison reference, not forced NPC dimensions; RB01/RB02/RB07 confirm scale, view, foot anchor and needed slot based on species and actual A01 scene, no per-pose resize",
+    "file_status": "all 8 paths above proposed only, nonexistent/unverified, do not index as available; hashes/bytes null until actual generation",
+    "review": "equal fixed crop/scale, compare eyes/face/silhouette/palette/outfit, no new props, no clipping; RGBA and alpha binary when appropriate; native 128x128 portrait and 410x502 preview of real UI, no approval from metrics alone; RB11 verifies exact paths/hash and composes Studio; RB08 only reviews motion where required",
+    "fallback": "text dialogue with verified speaker name; neutral portrait only if accepted, no invented lip sync, no extra animations; do not block A01 by missing expressions"
+  },
+  "hilandera": {
+    "id": "RB05-055",
+    "K0": {
+      "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "local_sha_verified": true,
+      "state": "accepted source unchanged"
+    },
+    "H01": {
+      "atlas_sha256": "dd20abbb9e7ed270047abddfe2606f1da519e11488e0573af444ca272e9c9d73",
+      "gif_sha256": "ab9b0194b16a3853167a7215c422c8360b86b7143a6534215d1619381a872d14",
+      "state": "candidate produced by RB11 #49, technical PASS reported; actual private files not mounted, temporal perception not verified",
+      "request_only": [
+        "hilandera-h01-candidate.gif",
+        "hilandera-h01-candidate-atlas.png",
+        "hilandera-h01-metadata.json",
+        "1x context capture/clip of same revision"
+      ],
+      "fallback": "K0 static if H01 motion fails"
+    },
+    "K2_v006": {
+      "path": "design/enemies/rm05-qa/hilandera-k2-reduced-v006.png",
+      "sha256": "87533bd88516c4fcd50fae25c3eaf07ba9b4148f6a9eb6630010daf8943eaf56",
+      "comparison_sha256": "f416cfaa3b3e614d3b71ba85e64ebf4fd87ed745c1b1130b7633d2e00e4c9e51",
+      "local_sha_verified": true,
+      "review": "Real comparison reopened. Distal legs read shortened and spread; pose too subtle as threat, consistent with RB08 #50. No animation observed.",
+      "qa": {
+        "cell": [
+          224,
+          192
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "diff_pixels": 739,
+        "upper_rows_0_129_exact": true,
+        "four_support_patches_exact": true
+      },
+      "state": "STATIC_HISTORICAL_ONLY; H02 FAIL, no interpolation v003/v005/v006",
+      "fallback": "K0/H01 + textual HOLD; no automatic attack; new complete artistic key only if a concrete future demand and RB10 authorization, no reopening H02 now"
+    }
+  },
+  "method_proposal_for_RB10_RB11": {
+    "adopt": "In existing character-rig skill, add optional seed-locked strip generation and common-scale registration when producing expressions or ordered full poses from an accepted seed. Prefer whole artistic key when silhouette/support/occlusion changes; do not apply normalizer bottom alignment to seated or portrait poses blindly. Portraits use face landmark anchor; standing uses soles/ground; keep frame zero exact only when cue begins from that frame.",
+    "external_scripts": [
+      "build_sprite_edit_canvas.py",
+      "normalize_sprite_strip.py",
+      "render_sprite_preview_sheet.py"
+    ],
+    "execution": "No installation or script execution; RB11 first reviews actual script code, license, dependencies, input/output, tests on copy, then adapt only reusable operations to existing tools; no external engine or mandatory plugin.",
+    "capability_check": {
+      "GitHub": "read and incremental PR available",
+      "Drive": "listing/search available",
+      "local_PIL_numpy_cv2": "import discovery available; Pillow/NumPy read-only raster comparisons executed",
+      "native_image_generation": "disabled here",
+      "private_server": "not accessed",
+      "H01_direct_playback": "not verified"
+    }
+  },
+  "new_graphics": 0,
+  "production_export": false,
+  "hardware": false
+}
