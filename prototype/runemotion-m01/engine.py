@@ -4,8 +4,9 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -43,6 +44,34 @@ def _equal(a: Any, b: Any) -> bool:
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return type(a) is type(b) and a == b
     return type(a) is type(b) and a == b
+
+
+def _validate_confirmed_result(request: dict[str, Any], result: Any,
+                               before_snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Reject resolver contradictions before a state/event can be committed."""
+    if not isinstance(result, dict) or not isinstance(result.get("resolved_action"), str):
+        raise PersistenceError("resolver returned an invalid result object")
+    for key in ("encounter_id", "phase_id", "event_id", "revision", "fixture_id", "intervention"):
+        if key in result and not _equal(result[key], request[key]):
+            raise ConflictError(f"resolver result {key} does not match request")
+    for key in ("persisted", "storage_receipt_valid", "campaign_write", "barrier_applied",
+                "actor_hit_confirmed", "ground_contact", "cover_reached", "defense_confirmed",
+                "counter_confirmed", "safe_anchor_confirmed", "route_verified"):
+        if key in result and type(result[key]) is not bool:
+            raise PersistenceError(f"resolver result {key} must be boolean")
+    for key in ("damage_applied", "cost_applied"):
+        value = result.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise PersistenceError(f"resolver result {key} must be a nonnegative integer")
+    for before, after in (("actor_position", "actor_position_after"),
+                          ("enemy_position", "enemy_position_after"),
+                          ("condition", "condition_after")):
+        if before in before_snapshot and after in result and result[after] is None:
+            raise PersistenceError(f"resolver result {after} is missing")
+    invalid = consistency_error(result)
+    if invalid:
+        raise ConflictError(f"resolver result violates RM02 consistency: {invalid}")
+    return result
 
 
 def evaluate(expression: dict[str, Any], facts: dict[str, Any]) -> bool:
@@ -83,6 +112,63 @@ def consistency_error(facts: dict[str, Any], rm02: dict[str, Any] | None = None)
         if evaluate(item["when"], facts):
             return item["reason"]
     return None
+
+
+def resolve_mvp_policy(intervention: str, facts: dict[str, Any]) -> dict[str, Any]:
+    """Pure M0 laboratory score policy. Inputs are explicit; no persistence or IO."""
+    if intervention not in {"A", "B", "O", "G01"} or not isinstance(facts, dict):
+        return {"rejected": True}
+    base, viable = facts.get("base_scores"), facts.get("viable")
+    if not isinstance(base, dict) or not isinstance(viable, dict):
+        return {"rejected": True}
+    scores: dict[str, int] = {}
+    for action in ("evade", "defend"):
+        score, can = base.get(action), viable.get(action)
+        if type(can) is not bool or (isinstance(score, bool) or not isinstance(score, int)):
+            return {"rejected": True}
+        if can:
+            scores[action] = score
+    if intervention == "A" and "evade" not in scores:
+        return {"rejected": True}
+    if intervention == "B" and "defend" not in scores:
+        return {"rejected": True}
+    if intervention == "G01" and (
+        facts.get("g01_eligible") is not True
+        or isinstance(facts.get("reserve"), bool)
+        or not isinstance(facts.get("reserve"), int)
+        or facts["reserve"] < 1
+    ):
+        return {"rejected": True}
+    if not scores:
+        return {"boundary": "TECH_CHECKPOINT", "action": None, "scores": scores}
+    if intervention == "A":
+        scores["evade"] += 2
+    elif intervention == "B":
+        scores["defend"] += 2
+    # Stable tie order comes from the RB06 portable contract.
+    action = max(("defend", "evade"), key=lambda item: (scores.get(item, -2**31), item == "defend"))
+    return {"action": action, "scores": scores, "rejected": False}
+
+
+def resolve_mvp_effect(intervention: str, facts: dict[str, Any]) -> dict[str, Any]:
+    """Pure candidate effect policy, gated by explicit verified inputs."""
+    reserve, damage = facts.get("reserve"), facts.get("base_damage")
+    result = {"barrier_applied": False, "cost_applied": 0,
+              "reserve_after": reserve, "damage_applied": damage,
+              "mitigation_confirmed": False}
+    if intervention != "G01":
+        return result
+    if facts.get("g01_eligible") is not True or reserve != 1 or type(reserve) is not int:
+        return {**result, "rejected": True}
+    # Missing contact/damage facts fail closed and spend nothing.
+    if (facts.get("g01_authorized_at_resolution") is not True
+            or facts.get("defense_confirmed") is not True
+            or facts.get("actor_hit_confirmed") is not True
+            or isinstance(damage, bool) or not isinstance(damage, int) or damage < 0):
+        return result
+    result.update(barrier_applied=True, cost_applied=1, reserve_after=reserve-1,
+                  damage_applied=max(damage-2, 0), mitigation_confirmed=True)
+    return result
 
 
 def project_reference(facts: dict[str, Any]) -> dict[str, Any]:
@@ -194,9 +280,8 @@ class EventStore:
         self.path = Path(path)
         self.fail_before_commit = fail_before_commit
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        with self._connect() as db:
+        with self._connection() as db:
             db.execute("PRAGMA journal_mode=WAL")
-            db.execute("PRAGMA synchronous=FULL")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS encounters(
                     encounter_id TEXT PRIMARY KEY,
@@ -217,11 +302,56 @@ class EventStore:
             """)
 
     def _connect(self) -> sqlite3.Connection:
-        db = sqlite3.connect(self.path, timeout=3.0, isolation_level=None)
-        db.row_factory = sqlite3.Row
-        return db
+        try:
+            db = sqlite3.connect(self.path, timeout=3.0, isolation_level=None)
+            db.row_factory = sqlite3.Row
+            # SQLite stores synchronous per connection, so set it for every
+            # connection that may participate in a write or read-back.
+            db.execute("PRAGMA synchronous=FULL")
+            return db
+        except sqlite3.Error as exc:
+            raise PersistenceError(f"database open/configuration failed: {exc}") from exc
+
+    @contextmanager
+    def _connection(self) -> Iterator[sqlite3.Connection]:
+        db = self._connect()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    @staticmethod
+    def _json(raw: str, label: str) -> dict[str, Any]:
+        try:
+            value = json.loads(raw)
+        except (json.JSONDecodeError, TypeError) as exc:
+            raise PersistenceError(f"stored {label} JSON is invalid") from exc
+        if not isinstance(value, dict):
+            raise PersistenceError(f"stored {label} JSON is not an object")
+        return value
+
+    @staticmethod
+    def _validate_request(request: Any) -> dict[str, Any]:
+        required = {"encounter_id", "phase_id", "event_id", "revision", "fixture_id", "intervention"}
+        if not isinstance(request, dict) or set(request) != required:
+            raise ConflictError("request schema is invalid")
+        for key in ("encounter_id", "phase_id", "event_id", "fixture_id", "intervention"):
+            if not isinstance(request[key], str) or not request[key] or len(request[key]) > 160:
+                raise ConflictError(f"request {key} is invalid")
+        revision = request["revision"]
+        if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
+            raise ConflictError("request revision is invalid")
+        if request["intervention"] not in {"A", "B", "O", "G01", "ADVANCE"}:
+            raise ConflictError("request intervention is invalid")
+        try:
+            canonical(request)
+        except (TypeError, ValueError) as exc:
+            raise ConflictError("request is not canonical JSON") from exc
+        return request
 
     def create(self, snapshot: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("encounter_id"), str):
+            raise PersistenceError("initial snapshot schema is invalid")
         db = self._connect()
         try:
             db.execute("BEGIN IMMEDIATE")
@@ -229,7 +359,14 @@ class EventStore:
                              (snapshot["encounter_id"],)).fetchone()
             if old:
                 db.execute("ROLLBACK")
-                return json.loads(old[0]), False
+                current, event = self.read_state(snapshot["encounter_id"])
+                if current is None:
+                    raise PersistenceError("existing encounter disappeared during read-back")
+                return current, False
+            occupied = db.execute("SELECT encounter_id FROM encounters LIMIT 1").fetchone()
+            if occupied:
+                db.execute("ROLLBACK")
+                raise ConflictError("database already belongs to a different encounter")
             db.execute("INSERT INTO encounters VALUES(?,?,?)", (
                 snapshot["encounter_id"], snapshot["revision"], canonical(snapshot)))
             db.execute("COMMIT")
@@ -239,37 +376,96 @@ class EventStore:
             raise PersistenceError(str(exc)) from exc
         finally:
             db.close()
-        readback = self.snapshot(snapshot["encounter_id"])
+        readback, event = self.read_state(snapshot["encounter_id"])
         if readback != snapshot:
             raise PersistenceError("initial snapshot read-back mismatch")
         return readback, True
 
+    def read_state(self, encounter_id: str) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+        """Read encounter and latest event from one SQLite snapshot and verify their relation."""
+        try:
+            with self._connection() as db:
+                db.execute("BEGIN")
+                encounter = db.execute("SELECT revision,snapshot_json FROM encounters WHERE encounter_id=?",
+                                       (encounter_id,)).fetchone()
+                latest = db.execute("SELECT * FROM events WHERE encounter_id=? ORDER BY revision DESC LIMIT 1",
+                                    (encounter_id,)).fetchone()
+                db.execute("COMMIT")
+        except sqlite3.Error as exc:
+            raise PersistenceError(f"consistent state read failed: {exc}") from exc
+        if not encounter:
+            if latest:
+                raise PersistenceError("event exists without its encounter row")
+            return None, None
+        snapshot = self._json(encounter["snapshot_json"], "encounter snapshot")
+        if snapshot.get("encounter_id") != encounter_id or snapshot.get("revision") != encounter["revision"]:
+            raise PersistenceError("encounter row identity/revision mismatch")
+        event = self._decode_event(latest) if latest else None
+        if snapshot.get("stage") not in {"ROUTE", "PRE_DECISION", "POST_COMMIT"}:
+            raise PersistenceError("encounter stage is not recognized")
+        if encounter["revision"] == 0:
+            if event is not None or snapshot.get("last_event_id") is not None:
+                raise PersistenceError("revision zero conflicts with event history")
+        else:
+            if event is None:
+                raise PersistenceError("committed snapshot has no event history")
+            if (event["snapshot"] != snapshot
+                    or event["request"].get("event_id") != snapshot.get("last_event_id")
+                    or event["request"].get("revision") != encounter["revision"]):
+                raise PersistenceError("snapshot/event identity mismatch")
+        if snapshot.get("stage") == "POST_COMMIT" and snapshot.get("finished") is False:
+            raise PersistenceError("terminal snapshot is marked unfinished")
+        return snapshot, event
+
     def snapshot(self, encounter_id: str) -> dict[str, Any] | None:
-        with self._connect() as db:
-            row = db.execute("SELECT snapshot_json FROM encounters WHERE encounter_id=?",
-                             (encounter_id,)).fetchone()
-        return json.loads(row[0]) if row else None
+        return self.read_state(encounter_id)[0]
 
     def latest_event(self, encounter_id: str) -> dict[str, Any] | None:
-        with self._connect() as db:
-            row = db.execute("SELECT * FROM events WHERE encounter_id=? ORDER BY revision DESC LIMIT 1",
-                             (encounter_id,)).fetchone()
-        return self._decode_event(row) if row else None
+        return self.read_state(encounter_id)[1]
 
     def event(self, identity: tuple[str, str, str]) -> dict[str, Any] | None:
-        with self._connect() as db:
+        encounter_id, phase_id, event_id = identity
+        with self._connection() as db:
+            db.execute("BEGIN")
             row = db.execute("SELECT * FROM events WHERE encounter_id=? AND phase_id=? AND event_id=?",
                              identity).fetchone()
-        return self._decode_event(row) if row else None
+            live = db.execute("SELECT revision,snapshot_json FROM encounters WHERE encounter_id=?",
+                              (encounter_id,)).fetchone()
+            latest = db.execute("SELECT event_id,revision FROM events WHERE encounter_id=? ORDER BY revision DESC LIMIT 1",
+                                (encounter_id,)).fetchone()
+            db.execute("COMMIT")
+        if not row:
+            return None
+        event = self._decode_event(row)
+        if not live or not latest or latest["event_id"] != event_id or latest["revision"] != event["request"]["revision"]:
+            raise PersistenceError("event is not the current encounter revision")
+        snapshot = self._json(live["snapshot_json"], "encounter snapshot")
+        if (live["revision"] != event["request"]["revision"] or snapshot != event["snapshot"]
+                or snapshot.get("last_event_id") != event_id):
+            raise PersistenceError("event read-back does not match current encounter snapshot")
+        return event
 
     def _decode_event(self, row: sqlite3.Row) -> dict[str, Any]:
-        request = json.loads(row["request_json"])
-        result = json.loads(row["result_json"])
-        snapshot = json.loads(row["snapshot_json"])
+        request = self._json(row["request_json"], "event request")
+        result = self._json(row["result_json"], "event result")
+        snapshot = self._json(row["snapshot_json"], "event snapshot")
+        request = self._validate_request(request)
+        if (request["encounter_id"] != row["encounter_id"]
+                or request["phase_id"] != row["phase_id"]
+                or request["event_id"] != row["event_id"]
+                or request["revision"] != row["revision"]):
+            raise PersistenceError("stored event identity/revision mismatch")
+        for key in ("encounter_id", "phase_id", "event_id", "revision", "fixture_id", "intervention"):
+            if key in result and not _equal(result[key], request[key]):
+                raise PersistenceError(f"stored event result {key} does not match request identity")
         digest = hashlib.sha256(canonical(request).encode("utf-8")).hexdigest()
         if digest != row["payload_sha256"]:
             raise PersistenceError("stored request hash/readback mismatch")
-        if snapshot.get("revision") != row["revision"]:
+        expected_stages = {"ROUTE", "PRE_DECISION"} if request["intervention"] == "ADVANCE" else {"POST_COMMIT"}
+        if (snapshot.get("revision") != row["revision"]
+                or snapshot.get("encounter_id") != row["encounter_id"]
+                or snapshot.get("last_event_id") != row["event_id"]
+                or snapshot.get("stage") not in expected_stages):
             raise PersistenceError("stored event snapshot/revision mismatch")
         # Only materialize POST_COMMIT flags after independent readback verifies
         # both rows and request identity. They are never trusted from resolver data.
@@ -282,7 +478,7 @@ class EventStore:
                 "payload_sha256": digest}
 
     def count(self) -> tuple[int, int]:
-        with self._connect() as db:
+        with self._connection() as db:
             e = db.execute("SELECT COUNT(*) FROM encounters").fetchone()[0]
             v = db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
         return int(e), int(v)
@@ -291,12 +487,16 @@ class EventStore:
                     before_snapshot: dict[str, Any], *, fault: str | None = None,
                     trace: list[str] | None = None) -> tuple[dict[str, Any], str, list[str]]:
         """Return (verified event, status, trace); detect replay before resolution."""
+        request = self._validate_request(request)
+        if not isinstance(before_snapshot, dict):
+            raise ConflictError("pre-decision snapshot is invalid")
         trace = trace if trace is not None else []
         trace.append("transaction_begin")
         key = tuple(request[k] for k in KEY_FIELDS)
         request_json = canonical(request)
         digest = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
         db = self._connect()
+        persistence_failure: Exception | None = None
         try:
             db.execute("BEGIN IMMEDIATE")
             old = db.execute("SELECT * FROM events WHERE encounter_id=? AND phase_id=? AND event_id=?",
@@ -315,17 +515,51 @@ class EventStore:
                               (request["encounter_id"],)).fetchone()
             if not live:
                 raise ConflictError("encounter not initialized")
-            live_snapshot = json.loads(live["snapshot_json"])
+            live_snapshot = self._json(live["snapshot_json"], "encounter snapshot")
+            is_advance = request["intervention"] == "ADVANCE"
+            allowed_stage = "ROUTE" if is_advance else "PRE_DECISION"
             if (live["revision"] != before_snapshot["revision"]
                     or live["revision"] + 1 != request["revision"]
                     or live_snapshot != before_snapshot
-                    or live_snapshot.get("stage") != "PRE_DECISION"):
-                raise ConflictError("stale revision or encounter is no longer PRE_DECISION")
+                    or live_snapshot.get("stage") != allowed_stage
+                    or live_snapshot.get("finished") is True):
+                raise ConflictError("stale revision or encounter is not at the required stage")
             trace.append("resolve_start")
             result = result_factory() if callable(result_factory) else result_factory
-            after = dict(before_snapshot)
-            after.update(revision=request["revision"], stage="POST_COMMIT", phase_id="POST_COMMIT",
-                         last_event_id=request["event_id"], resolved_action=result["resolved_action"])
+            if is_advance:
+                if not isinstance(result, dict) or result.get("node_before") != before_snapshot.get("node"):
+                    raise PersistenceError("advance result does not match current node")
+                after = dict(before_snapshot)
+                patch = result.get("snapshot_patch")
+                if not isinstance(patch, dict):
+                    raise PersistenceError("advance result has no snapshot patch")
+                after.update(patch)
+                if after.get("node") == before_snapshot.get("node"):
+                    raise ConflictError("advance did not change the node")
+                expected_node = {"E": "U", "U": "G", "G": "C"}.get(before_snapshot.get("node"))
+                if after.get("node") != expected_node:
+                    raise ConflictError("advance did not follow the next MVP node")
+                if not isinstance(after.get("campaign_write"), bool) or after["campaign_write"]:
+                    raise PersistenceError("advance cannot write campaign state")
+                after.update(revision=request["revision"], last_event_id=request["event_id"])
+                after["phase_id"] = "A20.S04" if after["node"] == "C" else "MVP01.ROUTE"
+            else:
+                result = _validate_confirmed_result(request, result, before_snapshot)
+                after = dict(before_snapshot)
+                after.update(revision=request["revision"], stage="POST_COMMIT", phase_id="POST_COMMIT",
+                             last_event_id=request["event_id"], resolved_action=result["resolved_action"])
+                if before_snapshot.get("mode") == "mvp01":
+                    after["finished"] = True
+                    if "reserve_after" in result:
+                        reserve_after = result["reserve_after"]
+                        if isinstance(reserve_after, bool) or not isinstance(reserve_after, int) or reserve_after < 0:
+                            raise PersistenceError("MVP01 resolver returned an invalid reserve")
+                        after["reserve"] = reserve_after
+            for source, target in (("actor_position_after", "actor_position"),
+                                   ("enemy_position_after", "enemy_position"),
+                                   ("condition_after", "condition")):
+                if source in result:
+                    after[target] = result[source]
             stored_result = dict(result, persisted=False, storage_receipt_valid=False)
             db.execute("UPDATE encounters SET revision=?,snapshot_json=? WHERE encounter_id=?",
                        (request["revision"], canonical(after), request["encounter_id"]))
@@ -343,15 +577,29 @@ class EventStore:
             if db.in_transaction:
                 db.execute("ROLLBACK")
             raise
-        except (sqlite3.Error, OSError) as exc:
+        except (PersistenceError, sqlite3.Error, OSError, ValueError, TypeError) as exc:
             if db.in_transaction:
-                db.execute("ROLLBACK")
-            raise PersistenceError(str(exc)) from exc
+                try:
+                    db.execute("ROLLBACK")
+                except sqlite3.Error:
+                    pass
+            persistence_failure = exc
         finally:
             db.close()
 
-        event = self.event(key)
-        snapshot = self.snapshot(request["encounter_id"])
+        if persistence_failure is not None:
+            # COMMIT can fail after SQLite has durably completed it. Reconcile
+            # by immutable event identity and exact request before allowing retry.
+            try:
+                event = self.event(key)
+                if event and event["request"] == request:
+                    trace.append("readback_ok")
+                    return event, "replay", trace
+            except PersistenceError:
+                pass
+            raise PersistenceError(f"write/readback not confirmed: {type(persistence_failure).__name__}") from persistence_failure
+
+        snapshot, event = self.read_state(request["encounter_id"])
         if not event or not snapshot or snapshot != after or event["snapshot"] != after:
             raise PersistenceError("commit readback did not match event and encounter rows")
         if event["payload_sha256"] != digest:
