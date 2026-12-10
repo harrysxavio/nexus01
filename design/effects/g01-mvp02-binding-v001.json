@@ -1,0 +1,348 @@
+{
+  "schema": "rb04-g01-mvp02-binding-v001",
+  "owner": "RB04",
+  "status": "laboratory_binding_parameters_verified_offline_pending_RB11_integration",
+  "scope": {
+    "work_order": "MVP-02",
+    "runtime_fixture_id": "MVP01",
+    "snapshot_mode": "mvp01",
+    "node": "C",
+    "phase_scene": "A20.S04",
+    "namespace_only": true,
+    "legacy_fixtures_unchanged": true,
+    "campaign_write": false,
+    "not_physical_geometry": true
+  },
+  "sources": {
+    "order": {
+      "path": "docs/RB10_MVP_JUGABLE_01.md",
+      "blob": "7369d3f2d800ff2772968e59f7ec264714a80c6b"
+    },
+    "base_pr": 49,
+    "base_merge_commit": "3e7a2bcbbc727f56ee97706a38cbcd779823ce46",
+    "historic_binding": {
+      "path": "design/effects/rm06-m01-vfx-binding-v002.json",
+      "blob": "22d3b3c3253ccbd9fd07e9cb2dea4a9c5656acc7",
+      "unchanged": true
+    },
+    "layout": {
+      "path": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+      "blob": "c0dcbcc31a7d123327a713789988a0b36d8a054f",
+      "unchanged": true
+    }
+  },
+  "mapping": {
+    "intervention": "G01",
+    "effect_id": "BARRIER",
+    "cue_id": "VFX_G01",
+    "target": "Tovan",
+    "modifier_only": true,
+    "one_local_intervention": true
+  },
+  "asset": {
+    "path": "design/effects/v002/G01/G01_atlas.png",
+    "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+    "bytes": 341328,
+    "format": "PNG RGBA",
+    "atlas": [
+      960,
+      480
+    ],
+    "cell": [
+      160,
+      160
+    ],
+    "grid": [
+      6,
+      3
+    ],
+    "order": "row_major_left_to_right_top_to_bottom",
+    "frames": 18,
+    "frame_durations_ms": [
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      90,
+      100,
+      100,
+      100,
+      90,
+      90,
+      90,
+      100,
+      100,
+      110,
+      130,
+      150
+    ],
+    "frame_starts_ms": [
+      0,
+      90,
+      180,
+      270,
+      360,
+      450,
+      540,
+      630,
+      730,
+      830,
+      930,
+      1020,
+      1110,
+      1200,
+      1300,
+      1400,
+      1510,
+      1640
+    ],
+    "duration_ms": 1790,
+    "loop": false,
+    "pivot": [
+      80,
+      145
+    ],
+    "art_direction": "owner_approved_existing",
+    "frame_source_rect": "[160*(i%6),160*floor(i/6),160,160]",
+    "runtime_new_asset": false
+  },
+  "binding": {
+    "canvas": [
+      410,
+      502
+    ],
+    "camera": "CONTEXTO v004",
+    "recipient_ground_screen": [
+      104,
+      274
+    ],
+    "recipient_anchor_source": "snapshot.actor_position in C must equal layout.actors.Tovan.start; validate exact MVP01 common-state anchor, do not infer navigation",
+    "tovan_scale": 2,
+    "effect_scale": 1.25,
+    "destination_cell": [
+      200,
+      200
+    ],
+    "destination_top_left": [
+      4,
+      93
+    ],
+    "rounding": "nearest integer, half-up; exact y=274-145*1.25=92.75 -> 93",
+    "sampling": "nearest neighbor, no interpolation across atlas cells; crop cell then scale",
+    "viewport_xyxy_exclusive": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "destination_visible_alpha_union_xyxy_exclusive": [
+      24,
+      110,
+      203,
+      278
+    ],
+    "layer_order": [
+      "existing_C_background",
+      "G01_clipped_rear_only",
+      "existing_Hilandera_K0",
+      "existing_T01_Tovan",
+      "HUD"
+    ],
+    "occlusion": "MVP-only luminous rear manifestation, no unvalidated front mask; column is baked into background, the glow can overlay it locally; not physical enclosure or collision. Keep actor opaque pixels exact. Do not overlay atlas directly over baked actor image. Recompose same verified sources or equivalent per-frame actor-alpha occlusion with byte-checked output; keep frame coordinates unchanged.",
+    "start_ms": 0,
+    "start_reference": "first presented SUPPORT frame after confirmed commit+readback, not click or HOLD",
+    "duration_ms": 1790,
+    "contact_ms": null,
+    "contact_reason": "sequential SUPPORT not a contact cue; no physical contact timing required or fabricated",
+    "next_beat_earliest_ms": 1790,
+    "skip": "stop playback only; same persisted result",
+    "resume": "show stored result, do not automatically replay animation"
+  },
+  "source_assets_verified_local": [
+    {
+      "role": "C_background",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "bytes": 434298,
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "role": "T01_atlas",
+      "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
+      "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+      "bytes": 14260,
+      "dimensions": [
+        384,
+        112
+      ],
+      "top_left": [
+        8,
+        58
+      ],
+      "scale": 2,
+      "cell": [
+        96,
+        112
+      ]
+    },
+    {
+      "role": "K0",
+      "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
+      "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "bytes": 40087,
+      "dimensions": [
+        224,
+        192
+      ],
+      "top_left": [
+        182,
+        80
+      ],
+      "scale": 1
+    }
+  ],
+  "offline_qa": {
+    "method": "read original Drive PNGs and compare SHA256 against current manifest/layout; Pillow RGBA crop original 18 cells, resize each 200x200 nearest, alpha composite at (4,93), clip viewport, recompose K0 and each of four T01 cells; compare against same composition without effect",
+    "hash_matches": 4,
+    "hash_total": 4,
+    "frame_pose_pairs": 72,
+    "opaque_actor_pixels_unchanged_pass": 72,
+    "enemy_alpha_nonoverlap_pass": 72,
+    "outside_viewport_pixels_unchanged_pass": 72,
+    "nonempty_frames": 16,
+    "transparent_endpoints": [
+      0,
+      17
+    ],
+    "alpha_retained_fraction_nonempty_min": 0.959584,
+    "alpha_retained_fraction_weighted": 0.970876015845378,
+    "alpha_retained_by_frame": [
+      null,
+      0.983905,
+      0.984582,
+      0.988663,
+      0.978724,
+      0.971219,
+      0.970595,
+      0.971503,
+      0.968749,
+      0.965748,
+      0.959584,
+      0.960371,
+      0.972538,
+      0.975219,
+      0.975891,
+      0.989157,
+      1,
+      null
+    ],
+    "static_samples_inspected": [
+      3,
+      7,
+      11,
+      15
+    ],
+    "visual_scope": "legible local rear barrier at torso/feet, face visible; no claim complete dome, perceptual approval, exact private C packaged composite, live browser playback or physical QA"
+  },
+  "runtime_handoff": {
+    "gating": "RB11 validate private local asset bytes and decode, C layout+actor source hashes, renderer viewport/layer/timing; then enable MVP-only server binding. Derive eligibility from authoritative verified snapshot and validated metadata, never from browser flags; reserve==1 integer, PRE_DECISION C, ordinary action viable, G01 authorized, target and effect valid, required asset available. Missing gate -> hide G01, ordinary A/B/O unaffected. Scope mode=mvp01 AND fixture_id=MVP01. Do not modify historic v002/default G01 hidden.",
+    "changes": [
+      {
+        "path": "prototype/runemotion-m01/rm09_cli.py",
+        "correction": "MVP01 announce currently hardcodes G01; use actual eligibility in this namespace; connect verified binding availability to SUPPORT projection of committed event, not fresh reserve; keep historical fixture branches unchanged. Use existing resolver/Store and RB06 policy. Do not pretend played cue when no player executed."
+      },
+      {
+        "path": "tools/nexus-studio/rm09_bridge.py",
+        "correction": "Constructor allow_g01 defaults false and announce removes G01 unconditionally. Replace unconditional exclusion with MVP01-only verified binding+eligibility gate, validate submit against same announced choices server-side, not just JS. On initial successful committed response pass only confirmed SUPPORT cue to existing presentation; no play on replay/resume or save failure. Reserve already spent cannot invalidate historical fact."
+      },
+      {
+        "path": "tools/nexus-studio/app.py",
+        "correction": "Inject server-controlled validated binding availability into bridge; include existing G01 atlas as resource from verified private storage, no arbitrary path or remote fetch."
+      },
+      {
+        "path": "tools/nexus-studio/static/app.js",
+        "correction": "renderMvpStage currently hardcodes A/B/O, announceMvp rejects G01, continueMvp also rejects it. Derive options from returned presentation. Show G01 only if server offers; use explicit select+confirm. Draw frame sequence after verified receipt and only confirmed effect; after 1790ms (or explicit skip) present actual damage/reserve from receipt. Never run resolver in JS. Preserve single event, failure/retry/reload safeguards. No auto timer in HOLD."
+      }
+    ],
+    "postcommit_requires": [
+      "snapshot.mode=mvp01",
+      "event.fixture_id=MVP01",
+      "event.intervention=G01",
+      "event.persisted=true",
+      "event.storage_receipt_valid=true",
+      "trace includes readback_ok",
+      "event.g01_authorized_at_resolution=true",
+      "event.barrier_applied=true",
+      "event.mitigation_confirmed=true",
+      "current presentation binding verified",
+      "asset decoded",
+      "status=ok, new committed event not replay"
+    ],
+    "text": "Use actual persisted damage_applied/cost_applied/reserve_after. RM02 narrative barrier clause only if every predicate (including impact_confirmed and mitigation_before_actor_confirmed) is explicitly satisfied; #49 result does not expose those two facts, so use neutral persisted-result labels, not that prose. Do not synthesize facts from VFX."
+  },
+  "acceptance": {
+    "owner": "RB11 execution, RB06 independent functional gate, RB04 visual binding review",
+    "initial_same_state": {
+      "reserve": 1,
+      "position": [
+        104,
+        274
+      ],
+      "base_scores": {
+        "evade": 1,
+        "defend": 2
+      },
+      "viable": [
+        "evade",
+        "defend"
+      ]
+    },
+    "vectors": [
+      {
+        "case": "B",
+        "expected": {
+          "resolved_action": "defend",
+          "damage_applied": 3,
+          "cost_applied": 0,
+          "reserve_after": 1,
+          "barrier_applied": false
+        }
+      },
+      {
+        "case": "G01",
+        "expected": {
+          "resolved_action": "defend",
+          "damage_applied": 1,
+          "cost_applied": 1,
+          "reserve_after": 0,
+          "barrier_applied": true,
+          "mitigation_confirmed": true
+        }
+      },
+      {
+        "case": "not_eligible_missing_binding_or_asset",
+        "expected": "G01 not offered/rejected; no event or debit; A/B/O usable"
+      },
+      {
+        "case": "storage_fail_before_commit",
+        "expected": "no presentation, no debit; recover safely"
+      },
+      {
+        "case": "reload_duplicate_skip_after_commit",
+        "expected": "one pulse-1, no second debit/resolve, stored result retained, no automatic replay"
+      },
+      {
+        "case": "legacy",
+        "expected": "G01 hidden and rejected, Q01-Q46 unaffected"
+      }
+    ],
+    "evidence_required": "RB11 publish build+commit, source SHA check, actual browser desktop/mobile screenshot or recording showing G01 offered, confirmed play at (4,93) without HUD/actor damage, real frame timing/skip, B and G01 receipts and independent SQLite counts, regression historical. Verify actual published evidence before closure.",
+    "integration": "NOT_VERIFIED",
+    "physical": "NOT_VERIFIED"
+  }
+}
