@@ -329,6 +329,8 @@ def main(argv: list[str] | None = None) -> int:
                                            "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True}})
                     return 0
                 event = store.lab_latest_event(namespace)
+                if event and event.get("snapshot") != snapshot:
+                    raise PersistenceError("A01 snapshot differs from its last committed event")
                 emit({"status": "replay" if event else "ok", "snapshot": snapshot,
                       "event": event["result"] if event else None, "trace": ["readback_ok"],
                       "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
@@ -343,7 +345,8 @@ def main(argv: list[str] | None = None) -> int:
             event, status = store.lab_commit_once(
                 namespace, request, lambda before, action: resolve_a01_action(before, action))
             emit({"status": status, "snapshot": event["snapshot"], "event": event["result"],
-                  "trace": ["transaction_begin", "resolve_start", "commit_ok", "readback_ok"],
+                  "trace": (["readback_ok"] if status == "replay" else
+                            ["transaction_begin", "resolve_start", "commit_ok", "readback_ok"]),
                   "presentation": {"mode": "a01_lab", "choices": [], "logical_cues": [],
                                    "played_cues": [], "text_id": event["snapshot"].get("text_id"),
                                    "boundary": None, "fallback": False}})

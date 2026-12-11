@@ -31,6 +31,11 @@ DEFAULT_CLI = REPO_ROOT / "prototype/runemotion-m01/rm09_cli.py"
 HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 STATUSES = {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto", "Histórico", "Sin clasificación confirmada"}
 PORTAL_REVIEW_STATUSES = STATUSES - {"Aprobado", "Rechazado"}
+OWNER_REVIEW_EVIDENCE_MARKERS = (
+    "qa", "review", "comparison", "overlay", "sheet", "preview", "key pose",
+    "technical", "historical", "duplicate", "context-v004", "camera c",
+    "base-v014", "base v014",
+)
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif"}
 TEXT_MIME = {".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8",
              ".json": "application/json; charset=utf-8", ".csv": "text/csv; charset=utf-8",
@@ -43,6 +48,16 @@ TEXT_MIME = {".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def owner_decision_required(asset: dict[str, Any], status: str | None = None) -> bool:
+    """Only offer owner art decisions for actual visual candidates, never QA evidence."""
+    label = " ".join(str(asset.get(key) or "") for key in
+                     ("label", "name", "source_path", "category", "kind")).casefold()
+    effective = status if status is not None else asset.get("status")
+    return (asset.get("resource_type") == "image"
+            and effective == "Candidato"
+            and not any(marker in label for marker in OWNER_REVIEW_EVIDENCE_MARKERS))
 
 
 class StudioApplication:
@@ -358,6 +373,7 @@ class StudioApplication:
             item = dict(asset)
             item["source_status"] = item["status"]
             item["status"] = portal_status.get((item["id"], item.get("sha256")), item["status"])
+            item["decision_required"] = owner_decision_required(item, item["status"])
             item["url"] = f"{self.base_path}/api/v1/assets/{item['id']}/file"
             item["thumbnail_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/thumbnail" if item.get("thumbnail") else item["url"]
             if item.get("extension") == ".svg" and not item.get("thumbnail"):
@@ -1510,7 +1526,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             session_id = parts[4]
             action = data.get("action")
             expected_revision = data.get("expected_revision")
-            if action not in {"ask_private", "examine_seal", "observe", "guard_closed", "close"}:
+            if action not in {"ask_private", "examine_seal", "observe", "mediate", "guard_closed", "close"}:
                 self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción A01 inválida."})
                 return
             if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:

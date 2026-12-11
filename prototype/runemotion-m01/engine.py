@@ -172,7 +172,7 @@ def resolve_mvp_effect(intervention: str, facts: dict[str, Any]) -> dict[str, An
 
 
 SANCTUARY_ACTIONS = {"walk", "study", "rest", "autonomous", "guide_suggest", "ambient_toggle"}
-A01_ACTIONS = {"ask_private", "examine_seal", "observe", "guard_closed", "close"}
+A01_ACTIONS = {"ask_private", "examine_seal", "observe", "mediate", "guard_closed", "close"}
 
 
 def initial_sanctuary_snapshot(namespace: str) -> dict[str, Any]:
@@ -233,6 +233,24 @@ def initial_a01_snapshot(namespace: str) -> dict[str, Any]:
             "last_event_id": None}
 
 
+def _a01_default_consent_context() -> dict[str, Any]:
+    # These are facts established by the authored S02 passage, not client input.
+    # The resolver still validates every prerequisite before producing either outcome.
+    return {
+        "maela_present": True, "ivar_present": True,
+        "conversation_voluntary": True, "letter_sealed": True,
+        "maela_custodian": True, "ivar_handwriting_recognition_confirmed": True,
+        "ivar_not_addressee_acknowledged": True, "private_conversation_possible": True,
+        "npc_context_valid": True, "mediation_viable": True, "custody_viable": True,
+        "maela_mediation_decision": "pending", "maela_private_share_decision": "pending",
+        "maela_custody_decision": "accepted", "ivar_invitation_decision": "pending",
+    }
+
+
+def _a01_context_valid(context: Any, keys: tuple[str, ...]) -> bool:
+    return isinstance(context, dict) and all(context.get(key) is True for key in keys)
+
+
 def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
     """A01 lab reducer. It commits only authored facts and never grants NPC consent."""
     if action not in A01_ACTIONS or snapshot.get("experience") != "a01":
@@ -247,24 +265,76 @@ def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str,
         elif action == "examine_seal":
             facts.append("letters_lintel_seen")
         after.update(stage="S02", scene_id="A01.S02", text_id=action,
-                     facts=facts, decision="pending")
+                     facts=facts, decision="pending",
+                     consent_context=_a01_default_consent_context())
         result.update(scene_id="A01.S02", text_id=action,
                       fact=facts[-1] if action != "observe" else None)
-    elif snapshot.get("stage") == "S02" and action == "guard_closed":
-        facts.append("letters_guarded")
-        after.update(stage="END", scene_id="A01.END", text_id="guarded",
-                     facts=facts, decision="letters_guarded",
-                     memory="closed_envelope")
-        result.update(scene_id="A01.END", text_id="guarded",
-                      fact="letters_guarded", memory="closed_envelope",
-                      npc_consent_inferred=False)
+    elif snapshot.get("stage") == "S02" and action in {"mediate", "guard_closed"}:
+        context = snapshot.get("consent_context")
+        required = ("maela_present", "ivar_present", "conversation_voluntary", "letter_sealed",
+                    "maela_custodian", "ivar_handwriting_recognition_confirmed",
+                    "ivar_not_addressee_acknowledged", "private_conversation_possible", "npc_context_valid")
+        valid = _a01_context_valid(context, required)
+        evidence = {
+            "scene_id": "A01.S02",
+            **({key: context.get(key) for key in required} if isinstance(context, dict) else {}),
+            "actual_raider_action": action,
+            "maela_custody_decision": context.get("maela_custody_decision") if isinstance(context, dict) else None,
+        }
+        family = None
+        if action == "mediate":
+            consent = (valid and context.get("mediation_viable") is True
+                       and context.get("maela_mediation_decision") not in {"rejected", "withdrawn"}
+                       and context.get("maela_private_share_decision") not in {"rejected", "withdrawn"}
+                       and context.get("ivar_invitation_decision") not in {"rejected", "withdrawn"})
+            if consent:
+                # Authored A01-CONSENT-001 policy for this exact, validated S02 context.
+                evidence.update(maela_mediation_decision="accepted", sealed_turn_confirmed=True,
+                                reverse_addressee="Maela", maela_private_share_decision="accepted",
+                                maela_invitation_confirmed=True, ivar_invitation_decision="accepted")
+                family = "letters_consent"
+            elif (valid and context.get("custody_viable") is True
+                  and context.get("maela_custody_decision") == "accepted"):
+                # A suggestion to mediate is not consent. Maela may independently retain custody.
+                evidence.update(maela_mediation_decision=context.get("maela_mediation_decision"),
+                                sealed_turn_confirmed=None, reverse_addressee=None,
+                                maela_private_share_decision=context.get("maela_private_share_decision"),
+                                maela_invitation_confirmed=None,
+                                ivar_invitation_decision=context.get("ivar_invitation_decision"))
+                evidence["actual_raider_action"] = "guard_closed"
+                family = "letters_guarded"
+        elif (valid and context.get("custody_viable") is True
+              and context.get("maela_custody_decision") == "accepted"):
+            family = "letters_guarded"
+            evidence.update(sealed_turn_confirmed=None, reverse_addressee=None,
+                            maela_mediation_decision=None, maela_private_share_decision=None,
+                            maela_invitation_confirmed=None, ivar_invitation_decision=None)
+        if family:
+            facts.append(family)
+            memory = "table_for_two" if family == "letters_consent" else "closed_envelope"
+            selector = "s03a" if family == "letters_consent" else "s03b"
+            text_id = "consent" if family == "letters_consent" else "guarded"
+            after.update(stage="END", scene_id="A01.END", text_id=text_id,
+                         facts=facts, decision=family, memory=memory)
+            result.update(scene_id="A01.END", text_id=selector, output_selector=selector,
+                          fact=family, memory=memory, npc_consent_inferred=False,
+                          consent_evidence=evidence, decision=family)
+        else:
+            # Unknown, withdrawn, or invalid context remains pending with no outcome.
+            after.update(decision="pending")
+            result.update(scene_id="A01.S02", text_id="pending", npc_consent_inferred=False,
+                          consent_evidence=evidence, pending=True)
     elif snapshot.get("stage") == "END" and action == "close":
+        families = [fact for fact in facts if fact in {"letters_consent", "letters_guarded"}]
+        if len(families) != 1 or snapshot.get("decision") != families[0]:
+            raise ConflictError("A01 terminal family is missing or inconsistent")
+        family = families[0]
         facts.append("A01_seen")
         after.update(stage="DONE", scene_id="A01.END", text_id="closing",
                      facts=facts, finished=True,
-                     chronicle=[*snapshot.get("chronicle", []), "letters_guarded"])
+                     chronicle=[*snapshot.get("chronicle", []), family])
         result.update(scene_id="A01.END", text_id="closing", fact="A01_seen",
-                      chronicle_entry="letters_guarded", finished=True)
+                      chronicle_entry=family, finished=True, decision=family)
     else:
         raise ConflictError("A01 action is not available in the current scene")
     after["revision"] = int(snapshot["revision"]) + 1
@@ -477,6 +547,13 @@ class EventStore:
                 if old["request_json"] != request_json:
                     db.execute("ROLLBACK")
                     raise ConflictError("lab event ID has a different payload")
+                live = db.execute("SELECT revision,snapshot_json FROM lab_states WHERE namespace=?",
+                                  (namespace,)).fetchone()
+                committed_snapshot = self._json(old["snapshot_json"], "lab event snapshot")
+                if (not live or live["revision"] < old["revision"]
+                        or self._json(live["snapshot_json"], "lab snapshot") != committed_snapshot):
+                    db.execute("ROLLBACK")
+                    raise ConflictError("lab replay current state does not match committed event")
                 old_event = {"request": self._json(old["request_json"], "lab event request"),
                              "result": self._json(old["result_json"], "lab event result"),
                              "snapshot": self._json(old["snapshot_json"], "lab event snapshot"),
@@ -492,6 +569,12 @@ class EventStore:
                 db.execute("ROLLBACK")
                 raise ConflictError("lab state is missing or stale")
             before = self._json(live["snapshot_json"], "lab snapshot")
+            prior = db.execute("SELECT revision,snapshot_json FROM lab_events WHERE namespace=? ORDER BY revision DESC LIMIT 1",
+                               (namespace,)).fetchone()
+            if prior and (prior["revision"] != live["revision"]
+                          or self._json(prior["snapshot_json"], "prior lab event snapshot") != before):
+                db.execute("ROLLBACK")
+                raise ConflictError("lab live state differs from the last committed event")
             result, after = reducer(before, request["action"])
             if (not isinstance(result, dict) or not isinstance(after, dict)
                     or after.get("namespace") != namespace
