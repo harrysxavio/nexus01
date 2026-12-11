@@ -114,6 +114,39 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
                          "/studio/api/v1/assets/id-0/frames/frame-001.png")
         self.assertEqual(self.call("/api/v1/animation-lab/manifest",identity=None)[0],401)
 
+    def test_effects_lab_resolves_registry_paths_and_sha_without_enabling_runtime(self):
+        mirror=self.data/"drive-mirror"
+        registry=mirror/"design/effects/v025/skills_registry.json"
+        registry.parent.mkdir(parents=True)
+        record={"revision":"v025","skills":[{"skill_id":"G01","effect_id":"VFX_G01",
+                "name":"Sello del guardián","origin":"Raider","mechanic":"BARRIER",
+                "description":"Visual QA only","anchor":"candidate","revision":"v002",
+                "status":"art_approved","art_approval":"direction_approved",
+                "assignment_status":"unassigned","gif":"v002/G01/G01_preview.gif",
+                "atlas":"v002/G01/G01_atlas.png"}]}
+        registry.write_text(json.dumps(record),encoding="utf-8")
+        gif_rel="design/effects/v002/G01/G01_preview.gif"
+        atlas_rel="design/effects/v002/G01/G01_atlas.png"
+        gif=mirror/gif_rel;atlas=mirror/atlas_rel;gif.parent.mkdir(parents=True)
+        gif.write_bytes(b"verified-gif");atlas.write_bytes(b"verified-atlas")
+        def asset(path,label):
+            raw=(mirror/path).read_bytes();digest=hashlib.sha256(raw).hexdigest()
+            return {"id":digest,"source":"drive","source_path":path,"sha256":digest,
+                    "label":label,"name":label,"frame_count":2 if path.endswith("gif") else 1,
+                    "frame_delays_ms":[80,120] if path.endswith("gif") else [],
+                    "width_px":160,"height_px":160}
+        catalog=[asset("design/effects/v025/skills_registry.json","registry"),
+                 asset(gif_rel,"G01 GIF"),asset(atlas_rel,"G01 atlas")]
+        with patch.object(self.app,"assets",return_value=catalog):
+            self.app.drive_root=mirror
+            status,raw,_,_=self.call("/api/v1/effects/manifest")
+            self.assertEqual(status,200)
+            family=json.loads(raw)["families"][0]
+            self.assertEqual(family["gif"]["sha256"],catalog[1]["sha256"])
+            self.assertEqual(family["gif"]["frame_count"],2)
+            self.assertIn("sujeta a RB04/RB06",family["runtime_state"])
+            self.assertEqual(len(family["gif"]["frame_urls"]),2)
+
     def test_real_resource_bytes_are_served_by_sha_and_outside_repo(self):
         asset=self.assets[2]
         status,raw,content_type,_=self.call(f"/api/v1/assets/{asset['id']}/file")

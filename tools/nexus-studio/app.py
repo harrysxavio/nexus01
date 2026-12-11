@@ -475,6 +475,62 @@ class StudioApplication:
             }
         return manifest
 
+    def effects_manifest(self) -> dict[str, Any]:
+        """Resolve RB04's visual family registry to exact, locally verified catalog assets."""
+        try:
+            registry_asset = next((a for a in self.assets()
+                                   if a.get("source") == "drive"
+                                   and a.get("source_path") == "design/effects/v025/skills_registry.json"), None)
+            if registry_asset is None:
+                raise RuntimeError("Registro RB04 v025 pendiente de recepción.")
+            registry_path = self.resource_path(registry_asset)
+            if registry_path is None or hashlib.sha256(registry_path.read_bytes()).hexdigest() != registry_asset.get("sha256"):
+                raise RuntimeError("Registro RB04 v025 no supera la verificación SHA.")
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            if registry.get("revision") != "v025" or not isinstance(registry.get("skills"), list):
+                raise RuntimeError("Registro RB04 v025 inválido.")
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError("No se pudo leer el registro visual RB04 v025.") from exc
+
+        by_path = {(a.get("source"), a.get("source_path")): a for a in self.assets()}
+        families = []
+        for skill in registry["skills"]:
+            family = {key: skill.get(key) for key in (
+                "skill_id", "effect_id", "name", "origin", "mechanic", "description",
+                "anchor", "revision", "status", "art_approval", "assignment_status")}
+            for key in ("gif", "atlas"):
+                rel = skill.get(key)
+                rel_path = Path("design/effects") / str(rel or "")
+                normalized = rel_path.as_posix()
+                item = by_path.get(("drive", normalized)) if not rel_path.is_absolute() and ".." not in rel_path.parts else None
+                target = self.resource_path(item) if item else None
+                try:
+                    verified = bool(target and hashlib.sha256(target.read_bytes()).hexdigest() == item.get("sha256"))
+                except OSError:
+                    verified = False
+                family[key] = None
+                if verified:
+                    frames = int(item.get("frame_count") or 0)
+                    family[key] = {
+                        "asset_id": item["id"], "label": item.get("label") or item.get("name"),
+                        "source_path": normalized, "sha256": item["sha256"],
+                        "width_px": item.get("width_px"), "height_px": item.get("height_px"),
+                        "frame_count": frames,
+                        "duration_ms": sum(item.get("frame_delays_ms") or []) or None,
+                        "url": f"{self.base_path}/api/v1/assets/{item['id']}/file",
+                        "frame_urls": [f"{self.base_path}/api/v1/assets/{item['id']}/frames/frame-{n:03d}.png"
+                                       for n in range(1, min(frames, 120) + 1)] if key == "gif" else [],
+                        "state": "Disponible · SHA verificado",
+                    }
+                else:
+                    family[key] = {"source_path": normalized, "state": "Pendiente de recepción o SHA divergente"}
+            family["runtime_state"] = "Reproducción gráfica solamente; sin binding funcional autorizado"
+            if family["skill_id"] == "G01":
+                family["runtime_state"] = "Binding visual candidato; integración funcional sujeta a RB04/RB06"
+            families.append(family)
+        return {"schema": "nexus-rb04-visual-families-v025", "revision": "v025",
+                "registry_sha256": registry_asset["sha256"], "families": families}
+
     def start_sync(self) -> bool:
         with self.sync_guard:
             if self.sync_thread and self.sync_thread.is_alive():
@@ -982,6 +1038,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/animation-lab/manifest":
             try:
                 self.send_json(HTTPStatus.OK, self.app.animation_lab_manifest())
+            except RuntimeError as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/effects/manifest":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.effects_manifest())
             except RuntimeError as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return
