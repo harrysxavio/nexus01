@@ -1,0 +1,495 @@
+{
+  "schema": "rb04-g01-depth-binding-v003",
+  "record_id": "RB04:VFX_G01:depth-v003",
+  "resource_id": "VFX_G01",
+  "discipline": "RB04",
+  "category": "effect",
+  "title": "G01 · Sello del Guardián — profundidad selectiva",
+  "revision": "depth-v003",
+  "classification": "confirmed",
+  "lifecycle": "candidate",
+  "approval": {
+    "state": "candidate",
+    "scope": "art",
+    "authority": "propietario/RB10",
+    "evidence": [
+      {
+        "kind": "repo_manifest",
+        "locator": "design/effects/g01-mvp02-binding-v001.json"
+      }
+    ]
+  },
+  "scope": "MVP01 laboratory presentation only; no change to effect, eligibility, rules, mitigation, cost, persisted event, fixture namespaces, or new mechanics.",
+  "original": {
+    "path": "design/effects/v002/G01/G01_atlas.png",
+    "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+    "bytes": 341328,
+    "dimensions": [
+      960,
+      480
+    ],
+    "approval": "original art direction approved; approval not inherited by derived foreground",
+    "retained_unchanged": true
+  },
+  "artifacts": [
+    {
+      "artifact_id": "front",
+      "role": "spritesheet",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/G01_front_selective_atlas.png",
+      "sha256": "fbe70d27b1c0e98e9d97427f8f292bd9e2f6eb39d61b3a63bd1e1e03931b6369",
+      "bytes": 295992,
+      "integrity": "verified",
+      "availability": "available",
+      "dimensions": [
+        960,
+        480
+      ],
+      "frames": 18,
+      "frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        130,
+        150
+      ],
+      "derived_from": [
+        "G01:v002:original_atlas"
+      ]
+    },
+    {
+      "artifact_id": "compare",
+      "role": "preview",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/G01_depth_active_comparison.gif",
+      "sha256": "e82d5ea982e1a323e824b7c7dcf26f9f7699d46af5dce83c8378fd28230df15a",
+      "bytes": 8128285,
+      "integrity": "verified",
+      "availability": "available",
+      "dimensions": [
+        820,
+        534
+      ],
+      "frames": 24,
+      "frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        20,
+        70,
+        90,
+        10,
+        100,
+        60,
+        40,
+        90,
+        60,
+        30,
+        60,
+        30,
+        100,
+        50,
+        50,
+        110,
+        130,
+        150
+      ],
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    },
+    {
+      "artifact_id": "native",
+      "role": "animation",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/G01_depth_active_410x502.gif",
+      "sha256": "5ac498fe573c6e27daf7f43fd1b66c3b45bccdbfb6b06f37be840cd281a6bd21",
+      "bytes": 4620939,
+      "integrity": "verified",
+      "availability": "available",
+      "dimensions": [
+        410,
+        502
+      ],
+      "frames": 24,
+      "frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        20,
+        70,
+        90,
+        10,
+        100,
+        60,
+        40,
+        90,
+        60,
+        30,
+        60,
+        30,
+        100,
+        50,
+        50,
+        110,
+        130,
+        150
+      ],
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    },
+    {
+      "artifact_id": "peak",
+      "role": "evidence",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/G01_depth_active_peak.png",
+      "sha256": "4e20e0909a9ef43f8c473a5089bd488156de91bb1505cfe679790eb4f0dba9df",
+      "bytes": 444148,
+      "integrity": "verified",
+      "availability": "available",
+      "dimensions": [
+        820,
+        534
+      ],
+      "frames": 1,
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    },
+    {
+      "artifact_id": "qa",
+      "role": "test",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/G01_depth_active_qa.json",
+      "sha256": "5ea188418b8bb38b48b12316cea60bfa4bcb0f660dba242d1a933cb89fe0b106",
+      "bytes": 70973,
+      "integrity": "verified",
+      "availability": "available",
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    },
+    {
+      "artifact_id": "build",
+      "role": "code",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/build_front_selective.py",
+      "sha256": "261ee62ce28ae75be913e7949295b6d4d2da45d6746dd6ba8062f5cd4282cb5d",
+      "bytes": 6233,
+      "integrity": "verified",
+      "availability": "available",
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    },
+    {
+      "artifact_id": "compose",
+      "role": "code",
+      "store": "drive",
+      "path": "design/effects/v002/G01/depth-v003/compose_active_depth.py",
+      "sha256": "4306659600aa6c4d35440b1324d48477e269a3a9dbf0d067b99ca1acbde166ab",
+      "bytes": 9007,
+      "integrity": "verified",
+      "availability": "available",
+      "derived_from": [
+        "G01:v002:original_atlas",
+        "RB04:VFX_G01:depth-v003:front"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "resource_id": "VFX_G01",
+      "revision": "v002",
+      "relation": "original rear atlas"
+    },
+    {
+      "resource_id": "CONTEXTO",
+      "revision": "v004",
+      "relation": "camera registration"
+    },
+    {
+      "resource_id": "T01",
+      "revision": "candidate-v001",
+      "relation": "active idle atlas"
+    },
+    {
+      "resource_id": "Tovan defend",
+      "revision": "candidate-v001",
+      "relation": "active pose from RB08/RB11 PR64"
+    },
+    {
+      "resource_id": "Tovan evade",
+      "revision": "candidate-v001",
+      "relation": "occlusion stress test only, not new effect authorization"
+    },
+    {
+      "resource_id": "H01",
+      "revision": "candidate-v001",
+      "relation": "enemy alpha and review playback"
+    }
+  ],
+  "references": [
+    {
+      "kind": "pull_request",
+      "locator": "51"
+    },
+    {
+      "kind": "pull_request",
+      "locator": "60"
+    },
+    {
+      "kind": "pull_request",
+      "locator": "64"
+    },
+    {
+      "kind": "repo_manifest",
+      "locator": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+    },
+    {
+      "kind": "repo_manifest",
+      "locator": "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+    },
+    {
+      "kind": "repo_manifest",
+      "locator": "design/effects/g01-mvp02-binding-v001.json"
+    },
+    {
+      "kind": "repo_document",
+      "locator": "design/DELIVERY_PROTOCOL.md"
+    }
+  ],
+  "sources_sha256": {
+    "G01": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+    "cameraC": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "T01": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+    "base": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "K0": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+    "defend": "1b2a18d8c0aa569e95c8d33e7d0b4b868144bd1ae747158f1b4723fb27cc77f1",
+    "evade": "4603b504a686967466d599278dcb2645d1e0f507dd6a5d780f1c50569ad3fe6e",
+    "H01": "dd20abbb9e7ed270047abddfe2606f1da519e11488e0573af444ca272e9c9d73"
+  },
+  "binding": {
+    "canvas": [
+      410,
+      502
+    ],
+    "viewport_xyxy_exclusive": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "anchor_source": "current rendered recipient.ground; [104,274] for existing in-place CONTEXTO poses; same source as actor renderer, not stale CSS nor snapshot-only if visual root motion",
+    "actor_cell": [
+      96,
+      112
+    ],
+    "actor_scale": 2,
+    "actor_pivot": [
+      48,
+      108
+    ],
+    "effect_cell": [
+      160,
+      160
+    ],
+    "effect_scale": 1.25,
+    "effect_pivot": [
+      80,
+      145
+    ],
+    "effect_size": [
+      200,
+      200
+    ],
+    "origin_at_current_anchor": [
+      4,
+      93
+    ],
+    "origin_formula": "round_half_up(current_ground - effect_pivot * effect_scale); do not infer movement or physical coordinates",
+    "layers": [
+      "C background",
+      "original atlas rear (once)",
+      "current Hilandera",
+      "current Tovan active pose",
+      "selective front clipped to current opaque Tovan silhouette, excluding enemy and protected head",
+      "HUD"
+    ],
+    "front_artifact_id": "front",
+    "front_derivation": "source RGB unchanged where alpha>0; alpha never exceeds source; local luminance/chroma plus lower-ring weight; 18 original cells, no new shapes; exact generation script in Drive",
+    "front_runtime_formula": "alpha_out=round_half_up(alpha_front * active_actor_opaque_mask * head_weight); set zero outside viewport or on enemy silhouette. head_weight=smoothstep(88,100,screen_y-current_actor_top_y) at scale2 (source rows 44..50); zero for head/hair/collar; maximum front alpha 120/255 observed. Revalidate landmarks and alpha if pose/scale changes. Current ten pose cells binary alpha; do not generalize binary clipping to fractional-alpha sprites without separate QA.",
+    "sampling": "crop source cell then nearest scale; canvas.imageSmoothingEnabled=false; no full atlas front duplication",
+    "timing": {
+      "effect_frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        130,
+        150
+      ],
+      "duration_ms": 1790,
+      "loop": false,
+      "anticipation": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "interval_ms": [
+          0,
+          630
+        ]
+      },
+      "manifestation": {
+        "frames": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "interval_ms": [
+          630,
+          1200
+        ]
+      },
+      "dissipation": {
+        "frames": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "interval_ms": [
+          1200,
+          1790
+        ]
+      },
+      "presentation_start": "new confirmed SUPPORT after commit/readback only; same existing receipt",
+      "diagnostic_body_overlap_ms": [
+        630,
+        1530
+      ],
+      "diagnostic_body_overlap_status": "offline stress/review schedule, not an approved change to RM09 event order; no physical contact",
+      "clock": "Use shared monotonic presentation clock and actual actor frame descriptor; update composite on any active actor/effect frame change. Preserve frame 17 duration through 1790 ms; current playG01Sequence removes immediately after drawing final frame. Do not restart on stage rerender."
+    },
+    "fallback": "retain existing rear-only or committed result if candidate asset/active descriptor missing; no duplicate resolve/debit, no replay on resume, skip clears VFX only",
+    "integration": "pending RB11, visual decision pending owner"
+  },
+  "runtime_delta": {
+    "target": "tools/nexus-studio/static/app.js::playG01Sequence",
+    "observed_blob": "b2654cc68ec9779243ce09f67b81eef0ce6807e5",
+    "observed_issue": "Current implementation draws overlay and destination-out always T01 frame0; #64 active actions use different atlas and frames, and setMvpResponse excludes G01 from body-action scheduling. Do not label offline diagnostic as existing runtime. Shared frame descriptor must come from RB08/RB11 pose renderer.",
+    "steps": [
+      "Import only front atlas by exact path/hash; reuse original rear; GIFs review only.",
+      "Use actual current actor atlas/frame/cell and current position/scale/pivot in renderer. Render two depth layers or equivalent for binary-alpha actors. Use foreground mask formula; protect enemy and HUD. Do not duplicate rear outside actor. If CSS stage uses combined upper canvas, subtract current actor and enemy alpha, not fixed T01, then composite restricted foreground; verify equivalent for current binary alpha and account for existing CSS shadows in browser QA.",
+      "Use one presentation clock; update G01 on changes in active pose even if G01 frame index unchanged. Coordinate RB08/RB07 for any authorized overlapping presentation; do not alter logical action sequence. Existing confirmed G01 excludes body motion; candidate comparison exercises real pose overlap as QA, not evidence of current implementation.",
+      "Keep all prior G01 eligibility/receipt/fallback conditions; no edits to resolver, cost, mitigation, persistence, historical fixtures or other powers. Publish actual desktop/mobile comparison with same 410x502 canvas and current build."
+    ],
+    "responsibilities": "RB11 only runtime/Studio writer; RB08 verifies current pose descriptor and protected landmarks; RB04/owner review visual outcome; RB06 regression only."
+  },
+  "acceptance_criteria": [
+    "SHA verify all seven transferred artifacts and pinned sources before import; candidate indexed for review only.",
+    "Actual active pose, never static T01 frame0, used for clipping; face/head exact; enemy and UI unchanged; front alpha controlled, preserve original art and recognizable luminous ring.",
+    "No duplicate overlay outside active silhouette; scene and alpha compare at 410x502, actual real-speed browser recording and review; no synthetic generated art.",
+    "G01 18 cells and 1790ms, anticipation/manifestation/dissipation, once per confirmed event. Skip/resume/failure preserve stored result and no repeat cost. Regression B vs G01 existing tests.",
+    "No automatic approval or new mechanics; publication in Studio and perceptual owner approval required."
+  ],
+  "qa": {
+    "technical": {
+      "state": "pass",
+      "scope": "Offline 8/8 sources verified (5 source files + byte-identical RB11 A/B/H01 reproduced), 7/7 Drive file SHA readback, 180 effect×pose cells, 160 nonempty foreground pairs; all head/enemy/viewport/outside-active-silhouette checks exact; max foreground alpha 120; maximum old fixed-mask mismatch 1959 px; GIF durations decoded 1790ms each.",
+      "evidence": [
+        {
+          "kind": "test_report",
+          "locator": "design/effects/v002/G01/depth-v003/G01_depth_active_qa.json"
+        }
+      ]
+    },
+    "perceptual": {
+      "state": "not_verified",
+      "scope": "Static peak inspected: original golden arc preserved, visible front details and readable head. Animated GIF encoded and timings decoded; live real-speed perceptual review and owner approval pending.",
+      "evidence": [
+        {
+          "kind": "test_report",
+          "locator": "design/effects/v002/G01/depth-v003/G01_depth_active_comparison.gif"
+        }
+      ]
+    },
+    "functional": {
+      "state": "not_verified",
+      "scope": "Existing G01 integrated via PR60; depth delta has not been executed in live Studio, no gameplay changes.",
+      "evidence": []
+    },
+    "hardware": {
+      "state": "not_verified",
+      "evidence": []
+    }
+  },
+  "production": {
+    "blocked": false,
+    "exported": true,
+    "integrated": false,
+    "notes": "Material produced and Drive SHA readback complete; available for RB11 import/review. No live access to private DON-SERVER. Earlier local T01-only draft superseded by active pose review; no promotion of older draft or generated mock."
+  },
+  "existing_catalog_reference": {
+    "intent": "Consume existing records only, do not create another index or enable powers.",
+    "sources": [
+      "design/effects/README.md",
+      "design/effects/compatibility-v015.json",
+      "design/effects/gift-cues-v025.json",
+      "design/effects/variant-profiles-v029.json"
+    ],
+    "drive_registry": [
+      "design/effects/v025/skills_registry.json",
+      "design/effects/v025/integration-v025.json"
+    ],
+    "directory_convention": "Each original family has atlas/GIF/manifest in design/effects/<revision>/<ID>/; read existing manifest and verify bytes. G01–G07 v002–v008, R01–R06 v009–v014, D01 v016, D02 v018, D03 v019, D04 v020, D05 v021, D06 v022, D07 v023, D08 v024. No import of v001 or D02 v017; D03 export still pending explicit approval, variants only per v029, no runtime enablement.",
+    "scope": "Studio consultation/playback only; G01 remains the only lab power from prior authorization."
+  }
+}
