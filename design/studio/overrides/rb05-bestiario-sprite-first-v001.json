@@ -1,0 +1,154 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB05-049:sprite-first-base:v001",
+      "resource_id": "RB05-049",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Centinela de las Cenizas — base Sprite-First",
+      "revision": "sprite-first-base-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_BESTIARIO_SPRITE_FIRST_AMPLIACION_V001.md"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/adventures/RB03/RB-A15-fortaleza-sin-alba.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source-extracted-v001",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-source-rgba-v001.png",
+          "sha256": "7544b01ce121eac95b87442e6f88f7bd0cd681ca80e8f8fdadab4a1489f7a493",
+          "bytes": 173740,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            260,
+            525
+          ],
+          "derived_from": [
+            "RB05-049:approved-master"
+          ]
+        },
+        {
+          "artifact_id": "k0-v001",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-k0-v001.png",
+          "sha256": "c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de",
+          "bytes": 40553,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            160,
+            256
+          ],
+          "derived_from": [
+            "source-extracted-v001"
+          ]
+        },
+        {
+          "artifact_id": "k0-review-v001",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-k0-review-v001.png",
+          "sha256": "6070f529a4bddbb63237f6845193b36cdbb91a3c3ab1161cd5bc99af12f96658",
+          "bytes": 56503,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            480,
+            768
+          ],
+          "derived_from": [
+            "k0-v001"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-049",
+          "revision": null,
+          "relation": "approved source design/enemies/centinela-cenizas-turnaround-360.png; preserve master; source SHA recorded in report"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_SPRITE_FIRST_AMPLIACION_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A15-fortaleza-sin-alba.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Visual Lock against approved master, identical palette, crown, shoulder plates, chest fissure and cloth",
+        "Fixed 160x256 cell for derivative candidates; no scale normalization per pose; preserve actual contacts",
+        "Separate review of alpha contour and source-integrated ember wisps; no new powers or effects",
+        "RB08 validates key poses/animation; RB07 specifies authorized cue; no MVP integration without RB10"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_BESTIARIO_SPRITE_FIRST_AMPLIACION_V001.md"
+            }
+          ],
+          "scope": "Local PNG dimensions, RGBA binary alpha, SHA-256 and Drive unique name/byte sizes. Remote SHA and extraction contour QA not certified."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "Static preview inspected by RB05; feet edge/matte and full Visual Lock review pending RB08; no temporal evaluation."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Art library only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Only K0 candidate exists; dynamic pose generation rejected for identity drift. No animation or MVP integration."
+      },
+      "notes": [
+        "A15.S02–S06 guardian; do not confuse A08 or add weapon, power, or autonomous gameplay.",
+        "No private IDs in repo. Three files transferred to existing logical enemies hierarchy; local hashes declared until RB11 independently reads remote bytes.",
+        "Candidate 3/4 screen left V08, no mirror. Cell 160x256; registration (80,238) provisional, visible bounds [31,19,129,238). See report for source crop, scale and support evidence."
+      ]
+    }
+  ]
+}
