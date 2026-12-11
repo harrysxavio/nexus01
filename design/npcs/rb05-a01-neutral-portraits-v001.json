@@ -101,9 +101,19 @@
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
       "remote_sha256_verified": true,
-      "approval": "pending",
+      "approval": "owner_art_approved; RB03_identity_and_RB01_RB05_discipline_review_pending; not_runtime",
       "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
-      "availability": "studio_review_reported_by_RB11_not_runtime"
+      "availability": "studio_review_reported_by_RB11_not_runtime",
+      "portal_owner_review": {
+        "event_id": 4,
+        "asset_id": "rb11:portrait:maela-neutral-candidate-master",
+        "artifact_revision": "PR #59",
+        "artifact_sha256": "d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+        "decision": "approved",
+        "scope": "art",
+        "recorded_at": "2026-12-11T10:12:51+00:00",
+        "meaning": "Owner art decision for this exact master only; RB03 identity, RB01/RB05 discipline review and runtime integration remain separate."
+      }
     },
     {
       "id": "RB05-006",
@@ -118,9 +128,19 @@
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
       "remote_sha256_verified": true,
-      "approval": "pending",
+      "approval": "owner_art_approved; RB03_identity_and_RB01_RB05_discipline_review_pending; not_runtime",
       "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
-      "availability": "studio_review_reported_by_RB11_not_runtime"
+      "availability": "studio_review_reported_by_RB11_not_runtime",
+      "portal_owner_review": {
+        "event_id": 6,
+        "asset_id": "rb11:portrait:ivar-neutral-candidate-master",
+        "artifact_revision": "PR #59",
+        "artifact_sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
+        "decision": "approved",
+        "scope": "art",
+        "recorded_at": "2026-12-11T10:13:02+00:00",
+        "meaning": "Owner art decision for this exact master only; RB03 identity, RB01/RB05 discipline review and runtime integration remain separate."
+      }
     },
     {
       "id": "RB05-005",
@@ -192,9 +212,9 @@
     }
   ],
   "review": {
-    "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Tovan background gray differs from dark NPC backgrounds; Maela ear close to upper edge and Ivar crop intentionally includes shell at left; confirm UI readability and palette with RB01. Different species not forced to identical head height. No owner art approval or scene integration.",
+    "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Owner art decisions are now recorded only for the two exact neutral master hashes; identity canon confirmation, discipline QA, exports, and scene integration remain separate.",
     "technical": "6/6 Drive name/size reconfirmed by RB05; exact six entries match RB11 manifest, remote/local integrity and gallery delivery reported by RB11 #64. Art approval separate.",
-    "state": "AVAILABLE_FOR_REVIEW_REPORTED_OWNER_AND_CANON_PENDING"
+    "state": "OWNER_ART_REVIEWED_AND_CANON_PENDING"
   },
   "hilandera": {
     "K0": "v003 unchanged accepted source",
@@ -205,7 +225,7 @@
     "RB03": "Confirm candidate species and narrative fit only; no rewrite.",
     "RB01": "Review actual masters beside Tovan at 128 and 410x502, approve identity/crop/style or return localized corrections, not new variants.",
     "RB11": "Verify six hashes, ingest as candidate review in Studio, preserve original files and Tovan, show one neutral per NPC with 128 derivatives and actual salon QA. No runtime promotion or new UI beyond current portal; avoid background edits until approved.",
-    "RB10_owner": "Confirm both neutral master candidates by hash. Only after approval request expressions actually needed by A01. No body pose or full turnarounds in this stage."
+    "RB10_owner": "Owner art decisions for the exact Maela/Ivar neutral master revisions are recorded in portal_owner_review; retain RB03 identity and RB01/RB05 discipline gates. Only after those gates, request expressions actually needed by A01. No body pose or full turnarounds in this stage."
   },
   "production": {
     "expressions_created": 0,

@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/nexus-studio"))
-from app import LimitedThreadingHTTPServer, StudioApplication
+from app import LimitedThreadingHTTPServer, StudioApplication, owner_decision_required
 from .test_portal import OWNER, write_fixture_package
 
 
@@ -26,6 +26,33 @@ def png_1x1():
 
 
 class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
+    def test_owner_review_eligibility_excludes_qa_and_requires_candidate_state(self):
+        actual = {"resource_type": "image", "status": "Candidato",
+                  "label": "Tovan candidate atlas"}
+        qa = {**actual, "label": "Tovan review sheet"}
+        historical = {**actual, "status": "Histórico"}
+        self.assertTrue(owner_decision_required(actual))
+        self.assertFalse(owner_decision_required(qa))
+        self.assertFalse(owner_decision_required(historical))
+
+    def test_portal_owner_decisions_reconcile_only_exact_npc_masters(self):
+        manifest = json.loads((ROOT / "design/npcs/rb05-a01-neutral-portraits-v001.json").read_text())
+        masters = [a for a in manifest["assets"] if a.get("role") == "portrait_master_candidate"]
+        self.assertEqual(len(masters), 2)
+        for asset in masters:
+            decision = asset["portal_owner_review"]
+            self.assertEqual(decision["decision"], "approved")
+            self.assertEqual(decision["scope"], "art")
+            self.assertEqual(decision["artifact_sha256"], asset["sha256"])
+            self.assertEqual(decision["artifact_revision"], "PR #59")
+            self.assertIn("remain separate", decision["meaning"])
+            self.assertIn("owner_art_approved", asset["approval"])
+            self.assertTrue(asset["approval"].endswith("not_runtime"))
+        exports = [a for a in manifest["assets"] if a.get("role") == "portrait_review_export"]
+        self.assertTrue(exports)
+        self.assertTrue(all(a["approval"] == "pending" for a in exports))
+        self.assertEqual(manifest["review"]["state"], "OWNER_ART_REVIEWED_AND_CANON_PENDING")
+
     def test_review_gallery_keeps_qa_sheets_out_of_character_asset_lists(self):
         manifest = json.loads((ROOT / "prototype/runemotion-m01/manifest-character-review-v001.json").read_text())
         refs = [asset for character in manifest["characters"] for asset in character["assets"]]

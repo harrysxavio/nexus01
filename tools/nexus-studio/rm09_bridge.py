@@ -259,7 +259,7 @@ class RM09Bridge:
         return self.call(session_id, "a01-resume")
 
     def a01_action(self, session_id: str, action: str, expected_revision: int) -> dict[str, Any]:
-        if action not in {"ask_private", "examine_seal", "observe", "guard_closed", "close"}:
+        if action not in {"ask_private", "examine_seal", "observe", "mediate", "guard_closed", "close"}:
             raise ValueError("unsupported A01 action")
         if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
             raise ValueError("invalid expected revision")
