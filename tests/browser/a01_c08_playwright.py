@@ -110,19 +110,43 @@ async def check_approval_gallery(browser):
             "screenshot": str(screenshot)}
 
 
+async def check_animation_and_skill_approval_galleries(browser):
+    context = await browser.new_context(viewport={"width": 1440, "height": 1000},
+                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+    page = await context.new_page()
+    await page.goto(BASE, wait_until="networkidle")
+    await page.locator('.nav-item[data-nav="lab"]').click()
+    await page.get_by_role("heading", name="Animation Lab").wait_for()
+    assert await page.locator("[data-owner-approve]").count() == 1
+    animation_screenshot = EVIDENCE / "a01-c08-animation-candidate-gallery.png"
+    await page.screenshot(path=str(animation_screenshot), full_page=True)
+    await page.locator('.nav-item[data-nav="effects"]').click()
+    await page.get_by_role("heading", name="Skills, poderes y efectos").wait_for()
+    await page.get_by_text("G01 · PROFUNDIDAD SELECTIVA", exact=False).wait_for()
+    assert await page.locator("[data-owner-approve]").count() == 1
+    skill_screenshot = EVIDENCE / "a01-c08-skill-candidate-gallery.png"
+    await page.screenshot(path=str(skill_screenshot), full_page=True)
+    await context.close()
+    return {"animation_candidate_decision_controls": 1,
+            "g01_depth_candidate_decision_controls": 1,
+            "screenshots": [str(animation_screenshot), str(skill_screenshot)]}
+
+
 async def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     os.chmod(EVIDENCE, 0o700)
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True, executable_path=BROWSER)
         gallery = await check_approval_gallery(browser)
+        visual_galleries = await check_animation_and_skill_approval_galleries(browser)
         consent = await check_branch(browser, "consent", "mediate", "letters_consent", "s03a",
                                      "Para Maela", "Precisamente por eso he vuelto.")
         guarded = await check_branch(browser, "guarded", "guard_closed", "letters_guarded", "s03b",
                                      "guardó la carta en una caja nueva", "La dejó donde estaba.")
         await browser.close()
     report = {"case": "A01-C08", "browser": "Chromium headless / Playwright",
-              "approval_gallery": gallery, "results": [consent, guarded], "passed": True}
+              "approval_gallery": gallery, "visual_galleries": visual_galleries,
+              "results": [consent, guarded], "passed": True}
     target = EVIDENCE / "a01-c08-report.json"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.chmod(target, 0o600)
