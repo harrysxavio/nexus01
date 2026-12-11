@@ -9,3 +9,6 @@ G01–G07, R01–R06 y D01–D08: dirección artística aprobada (21/21; D03 fue
 ## Historial
 
 [Rediseño D02 v018](RB04_V018.md) · [D02 v017 rechazado](RB04_V017.md) · [D01 v016](RB04_V016.md) · [Compatibilidad v015](RB04_V015.md) · [R06 v014](RB04_V014.md) · [R05 v013](RB04_V013.md) · [R04 v012](RB04_V012.md) · [R03 v011](RB04_V011.md) · [R02 v010](RB04_V010.md) · [R01 v009](RB04_V009.md) · [G07 v008](RB04_V008.md) · [G06 v007](RB04_V007.md) · [G05 v006](RB04_V006.md) · [G04 v005](RB04_V005.md) · [G03 v004](RB04_V004.md) · [G02 v003](RB04_V003.md) · [G01 v002](RB04_V002.md) · [Exploración v001](RB04_V001.md).
+
+## Delta MVP01 — G01 profundidad selectiva
+[G01 depth-v003](g01-depth-binding-v003.json): G01 integrado funcionalmente en laboratorio por PR #60; no generalizar a catálogo/fixtures históricas. Capa frontal selectiva candidata sobre atlas v002 original, 7 archivos en Drive `design/effects/v002/G01/depth-v003/`, SHA-256 cotejados por lectura de retorno 7/7; 180 pares de cuadro/pose, GIF comparación y 410×502 nativo, poses PR #64 reproducidas con SHA exactos. RB11 debe importar y revisar composición real, no aprobación ni integración del delta todavía. El índice de las 21 familias y sus rutas permanece en este README y los registros v025/v029; no generar otro catálogo ni habilitar poderes.
