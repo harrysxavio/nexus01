@@ -147,6 +147,27 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
             self.assertIn("sujeta a RB04/RB06",family["runtime_state"])
             self.assertEqual(len(family["gif"]["frame_urls"]),2)
 
+    def test_g01_depth_binding_exposes_only_all_seven_sha_verified_artifacts(self):
+        mirror=self.data/"g01-depth-mirror";binding=json.loads((ROOT/"design/effects/g01-depth-binding-v003.json").read_text())
+        catalog=[]
+        for artifact in binding["artifacts"]:
+            rel=f"design/effects/test-depth/{artifact['artifact_id']}{Path(artifact['path']).suffix}"
+            target=mirror/rel;target.parent.mkdir(parents=True,exist_ok=True)
+            raw=f"verified-{artifact['artifact_id']}".encode();target.write_bytes(raw)
+            artifact["path"]=rel;artifact["bytes"]=len(raw);artifact["sha256"]=hashlib.sha256(raw).hexdigest()
+            catalog.append({"id":hashlib.sha256(rel.encode()).hexdigest(),"source":"drive","source_path":rel,
+                            "sha256":artifact["sha256"],"version":"catalog-r1","label":artifact["artifact_id"]})
+        path=self.data/"g01-depth-binding.json";path.write_text(json.dumps(binding))
+        self.app.g01_depth_binding_path=path;self.app.drive_root=mirror
+        with patch.object(self.app,"assets",return_value=catalog):
+            result=self.app.g01_depth_manifest()
+            self.assertEqual(result["state"],"candidate_verified")
+            self.assertEqual(result["verified_count"],7)
+            self.assertEqual(result["artifacts"]["front"]["decision_revision"],"catalog-r1")
+            self.assertEqual(self.app.g01_depth_asset_path("front")[0].read_bytes(),b"verified-front")
+            (mirror/binding["artifacts"][0]["path"]).write_bytes(b"changed")
+            self.assertIsNone(self.app.g01_depth_asset_path(binding["artifacts"][0]["artifact_id"]))
+
     def test_real_resource_bytes_are_served_by_sha_and_outside_repo(self):
         asset=self.assets[2]
         status,raw,content_type,_=self.call(f"/api/v1/assets/{asset['id']}/file")
@@ -172,7 +193,8 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
     def test_correction_requests_persist_and_export_separately(self):
         asset=self.assets[2]
         status,_,_,_=self.call("/api/v1/corrections",method="POST",
-                               body={"asset_id":asset["id"],"value":"Revisar la escala junto al borde."})
+                               body={"asset_id":asset["id"],"artifact_revision":asset["version"],
+                                     "artifact_sha256":asset["sha256"],"value":"Revisar la escala junto al borde."})
         self.assertEqual(status,201)
         events=json.loads(self.call(f"/api/v1/reviews?asset_id={asset['id']}")[1])["events"]
         self.assertEqual(events[0]["kind"],"correction_request")
@@ -182,7 +204,8 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
 
     def test_portal_decision_requires_scope_evidence_confirmation_and_exact_hash(self):
         asset=self.assets[2]
-        body={"asset_id":asset["id"],"artifact_sha256":asset["sha256"],"decision":"approved",
+        body={"asset_id":asset["id"],"artifact_revision":asset["version"],
+              "artifact_sha256":asset["sha256"],"decision":"approved",
               "scope":"art","justification":"Apruebo únicamente la referencia visual revisada.",
               "evidence_reference":"PR #38 · manifiesto", "confirmed":False}
         self.assertEqual(self.call("/api/v1/decisions",method="POST",body=body)[0],400)
@@ -194,6 +217,25 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         exported=json.loads(self.call("/api/v1/reviews/export.json")[1])["owner_decisions"][0]
         self.assertEqual(exported["artifact_sha256"],asset["sha256"])
         self.assertNotIn("principal",exported)
+
+    def test_art_approval_is_exact_revision_hash_and_not_inherited(self):
+        asset=self.assets[2]
+        body={"asset_id":asset["id"],"artifact_revision":"wrong revision",
+              "artifact_sha256":asset["sha256"],"decision":"approved","scope":"art",
+              "justification":"Aprobación de revisión exacta.","evidence_reference":"Studio gallery",
+              "confirmed":True}
+        self.assertEqual(self.call("/api/v1/decisions",method="POST",body=body)[0],400)
+        body["artifact_revision"]=asset["version"]
+        self.assertEqual(self.call("/api/v1/decisions",method="POST",body=body)[0],201)
+        listing=json.loads(self.call("/api/v1/assets")[1])["assets"]
+        self.assertEqual(next(x for x in listing if x["id"]==asset["id"])["owner_art_decision"],"approved")
+        catalog=json.loads((self.package/"catalog.json").read_text())
+        next(x for x in catalog["assets"] if x["id"]==asset["id"])["version"]="next-review"
+        (self.package/"catalog.json").write_text(json.dumps(catalog))
+        listing=json.loads(self.call("/api/v1/assets")[1])["assets"]
+        changed=next(x for x in listing if x["id"]==asset["id"])
+        self.assertIsNone(changed["owner_art_decision"])
+        self.assertFalse(changed["owner_correction_pending"])
 
     def test_portal_status_does_not_carry_to_a_new_artifact_hash(self):
         asset=self.assets[0]

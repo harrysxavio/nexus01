@@ -60,6 +60,7 @@ class StudioApplication:
         self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
         self.mvp_action_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+        self.g01_depth_binding_path = APP_DIR.parents[1] / "design/effects/g01-depth-binding-v003.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
         self.a01_contract_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
         self.character_review_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-character-review-v001.json"
@@ -83,7 +84,8 @@ class StudioApplication:
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
-                       self.character_review_manifest_path, self.mvp_action_manifest_path):
+                       self.character_review_manifest_path, self.mvp_action_manifest_path,
+                       self.g01_depth_binding_path):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -379,6 +381,26 @@ class StudioApplication:
                 item["frame_urls"] = []
             item["frame_controls_available"] = bool(item["frame_urls"])
             result.append(item)
+        # Review state is scoped to the exact ID, revision, and SHA; a new version starts pending.
+        if result:
+            ids = [item["id"] for item in result]
+            placeholders = ",".join("?" for _ in ids)
+            with self.connect() as conn:
+                decisions = conn.execute(f"SELECT * FROM review_decisions WHERE asset_id IN ({placeholders}) AND scope='art' ORDER BY id DESC", ids).fetchall()
+                corrections = conn.execute(f"SELECT * FROM correction_requests WHERE asset_id IN ({placeholders}) ORDER BY id DESC", ids).fetchall()
+            latest_decision, latest_correction = {}, {}
+            for row in decisions:
+                record = dict(row)
+                latest_decision.setdefault((record["asset_id"], record.get("revision"), record.get("artifact_sha256")), record)
+            for row in corrections:
+                record = dict(row)
+                latest_correction.setdefault((record["asset_id"], record.get("revision"), record.get("artifact_sha256")), record)
+            for item in result:
+                key = (item["id"], item.get("version"), item.get("sha256"))
+                decision, correction = latest_decision.get(key), latest_correction.get(key)
+                item["owner_art_decision"] = decision.get("decision") if decision and decision.get("scope") == "art" else None
+                item["owner_art_decision_at"] = decision.get("created_at") if decision and decision.get("scope") == "art" else None
+                item["owner_correction_pending"] = bool(correction and (not decision or correction["created_at"] > decision["created_at"]))
         return {"assets": result, "total": len(filtered), "page": page, "page_size": page_size,
                 "pages": max(1, (len(filtered) + page_size - 1) // page_size)}
 
@@ -467,6 +489,7 @@ class StudioApplication:
                 raise RuntimeError("Las dimensiones o cuadros de un recurso no coinciden con el manifiesto.")
             entry["asset"] = {
                 "id": asset["id"],
+                "decision_revision": asset.get("version"),
                 "url": f"{self.base_path}/api/v1/assets/{asset['id']}/file",
                 "frame_urls": [
                     f"{self.base_path}/api/v1/assets/{asset['id']}/frames/frame-{n:03d}.png"
@@ -513,6 +536,7 @@ class StudioApplication:
                     frames = int(item.get("frame_count") or 0)
                     family[key] = {
                         "asset_id": item["id"], "label": item.get("label") or item.get("name"),
+                        "decision_revision": item.get("version"),
                         "source_path": normalized, "sha256": item["sha256"],
                         "width_px": item.get("width_px"), "height_px": item.get("height_px"),
                         "frame_count": frames,
@@ -691,8 +715,63 @@ class StudioApplication:
             if asset["available"]:
                 asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         manifest["action_candidates"] = action_manifest
+        manifest["g01_depth"] = self.g01_depth_manifest()
         manifest["g01_available"] = self.g01_binding_available()
         return manifest
+
+    def g01_depth_manifest(self) -> dict[str, Any]:
+        """Resolve RB04's candidate depth package from the authorized mirror, pinned by SHA and bytes."""
+        binding = json.loads(self.g01_depth_binding_path.read_text(encoding="utf-8"))
+        if (binding.get("schema") != "rb04-g01-depth-binding-v003"
+                or binding.get("resource_id") != "VFX_G01"
+                or binding.get("revision") != "depth-v003"
+                or binding.get("scope") != "MVP01 laboratory presentation only; no change to effect, eligibility, rules, mitigation, cost, persisted event, fixture namespaces, or new mechanics."):
+            raise RuntimeError("G01 depth-v003 binding is invalid or outside its authorized lab scope.")
+        by_path = {(a.get("source"), a.get("source_path")): a for a in self.assets()}
+        resolved = {}
+        for artifact in binding.get("artifacts", []):
+            rel = artifact.get("path")
+            if not isinstance(rel, str) or rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
+                continue
+            catalog_asset = by_path.get(("drive", rel))
+            target = self.resource_path(catalog_asset) if catalog_asset else None
+            try:
+                verified = bool(target and target.stat().st_size == artifact.get("bytes")
+                                and hashlib.sha256(target.read_bytes()).hexdigest() == artifact.get("sha256"))
+            except OSError:
+                verified = False
+            item = {**artifact, "available": verified,
+                    "asset_id": catalog_asset.get("id") if catalog_asset else None,
+                    "decision_revision": catalog_asset.get("version") if catalog_asset else None}
+            if verified and artifact.get("role") in {"spritesheet", "preview", "animation", "evidence"}:
+                item["url"] = f"{self.base_path}/api/v1/game-assets/g01-depth-{artifact['artifact_id']}"
+            resolved[artifact.get("artifact_id")] = item
+        # Every artifact declared by RB04 remains visible; missing or divergent files never become usable.
+        expected = {str(a.get("artifact_id")) for a in binding.get("artifacts", [])}
+        complete = len(expected) == 7 and len(resolved) == 7 and all(resolved[k].get("available") for k in expected)
+        return {"schema": binding["schema"], "revision": binding["revision"],
+                "approval": binding.get("approval"), "state": "candidate_verified" if complete else "incomplete_or_divergent",
+                "original": binding.get("original"), "binding": binding.get("binding"),
+                "artifacts": resolved, "artifact_count": len(expected),
+                "verified_count": sum(bool(x.get("available")) for x in resolved.values()),
+                "runtime_policy": "presentation candidate only; RM09 eligibility, mitigation, reserve, event, and persistence unchanged"}
+
+    def g01_depth_asset_path(self, artifact_id: str) -> tuple[Path, str] | None:
+        if artifact_id not in {"front", "compare", "native", "peak"}:
+            return None
+        artifact = self.g01_depth_manifest().get("artifacts", {}).get(artifact_id)
+        if not artifact or not artifact.get("available"):
+            return None
+        path = Path(artifact["path"])
+        target = (self.drive_root / path).resolve()
+        if not target.is_relative_to(self.drive_root) or not target.is_file():
+            return None
+        try:
+            if hashlib.sha256(target.read_bytes()).hexdigest() != artifact.get("sha256"):
+                return None
+        except OSError:
+            return None
+        return target, target.suffix.lower()
 
     def mvp_source_path(self, asset: dict[str, Any]) -> Path | None:
         source = asset.get("path")
@@ -733,6 +812,8 @@ class StudioApplication:
             return False
 
     def mvp_asset_path(self, asset_key: str) -> tuple[Path, str] | None:
+        if asset_key.startswith("g01-depth-"):
+            return self.g01_depth_asset_path(asset_key.removeprefix("g01-depth-"))
         try:
             manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
             asset = manifest.get("assets", {}).get(asset_key)
@@ -1630,9 +1711,13 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if not isinstance(value, str) or not value.strip() or len(value.strip()) > 4000:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La solicitud debe tener entre 1 y 4000 caracteres."})
             return
+        asset = self.app.asset(asset_id)
+        if (data.get("artifact_sha256") != asset.get("sha256")
+                or data.get("artifact_revision") != asset.get("version")):
+            self.send_json(HTTPStatus.CONFLICT, {"error": "El recurso cambió desde que abriste la galería. Actualízala antes de registrar la corrección."})
+            return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            asset = self.app.asset(asset_id)
             conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision) VALUES(?,?,?,?,?,?,?,?)",
                          (asset_id, value.strip(), self.principal(), utc_now(), asset.get("sha256"),
                           asset.get("source_path"), asset.get("source"), asset.get("version")))
@@ -1662,8 +1747,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if decision in {"approved", "rejected"} and (scope in {"unknown", "not_applicable"} or not evidence):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Aprobación/rechazo requiere alcance concreto y referencia de evidencia."})
             return
-        if data.get("confirmed") is not True or data.get("artifact_sha256") != asset.get("sha256"):
-            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Confirma la decisión para el SHA-256 exacto mostrado."})
+        if (data.get("confirmed") is not True or data.get("artifact_sha256") != asset.get("sha256")
+                or data.get("artifact_revision") != asset.get("version")):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Confirma la decisión para el ID, revisión y SHA-256 exactos del recurso."})
             return
         previous_id = data.get("prior_decision_id")
         if previous_id is not None:
