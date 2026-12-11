@@ -1,0 +1,166 @@
+{
+  "schema": "rb11-character-review-sprite-first-v001",
+  "source": {
+    "tovan_manifest": "design/asset-manifest-raider-portraits.json",
+    "tovan_manifest_commit": "8192a3eb6c10925ea36a2e62c80f504064181cb8",
+    "a01_npc_manifest": "design/npcs/rb05-a01-neutral-portraits-v001.json",
+    "a01_npc_manifest_commit": "6e4a9c9effdc01feadd538300598ddbb2e49d6e9",
+    "related_prs": [53, 59, 61],
+    "visual_review_pr": 63
+  },
+  "characters": [
+    {
+      "key": "tovan",
+      "name": "Tovan",
+      "identity": "Ursak · Bambu · Raider",
+      "identity_state": "confirmed_reference",
+      "assets": ["tovan-neutral-master", "tovan-neutral-export", "tovan-pose-qa"]
+    },
+    {
+      "key": "maela",
+      "name": "Maela",
+      "identity": "Ruvani · posadera · identidad candidata adulta",
+      "identity_state": "pending_RB03_and_owner",
+      "assets": ["maela-neutral-candidate-master", "maela-neutral-128"]
+    },
+    {
+      "key": "ivar",
+      "name": "Ivar",
+      "identity": "Talmeri · viajero · identidad candidata adulta",
+      "identity_state": "pending_RB03_and_owner",
+      "assets": ["ivar-neutral-candidate-master", "ivar-neutral-128"]
+    }
+  ],
+  "assets": {
+    "tovan-neutral-master": {
+      "id": "rb11:portrait:tovan-neutral-master",
+      "label": "Tovan · maestro neutral aprobado",
+      "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+      "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+      "bytes": 1986105,
+      "dimensions": [1254, 1254],
+      "format": "PNG",
+      "kind": "portrait_master",
+      "status": "approved_master",
+      "source_pr": 53,
+      "approval": "art_master_only; runtime_export_QA_pending"
+    },
+    "tovan-neutral-export": {
+      "id": "rb11:portrait:tovan-neutral-export",
+      "label": "Tovan · export neutral 128 · candidato técnico",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/sprite-first-v001/tovan-portrait-neutral-128-candidate.png",
+      "sha256": "29e9fc4bb5f5481f36bf91a9f5e00abe24a52c3d7d889634e36e8265729c0826",
+      "bytes": 30988,
+      "dimensions": [128, 128],
+      "format": "PNG",
+      "kind": "portrait_export_candidate",
+      "status": "candidate_pending_technical_identity_QA",
+      "source_pr": 53,
+      "approval": "not_integrated"
+    },
+    "tovan-pose-qa": {
+      "id": "rb11:portrait:tovan-pose-qa",
+      "label": "Tovan · 25 celdas de clips existentes · lámina QA",
+      "path": "design/characters/ursak/bambu/tovan/qa/sprite-first-v001/tovan-existing-poses-review.png",
+      "sha256": "fdc926ae28cdcee4f3ae5f866e12de6da8ea6ece9372969723eea1d0b3d83e26",
+      "bytes": 341826,
+      "dimensions": [1100, 1995],
+      "format": "PNG",
+      "kind": "pose_qa_sheet",
+      "status": "qa_evidence_static_not_approval",
+      "source_pr": 53,
+      "approval": "does_not_certify_motion"
+    },
+    "tovan-curiosity-board": {
+      "id": "rb11:portrait:tovan-curiosity-board",
+      "label": "Tovan · curiosidad · board de revisión, no retrato runtime",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-curiosity-review-v001.png",
+      "sha256": "f3a2337a4f96b10a99a2190da52299a3d7e12e2f4a81ec32e79098b732389a6b",
+      "bytes": 2419834,
+      "dimensions": [1448, 1086],
+      "format": "PNG",
+      "kind": "expression_review_board",
+      "status": "review_evidence_not_validated_expression_asset",
+      "source_pr": 61,
+      "approval": "not_approved; not_native_screen_preview; not_runtime_portrait"
+    },
+    "maela-neutral-candidate-master": {
+      "id": "rb11:portrait:maela-neutral-candidate-master",
+      "label": "Maela · neutral · maestro candidato RB05",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png",
+      "sha256": "d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+      "bytes": 1011462,
+      "dimensions": [887, 887],
+      "format": "PNG",
+      "kind": "portrait_master_candidate",
+      "status": "candidate_identity_and_owner_review_pending",
+      "source_pr": 59,
+      "approval": "canon_pending_RB03; not_runtime"
+    },
+    "maela-neutral-128": {
+      "id": "rb11:portrait:maela-neutral-128",
+      "label": "Maela · neutral 128 · export de revisión",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-128-candidate-v001.png",
+      "sha256": "8684fb9d454638d6ac861592c5cb5629d44ed3c087781ef2093af2fd04ba3984",
+      "bytes": 29143,
+      "dimensions": [128, 128],
+      "format": "PNG",
+      "kind": "portrait_review_export",
+      "status": "candidate_derived_from_unapproved_master",
+      "source_pr": 59,
+      "approval": "opaque_RGB; not_runtime"
+    },
+    "ivar-neutral-candidate-master": {
+      "id": "rb11:portrait:ivar-neutral-candidate-master",
+      "label": "Ivar · neutral · maestro candidato RB05",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png",
+      "sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
+      "bytes": 1020817,
+      "dimensions": [887, 887],
+      "format": "PNG",
+      "kind": "portrait_master_candidate",
+      "status": "candidate_identity_and_owner_review_pending",
+      "source_pr": 59,
+      "approval": "canon_pending_RB03; not_runtime"
+    },
+    "ivar-neutral-128": {
+      "id": "rb11:portrait:ivar-neutral-128",
+      "label": "Ivar · neutral 128 · export de revisión",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-128-candidate-v001.png",
+      "sha256": "73689269b2c5e54447980d4b1acaacd5caeb6ee3ae93a70171e992f702d1473e",
+      "bytes": 29662,
+      "dimensions": [128, 128],
+      "format": "PNG",
+      "kind": "portrait_review_export",
+      "status": "candidate_derived_from_unapproved_master",
+      "source_pr": 59,
+      "approval": "opaque_RGB; not_runtime"
+    },
+    "a01-portrait-comparison": {
+      "id": "rb11:portrait:a01-portrait-comparison",
+      "label": "A01 · comparación de lenguaje visual · lámina QA",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-portrait-comparison-v001.png",
+      "sha256": "c90141f3821fb6420dacfd25e9b7c187bdbe0f1880f6b62d9bb12a141c888c5d",
+      "bytes": 121019,
+      "dimensions": [792, 294],
+      "format": "PNG",
+      "kind": "qa_comparison_sheet",
+      "status": "review_evidence_not_art_approval",
+      "source_pr": 59,
+      "approval": "diagnostic_comparison"
+    },
+    "a01-context-review": {
+      "id": "rb11:portrait:a01-context-review",
+      "label": "A01 · salón y retratos · vista diagnóstica 410×502",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-posada-portraits-review-410x502-v001.png",
+      "sha256": "9749f588b321bf28b1dc4b6c6193e7cd21acc29f414ac9e0be1ff2a9148efcb6",
+      "bytes": 348713,
+      "dimensions": [410, 502],
+      "format": "PNG",
+      "kind": "scene_context_qa_preview",
+      "status": "review_evidence_not_runtime_scene",
+      "source_pr": 59,
+      "approval": "diagnostic_overlay; not_final_UI_or_scene_integration"
+    }
+  }
+}
