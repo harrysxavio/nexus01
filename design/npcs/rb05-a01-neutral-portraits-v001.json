@@ -100,8 +100,10 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     },
     {
       "id": "RB05-006",
@@ -115,8 +117,10 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     },
     {
       "id": "RB05-005",
@@ -130,8 +134,10 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     },
     {
       "id": "RB05-006",
@@ -145,8 +151,10 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     },
     {
       "id": "A01",
@@ -160,8 +168,10 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     },
     {
       "id": "A01",
@@ -175,14 +185,16 @@
       ],
       "mode": "RGB",
       "drive_unique_name_size_verified": true,
-      "remote_sha256_verified": false,
-      "approval": "pending"
+      "remote_sha256_verified": true,
+      "approval": "pending",
+      "integrity_evidence": "RB11 PR #64 STATUS RB11-MVP-QV-02 and matching runtime review manifest; RB05 current Drive name/size only",
+      "availability": "studio_review_reported_by_RB11_not_runtime"
     }
   ],
   "review": {
     "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Tovan background gray differs from dark NPC backgrounds; Maela ear close to upper edge and Ivar crop intentionally includes shell at left; confirm UI readability and palette with RB01. Different species not forced to identical head height. No owner art approval or scene integration.",
-    "technical": "PNG decode, square dimensions and derived exports measured; local hashes recorded, Drive six unique names and sizes verified. RGB intentionally opaque. Remote SHA pending RB11.",
-    "state": "CANDIDATE_REVIEW_PENDING"
+    "technical": "6/6 Drive name/size reconfirmed by RB05; exact six entries match RB11 manifest, remote/local integrity and gallery delivery reported by RB11 #64. Art approval separate.",
+    "state": "AVAILABLE_FOR_REVIEW_REPORTED_OWNER_AND_CANON_PENDING"
   },
   "hilandera": {
     "K0": "v003 unchanged accepted source",
@@ -202,5 +214,42 @@
     "approved": false,
     "integrated": false,
     "hardware": false
+  },
+  "delivery_reconciliation": {
+    "date": "2026-12-10 America/Santiago",
+    "protocol": "design/DELIVERY_PROTOCOL.md",
+    "studio_standard": "docs/RB10_NEXUS_STUDIO_STANDARD_V001.md",
+    "source_pr": 59,
+    "source_merged": true,
+    "drive": {
+      "created": 6,
+      "published": 6,
+      "unique_name_size_readback": 6,
+      "integrity": "RB11 #64 reports verified SHA256, dimensions and remote/local MD5 on recovery and API recheck; RB01 #63 independently reports four actual PNG reads with SHA match and 6/6 matching metadata. RB05 this turn rechecked listing, not binary download."
+    },
+    "review": {
+      "RB01": {
+        "pr": 63,
+        "state": "favorable_for_owner_review_not_art_approved",
+        "notes": "Maela ear near upper edge; Ivar dense scales at 128; common framing before edit."
+      },
+      "RB11": {
+        "pr": 64,
+        "manifest": "prototype/runemotion-m01/manifest-character-review-v001.json",
+        "manifest_blob": "303d21371129f5ee0aba015e4c82de8191ef53ec",
+        "exact_path_hash_size_dimensions_matches": 6,
+        "availability": "reported_available_for_review_in_Studio_Personajes",
+        "test_evidence": "docs/RB11_M01_STATUS.md, RB11-MVP-QV-02: 10/10 gallery images decoded, zero asset HTTP errors, desktop/mobile; no direct RB05 portal test",
+        "runtime_integration": false
+      },
+      "RB03": "species confirmation not located; PR #62 addresses consent, not species",
+      "owner": "pending explicit master approvals"
+    },
+    "next": {
+      "gate": "Only after owner and identity confirmation, edit exact accepted master for Maela cordial/serious and Ivar recognition/uncertainty; no full regeneration. Preserve outside expression mask and compare at 128 and real scene. Publish new approved-for-review candidates with provenance and hashes in existing Drive structure; update this manifest via PR, RB11 verify delta and report Studio availability.",
+      "fallback": "neutral only after approval; otherwise text",
+      "hilandera": "K0/H01 retained; H01 candidate in Studio per RB11 #64, perceptual approval pending; v006 closed non-animable, no new pose unless essential and authorized."
+    },
+    "new_binary_count": 0
   }
 }
