@@ -115,7 +115,7 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         # narrative must come from the code checkout that contains this adapter.
         self.app.repo_root = self.data / "older-source-tree"
         manifest = self.app.a01_manifest()
-        self.assertEqual(manifest["execution_contract_blob"], "0a6b65abc766b11d8a4c99174b5d34f9e4b3f05d")
+        self.assertEqual(manifest["execution_contract_blob"], "609f38fea094d199a4eaf01ac69ac3c9fbc5c52b")
         self.assertEqual(manifest["speakers"]["RB05-005"], "Maela")
         self.assertEqual(manifest["speakers"]["RB05-006"], "Ivar")
         self.assertEqual(manifest["passages"]["s03a"]["lines"][2]["speaker"], "narrador")
