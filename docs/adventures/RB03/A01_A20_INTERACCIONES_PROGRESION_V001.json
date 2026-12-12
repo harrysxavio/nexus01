@@ -112,6 +112,10 @@
     {
       "path": "docs/adventures/RB03/CONTINUIDAD_NARRATIVA.md",
       "blob_sha": "33b3de505f014d4aaffd9e96a4f4ad209e8a24cc"
+    },
+    {
+      "path": "docs/adventures/RB03/RM02_A20_M01.json",
+      "blob_sha": "29df30eceb3c6fc765637629273937e589176219"
     }
   ],
   "scope": {
@@ -1704,6 +1708,7 @@
       "Ensure existing Store event/snapshot/readback authority and no campaign writes, no duplicated cost, memory or chronology."
     ],
     "RB11": [
+      "A01-FEEDBACK-01/02: restore eligible common S02 passages based on actual proof and present the exact verified memory key; preserve both final selectors and consent contract. Read static_review_pr72.",
       "First implement only A01 clue/recuerdo UI projection and speaker-turn feedback with approved assets or truthful fallback; no edit of pinned A01 contract or consent policy.",
       "A20 S04 show actual action and result with existing A/B/O and optional G01; no art approval inferred; keep H02 closed and MVP boundary.",
       "Playtest at 410x502 both A01 endings from P/E/O, A20 A/B/O and G01, skip/reload/guard fail, legibility, no hidden controls or forced cue; preserve existing memory and chronicle keys.",
@@ -2670,16 +2675,36 @@
         "interaction_rows": 24,
         "referenced_passages": 51,
         "missing_passages": 0,
-        "repeat_pure": true
+        "repeat_pure": true,
+        "static_review": "Two actionable presentation findings; no code edited."
       },
       "note": "Positive D06 and future hito cases hypothetical all gates true; not authorization. Current catalog gate false. Projection pure replay only; no actual storage replay verified."
     },
     "integration_required": [
+      "A01-FEEDBACK-01: P/E/O S02 page sequence respects individual proof; common testimony/lintel present when confirmed, omitted when not, no duplicate drawer; no auto S01 facts. A01-FEEDBACK-02: invalid family/memory mismatch cannot project guarded as default.",
       "C01–C08 remain PASS on actual RM09 + browser; P/E/O both endings, no new facts by page, no private contents.",
       "No new cards on observe/pending/close unless exact stored clue/memory event; reload same memory/chronicle, no duplicates; failed receipt suppresses result.",
       "A20 A/B/O from same initial state, no result on HOLD; G01 separate Guide feedback and cost unchanged; no new A20 progress in MVP; fallback on missing portrait/clip; H02 closed.",
       "D06 hidden now and if incompatible/known/null/veto/no binding; after authorization same clue once, no changed consent, no new phase or cost on no effect, no mandatory magic. Future hito not present before B gate or actual reference use.",
       "410x502 page and buttons tested in Studio; no overlap; exact dialogue, speaker identity and no forced animations; check text readability on real hardware only after authorization."
     ]
+  },
+  "static_review_pr72": {
+    "result": "A01 both endings preserved in static code and reported C08; no independent browser or motor execution",
+    "source": "tools/nexus-studio/static/app.js renderA01, engine.py resolve_a01_action, A01 contract S02 and A01-CONSENT-001",
+    "confirmed": "END selects s03a for letters_consent and s03b for letters_guarded; resolver stores table_for_two/closed_envelope, close writes family from verified snapshot; no proposed changes to that logic.",
+    "defects": [
+      {
+        "id": "A01-FEEDBACK-01",
+        "observed": "renderA01 branches S02: P -> s01_p, s02_drawer, s02_testimony, s02_ivar; E -> s01_e, s02_drawer, s02_ivar, s02_lintel; O -> s01_o, s02_drawer_detail, s02_ivar. Existing contract S02 specifies eligible common testimony and lintel after drawer and Ivar regardless of P/E/O. UI selection uses S01 branch, not explicit fact gates.",
+        "required": "RB06 confirm proof for voluntary S02 testimony and observed three knocks/metal line. RB11 project S01 actual branch then correct drawer selector, S02 testimony, Ivar, lintel in authored order when respective proof exists. Missing proof suppresses only its dependent passage, not fabricate it. Do not automatically add S01 letters_maela_testimony or letters_lintel_seen when reading common S02; those facts have different semantics. Preserve P/E distinct knowledge and both final choices. O substitutes drawer detail, never duplicate opening."
+      },
+      {
+        "id": "A01-FEEDBACK-02",
+        "observed": "DONE memory text is selected by decision ternary; current valid sessions match memory keys, but UI doesn't derive directly from persisted memory. Stage END uses decision ternary and defaults to s03b for any non-consent value.",
+        "required": "Keep valid #72 selectors, require exact verified family and memory key before projection; do not treat unknown/mismatched family as custody. On unverified snapshot suppress feedback and rely on existing conflict/technical pause. A01 clue/memory card after relevant authored page, not before private decision evidence; read same persisted memory in Crónica, no extra writes."
+      }
+    ],
+    "qa": "Reproduced by static string inspection; no claim the defect was exercised on private deployed Studio. RB11 browser test after change; current C08 reported by RB11 only."
   }
 }
