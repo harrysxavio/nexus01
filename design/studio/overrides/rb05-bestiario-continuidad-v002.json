@@ -9,7 +9,7 @@
       "title": "Centinela de las Cenizas — anticipación artística",
       "revision": "anticipacion-v002",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -118,6 +118,10 @@
         {
           "kind": "pull_request",
           "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -137,14 +141,14 @@
           "scope": "Local SHA256, decoded dimensions, alpha checks for RGBA and unique Drive name/size readback. Remote SHA not independently remeasured."
         },
         "perceptual": {
-          "state": "not_verified",
+          "state": "fail",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
             }
           ],
-          "scope": "Direct static review by RB05 only. Independent Visual Lock and owner approval pending."
+          "scope": "FAIL orientation consistency for V08: crown/face looks right vs left in K0. Historical, repaired in v003."
         },
         "functional": {
           "state": "not_applicable",
@@ -160,12 +164,13 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Joint/stance continuity, surface details, source scale and independent Visual Lock pending; no interpolation from K0 or attack integration."
+        "blocker": "Historical review; do not promote or animate. See corrected candidate and exact source hash."
       },
       "notes": [
         "Source master SHA256 727869c0cd8f89e1fd421d6f7bdcf3d639e6305fd3fc0fbaa1ff7beb049baa00.",
         "Reference sheet generated in preceding user-authorized turn; not a master/atlas. Only anticipation key isolated; other poses not certified. Crop [318,190,621,710); single .44 nearest resize; bbox [22,28,139,238), alpha 14089 px; provisional pivot (80,238).",
-        "Visual identity broadly recognizable, crown angle, shoulder/feet and weight distribution differ from K0. Fixed scale is proposal, not verified anatomical match. Must resolve stance transition before any clip."
+        "Visual identity broadly recognizable, crown angle, shoulder/feet and weight distribution differ from K0. Fixed scale is proposal, not verified anatomical match. Must resolve stance transition before any clip.",
+        "Do not interpolate; v003 local head restoration is a new exact candidate, not inherited approval."
       ]
     },
     {
@@ -267,6 +272,10 @@
         {
           "kind": "pull_request",
           "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -285,14 +294,14 @@
           "scope": "Local SHA256, decoded dimensions, alpha checks for RGBA and unique Drive name/size readback. Remote SHA not independently remeasured."
         },
         "perceptual": {
-          "state": "not_verified",
+          "state": "pass",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
             }
           ],
-          "scope": "Direct static review by RB05 only. Independent Visual Lock and owner approval pending."
+          "scope": "RB05 direct static identity PASS: V08 Ursak anatomy, face, clothing, cord and original proportions preserved; neutral without invented weapon. No armed pose/animation or hardware QA."
         },
         "functional": {
           "state": "not_applicable",
@@ -308,11 +317,12 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Neutral only, equipment grip/guard and dynamic poses pending."
+        "blocker": "Owner art approval pending; armed grip and animation continuity not verified."
       },
       "notes": [
         "Source SHA256 b98deb7d39f77306005ce9a3455a78296a686927b42a395e6134537db9a5a5e0; 2172x724, 2307772 bytes. Direct V08 extraction, crop [1630,65,1882,645); alpha segmentation, fixed .40 nearest; bbox [34,22,126,238), 14584 opaque pixels, pivot candidate (80,238).",
-        "Approved sheet includes separate shield and spiked mace; no weapon inserted into K0, no weapon canon or grip inferred. Ursak visual design, retain race canon status."
+        "Approved sheet includes separate shield and spiked mace; no weapon inserted into K0, no weapon canon or grip inferred. Ursak visual design, retain race canon status.",
+        "Identity closed by custodian. Exact candidate remains subject to owner decision."
       ]
     },
     {
@@ -323,7 +333,7 @@
       "title": "Acechador de Ceniza — K0 cuadrúpeda",
       "revision": "sprite-first-base-v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -414,6 +424,10 @@
         {
           "kind": "pull_request",
           "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -432,14 +446,14 @@
           "scope": "Local SHA256, decoded dimensions, alpha checks for RGBA and unique Drive name/size readback. Remote SHA not independently remeasured."
         },
         "perceptual": {
-          "state": "not_verified",
+          "state": "fail",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
             }
           ],
-          "scope": "Direct static review by RB05 only. Independent Visual Lock and owner approval pending."
+          "scope": "Identity PASS; presentation defect: source shadow bridges feet. Historical corrected base v002 replaces it for review."
         },
         "functional": {
           "state": "not_applicable",
@@ -455,11 +469,12 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Neutral only; four-leg contacts and dynamic poses need review."
+        "blocker": "Historical review; do not promote or animate. See corrected candidate and exact source hash."
       },
       "notes": [
         "Source SHA256 465530328c471cb7e992c14c1b5e068dfde3eb5e229800a8480c43b8b6ca3ea7; 2172x724, 1685291 bytes. Direct V08 crop [1910,200,2172,465); .58 nearest, bbox [29,24,163,148), 11428 opaque pixels, pivot candidate (96,148).",
-        "Situational creature A10; first actions should be scent/approach/withdraw, not unconditional hostility. Review residual gray near feet."
+        "Situational creature A10; first actions should be scent/approach/withdraw, not unconditional hostility. Review residual gray near feet.",
+        "Identity is conserved. No re-generation; mask correction in v002."
       ]
     },
     {
@@ -470,7 +485,7 @@
       "title": "Ivar — Incertidumbre corregida",
       "revision": "expression-incertidumbre-v002",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -598,6 +613,10 @@
         {
           "kind": "pull_request",
           "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -616,14 +635,14 @@
           "scope": "Local SHA256, decoded dimensions, alpha checks for RGBA and unique Drive name/size readback. Remote SHA not independently remeasured."
         },
         "perceptual": {
-          "state": "not_verified",
+          "state": "fail",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
             }
           ],
-          "scope": "Direct static review by RB05 only. Independent Visual Lock and owner approval pending."
+          "scope": "Identity PASS; expression legibility insufficient: squint reads less clearly as uncertainty. Historical, new v003 contextual candidate."
         },
         "functional": {
           "state": "not_applicable",
@@ -639,11 +658,12 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Independent native 128/context legibility, canon and owner exact approval pending."
+        "blocker": "Historical review; do not promote or animate. See corrected candidate and exact source hash."
       },
       "notes": [
         "Source hash reverified; inverse local nearest remap in native 887 px, controls (cx,cy,rx,ry,dx,dy): [[574,202,39,29,0,-16],[525,205,35,24,0,7],[550,228,46,19,0,11],[533,344,36,23,0,14],[567,338,45,17,0,8]]. Weights max(1-r,0)^2 where r=((x-cx)/rx)^2+((y-cy)/ry)^2, outside union exact RGB. 8933 changed pixels; bbox [496,176,610,365). LANCZOS 128.",
-        "Visible change stronger around eye and mouth, still subtle; no independent pass or standalone semantic cue. Keep neutral fallback, v001 historical failure preserved, no owner approval inherited. Other #80 variants unchanged."
+        "Visible change stronger around eye and mouth, still subtle; no independent pass or standalone semantic cue. Keep neutral fallback, v001 historical failure preserved, no owner approval inherited. Other #80 variants unchanged.",
+        "No face/identity failure; preserve exact historical source and #81 review."
       ],
       "supersedes": [
         {
@@ -763,6 +783,616 @@
       "notes": [
         "Top row at 1x individual source cells; bottom .85 diagnostic only, not game scale. No shared world scale certified."
       ]
+    },
+    {
+      "record_id": "RB05-049:anticipacion:v003",
+      "resource_id": "RB05-049",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Centinela de las Cenizas — anticipación corregida",
+      "revision": "anticipacion-v003",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key-pose",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-anticipacion-v003.png",
+          "bytes": 40558,
+          "sha256": "178768ba766ca29428e7254b467974bad27dcda4b77bc691e8fa1600b7b8464f",
+          "dimensions": [
+            160,
+            256
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-049:anticipacion:v002",
+            "RB05-049:sprite-first-base:v001"
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-anticipacion-review-v003.png",
+          "bytes": 103418,
+          "sha256": "bbcf0c620330f82abe7ae44e57c5f2ba9cb08633084495dafb12c330248fe974",
+          "dimensions": [
+            1120,
+            512
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "key-pose"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-049",
+          "revision": "sprite-first-base-v001",
+          "relation": "Exact K0 for local head source; #78 preserved"
+        },
+        {
+          "resource_id": "RB05-049",
+          "revision": "anticipacion-v002",
+          "relation": "Previous body pose; corrected orientation, not approved continuity"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "71"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "78"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "80"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "81"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Static identity PASS, owner decision still pending on exact SHA",
+        "RB08 validate full body continuity, plate overlaps and change of foot support before any animation",
+        "No attack, runtime or integration by this art delivery"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Local exact source/candidate hashes, decoded dimensions and targeted pixel checks; Drive listed once with expected bytes, remote SHA not independently measured."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 static identity PASS: exact original crown/face restored toward left, mineral character/materials preserved. Joint lengths, plate registration, weight transfer and animation transition not verified."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static art candidate, not integrated."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Owner art decision; RB08 must reconcile pose-to-pose continuity and contacts before any clip."
+      },
+      "notes": [
+        "Local source-patch repair only: 761 opaque source pixels exact, 932 changed pixels [80,28,107,75), y>=80 unchanged, bbox alpha [22,28,139,238), 13995 opaque pixels, single component. Preserve K0 and independent #78; no automatic animation. See report."
+      ],
+      "supersedes": [
+        {
+          "resource_id": "RB05-049",
+          "revision": "anticipacion-v002",
+          "relation": "Corrected candidate; no inherited approval"
+        }
+      ]
+    },
+    {
+      "record_id": "RB05-032:sprite-first-base:v002",
+      "resource_id": "RB05-032",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Acechador de Ceniza — K0 sin puente de sombra",
+      "revision": "sprite-first-base-v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "k0",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-k0-v002.png",
+          "bytes": 32300,
+          "sha256": "c461d698e95c6315b9f3cde13fff3f83c6cdcb2597779df275ff2c0ce1561b51",
+          "dimensions": [
+            192,
+            160
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-032:sprite-first-base:v001"
+          ]
+        },
+        {
+          "artifact_id": "shadow-mask",
+          "role": "mask",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-k0-sombra-mask-v002.png",
+          "bytes": 234,
+          "sha256": "f78dc34d6772339e3d4cbdf69a7ac8018e34e7ef9d480ae56c50b7006b7edf08",
+          "dimensions": [
+            192,
+            160
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "k0"
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-shadow-review-v002.png",
+          "bytes": 42076,
+          "sha256": "d8c157fad6074ea371e349d060b0fdccee1d94855f01bfc3b5d7252cd157fff8",
+          "dimensions": [
+            768,
+            340
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "k0"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-032",
+          "revision": "sprite-first-base-v001",
+          "relation": "Prior exact K0; apply mask only"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "71"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "78"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "80"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "81"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Retain quadruped anatomy and source identity; no new pose or monster",
+        "Shadow bridge removed, no artificial gaps or lost visible paws",
+        "Review candidate art at fixed scale; no unconditional hostility"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Local exact source/candidate hashes, decoded dimensions and targeted pixel checks; Drive listed once with expected bytes, remote SHA not independently measured."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 static identity PASS and removal of main cast-shadow bridge. Keep ambiguous small contour pixels; no physical support or motion validation."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static art candidate, not integrated."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Owner exact-hash art decision; movement/physical foot contacts pending."
+      },
+      "notes": [
+        "351 pixels removed under exact binary mask, all other RGBA bytes unchanged; bbox diff [119,126,163,146), alpha bbox [29,24,162,148), 11077 opaque pixels, one component. Same cell/scale/pivot. Hostile only situational A10."
+      ],
+      "supersedes": [
+        {
+          "resource_id": "RB05-032",
+          "revision": "sprite-first-base-v001",
+          "relation": "Corrected candidate; no inherited approval"
+        }
+      ]
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v003",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Ivar — Incertidumbre contextual corregida",
+      "revision": "expression-incertidumbre-v003",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-master.png",
+          "bytes": 1020090,
+          "sha256": "40a693e03609798d268c1b3d38ae8717dd135a1a8037a70aacabee588291ed0c",
+          "dimensions": [
+            887,
+            887
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-006:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-128.png",
+          "bytes": 29666,
+          "sha256": "9e6a1a3fca5282038d87765630cd8813f991c02e66ab1f9cc29808144242ebd1",
+          "dimensions": [
+            128,
+            128
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-review-v003.png",
+          "bytes": 51747,
+          "sha256": "cea9811999db40d4bb325cb44923dd370257f603a554d983e8b85968e058aef2",
+          "dimensions": [
+            1024,
+            296
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR59",
+          "relation": "Exact owner-approved neutral master; no inherited derivative approval"
+        },
+        {
+          "resource_id": "RB05-006",
+          "revision": "expression-incertidumbre-v002",
+          "relation": "Prior legibility finding"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "71"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "78"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "80"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "81"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "83"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve exact identity and all pixels outside local face support",
+        "Contextual uncertainty at 128, not standalone cue; neutral fallback if needed",
+        "Never infer consent or facts from expression"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Local exact source/candidate hashes, decoded dimensions and targeted pixel checks; Drive listed once with expected bytes, remote SHA not independently measured."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 static identity PASS; contextual worried/uncertain expression more differentiated than v002. Use with authored dialogue, not standalone cue; no consent inference. No scene/hardware QA."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static art candidate, not integrated."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Owner art decision, narrative species canon and contextual binding pending."
+      },
+      "notes": [
+        "Exact neutral retained; two local trials, moderate selected. 13555 pixels changed, bbox [479,169,697,354), outside ellipse union exact. LANCZOS 128. Controls and method in report. Prior v001/v002 legibility failures retained."
+      ],
+      "supersedes": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "expression-incertidumbre-v002",
+          "relation": "Corrected candidate; no inherited approval"
+        }
+      ]
+    },
+    {
+      "record_id": "RB05:visual-lock-review:v003",
+      "resource_id": "RB05",
+      "discipline": "RB05",
+      "category": "test",
+      "title": "RB05 — Evidencias de revisión de identidad",
+      "revision": "visual-lock-review-v003",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "creatures",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/bestiario-revision-identidad-v003.png",
+          "bytes": 364802,
+          "sha256": "0dd893ef1abe1329d1b630c442941c57963b0209bfc4ac125937f86f714ee809",
+          "dimensions": [
+            1120,
+            840
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-049:sprite-first-base:v001",
+            "RB05-060:sprite-first-base:v001",
+            "RB05-032:sprite-first-base:v001"
+          ]
+        },
+        {
+          "artifact_id": "portraits",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/npc-revision-identidad-v003.png",
+          "bytes": 103174,
+          "sha256": "0365b06072c649de227b49a74deb5e9580ea7d860f87f18b731eb4e0ab9e2b16",
+          "dimensions": [
+            1056,
+            580
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-005",
+            "RB05-006"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "93"
+        }
+      ],
+      "acceptance_criteria": [
+        "QA evidence only, never independent owner art approval target"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Decoded PNG and local hash; remote name and byte count match"
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "See individual resource decisions"
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Evidence only, no runtime asset."
+      }
     }
   ]
 }
