@@ -70,6 +70,17 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "fail"},
                                                                           "perceptual": {"state": "pass"}}}), "FAIL")
 
+    def test_historical_story_character_request_routes_to_rb03_backlog(self):
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(id,asset_id,value,principal,created_at,category,request_type) VALUES(?,?,?,?,?,?,?)",
+                         (9, "general:test-story", "Falta crear un personaje fanático de la historia antigua.",
+                          OWNER, "2026-12-12T00:00:00Z", "characters", "general"))
+        status, raw, _, _ = self.call("/api/v1/review-center")
+        self.assertEqual(status, 200)
+        item = next(row for row in json.loads(raw)["corrections"] if row["id"] == 9)
+        self.assertEqual(item["responsibility"]["primary"], "RB03")
+        self.assertEqual(item["responsibility"]["supporting"], [])
+
     def test_detail_api_resolves_exact_id_without_catalog_prefetch(self):
         asset = self.assets[-1]
         status, raw, _, _ = self.call(f"/api/v1/assets/by-id/{asset['id']}")
