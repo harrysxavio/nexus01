@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from .test_portal import OWNER, write_fixture_package
 from app import LimitedThreadingHTTPServer, StudioApplication
-from collection import SECTIONS, _approval, _section_for, collection_data
+from collection import SECTIONS, _approval, _section_for, collection_data, dimensional_gate_state
 
 
 class VisualCollectionTests(unittest.TestCase):
@@ -94,6 +94,11 @@ class VisualCollectionTests(unittest.TestCase):
 
 
 class DimensionAuditTests(unittest.TestCase):
+    def test_dimensional_gate_never_passes_with_unverified_assets(self):
+        self.assertEqual(dimensional_gate_state({"PASS":90,"FAIL":0,"NOT_VERIFIED":533}),"NOT_VERIFIED")
+        self.assertEqual(dimensional_gate_state({"PASS":90,"FAIL":1,"NOT_VERIFIED":0}),"FAIL")
+        self.assertEqual(dimensional_gate_state({"PASS":90,"FAIL":0,"NOT_VERIFIED":0}),"PASS")
+
     def test_explicit_watch_profile_fails_wrong_canvas_and_unknown_stays_unverified(self):
         import hashlib
         import tempfile
@@ -103,6 +108,12 @@ class DimensionAuditTests(unittest.TestCase):
         from pathlib import Path as P
         sys.path.insert(0, str(P(__file__).resolve().parents[2] / "tools/nexus-studio"))
         from audit_dimensions import audit
+        from audit_dimensions import profile
+        self.assertEqual(profile({"source_path":"design/characters/tovan/portraits/tovan-128x128.png",
+                                  "resource_type":"image","width_px":128,"height_px":128,
+                                  "frame_count":1})[0], "runtime_portrait_128")
+        self.assertEqual(profile({"source_path":"design/characters/tovan/atlas.png","frame_count":12})[0],
+                         "atlas_or_sequence")
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); (root/"design/previews").mkdir(parents=True)
             wrong=root/"design/previews/scene-410x502.png";Image.new("RGBA",(20,20)).save(wrong)

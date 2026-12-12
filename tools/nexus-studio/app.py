@@ -373,11 +373,12 @@ class StudioApplication:
         item["source_status"] = item.get("status", "Sin clasificación confirmada")
         item["status"] = portal_status
         item["decision_required"] = owner_decision_required(item, portal_status)
+        gate = self.visual_decision_gate(item)
+        item["visual_lock"] = gate.get("visual_lock", "NOT_VERIFIED")
+        item["visual_lock_available"] = bool(gate.get("available"))
         item["decision_blocker"] = None
         if item["decision_required"]:
-            gate = self.visual_decision_gate(item)
-            item["decision_required"] = bool(gate.get("visual_lock") == "PASS" and gate.get("available"))
-            item["visual_lock"] = gate.get("visual_lock", "NOT_VERIFIED")
+            item["decision_required"] = bool(item["visual_lock"] == "PASS" and item["visual_lock_available"])
             if not item["decision_required"]:
                 item["decision_blocker"] = gate.get("blocker") or "Validación de identidad de especialista pendiente; se puede inspeccionar o solicitar cambios."
         item["url"] = f"{self.base_path}/api/v1/assets/{item['id']}/file"
