@@ -279,6 +279,210 @@
         "No activar en runtime ni inferir ataque por esta entrega. RB11 indexar candidato por SHA y reproducir solo en Animation Lab; RB05 y propietario revisar.",
         "Tovan A/B #64 conservan FAIL estático de legibilidad; H01 PASS técnico, percepción temporal no verificada. No se reabre H02. #71 no contiene poses ofensivas válidas. Nuevo intento Tovan falla Visual Lock y queda fuera de Drive/Studio. Guard/ataque/recuperación corporal e H03/Centinela ofensivo requieren poses completas de RB01/RB05; no contabilizar reposo como sustituto."
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:guard-local:v001",
+      "resource_id": "RB08:Tovan:guard-local",
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Tovan — entrada, guardia alta y salida; candidato local Visual Lock",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB01/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "70"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "75"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-key-v001.png",
+          "sha256": "6835d0f270ea9e8aee3ea5590169e06cf726ffcfe9d83680804fc118505fb4d0",
+          "bytes": 11980,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-atlas-v001.png",
+          "sha256": "a777ed11f3ae4942daeb93ad655e17f7a94d8c27aa6df94183abc986d1ba7c1c",
+          "bytes": 15705,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            288,
+            112
+          ],
+          "frames": 3
+        },
+        {
+          "artifact_id": "context-gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-context-410x502-v001.gif",
+          "sha256": "30b8872b4fa606ac803162ae052e97402b5a796ff8cb05ad49757e30f1a0d2f2",
+          "bytes": 969565,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 5,
+          "frame_delays_ms": [
+            200,
+            180,
+            500,
+            180,
+            240
+          ],
+          "derived_from": [
+            "atlas"
+          ]
+        },
+        {
+          "artifact_id": "visual-lock",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-visual-lock-v001.png",
+          "sha256": "46e8f327f07ac0e0c2aa5bff74e3b07fb3ea567f463b1ca7e5b4871deecf282d",
+          "bytes": 458252,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            800
+          ],
+          "derived_from": [
+            "atlas"
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-manifest-v001.json",
+          "sha256": "2a31d039273c2b030887916cafd27cc33171387253f1deea68730bc6cec96a25",
+          "bytes": 3467,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/build_tovan_guard_v001.py",
+          "sha256": "32fc4da6ff21f1ffa5e16626423153d465adcc249c8f1df46b0ce907ee53ecc5",
+          "bytes": 7045,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "Sprite base c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; no reemplazar maestro."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v017",
+          "relation": "listen-v017 celda 3, SHA 4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e, piloto técnico existente, fuente de antebrazos ya doblados. v019 solo límites de segmentación visibles."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/characters/RB07_RIG_REQUIREMENTS_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "70"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "75"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preservar identidad; comparar cabeza, capa, torso, broche y apoyos; ningún rediseño ni deformación de cuerpo completo.",
+        "Confirmar naturalidad temporal, pose alta legible, sin discontinuidad/duplicación de mano y oclusión coherente, en Animation Lab a 410x502 antes de aprobar.",
+        "Solo guardia/retorno en laboratorio, no ataque, desplazamiento, contacto ni nueva regla. Validar protección G01 por pose antes de capa frontal; fallback rear-only."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "6/6 lectura de retorno Drive, SHA y bytes exactos; atlas RGBA binaria 288x112, 3 celdas; GIF 410x502 5 cuadros 1300ms. Cabeza filas 0..30, filas 74..111, columnas 0..29 y bbox exactos; cambios RGBA 0/293/820; paleta de los dos fuentes solamente. Sin escalado por pose ni rig.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-manifest-v001.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Inspección estática de tres poses y composición nativa: identidad PASS limitado respecto base, guardia de antebrazos reconocible; oclusión parcial del borde del broche, postura fija, no prueba continuidad a velocidad real. No afirmar validación temporal, anatomía completa ni aprobación del custodio.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-visual-lock-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Secuencia revisión 0,1,2,1,0; 200/180/500/180/240ms. Celda 96x112, pivote48,108, escala2, ancla C104,274, esquina8,58, sin root motion, sockets/contactos null. HOLD runtime solo según estado autorado; no reloj de ataque.",
+        "Se recuperaron 5 referencias exactas solicitadas: maestro y retrato coinciden SHA ya registrados; base técnica y lámina QA coinciden; base-original v014 1301426B coincide tamaño del manifiesto, nuevo cotejo SHA local 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9, no afirmar SHA histórico previo. Fuentes de composición exactas en manifiesto local.",
+        "Ciclos correctivos: sustitución de cabeza sobre listen conservó identidad pero gesto social; rotación local de antebrazos originales mostró muñeca y uniones poco claras; tercera estrategia composición de antebrazos ya flexionados de listen, tras prueba de ajuste local, conserva base por máscaras y traslaciones, no interpola. Solo resultado seleccionado publicado. No importar pruebas descartadas.",
+        "Ataque T07, esquiva/defensa completas y reacciones requieren arte completo compatible; no convertir guardia en ataque. No alterar #64/#69/#78, no solicitud general nueva a RB11. El PR deja delta disponible para revisión ordinaria."
+      ]
     }
   ]
 }
