@@ -758,12 +758,74 @@
     "drive_retry_duplicates": "two retry copies renamed historical, not listed as active assets",
     "perceptual_motion": "NOT_VERIFIED",
     "runtime": "NOT_VERIFIED",
-    "physical": "NOT_VERIFIED"
+    "physical": "NOT_VERIFIED",
+    "visual_lock": {
+      "state": "not_verified",
+      "scope": "Whole delivery dynamic/perceptual gate remains NOT_VERIFIED; static source geometry PASS per review_groups and audit. Legacy adapter shared gate intentionally not promoted."
+    },
+    "receipt_reconciliation": {
+      "state": "pass",
+      "scope": "33/33 priority files including PR79/87 and existing masters, local SHA/bytes/dims match Studio receipts; see design/environments/rb02-dimension-audit-increment-v001.json"
+    }
   },
   "production": {
     "blocked": false,
     "exported": true,
     "integrated": false,
     "scope": "candidate PNG masks and atlases only, not production gameplay"
+  },
+  "review_groups": {
+    "schema": "rb02-review-groups-v001",
+    "source_audit": "design/environments/rb02-dimension-audit-increment-v001.json",
+    "receipt_snapshot": "0e9bcab3c4b323145dc3f96d84f43528ac91c548",
+    "groups": [
+      {
+        "record_id": "RB02:posada-ambient:v001",
+        "title": "Posada · ambientes",
+        "primary_reference": "design/environments/posada/salon/ambient-v001/posada-salon-410x502-v001.png",
+        "preview_reference": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.gif",
+        "baseline_master": "design/environments/posada/salon/posada-salon-master-v001.png",
+        "baseline_art_approval": "approved per POSADA_SALON_V001.md; preserve exact SHA",
+        "static_visual_lock": {
+          "state": "pass",
+          "scope": "approved source and native crop pixel-exact; source geometry unchanged",
+          "evidence": "design/environments/rb02-dimension-audit-increment-v001.json"
+        },
+        "effects_technical": {
+          "state": "pass",
+          "scope": "48/48 unique cells inside masks"
+        },
+        "perceptual_motion": "NOT_VERIFIED",
+        "integration": "NOT_VERIFIED",
+        "owner_review": "defer until actual scene with layers visible; do not request reapproval of base map or diagnostic GIF",
+        "blocker": "RB11 presentation and ambient binding, PR87"
+      },
+      {
+        "record_id": "RB02:santuario-anchors:v001",
+        "title": "Santuario · anclas de actividad",
+        "primary_reference": "design/environments/santuario/v002/santuario-dia-410x502.png",
+        "alternate_reference": "design/environments/santuario/v002/santuario-noche-410x502.png",
+        "preview_reference": "design/environments/santuario/v002/anchors-mvp-v001/santuario-anchor-review.png",
+        "baseline_masters": [
+          "design/environments/santuario/v002/master-dia.png",
+          "design/environments/santuario/v002/master-noche.png"
+        ],
+        "baseline_art_approval": "approved per SANTUARIO_V002.md; preserve exact SHAs",
+        "static_visual_lock": {
+          "state": "pass",
+          "scope": "both native backgrounds pixel-exact crop of approved masters; no repaint",
+          "evidence": "design/environments/rb02-dimension-audit-increment-v001.json"
+        },
+        "anchors_technical": {
+          "state": "pass",
+          "scope": "PR79 2728 cases, two fixed screen anchors; not world collision"
+        },
+        "perceptual_motion": "NOT_VERIFIED",
+        "integration": "NOT_VERIFIED",
+        "owner_review": "technical reference only until deployed functional acceptance; no new art approval for approved masters or QA sheet",
+        "blocker": "RB11 current-build verification; RB08 clip corrections remain separate"
+      }
+    ],
+    "adapter_note": "RB11 consume grouped gates with reference-only primary/preview (exact path+SHA from audit). Existing adapter #107 selects primary only from visible roles and uses shared qa; do not add duplicate map roles or turn static PASS into approval of effects/functional. No new review record or owner event."
   }
 }
