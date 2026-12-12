@@ -1,0 +1,152 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB01:Tovan:guard-low:v001",
+      "resource_id": "RB01:Tovan:guard-low",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — guardia baja, pose clave local",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB01/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "82"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "83"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-key-v001.png",
+          "sha256": "e3ca1513a89fcb08fb8b21cf8af1f95b21cd0d209fdaab4543814b3adb2f394c",
+          "bytes": 11250,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "visual-lock",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-visual-lock-410x502-v001.png",
+          "sha256": "cd709d3dc3676902b754988bf5d0bfc282be9a65a6cb5d66e993aefbb61ced03",
+          "bytes": 51206,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB08:Tovan:guard-local",
+          "revision": "v001",
+          "relation": "Exact guard key PR82 SHA256 6835d0f270ea9e8aee3ea5590169e06cf726ffcfe9d83680804fc118505fb4d0; candidate source, approval not inherited."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "Exact technical base c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; approved visual identity reference."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v017",
+          "relation": "listen-v017.png zero-based cell 2 (192,0,288,112); SHA256 4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e; bent lower body source only."
+        }
+      ],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "82"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "83"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/overrides/rb08-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v014.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve exact identity, no new equipment; fixed 96x112 cell, ground pivot 48,108, scale 2.",
+        "Review low guard compared to v014 and #82 at equal scale; both feet grounded; verify no seam or temporal discontinuity before a clip.",
+        "Static defensive preparation only, not attack anticipation validated, not strike, not movement or functional outcome."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-visual-lock-410x502-v001.png"
+            }
+          ],
+          "scope": "Local assertions: pixel-exact composite from two sources; head shifted +3,+8 exactly, rows >=100 from listen cell exactly, binary alpha, bbox (19,12,77,108), fixed 96x112 canvas, no scaling or interpolation. Both Drive SHA/bytes match generated local files."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-visual-lock-410x502-v001.png"
+            }
+          ],
+          "scope": "RB01 static identity favorable and defensive crouch readable; subtle seam at garment/legs, no temporal or actual scene assessment, no owner approval. Compare real 1x/2x diagnostic, not runtime capture."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static artwork only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "New pose candidate, not replacement for PR82. No new clip or attack claimed.",
+        "Reproducible method: Pillow RGBA canvas 96x112, paste guard key at (3,8) with no resampling. Composite this translated canvas over listen cell 2 using binary polygon mask [(0,0),(95,0),(95,82),(66,82),(62,84),(53,82),(47,86),(40,82),(34,82),(29,90),(24,96),(0,96)], fill 255. Preserve all other pixels from listen cell; do not normalize per pose.",
+        "Corrective cycles: horizontal cut left visible cape discontinuity; polygon extending too low clipped left boot; revised mask terminates y96 and preserves feet from y100; selected after equal-scale inspection. Discarded local iterations not transferred.",
+        "RB08: test as static low guard only, verify transition from high guard and return with stable support before any animation; no functional contact or new move rules. Strike/attack anticipation, recovery, broad dodge and hit reaction still require independently validated key art.",
+        "PR83 reports three real Studio requests for walk/rest/meditate, not this new guard. Original request IDs unavailable in PR; do not fabricate a correction link or close an unrelated request."
+      ]
+    }
+  ]
+}
