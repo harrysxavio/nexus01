@@ -85,6 +85,163 @@
             "write-v017.png": "07723aff4372751ee7d5cfcd509e45d564d88e8e2e5ba1289c735df90f628c72"
           },
           "qa": "25/25 cells decoded, source hashes match Drive metadata, bbox bottom exclusive 108; static review only; no approval of movement or anatomy"
+        },
+        "determinationCandidate": {
+          "revision": "v001",
+          "status": "candidate_review_pending",
+          "expression": "determination",
+          "source": {
+            "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+            "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+            "dimensions": [
+              1254,
+              1254
+            ]
+          },
+          "method": {
+            "name": "direct localized inverse nearest-neighbor displacement with compact elliptic support",
+            "controls_cx_cy_rx_ry_dx_dy": [
+              [
+                686,
+                385,
+                33,
+                25,
+                0,
+                -13
+              ],
+              [
+                650,
+                374,
+                35,
+                24,
+                0,
+                5
+              ],
+              [
+                764,
+                386,
+                28,
+                24,
+                0,
+                -10
+              ],
+              [
+                797,
+                376,
+                29,
+                20,
+                0,
+                3
+              ],
+              [
+                646,
+                408,
+                45,
+                17,
+                0,
+                -5
+              ],
+              [
+                774,
+                415,
+                26,
+                15,
+                0,
+                -4
+              ],
+              [
+                654,
+                515,
+                25,
+                14,
+                0,
+                -9
+              ],
+              [
+                780,
+                518,
+                21,
+                13,
+                0,
+                -6
+              ]
+            ],
+            "weight": "max(1-r_squared,0)^2",
+            "export": "Pillow LANCZOS 128x128 from full candidate"
+          },
+          "technicalIdentityQA": {
+            "status": "pass_pixel_preservation",
+            "changedPixels": 9306,
+            "totalPixels": 1572516,
+            "unchangedFraction": 0.9940820951901285,
+            "changedBoundsXYXY": [
+              609,
+              355,
+              820,
+              529
+            ],
+            "perceptual": "RB01 static equal-scale comparison: identity preserved; determination subtle at 128; owner review pending; no runtime or hardware verification."
+          },
+          "artifacts": [
+            {
+              "storage": "google_drive",
+              "format": "PNG",
+              "mode": "RGB",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "integrated": false,
+              "id": "tovan-portrait-determination-local-v001",
+              "role": "portrait_expression_candidate",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-determination-local-v001.png",
+              "dimensions": [
+                1254,
+                1254
+              ],
+              "bytes": 1829819,
+              "sha256": "2326f95b718de16bdb64f3985ba272c566723ce8c745d46b72e9ea1d33b8a75b",
+              "approval": "pending",
+              "exported": false
+            },
+            {
+              "storage": "google_drive",
+              "format": "PNG",
+              "mode": "RGB",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "integrated": false,
+              "id": "tovan-portrait-determination-128-v001",
+              "role": "portrait_review_export",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-determination-128-v001.png",
+              "dimensions": [
+                128,
+                128
+              ],
+              "bytes": 30962,
+              "sha256": "727314f36c2bf932059b12cf00a6d54d96a9353365de1630dd1b4696b0fd8211",
+              "approval": "pending_not_inherited",
+              "exported": true
+            },
+            {
+              "storage": "google_drive",
+              "format": "PNG",
+              "mode": "RGB",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "integrated": false,
+              "id": "tovan-determination-qa-410x502-v001",
+              "role": "qa_comparison_not_runtime_capture",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-determination-qa-410x502-v001.png",
+              "dimensions": [
+                410,
+                502
+              ],
+              "bytes": 111868,
+              "sha256": "4f65d7325b7e02bc743328ae5628ed8509f640e50c84b3df9fa2fdb7c70350a6",
+              "approval": "not_applicable_qa_evidence",
+              "exported": false
+            }
+          ],
+          "nextAction": "RB11 may index exact candidate and QA in existing Personajes gallery, not activate runtime. Review perception at 128; preserve curiosity v002 independent and all approved masters."
         }
       },
       "visualLock": {
@@ -265,7 +422,19 @@
             "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
             "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122"
           },
-          "notes": "Two pre-existing chat-only boards were recovered, not regenerated; visual review fails canon attire, proportion and pixel style against exact v014. Not uploaded, not imported. RB08/RB07 coordinate full-body key poses from approved base, guard/anticipation/strike/recovery, no new gear or skill assignment."
+          "notes": "Two pre-existing chat-only boards were recovered, not regenerated; visual review fails canon attire, proportion and pixel style against exact v014. Not uploaded, not imported. RB08/RB07 coordinate full-body key poses from approved base, guard/anticipation/strike/recovery, no new gear or skill assignment.",
+          "latestAttempt": {
+            "state": "FAIL_visual_lock_no_new_accepted_pose",
+            "sourceHighRes": {
+              "path": "design/characters/ursak/bambu/tovan/sources/base-original-v014.png",
+              "sha256": "9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9"
+            },
+            "sourceSprite": {
+              "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+              "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122"
+            },
+            "notes": "Two native generation attempts failed: one changed face, hair, belt, brooch and boots; second returned an unsolicited composite with altered identity. Neither published, no atlas generated from either. Inspected existing v019 rig parts review: missing concealed surfaces prevent natural guard from visible cutouts alone. No new rig or pose claimed. RB08: require one independently validated full-body guard key preserving exact base identity before anticipation, execution or recovery; cell 96x112, pivot 48,108, fixed scale, no weapon."
+          }
         }
       }
     },
