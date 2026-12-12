@@ -1392,7 +1392,10 @@
         "exported": false,
         "integrated": false,
         "blocker": "Evidence only, no runtime asset."
-      }
+      },
+      "notes": [
+        "Comparativas de QA estática, no decisiones de arte. No se asignan solicitudes Studio no verificadas."
+      ]
     }
   ]
 }
