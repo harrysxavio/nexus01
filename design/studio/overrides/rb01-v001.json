@@ -125,6 +125,16 @@
           ],
           "scope": "RB01 static identity favorable and defensive crouch readable; subtle seam at garment/legs, no temporal or actual scene assessment, no owner approval. Compare real 1x/2x diagnostic, not runtime capture."
         },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-visual-lock-410x502-v001.png"
+            }
+          ],
+          "scope": "RB01 validó identidad y silueta de la pose estática exacta. El defecto de costura, percepción del propietario, secuencia temporal e integración continúan separados y pendientes."
+        },
         "functional": {
           "state": "not_applicable",
           "evidence": [],

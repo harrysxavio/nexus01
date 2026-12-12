@@ -85,7 +85,10 @@ def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
 def _visual_lock(record: dict[str, Any]) -> str:
     if record.get("lifecycle") != "candidate":
         return "NOT_APPLICABLE"
-    state = str(record.get("qa", {}).get("perceptual", {}).get("state", "")).casefold()
+    qa = record.get("qa", {})
+    # Specialist identity lock and owner perceptual review are separate gates.
+    lock = record.get("visual_lock") or qa.get("visual_lock") or qa.get("identity") or {}
+    state = str(lock.get("state", "not_verified") if isinstance(lock, dict) else lock).casefold()
     return "FAIL" if state == "fail" else "PASS" if state == "pass" else "NOT_VERIFIED"
 
 
@@ -93,7 +96,9 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
                    revision: str, pr: int, lifecycle: str, approval: dict[str, Any],
                    qa: dict[str, Any], production: dict[str, Any], artifacts: list[dict[str, Any]],
                    source_manifest: str, decision_scope: str, blocker: str | None = None,
-                   comparison: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                   comparison: list[dict[str, Any]] | None = None,
+                   correction_links: list[dict[str, Any]] | None = None,
+                   visual_lock: dict[str, Any] | None = None) -> dict[str, Any]:
     all_artifacts = [_review_artifact(app, item) for item in artifacts]
     visible_roles = {"master", "pose", "sprite", "spritesheet", "animation", "map", "effect",
                      "portrait_expression_candidate", "portrait_master_candidate"}
@@ -111,6 +116,8 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
            "production": production, "blocker": blocker or production.get("blocker"),
            "source_manifest": source_manifest, "artifacts": all_artifacts,
            "visible_artifacts": visible, "primary": primary,
+           "correction_links": correction_links or [],
+           "visual_lock_evidence": visual_lock or qa.get("visual_lock") or qa.get("identity"),
            "auxiliary_count": max(0, len(artifacts) - len(visible)),
            "comparison": [_review_artifact(app, item) for item in (comparison or [])],
            "decision_scope": decision_scope, "owner_decision": None,
@@ -125,15 +132,36 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
             row["owner_decision"] = latest["decision"]
             row["deferred"] = latest["decision"] == "pending" and str(latest.get("justification", "")).startswith("REVIEW_LATER:")
             row["decision_required"] = latest["decision"] not in {"approved", "rejected"} and not row["deferred"]
+        corrections = [item for item in app.corrections(asset_id=primary["asset_id"], limit=200)
+                       if item.get("artifact_sha256") == primary.get("sha256")
+                       and item.get("revision") == primary.get("version")]
+        latest_correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+        latest_decision = matches[0] if matches else None
+        if latest_correction and (not latest_decision or latest_correction.get("created_at", "") > latest_decision.get("created_at", "")):
+            row["owner_decision"] = "correction_requested"
+            row["correction_request_id"] = latest_correction["id"]
+            row["correction_requested"] = True
+            row["decision_required"] = False
+            row["deferred"] = False
     row["visual_lock"] = _visual_lock(row)
     available = bool(primary and primary.get("available") and primary.get("asset_id")
                      and primary.get("sha256") and primary.get("version"))
-    # Owner approval is offered only after the exact source is present and Visual Lock passes.
+    # Owner approval is gated by explicit specialist identity review and exact bytes.
     row["eligible_for_owner_decision"] = bool(row["decision_required"] and available and row["visual_lock"] == "PASS")
-    if row["visual_lock"] != "PASS":
-        row["decision_required"] = False
-    row["integration_blocked"] = (row["visual_lock"] in {"FAIL", "NOT_VERIFIED"}
-                                   or bool(production.get("blocked") or production.get("integrated") is False))
+    row["decision_blocked_reason"] = (
+        "Visual Lock de identidad falló; no se puede aprobar." if row["visual_lock"] == "FAIL" else
+        "Falta la validación de identidad del especialista." if row["visual_lock"] == "NOT_VERIFIED" else
+        "Archivo/revisión exacta no verificada." if row["decision_required"] and not available else None)
+    blockers = []
+    if production.get("blocked"):
+        blockers.append(production.get("blocker") or "Integración técnica marcada como bloqueada.")
+    if row["visual_lock"] == "FAIL":
+        blockers.append("Visual Lock de identidad: FAIL.")
+    elif row["visual_lock"] == "NOT_VERIFIED":
+        blockers.append("Visual Lock de identidad: pendiente de especialista.")
+    row["integration_blockers"] = blockers
+    row["integration_blocked"] = bool(blockers)
+    row["integration_pending"] = production.get("integrated") is False and not bool(blockers)
     # A preview or QA sheet can be opened, but is never an individual approval target.
     if primary and primary.get("role") in {"preview", "evidence"}:
         row["decision_required"] = False
@@ -141,7 +169,7 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
 
 
 def delivery_updates(app: Any) -> list[dict[str, Any]]:
-    repo = app.repo_root
+    repo = app.review_root
     result: list[dict[str, Any]] = []
     try:
         portraits = json.loads((repo / "design/asset-manifest-raider-portraits.json").read_text(encoding="utf-8"))
@@ -305,7 +333,9 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 lifecycle="candidate", approval=record.get("approval") or {}, qa=record.get("qa") or {},
                 production=record.get("production") or {}, artifacts=artifacts,
                 source_manifest=str(path.relative_to(repo)), decision_scope=scope,
-                blocker=(record.get("production") or {}).get("blocker"), comparison=comparison))
+                blocker=(record.get("production") or {}).get("blocker"), comparison=comparison,
+                correction_links=record.get("correction_links") or [],
+                visual_lock=record.get("visual_lock") or (record.get("qa") or {}).get("visual_lock")))
             existing.add(record_id)
     return result
 
@@ -318,16 +348,43 @@ def correction_workboard(app: Any) -> dict[str, Any]:
     for event in events:
         event_map.setdefault(event["correction_id"], []).append(event)
     assets = app.assets()
+    explicit_links: dict[int, list[dict[str, Any]]] = {}
+    overrides = app.review_root / "design/studio/overrides"
+    for manifest_path in sorted(overrides.glob("*.json")) if overrides.exists() else []:
+        try:
+            payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if payload.get("schema") != "nexus-studio-delivery-v001":
+            continue
+        for record in payload.get("records", []):
+            artifacts = {item.get("artifact_id"): item for item in record.get("artifacts", [])
+                         if isinstance(item, dict) and item.get("artifact_id")}
+            for link in record.get("correction_links", []):
+                if not isinstance(link, dict) or not isinstance(link.get("correction_id"), int):
+                    continue
+                target = artifacts.get(link.get("target_artifact_id"))
+                if not target:
+                    continue
+                evidence = [_review_artifact(app, artifacts[key]) for key in link.get("evidence_artifact_ids", [])
+                            if key in artifacts]
+                explicit_links.setdefault(link["correction_id"], []).append({
+                    "record_id": record.get("record_id"), "source": link.get("source", {}),
+                    "target": _review_artifact(app, target), "comparison": evidence,
+                    "status": link.get("status", "candidate")})
     for request in requests:
         request_type = request.get("request_type", "asset_correction")
         request["test_record"] = "prueba de navegador" in request.get("value", "").casefold() or (
             request_type == "asset_correction" and not request.get("source_path"))
-        asset = app.asset(request["asset_id"]) if request_type != "general" else None
+        asset = app.asset_detail(request["asset_id"]) if request_type != "general" else None
         request["resource"] = asset
         request["category"] = request.get("category") or ((asset or {}).get("category"))
         path = request.get("source_path") or ""
         discipline = (asset or {}).get("discipline")
-        if "tovan" in path or "ursak" in path:
+        if "ivar" in path.casefold():
+            request["responsibility"] = {"primary": "RB05", "supporting": ["RB01"],
+                "reason": "RB05 custodia NPC y expresiones; RB01 apoya consistencia de personaje. Propuesta, pendiente de aceptación real del encargo."}
+        elif "tovan" in path or "ursak" in path:
             request["responsibility"] = {"primary": "RB08", "supporting": ["RB01"],
                 "reason": "RB08 dirige movimiento y clips; RB01 conserva la custodia visual de Tovan."}
         elif discipline:
@@ -344,16 +401,52 @@ def correction_workboard(app: Any) -> dict[str, Any]:
         request["state_label"] = STATES[request["state"]]
         request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
         request["related_revisions"] = []
+        request["comparison_artifacts"] = []
+        linked_exact = False
+        for link in explicit_links.get(request["id"], []):
+            source = link["source"]
+            if (source.get("sha256") != request.get("artifact_sha256")
+                    or source.get("revision") != request.get("revision")
+                    or source.get("asset_id") != request.get("asset_id")
+                    or (source.get("path") and source.get("path") != request.get("source_path"))
+                    or not link["target"].get("available")):
+                continue
+            request["related_revisions"].append({key: link["target"].get(key) for key in
+                ("asset_id", "label", "version", "sha256", "path", "url", "role", "available")})
+            request["comparison_artifacts"].extend(link["comparison"])
+            request["correction_link"] = {"record_id": link["record_id"], "status": link["status"],
+                "source_revision": source.get("revision"), "source_sha256": source.get("sha256"),
+                "target_revision": link["target"].get("version"), "target_sha256": link["target"].get("sha256")}
+            linked_exact = True
         if path:
             parent = Path(path).parent
             stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(path).stem, flags=re.IGNORECASE)
             for candidate in assets:
                 candidate_path = candidate.get("source_path", "")
                 candidate_stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(candidate_path).stem, flags=re.IGNORECASE)
-                if (Path(candidate_path).parent == parent and candidate_stem == stem
+                if (not linked_exact and Path(candidate_path).parent == parent and candidate_stem == stem
                         and candidate.get("sha256") != request.get("artifact_sha256")):
                     request["related_revisions"].append({key: candidate.get(key) for key in
-                        ("id", "label", "version", "sha256", "source_path", "source", "resource_type")})
+                        ("id", "label", "version", "sha256", "source_path", "source", "resource_type", "url")})
+    # Group duplicate comments by the exact reviewed asset/revision/SHA. Keep
+    # every SQLite row and full verbatim comment; this is a presentation group.
+    groups: dict[tuple[str, str | None, str | None], list[dict[str, Any]]] = {}
+    for request in requests:
+        if request.get("request_type", "asset_correction") != "general" and request.get("source_path"):
+            key = (request.get("asset_id", ""), request.get("revision"), request.get("artifact_sha256"))
+            groups.setdefault(key, []).append(request)
+    for key, members in groups.items():
+        if len(members) < 2:
+            continue
+        ordered = sorted(members, key=lambda item: (item.get("created_at", ""), item["id"]))
+        group_id = f"{key[0]}:{key[1]}:{key[2]}"
+        comments = [{"id": item["id"], "value": item["value"], "created_at": item["created_at"],
+                     "state": item["state"], "state_label": item["state_label"]} for item in ordered]
+        for index, item in enumerate(ordered):
+            item["correction_group"] = group_id
+            item["group_member_ids"] = [member["id"] for member in ordered]
+            item["group_comments"] = comments
+            item["group_duplicate"] = index > 0
     safe_requests = []
     for item in requests:
         item["work_order"] = work_order_message(item)
