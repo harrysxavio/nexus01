@@ -42,6 +42,7 @@
 /* Central owner review inbox */
 .review-home-callout,.review-count-grid,.review-card>header,.correction-card>header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .review-home-callout{margin:0 0 1.25rem;padding:1.1rem 1.25rem;border:1px solid rgba(125,211,252,.3);background:linear-gradient(110deg,rgba(14,116,144,.2),rgba(15,23,42,.96));border-radius:16px}
+.ops-publication{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-color:#56513e}.ops-publication>div{display:grid;gap:.35rem}.ops-publication strong{font-size:1rem}.ops-publication small{color:var(--muted,#a8b2c2)}.ops-publication .ops-error{color:#ffb5aa;overflow-wrap:anywhere}
 .review-home-callout>div{display:grid;gap:.25rem}.review-home-callout strong{font-size:1.05rem}.review-home-callout small{color:var(--muted,#a8b2c2)}
 .review-count-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1rem 0}.review-count{padding:1rem;text-align:left;display:grid;gap:.35rem;cursor:pointer}.review-count strong{font-size:1.6rem}.review-count span{color:var(--muted,#a8b2c2)}
 .general-review-form,.correction-state-form{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(260px,2fr) auto;gap:.75rem;align-items:end}.general-review-form label,.correction-state-form label{display:grid;gap:.4rem}.general-review-form textarea,.correction-state-form textarea{min-height:5rem}

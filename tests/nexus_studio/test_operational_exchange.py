@@ -1,0 +1,254 @@
+from __future__ import annotations
+
+import json
+import sqlite3
+import tempfile
+import unittest
+import base64
+from types import SimpleNamespace
+from pathlib import Path
+
+from .test_portal import OWNER, write_fixture_package
+from app import StudioApplication
+from operational_exchange import OperationalExchange, safe_text
+
+
+class FakeGitHubExchange(OperationalExchange):
+    def __init__(self, app):
+        super().__init__(app)
+        self.remote_issues = []
+        self.remote_comments = {}
+        self.state_digest = None
+        self.published = []
+        self.blobs = {}
+
+    def _gh(self, args, payload=None):
+        route = args[-1]
+        if route.startswith(f"repos/{self.repo}/issues?"):
+            return list(self.remote_issues)
+        if route == f"repos/{self.repo}/issues":
+            issue = {"number": len(self.remote_issues) + 101, "html_url": "https://github.com/harrysxavio/nexus01/issues/101",
+                     "title": payload["title"], "body": payload["body"], "state": "open"}
+            self.remote_issues.append(issue)
+            return issue
+        if "/comments" in route and payload:
+            number = int(route.split("/issues/")[1].split("/")[0])
+            self.remote_comments.setdefault(number, []).append({"id": len(self.remote_comments.get(number, [])) + 1,
+                                                                 "body": payload.get("body", "")})
+            return {"id": len(self.remote_comments[number])}
+        if "/comments?per_page=" in route:
+            return self.remote_comments.get(int(route.split("/issues/")[1].split("/")[0]), [])
+        raise AssertionError(f"Unexpected GitHub API call: {args}")
+
+    def _reopen_unapproved_issues(self, issues):
+        return
+
+    def _publish_file(self, body: bytes, digest: str) -> str:
+        self.state_digest = digest
+        self.published.append(json.loads(body))
+        return "a" * 40
+
+    def _publish_blob(self, path: str, body: bytes, digest: str) -> str:
+        self.assert_blob_digest(path, body, digest)
+        self.blobs[path] = body
+        if path == "operational/studio-state.json":
+            return self._publish_file(body, digest)
+        return "b" * 40
+
+    @staticmethod
+    def assert_blob_digest(path, body, digest):
+        import hashlib
+        if hashlib.sha256(body).hexdigest() != digest or digest not in path:
+            raise AssertionError("content-addressed receipt shard path/hash mismatch")
+
+
+class OperationalExchangeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="nexus-ops-exchange-")
+        self.data = Path(self.temp.name)
+        write_fixture_package(self.data)
+        self.app = StudioApplication(self.data, base_path="/studio", allowed_users={OWNER})
+        self.exchange = FakeGitHubExchange(self.app)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_owner_events_are_transactionally_queued(self):
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "revisar dibujo", OWNER, "2026-12-12T00:00:00Z", asset["sha256"], "design/test.png", "github", "v001", "asset_correction"))
+            conn.execute("INSERT INTO review_decisions(asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,evidence_reference,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], asset["sha256"], "design/test.png", "github", "v001", "approved", "art", "bien resuelto", "Studio", OWNER, "2026-12-12T00:01:00Z"))
+            conn.execute("INSERT INTO review_events(asset_id,kind,value,principal,created_at,artifact_sha256,source_path,source,revision) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "comment", "más contraste", OWNER, "2026-12-12T00:02:00Z", asset["sha256"], "design/test.png", "github", "v001"))
+        with self.app.connect() as conn:
+            events = [tuple(row) for row in conn.execute("SELECT event_key,event_type FROM operational_outbox ORDER BY id")]
+        self.assertEqual(events, [("request:1", "correction_request"), ("decision:1", "owner_decision"),
+                                  ("review:1", "owner_observation")])
+
+    def test_projection_redacts_personal_fields_and_secrets(self):
+        self.assertEqual(safe_text("email harry@example.com token=abc123456789012345678901 session 12345678-1234-1234-1234-123456789012"),
+                         "email [correo omitido] [secreto omitido] session [id de sesión omitido]")
+        self.assertEqual(safe_text("evidence /home/harrys/nexus/private.png"),
+                         "evidence [ruta privada omitida]")
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "correo someone@example.com; ghp_abcdefghijklmnopqrstuvwxyz123456", OWNER,
+                          "2026-12-12T00:00:00Z", asset["sha256"], "design/test.png", "github", "v001", "asset_correction"))
+            conn.execute("INSERT INTO review_events(asset_id,kind,value,principal,created_at) VALUES(?,?,?,?,?)",
+                         ("test-fixture", "comment", "RB11 browser persistence verification.", OWNER,
+                          "2026-12-12T00:00:01Z"))
+        self.exchange.remote_issues = []
+        self.exchange.run_once()
+        payload = json.dumps(self.exchange.published[-1])
+        self.assertNotIn("someone@example.com", payload)
+        self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz123456", payload)
+        self.assertNotIn(OWNER, payload)
+        self.assertIn("[correo omitido]", payload)
+        self.assertEqual(self.exchange.published[-1]["owner_observations"], [])
+
+    def test_receipts_are_sharded_and_indexed_before_state_publication(self):
+        self.exchange.run_once()
+        state = self.exchange.published[-1]
+        receipt_index = state["catalog_receipt_manifest"]
+        self.assertEqual(receipt_index["schema"], "nexus-studio-receipt-shards-v001")
+        self.assertGreater(receipt_index["records"], 0)
+        self.assertTrue(receipt_index["shards"])
+        for shard in receipt_index["shards"]:
+            body = self.exchange.blobs[shard["path"]]
+            self.assertLess(len(body), 1024 * 1024)
+            self.assertEqual(len(json.loads(body)), shard["records"])
+
+    def test_issue_creation_and_projection_retries_are_idempotent(self):
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "detalle inicial", OWNER, "2026-12-12T00:00:00Z", asset["sha256"], "design/characters/test.png", "github", "v001", "asset_correction"))
+        first = self.exchange.run_once()
+        self.assertEqual(first["state"], "published")
+        self.assertEqual(len(self.exchange.remote_issues), 1)
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "detalle inicial", OWNER, "2026-12-12T00:01:00Z", asset["sha256"], "design/characters/test.png", "github", "v001", "asset_correction"))
+        self.exchange.run_once(force=True)
+        self.assertEqual(len(self.exchange.remote_issues), 1)
+        self.assertIn("NEXUS-CORRECTION:", self.exchange.remote_issues[0]["body"])
+        self.assertEqual(len(self.exchange.remote_comments[101]), 1)
+        self.exchange.run_once(force=True)
+        self.assertEqual(len(self.exchange.remote_issues), 1)
+        self.assertEqual(self.exchange.published[-1]["owner_decisions"], [])
+        with self.app.connect() as conn:
+            before_restart_ids = json.loads(conn.execute(
+                "SELECT correction_ids FROM operational_issue_links").fetchone()[0])
+        self.assertEqual(before_restart_ids, [1, 2])
+        restarted_app = StudioApplication(self.data, base_path="/studio", allowed_users={OWNER})
+        restarted = FakeGitHubExchange(restarted_app)
+        restarted.remote_issues = list(self.exchange.remote_issues)
+        restarted.remote_comments = dict(self.exchange.remote_comments)
+        restarted.run_once()
+        self.assertEqual(len(restarted.remote_issues), 1)
+        with restarted_app.connect() as conn:
+            linked_ids = json.loads(conn.execute(
+                "SELECT correction_ids FROM operational_issue_links").fetchone()[0])
+        self.assertEqual(linked_ids, [1, 2])
+
+    def test_duplicate_ivar_observations_are_consolidated_with_all_original_comments(self):
+        rows = [
+            (10, "veo ambas caras iguales, no entiendo que deberia ver aquí, si es cambio de expresión debería notarse mas"),
+            (11, "verificar, no veo cambios en la expresion"),
+            (12, "por favor esta es la 3ra vez que pido que revisen este recurso, no tiene cambio en la expresión, evaluar y cambiar"),
+            (14, "dar mas expresión a su cara de reconocimiento"),
+        ]
+        with self.app.connect() as conn:
+            for identifier, comment in rows:
+                conn.execute("""INSERT INTO correction_requests
+                    (id,asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type,category)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                    (identifier, "asset-ivar", comment, OWNER, f"2026-12-12T00:{identifier:02d}:00Z",
+                     "e" * 64, "design/npcs/a01/ivar-portrait-reconocimiento-v001-master.png",
+                     "drive", "v001", "asset_correction", "Recurso gráfico"))
+        self.exchange.run_once()
+        self.assertEqual(len(self.exchange.remote_issues), 1)
+        with self.app.connect() as conn:
+            link = dict(conn.execute("SELECT * FROM operational_issue_links").fetchone())
+        self.assertEqual(json.loads(link["correction_ids"]), [10, 11, 12, 14])
+        issue_body = self.exchange.remote_issues[0]["body"]
+        for identifier, comment in rows:
+            self.assertIn(f"Solicitud #{identifier}", issue_body)
+            self.assertIn(comment, issue_body)
+
+    def test_new_outbox_event_retries_immediately_after_failure(self):
+        original = self.exchange._repo_issues
+        attempts = {"count": 0}
+        def fail_once():
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                raise RuntimeError("simulated connection failure")
+            return original()
+        self.exchange._repo_issues = fail_once
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "detalle inicial", OWNER, "2026-12-12T00:00:00Z", asset["sha256"], "design/characters/test.png", "github", "v001", "asset_correction"))
+        failed = self.exchange.run_once()
+        self.assertEqual(failed["state"], "failed")
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "otro detalle", OWNER, "2026-12-12T00:01:00Z", asset["sha256"], "design/characters/test.png", "github", "v001", "asset_correction"))
+        retried = self.exchange.run_once()
+        self.assertEqual(retried["state"], "published")
+        self.assertEqual(attempts["count"], 3)  # una llamada fallida y dos lecturas de reconciliación al publicar
+
+    def test_explicit_specialist_receipt_imports_once(self):
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "detalle inicial", OWNER, "2026-12-12T00:00:00Z", asset["sha256"], "design/prototype/test.png", "github", "v001", "asset_correction"))
+        self.exchange.run_once()
+        self.exchange.remote_comments[101] = [{"id": 9001, "user": {"login": "rb11-agent"},
+            "body": "NEXUS-STATUS: assigned\nNEXUS-RESPONSIBLE: RB11\nRecibí la corrección y revisaré el maestro."}]
+        self.exchange.run_once(force=True)
+        self.exchange.run_once(force=True)
+        with self.app.connect() as conn:
+            events = [dict(row) for row in conn.execute("SELECT * FROM correction_status_events")]
+            imported = conn.execute("SELECT COUNT(*) FROM operational_imported_comments WHERE comment_id=9001").fetchone()[0]
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["state"], "assigned")
+        self.assertEqual(events[0]["responsible"], "RB11")
+        self.assertEqual(events[0]["principal"], "github:rb11-agent")
+        self.assertEqual(imported, 1)
+
+    def test_state_branch_update_is_idempotent_and_keeps_auth_out_of_arguments(self):
+        class Runner:
+            def __init__(self):
+                self.raw = None
+                self.puts = 0
+                self.commands = []
+
+            def __call__(self, command, **kwargs):
+                self.commands.append(command)
+                route = next((arg for arg in command if arg.startswith("repos/")), command[-1])
+                if route.endswith("git/ref/heads/studio-state"):
+                    return SimpleNamespace(returncode=0, stdout='{"ref":"refs/heads/studio-state"}', stderr="")
+                if route.endswith("contents/operational/studio-state.json?ref=studio-state"):
+                    if self.raw is None:
+                        return SimpleNamespace(returncode=1, stdout="", stderr="HTTP 404 Not Found")
+                    content = base64.b64encode(self.raw).decode()
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"content":content,"commit":{"sha":"b"*40}}), stderr="")
+                if route.endswith("contents/operational/studio-state.json") and "--method" in command:
+                    data=json.loads(kwargs["input"]);self.raw=base64.b64decode(data["content"]);self.puts+=1
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"commit":{"sha":"b"*40}}), stderr="")
+                raise AssertionError(command)
+
+        runner=Runner();exchange=OperationalExchange(self.app,runner=runner)
+        payload=b'{"schema":"test"}\n';digest=__import__("hashlib").sha256(payload).hexdigest()
+        first=exchange._publish_file(payload,digest);second=exchange._publish_file(payload,digest)
+        self.assertEqual(first,"b"*40);self.assertEqual(second,"b"*40);self.assertEqual(runner.puts,1)
+        self.assertFalse(any("--header" in command for command in runner.commands))
+        self.assertTrue(all("ghp_" not in " ".join(command) for command in runner.commands))
+
+
+if __name__ == "__main__":
+    unittest.main()
