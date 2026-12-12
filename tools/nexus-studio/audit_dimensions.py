@@ -28,7 +28,11 @@ def profile(row: dict[str, Any]) -> tuple[str, tuple[int, int] | None]:
         return "conversation_portrait_112", (112, 112)
     if "128x128" in path or "runtime_portrait_128" in role:
         return "runtime_portrait_128", (128, 128)
-    if row.get("frame_count") or Path(str(row.get("source_path") or "")).suffix.casefold() == ".gif" or "atlas" in role or "spritesheet" in role:
+    try:
+        multiple_frames = int(row.get("frame_count") or 0) > 1
+    except (TypeError, ValueError):
+        multiple_frames = True
+    if multiple_frames or Path(str(row.get("source_path") or "")).suffix.casefold() == ".gif" or "atlas" in role or "spritesheet" in role:
         return "atlas_or_sequence", None
     return "NOT_VERIFIED_PROFILE", None
 

@@ -373,8 +373,7 @@ def creative_metrics(app: Any) -> dict[str, Any]:
     dimensional_audit = {"state": "NOT_VERIFIED", "reason": "Aún no existe auditoría material bajo el contrato dimensional."}
     try:
         report = json.loads((app.state_dir / "dimensional-audit.json").read_text(encoding="utf-8"))
-        dimensional_audit = {"state": "FAIL" if report.get("counts", {}).get("FAIL", 0) else
-                             "PASS_WITH_UNVERIFIED" if report.get("counts", {}).get("NOT_VERIFIED", 0) else "PASS",
+        dimensional_audit = {"state": dimensional_gate_state(report.get("counts", {})),
                              "contract": report.get("contract"), "record_count": report.get("record_count"),
                              "image_count": report.get("image_count"), "counts": report.get("counts"),
                              "generated_at": report.get("generated_at")}
@@ -394,6 +393,14 @@ def creative_metrics(app: Any) -> dict[str, Any]:
         "production_period": {"state": "NOT_VERIFIED",
                               "reason": "El catálogo normalizado no contiene una fecha creativa por recurso; no se usa la fecha de recopia/sincronización."},
         "note": "Counts use exact catalog/ledger evidence; technical and unclassified assets remain in Archivo técnico."}
+
+
+def dimensional_gate_state(counts: dict[str, Any]) -> str:
+    if int(counts.get("FAIL", 0)) > 0:
+        return "FAIL"
+    if int(counts.get("NOT_VERIFIED", 0)) > 0:
+        return "NOT_VERIFIED"
+    return "PASS"
 
 
 def recent_deliveries(app: Any, *, limit: int = 12) -> list[dict[str, Any]]:

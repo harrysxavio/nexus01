@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import StudioApplication
-from operational_exchange import OperationalExchange, safe_text
+from operational_exchange import OperationalExchange, operational_error_summary, safe_text
 
 
 class FakeGitHubExchange(OperationalExchange):
@@ -63,6 +63,11 @@ class FakeGitHubExchange(OperationalExchange):
 
 
 class OperationalExchangeTests(unittest.TestCase):
+    def test_publisher_error_is_safe_and_never_exposes_traceback(self):
+        raw = "RuntimeError: pthread_create failed; /home/harrys/private/token=secret-value"
+        self.assertIn("límite temporal", operational_error_summary(raw))
+        self.assertNotIn("secret-value", operational_error_summary(raw))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="nexus-ops-exchange-")
         self.data = Path(self.temp.name)
@@ -219,6 +224,25 @@ class OperationalExchangeTests(unittest.TestCase):
         self.assertEqual(events[0]["state"], "assigned")
         self.assertEqual(events[0]["responsible"], "RB11")
         self.assertEqual(events[0]["principal"], "github:rb11-agent")
+        self.assertEqual(imported, 1)
+
+    def test_verified_custodian_can_report_in_progress_without_synthetic_assignment(self):
+        asset = self.app.assets()[0]
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type) VALUES(?,?,?,?,?,?,?,?,?)",
+                         (asset["id"], "halo de borde", OWNER, "2026-12-12T00:00:00Z", asset["sha256"],
+                          "design/characters/tovan/walk-v014.gif", "github", "v014", "asset_correction"))
+        self.exchange.run_once()
+        self.exchange.remote_comments[101] = [{"id": 9002, "user": {"login": "harrysxavio"},
+            "body": "NEXUS-STATUS: in_progress\nNEXUS-RESPONSIBLE: RB08\nRecibo exacto y corrección en curso."}]
+        self.exchange.run_once(force=True)
+        self.exchange.run_once(force=True)
+        with self.app.connect() as conn:
+            events = [dict(row) for row in conn.execute("SELECT * FROM correction_status_events")]
+            imported = conn.execute("SELECT COUNT(*) FROM operational_imported_comments WHERE comment_id=9002").fetchone()[0]
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["state"], "in_progress")
+        self.assertEqual(events[0]["responsible"], "RB08")
         self.assertEqual(imported, 1)
 
     def test_state_branch_update_is_idempotent_and_keeps_auth_out_of_arguments(self):
