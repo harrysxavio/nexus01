@@ -136,6 +136,7 @@ class OperationalExchangeTests(unittest.TestCase):
         self.assertEqual(len(self.exchange.remote_issues), 1)
         self.assertIn("NEXUS-CORRECTION:", self.exchange.remote_issues[0]["body"])
         self.assertEqual(len(self.exchange.remote_comments[101]), 1)
+        self.assertEqual(self.exchange.published[-1]["correction_issues"][0]["correction_ids"], [1, 2])
         self.exchange.run_once(force=True)
         self.assertEqual(len(self.exchange.remote_issues), 1)
         self.assertEqual(self.exchange.published[-1]["owner_decisions"], [])

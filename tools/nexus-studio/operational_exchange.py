@@ -162,6 +162,11 @@ def build_projection(app: Any) -> dict[str, Any]:
             SELECT group_key,correction_ids,issue_number,issue_url,title,remote_state,updated_at
             FROM operational_issue_links ORDER BY issue_number
         """)]
+        for link in issue_links:
+            try:
+                link["correction_ids"] = json.loads(link["correction_ids"])
+            except (TypeError, json.JSONDecodeError):
+                link["correction_ids"] = []
         exchange = dict(conn.execute("SELECT * FROM operational_exchange_state WHERE singleton=1").fetchone())
 
     correction_rows = [row for row in correction_workboard(app)["requests"] if not row.get("test_record")]
@@ -221,7 +226,8 @@ def build_projection(app: Any) -> dict[str, Any]:
                    "catalog_records", "sources", "receipt_statuses", "drive_unindexed",
                    "local_drive_unindexed", "duplicates_sha_groups", "duplicates_sha_extra_records",
                    "same_name_groups", "same_name_extra_records", "unclassified_approval_status",
-                   "catalog_unclassified_discipline", "overall_status")
+                   "catalog_unclassified_discipline", "overall_status", "global_blockers",
+                   "unresolved_discrepancies", "receipt_method")
         reconciliation = {key: raw[key] for key in allowed if key in raw}
     except (OSError, ValueError, TypeError):
         pass
