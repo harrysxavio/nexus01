@@ -227,9 +227,11 @@ class OperationalExchangeTests(unittest.TestCase):
                 self.raw = None
                 self.puts = 0
                 self.commands = []
+                self.envs = []
 
             def __call__(self, command, **kwargs):
                 self.commands.append(command)
+                self.envs.append(kwargs.get("env", {}))
                 route = next((arg for arg in command if arg.startswith("repos/")), command[-1])
                 if route.endswith("git/ref/heads/studio-state"):
                     return SimpleNamespace(returncode=0, stdout='{"ref":"refs/heads/studio-state"}', stderr="")
@@ -247,6 +249,7 @@ class OperationalExchangeTests(unittest.TestCase):
         payload=b'{"schema":"test"}\n';digest=__import__("hashlib").sha256(payload).hexdigest()
         first=exchange._publish_file(payload,digest);second=exchange._publish_file(payload,digest)
         self.assertEqual(first,"b"*40);self.assertEqual(second,"b"*40);self.assertEqual(runner.puts,1)
+        self.assertTrue(all(env.get("GOMAXPROCS") == "1" for env in runner.envs))
         self.assertFalse(any("--header" in command for command in runner.commands))
         self.assertTrue(all("ghp_" not in " ".join(command) for command in runner.commands))
 
