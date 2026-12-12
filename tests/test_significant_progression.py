@@ -210,19 +210,36 @@ class SignificantProgression(unittest.TestCase):
         self.assertEqual(self.rows(sid),before)
 
     def test_P07_missing_event_must_not_authorize_progress_or_closure(self):
-        sid = "a"*40
-        self.enter(sid,"observe")
-        self.verify(sid,self.bridge.a01_action(sid,"mediate",1),2)
-        db = self.bridge.database_for(sid)
-        # Remove all history: a state with revision 2 can no longer prove outcome.
-        with sqlite3.connect(db) as conn:
-            conn.execute("DELETE FROM lab_events WHERE namespace='a01'")
-        before = self.rows(sid)
-        for call in (lambda: self.bridge.a01_resume(sid),
-                     lambda: self.bridge.a01_start(sid),
-                     lambda: self.bridge.a01_action(sid,"close",2)):
-            self.paused(call())
-            self.assertEqual(self.rows(sid),before)
+        # Real CLI + Store in isolated DBs; cover both families and both
+        # partial and total loss of history. Independent subtests report every
+        # entry point rather than stopping after the first bad resume.
+        index = 100
+        for action in ("mediate", "guard_closed"):
+            for deletion in ("latest", "all"):
+                for operation in ("resume", "init", "replay", "close"):
+                    index += 1
+                    sid = f"{index:040x}"
+                    with self.subTest(action=action, deletion=deletion, operation=operation):
+                        self.enter(sid, "observe")
+                        self.verify(sid, self.bridge.a01_action(sid, action, 1), 2)
+                        db = self.bridge.database_for(sid)
+                        with sqlite3.connect(db) as conn:
+                            if deletion == "latest":
+                                conn.execute("DELETE FROM lab_events WHERE namespace='a01' AND revision=2")
+                            else:
+                                conn.execute("DELETE FROM lab_events WHERE namespace='a01'")
+                        before = self.rows(sid)
+                        if operation == "resume":
+                            out = self.bridge.a01_resume(sid)
+                        elif operation == "init":
+                            out = self.bridge.a01_start(sid)
+                        elif operation == "replay":
+                            out = self.bridge.a01_action(sid, action, 1)
+                        else:
+                            out = self.bridge.a01_action(sid, "close", 2)
+                        self.assertEqual(self.rows(sid), before,
+                                         "an unverifiable state must not authorize a write")
+                        self.paused(out)
 
 
 if __name__ == "__main__":
