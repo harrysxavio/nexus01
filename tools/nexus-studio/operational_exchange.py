@@ -143,6 +143,7 @@ def _catalog_receipts(app: Any) -> list[dict[str, Any]]:
 
 def build_projection(app: Any) -> dict[str, Any]:
     """Create a deterministic, sanitized project-state projection from live sources."""
+    from collection import creative_metrics
     from review_center import correction_workboard, delivery_updates
 
     with app.connect() as conn:
@@ -254,6 +255,7 @@ def build_projection(app: Any) -> dict[str, Any]:
         "sync": sync,
         "reconciliation": reconciliation,
         "latest_validation": test_results,
+        "creative_production": creative_metrics(app),
     }
     return _sanitize_tree(payload)
 

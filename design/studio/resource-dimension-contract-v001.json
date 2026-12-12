@@ -1,0 +1,42 @@
+{
+  "schema": "nexus-resource-dimension-contract-v001",
+  "status": "candidate_for_RB10_review",
+  "authority": "RB10 issue #106; category custodians retain visual and anatomical authority",
+  "principle": "A dimension difference is not a failure unless an explicit role profile applies. Preserve approved masters byte-for-byte. Unknown profile means NOT_VERIFIED, never PASS by inference.",
+  "profiles": {
+    "master_original": {
+      "applies_when": "Resource is explicitly identified as master/source/original by its manifest role or path.",
+      "dimensions": "Preserve source dimensions and aspect ratio; do not crop, stretch, or resample.",
+      "gate": "SHA and decodable dimensions must match the manifest; no fixed canvas imposed."
+    },
+    "watch_scene_410x502": {
+      "applies_when": "Explicit Watch composition/layout role or filename records 410x502.",
+      "dimensions_px": [410, 502],
+      "gate": "Exact dimensions and no layout geometry changes without RB07 approval."
+    },
+    "conversation_portrait_112": {
+      "applies_when": "Explicit conversation portrait slot role from a manifest.",
+      "dimensions_px": [112, 112],
+      "gate": "Exact export canvas; preserve face framing and approved source."
+    },
+    "runtime_portrait_128": {
+      "applies_when": "Explicit 128px runtime portrait export role from a manifest.",
+      "dimensions_px": [128, 128],
+      "gate": "Exact export canvas; do not apply to high-resolution masters or QA sheets."
+    },
+    "atlas_or_sequence": {
+      "applies_when": "Atlas, spritesheet, GIF, or frame sequence.",
+      "dimensions": "Require manifest cell size, grid, pivot, frame timing, and per-frame dimensions before strict contract evaluation.",
+      "gate": "NOT_VERIFIED until those fields are present; validate every frame when fields exist."
+    }
+  },
+  "class_specific_constraints": {
+    "raider_sprite": "Apply character-specific cell, pivot, support, scale and anatomy only when referenced by the approved motion manifest.",
+    "creature_sprite": "Use creature-specific profile; never inherit Raider dimensions or pivots.",
+    "vfx": "Use family manifest frame dimensions and anchors; do not impose character dimensions.",
+    "maps_and_scenes": "Preserve source masters; constrain only explicit target compositions.",
+    "equipment": "Require pose compatibility and anchor/occlusion metadata; dimensions alone do not establish compatibility."
+  },
+  "result_states": ["PASS", "FAIL", "NOT_VERIFIED", "NOT_APPLICABLE"],
+  "migration": "No migration is authorized by this contract alone. A standards change requires dependency mapping, coherent derivative regeneration, integration tests, and rollback while preserving masters."
+}

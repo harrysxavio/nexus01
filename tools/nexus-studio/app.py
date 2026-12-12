@@ -24,6 +24,7 @@ from typing import Any
 from rm09_bridge import EngineError, RM09Bridge, SESSION_RE
 from review_center import review_center_data, record_status
 from operational_exchange import OperationalExchange, initialize_outbox
+from collection import collection_data
 
 
 APP_DIR = Path(__file__).resolve().parent
@@ -102,13 +103,16 @@ class StudioApplication:
         self.review_artifact_paths_lock = threading.RLock()
         self.catalog_cache: dict[str, Any] | None = None
         self.catalog_mtime_ns = -1
+        self.visual_gate_cache: dict[tuple[str, str, str], dict[str, Any]] | None = None
+        self.visual_gate_cache_lock = threading.RLock()
         build_hash = hashlib.sha256()
-        for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
+        for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
-                       self.g01_depth_binding_path):
+                       self.g01_depth_binding_path, APP_DIR / "audit_dimensions.py",
+                       REPO_ROOT / "design/studio/resource-dimension-contract-v001.json"):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
                 build_hash.update(source.read_bytes())
@@ -369,6 +373,13 @@ class StudioApplication:
         item["source_status"] = item.get("status", "Sin clasificación confirmada")
         item["status"] = portal_status
         item["decision_required"] = owner_decision_required(item, portal_status)
+        item["decision_blocker"] = None
+        if item["decision_required"]:
+            gate = self.visual_decision_gate(item)
+            item["decision_required"] = bool(gate.get("visual_lock") == "PASS" and gate.get("available"))
+            item["visual_lock"] = gate.get("visual_lock", "NOT_VERIFIED")
+            if not item["decision_required"]:
+                item["decision_blocker"] = gate.get("blocker") or "Validación de identidad de especialista pendiente; se puede inspeccionar o solicitar cambios."
         item["url"] = f"{self.base_path}/api/v1/assets/{item['id']}/file"
         item["thumbnail_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/thumbnail" if item.get("thumbnail") else item["url"]
         if item.get("extension") == ".svg" and not item.get("thumbnail"):
@@ -396,6 +407,29 @@ class StudioApplication:
         item["owner_art_decision_at"] = decision["created_at"] if decision else None
         item["owner_correction_pending"] = bool(correction and (not decision or correction["created_at"] > decision["created_at"]))
         return item
+
+    def visual_decision_gate(self, asset: dict[str, Any]) -> dict[str, Any]:
+        """Exact primary-art Visual Lock cache; owner ledger state is read live separately."""
+        cache_key = (str(asset.get("id") or ""), str(asset.get("sha256") or ""), str(asset.get("version") or ""))
+        with self.visual_gate_cache_lock:
+            if self.visual_gate_cache is None:
+                gates: dict[tuple[str, str, str], dict[str, Any]] = {}
+                try:
+                    from review_center import delivery_updates
+                    for delivery in delivery_updates(self):
+                        primary = delivery.get("primary") or {}
+                        if not (primary.get("asset_id") and primary.get("sha256") and primary.get("version")):
+                            continue
+                        key = (str(primary["asset_id"]), str(primary["sha256"]), str(primary["version"]))
+                        gates[key] = {"visual_lock": delivery.get("visual_lock"),
+                                      "available": bool(primary.get("available")),
+                                      "blocker": delivery.get("decision_blocked_reason")}
+                except (OSError, ValueError, RuntimeError, KeyError, TypeError):
+                    gates = {}
+                self.visual_gate_cache = gates
+            return dict(self.visual_gate_cache.get(cache_key) or {
+                "visual_lock": "NOT_VERIFIED", "available": False,
+                "blocker": "Validación exacta de identidad no recibida."})
 
     def character_review_manifest(self) -> dict[str, Any]:
         manifest = json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
@@ -1258,6 +1292,20 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/v1/catalog/summary":
             self.send_json(HTTPStatus.OK, self.app.catalog_summary())
+            return
+        if path == "/api/v1/collection":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+            try:
+                page = int(query.get("page", ["1"])[0])
+                page_size = int(query.get("page_size", ["12"])[0])
+                data = collection_data(self.app, section=query.get("section", [None])[0],
+                                       view=query.get("view", ["approved"])[0],
+                                       page=page, page_size=page_size,
+                                       include_recent=query.get("include_recent", ["0"])[0] == "1")
+            except (ValueError, TypeError) as exc:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc) or "Consulta de colección inválida."})
+                return
+            self.send_json(HTTPStatus.OK, data)
             return
         if path == "/api/v1/build":
             self.send_json(HTTPStatus.OK, {"build_id": self.app.build_id,
