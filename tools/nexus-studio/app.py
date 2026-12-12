@@ -439,6 +439,30 @@ class StudioApplication:
         for key, asset in manifest.get("assets", {}).items():
             target = self.character_review_asset_path(key, manifest=manifest)
             asset["available"] = target is not None
+            revision = f"PR #{asset.get('source_pr')}" if asset.get("source_pr") else asset.get("revision")
+            exact_decisions = [item for item in self.decisions(asset.get("id"), limit=200)
+                               if item.get("artifact_sha256") == asset.get("sha256")
+                               and item.get("revision") == revision and item.get("scope") == "art"]
+            latest_decision = max(exact_decisions,
+                                  key=lambda item: (item.get("created_at", ""), item.get("id", 0)),
+                                  default=None)
+            exact_corrections = [item for item in self.corrections(asset.get("id"), limit=200)
+                                 if item.get("artifact_sha256") == asset.get("sha256")
+                                 and item.get("revision") == revision]
+            latest_correction = max(exact_corrections,
+                                    key=lambda item: (item.get("created_at", ""), item.get("id", 0)),
+                                    default=None)
+            correction_pending = bool(latest_correction and (
+                not latest_decision or latest_correction.get("created_at", "") >= latest_decision.get("created_at", "")))
+            # This is an exact, read-only projection of the existing owner ledger.
+            # It never promotes a changed SHA or carries a decision to an export.
+            asset["owner_review"] = {
+                "state": "correction_requested" if correction_pending else
+                         latest_decision.get("decision") if latest_decision else "pending",
+                "decision": latest_decision.get("decision") if latest_decision else None,
+                "correction_pending": correction_pending,
+                "revision": revision,
+            }
             if target is not None:
                 asset["url"] = f"{self.base_path}/api/v1/game-assets/character-review-{key}"
         return manifest
