@@ -1,0 +1,563 @@
+{
+  "schema": "rb07-watch-first-ux-v001",
+  "owner": "RB07",
+  "implementation_owner": "RB11",
+  "status": "candidate_contract_pending_RB10_review_and_runtime_playtest",
+  "base_commit": "76e73339cd94e897e6b22419c06cc4078a29fe2a",
+  "scope": "Presentation only, A01 and A20 MVP; learning/discovery views conditional on existing confirmed facts, no new progression mechanic, no new world facts, preserve RM09 and CONTEXTO v004.",
+  "sources": {
+    "ux": "docs/UX.md",
+    "layout": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "travel": "design/environments/rm03-mvp01-screen-travel-v001.json",
+    "a01": "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json",
+    "a20": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json",
+    "rm02": "docs/adventures/RB03/RM02_A20_M01.json",
+    "combat_assets": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json",
+    "power": "design/effects/g01-depth-binding-v003.json",
+    "device": "https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-2.06"
+  },
+  "device": {
+    "canvas": [
+      410,
+      502
+    ],
+    "diagonal_inches": 2.06,
+    "nominal_active_mm": [
+      33.098,
+      40.525
+    ],
+    "mm_per_native_px": 0.08072769,
+    "ppi": 314.64,
+    "assumption": "Square pixels; nominal diagonal. Actual active glass/corner/touch/brightness unverified."
+  },
+  "coordinates": "XYXY half-open native pixels; x right y down. Scene art may bleed; interactive rectangles and normal copy stay inside safe area. Existing v004 noninteractive header is explicit top-margin exception.",
+  "tokens": {
+    "safe_rect": [
+      24,
+      24,
+      386,
+      478
+    ],
+    "min_gap_px": 12,
+    "body_font_px": 30,
+    "body_allowed_px": [
+      28,
+      32
+    ],
+    "body_line_height_px": 38,
+    "heading_px": 32,
+    "button_font_px": 28,
+    "button_line_height_px": 34,
+    "button_padding_x_px": 8,
+    "button_padding_y_px": 8,
+    "button_min_px": [
+      88,
+      88
+    ],
+    "button_preferred_height_px": [
+      88,
+      110
+    ],
+    "copy_padding_px": 8,
+    "metadata_optional_px": 24,
+    "visible_intervention_max": 2,
+    "contrast_target": "4.5:1 text on measured rendered backing; do not rely on color alone; target on real screenshots; no assertion of WCAG hardware conformance"
+  },
+  "layouts": {
+    "exploration": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "zones": [
+        {
+          "id": "continue_or_observe",
+          "rect": [
+            24,
+            24,
+            386,
+            112
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "short_objective",
+          "rect": [
+            24,
+            124,
+            386,
+            164
+          ],
+          "kind": "display"
+        }
+      ],
+      "note": "E/G actor lower in scene; keep existing movement anchors and show primary action at top, not over feet. Move copy to reading view if it needs more than a line. U remains logical transition. No tap on actor to command movement."
+    },
+    "reading": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "zones": [
+        {
+          "id": "heading",
+          "rect": [
+            24,
+            24,
+            386,
+            64
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "body",
+          "rect": [
+            24,
+            76,
+            386,
+            378
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "previous",
+          "rect": [
+            24,
+            390,
+            199,
+            478
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "next_or_continue",
+          "rect": [
+            211,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "Text over stable high-contrast backing; no internal scroll for normal narrative; art remains atmosphere. When only one navigation operation, use full nav without simultaneous child targets."
+    },
+    "conversation": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "zones": [
+        {
+          "id": "heading",
+          "rect": [
+            24,
+            24,
+            386,
+            64
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "portrait",
+          "rect": [
+            24,
+            76,
+            136,
+            188
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "speaker",
+          "rect": [
+            148,
+            76,
+            386,
+            188
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "body",
+          "rect": [
+            24,
+            200,
+            386,
+            378
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "previous",
+          "rect": [
+            24,
+            390,
+            199,
+            478
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "next_or_continue",
+          "rect": [
+            211,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "112×112 portrait slot; actual accepted portrait crop only, no board as portrait. Narrator/absent portrait uses reading layout; no invented NPC art or lip-sync. Speaker name two lines if needed, change only when source speaker changes."
+    },
+    "decision_story": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "zones": [
+        {
+          "id": "heading",
+          "rect": [
+            24,
+            24,
+            386,
+            64
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "intent_risk_selected",
+          "rect": [
+            24,
+            76,
+            386,
+            178
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "choice_1",
+          "rect": [
+            24,
+            190,
+            386,
+            278
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "choice_2",
+          "rect": [
+            24,
+            290,
+            386,
+            378
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "more_or_back",
+          "rect": [
+            24,
+            390,
+            199,
+            478
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "confirm",
+          "rect": [
+            211,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "Two vertically stacked long-label options; page 2 O where eligible. Select then explicit confirm; risk visible before confirm, use reading details if cannot fit. Page navigation clears selection; no new action/commit from gesture."
+    },
+    "decision_combat": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "protected_scene": [
+        24,
+        50,
+        386,
+        278
+      ],
+      "zones": [
+        {
+          "id": "threat_header",
+          "rect": [
+            24,
+            12,
+            386,
+            46
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "choice_1",
+          "rect": [
+            24,
+            290,
+            199,
+            378
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "choice_2",
+          "rect": [
+            211,
+            290,
+            386,
+            378
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "more_or_back",
+          "rect": [
+            24,
+            390,
+            199,
+            478
+          ],
+          "kind": "control"
+        },
+        {
+          "id": "confirm",
+          "rect": [
+            211,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "Exact CONTEXTO v004 scene and action rectangles, split existing navigation region into two 175×88 slots with 12 gap. Page 1 A/B, page 2 O/G01 only eligible; omit unavailable slot. A/B suggestion not guaranteed result. Concise noninteractive threat status 28px line34; longer authored threat goes to reading view before decision, not over actors. No timer."
+    },
+    "action_skill_result": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "protected_scene": [
+        24,
+        50,
+        386,
+        278
+      ],
+      "zones": [
+        {
+          "id": "status",
+          "rect": [
+            24,
+            12,
+            386,
+            46
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "action_or_result_copy",
+          "rect": [
+            24,
+            290,
+            386,
+            378
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "skip_or_continue",
+          "rect": [
+            24,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "Same v004 anchors/camera. During playback keep center clear, short confirmed status below scene; Omitir only for visual playback, then Continue. On completion use actual consequence text/reading if longer; no result badge obscuring character, no false victory. G01 uses same viewport and active pose binding, no additional forced screen/tap."
+    },
+    "discovery_learning": {
+      "art_rect": [
+        0,
+        0,
+        410,
+        502
+      ],
+      "zones": [
+        {
+          "id": "heading",
+          "rect": [
+            24,
+            24,
+            386,
+            64
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "optional_existing_art",
+          "rect": [
+            24,
+            76,
+            386,
+            216
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "confirmed_fact_or_change",
+          "rect": [
+            24,
+            228,
+            386,
+            378
+          ],
+          "kind": "display"
+        },
+        {
+          "id": "continue",
+          "rect": [
+            24,
+            390,
+            386,
+            478
+          ],
+          "kind": "control"
+        }
+      ],
+      "note": "Optional approved asset/context detail only; absent art uses reading layout. Show once per confirmed fact/receipt, not extra persistent event, not mandatory screen after every choice. A01 clues and memory, A20 actual result, learning only existing authorized before/after change; do not award XP or skill for presentation."
+    }
+  },
+  "interaction": {
+    "reading": "Measure real loaded font at native 410x502, preserve source characters, whitespace-normalized reconstruction and order; group contiguous sentences with same speaker to maximize page fill; split overlong sentence at natural punctuation then words if unavoidable, no mid-word, ellipsis, invented text or loss. Fit at 30/38 first, 28–32 within contract only as explicit user accessibility preference, repaginate rather than shrink. No scroll in normal player page, no auto advance; one press per page, final page Continue leads to decision only when required. Previous changes only cursor; gestures optional never commit. Resume cursor keyed by mission instance/revision/passage/line and character offset, independent of Store, clamp/rebuild if content changes. New receipt clears old selection/cursor. Avoid repeated intro after route advance.",
+    "decision": "Render only motor-authorized choices, max two per page; next/back are navigation not extra interventions. If no second page hide More; show Back when applicable or inactive empty slot, no inert live button. Select immediate visible outline+label, no submit. Explicit Confirm once with immutable ID/revision, disable while busy, no action after commit. If only one ordinary navigation step no confirmation tax. Failure reconcile same ID, no fabricated result.",
+    "playback": "After confirmed commit/readback play only authorized actual action/cues once, input locked except omit/pause; reuse T03/T04 A/B 720/900ms candidate and G01 depth-v003 1790ms if eligible and applied. HOLD until decision indefinitely. No movement/control/XP based on frames, no restart on redraw/reload; reduced motion final compatible pose + text. Immediate visible response target <=150ms from tap for local pressed/busy, not a claim of server latency. Report p95 over 20 taps on actual calibrated client.",
+    "reward": "Discovery/learning card only on confirmed new observation or actual learning/reward field in approved contract; A01 clue/testimony not magical unlock, memory once on END; A20 S04 only FIN DE PRUEBA not victory or earned XP; G01 application not learning. Do not implement new state fields or content. If future contract authorizes skill acquisition show actual skill name and confirmed change; otherwise never show learned."
+  },
+  "mission_cases": {
+    "A01": [
+      "S01 source s01_open narrator pages and Maela/Tovan speaker portraits if exact asset accepted for runtime; no Ivar before confirmed S02.",
+      "S01 P/E first page, O secondary; select/confirm. Show only actual P/E/O passage; E confirmed letters_lintel_seen or P voluntary testimony can use optional discovery card without duplicating text/fact; no automatic clue for O.",
+      "S02 actual Ivar arrival and speaker; two suggestions mediate / guard_closed, show consent/custody risk, explicit confirmation not immediate write.",
+      "03A vs 03B from persisted outcome only; no letter interior, no forced consent. END memory corresponding to confirmed family, no XP/learning. Reopen previous page/read cursor without replay."
+    ],
+    "A20": [
+      "Use authorized forest literal, no Edris/Fen in selected MVP; E/U/G transitions unchanged, walk in E/G only verified presentation.",
+      "C reveal/announcement actual text or truthful concise fallback when H02 blocked; same layout. A/B on first page, O/G01 eligible secondary. G01 choose -> confirmation states available effect, only apply if persisted; does not force defense.",
+      "Actual resolved A/B animation after receipt, existing candidates, real result text eligible from RM02; only actual contact/reaction, no fake hit, no camera move. FIN DE PRUEBA after verified S04; no invented victory, safe exit or learning."
+    ]
+  },
+  "calibration": {
+    "modes": [
+      "fit (review only)",
+      "native 1x (pixel inspection)",
+      "physical (manual calibrated)"
+    ],
+    "reference_line_mm": 30,
+    "target_width_mm": 33.098,
+    "target_height_mm": 40.525,
+    "initial_scale_formula": "96/25.4 * mm_per_native_px CSS px per native px, nominal only",
+    "adjustment_formula": "newScale = currentScale * 30 / measuredLineMM",
+    "tolerance_mm": 0.5,
+    "verification": "Show external 30mm ruler outside 410x502 scene; user measures with actual ruler, enters measured length, repeat until <=0.5mm absolute error. Report displayed stage width/height in mm estimate and profile. Do not use DPR/CSS mm alone as physical proof. Use fixed 410x502 inner stage with border outside; wrapper slot scaled dimensions, only inner transform once, no double scaling or mobile font override. Preserve aspect; recompute on resize/zoom/device/profile change, mark calibration stale; explicit recalibration. Native screenshot at 1x separate from physical view. No hardware gate closed."
+  },
+  "acceptance": [
+    {
+      "id": "WF01",
+      "check": "Every template uses exact native canvas, all visible controls >=88×88 and height <=110 in source px, gap>=12, inside safe area; measure DOM rects normalized by stage transform, no overlap or clipping, no CSS mobile font shrink. 24px margin except existing noninteractive v004 header."
+    },
+    {
+      "id": "WF02",
+      "check": "Actual fonts loaded and measured; no clipped glyphs, internal scroll/ellipsis or auto-shrink; test all authorized A01 and A20 passages in 28/30/32 variants and long labels. Recombine chunks exactly (whitespace normalization only) in correct speaker order; previous/reload restores cursor; measure page count vs baseline, no gratuitous intermediate confirmation or duplicate fact page."
+    },
+    {
+      "id": "WF03",
+      "check": "A01 P/E/O then both consent and guarded from eligible same context; correct speakers/portraits by exact hash and approval or text-only; S02 explicit confirm, privacy, END correct memory, no false learning. Keep C01–C08 tests."
+    },
+    {
+      "id": "WF04",
+      "check": "A20 E/U/G/C, A/B/O/G01 page navigation, actual differentiated actions and result after commit; preserve layout/anchors/pivot, G01 current pose, no clipping or duplicate actor/charge; H02 fallback truthful; same tests and no new outcomes."
+    },
+    {
+      "id": "WF05",
+      "check": "Capture all seven templates at 1x desktop/mobile and video of A/B/G01 + dialogue transitions, check physical ruler <=0.5mm on owner's client; compare human reading/touch at calibrated size, no claim of physical test on device. Record actual screenshots/hash/commit, console and network errors, playback time and p95 pressed feedback; native art dominant outside reading."
+    },
+    {
+      "id": "WF06",
+      "check": "Double tap, skip, reload, network uncertainty, no receipt, wrong choice/page, unsupported asset, reduced motion. No extra event or effects; no technical diagnostics inside normal stage, explicit player-friendly pause; debug remains separate. Regression suites and A01 C08 unchanged."
+    },
+    {
+      "id": "WF07",
+      "check": "Test actual confirmed clue/memory and result; no reward/learning card for unconfirmed or repeated fact; if learning not supported verify absence, not claim functional learning. Future authorized learning fields only."
+    }
+  ],
+  "qa": {
+    "method": "Static arithmetic checks executed in RB07 session; not actual DOM, font, screenshots, simulator or watch tests.",
+    "checks": [
+      {
+        "name": "exploration",
+        "pass": true
+      },
+      {
+        "name": "reading",
+        "pass": true
+      },
+      {
+        "name": "conversation",
+        "pass": true
+      },
+      {
+        "name": "decision_story",
+        "pass": true
+      },
+      {
+        "name": "decision_combat",
+        "pass": true
+      },
+      {
+        "name": "action_skill_result",
+        "pass": true
+      },
+      {
+        "name": "discovery_learning",
+        "pass": true
+      },
+      {
+        "name": "E/G existing actor envelope untouched",
+        "pass": true
+      },
+      {
+        "name": "C geometry and action slots exact",
+        "pass": true
+      }
+    ],
+    "perceptual": "NOT_VERIFIED",
+    "runtime": "NOT_VERIFIED"
+  }
+}
