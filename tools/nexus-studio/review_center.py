@@ -501,7 +501,7 @@ def review_center_data(app: Any) -> dict[str, Any]:
                    "deliveries": len(deliveries), "approvals_pending": sum(row["decision_required"] for row in deliveries)}}
 
 
-def record_status(app: Any, data: dict[str, Any], principal: str) -> dict[str, Any]:
+def record_status(app: Any, data: dict[str, Any], principal: str, *, verified_custodian_receipt: bool = False) -> dict[str, Any]:
     correction_id, state = data.get("correction_id"), data.get("state")
     if not isinstance(correction_id, int) or state not in STATES:
         raise ValueError("Solicitud o estado inválido.")
@@ -516,7 +516,9 @@ def record_status(app: Any, data: dict[str, Any], principal: str) -> dict[str, A
         previous = conn.execute("SELECT state FROM correction_status_events WHERE correction_id=? ORDER BY id DESC LIMIT 1",
                                 (correction_id,)).fetchone()
         current = previous[0] if previous else "pending_assignment"
-        if state not in TRANSITIONS[current]:
+        direct_verified_start = (verified_custodian_receipt and current == "pending_assignment"
+                                 and state == "in_progress")
+        if state not in TRANSITIONS[current] and not direct_verified_start:
             raise ValueError(f"Transición no permitida desde {STATES[current]}.")
         responsible = data.get("responsible")
         if state in {"assigned", "in_progress"} and responsible not in {"RB01","RB02","RB03","RB04","RB05","RB06","RB07","RB08","RB10","RB11"}:

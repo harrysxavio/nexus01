@@ -48,6 +48,21 @@ def safe_text(value: Any, limit: int = 12000) -> str:
     return text
 
 
+def operational_error_summary(value: Any) -> str | None:
+    """Return a short, non-secret status message instead of publishing subprocess traces."""
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    folded = raw.casefold()
+    if "pthread_create" in folded or "resource temporarily unavailable" in folded:
+        return "El publicador encontró un límite temporal de procesos; volverá a intentar automáticamente."
+    if "timed out" in folded or "timeout" in folded:
+        return "GitHub tardó más de lo permitido; el publicador volverá a intentar automáticamente."
+    if "http 401" in folded or "http 403" in folded or "authentication" in folded:
+        return "GitHub rechazó la solicitud del publicador; requiere revisión de acceso local."
+    return "No se pudo publicar el estado operativo; el publicador volverá a intentar automáticamente."
+
+
 def initialize_outbox(conn: sqlite3.Connection) -> None:
     """Create durable local outbox/links and transactionally enqueue ledger writes."""
     conn.executescript("""
@@ -245,7 +260,7 @@ def build_projection(app: Any) -> dict[str, Any]:
         "publisher": {"branch": STATE_BRANCH, "local_build_id": app.build_id,
                       "source_commit": _git_commit(app.repo_root), "deployed_commit": _git_commit(app.review_root),
                       "outbox_cursor": max((row["id"] for row in outbox), default=0),
-                      "last_error": exchange.get("last_error")},
+                      "last_error": operational_error_summary(exchange.get("last_error"))},
         "catalog_receipts": _catalog_receipts(app),
         "deliveries": sorted(delivery_data, key=lambda row: (str(row.get("discipline")), str(row.get("delivery_id")))),
         "owner_decisions": decisions,
@@ -494,7 +509,9 @@ class OperationalExchange:
                               "linked_revision": linked_revision, "linked_sha256": linked_sha,
                               "evidence_reference": evidence}
                     try:
-                        record_status(self.app, fields, f"github:{safe_text((comment.get('user') or {}).get('login'),80)}")
+                        record_status(self.app, fields,
+                                      f"github:{safe_text((comment.get('user') or {}).get('login'),80)}",
+                                      verified_custodian_receipt=bool(responsible and responsible == discipline))
                     except ValueError as exc:
                         # A duplicate status is idempotent; a conflicting transition stays pending
                         # and is surfaced as a publisher error for RB11 rather than guessed.
@@ -584,8 +601,10 @@ class OperationalExchange:
                 stale = True
         return {"branch": state["state_branch"], "last_published_at": last,
                 "last_commit": state["last_commit"], "pending_events": pending,
-                "last_attempt_at": state["last_attempt_at"], "last_error": state["last_error"],
-                "stale": stale}
+                "last_attempt_at": state["last_attempt_at"],
+                "last_error": operational_error_summary(state.get("last_error")),
+                "last_error_detail": "El detalle técnico queda en el registro privado del servidor.",
+                "next_attempt_at": state.get("next_attempt_at"), "stale": stale}
 
     def run_once(self, *, force: bool = False) -> dict[str, Any]:
         if not self.guard.acquire(blocking=False):
