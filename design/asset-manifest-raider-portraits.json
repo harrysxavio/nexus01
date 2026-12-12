@@ -88,7 +88,7 @@
         },
         "determinationCandidate": {
           "revision": "v001",
-          "status": "candidate_review_pending",
+          "status": "identity_verified_owner_review_pending",
           "expression": "determination",
           "source": {
             "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
@@ -241,12 +241,22 @@
               "exported": false
             }
           ],
-          "nextAction": "RB11 may index exact candidate and QA in existing Personajes gallery, not activate runtime. Review perception at 128; preserve curiosity v002 independent and all approved masters."
+          "nextAction": "RB11 consume explicit visual_lock from this record for existing delivery ID and exact artifact SHA. Do not inherit owner approval or activate runtime. Existing QA perceptual and physical separate.",
+          "visual_lock": {
+            "state": "pass",
+            "scope": "RB01 independent static identity review 2026-12-12: exact approved neutral SHA 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2, candidate and 128 export bytes read and SHA matched. 9306/1572516 pixels differ only in bbox [609,355,820,529]; 128 RGB export matches LANCZOS pixel-for-pixel. Hair, clothing, ornament, framing and palette outside local region unchanged. Determination v001: eyebrow/mouth changes are subtle at 128, suitable only with authored dialogue, not as standalone cue. Owner art decision, scene integration and physical device remain unverified.",
+            "evidence": [
+              {
+                "kind": "test_report",
+                "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-determination-qa-410x502-v001.png"
+              }
+            ]
+          }
         }
       },
       "visualLock": {
         "revision": "v002",
-        "status": "candidate_review_pending",
+        "status": "identity_verified_owner_review_pending",
         "expression": "curiosity",
         "source": {
           "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
@@ -415,7 +425,7 @@
             "studio": "PR #60 merged; exact artifact presence not independently verified; request RB11 readback by path and SHA; do not promote board or QA images as standalone portraits."
           }
         },
-        "nextAction": "RB11 sync exact paths, verify all three SHA256 and dimensions, index one expression candidate plus review export and QA comparison; mark v001 rejected/historical, do not request approval for QA, do not promote runtime. Confirm Studio readback. Owner evaluate whether expression is recognizable at 128; neutral fallback. No new NPC expressions until discipline and canon gates confirmed.",
+        "nextAction": "RB11 consume explicit visual_lock from this record for existing delivery ID and exact artifact SHA. Do not inherit owner approval or activate runtime. Existing QA perceptual and physical separate.",
         "combatReview": {
           "status": "blocked_visual_lock",
           "sourceBase": {
@@ -435,6 +445,16 @@
             },
             "notes": "Two native generation attempts failed: one changed face, hair, belt, brooch and boots; second returned an unsolicited composite with altered identity. Neither published, no atlas generated from either. Inspected existing v019 rig parts review: missing concealed surfaces prevent natural guard from visible cutouts alone. No new rig or pose claimed. RB08: require one independently validated full-body guard key preserving exact base identity before anticipation, execution or recovery; cell 96x112, pivot 48,108, fixed scale, no weapon."
           }
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 independent static identity review 2026-12-12: exact approved neutral SHA 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2, candidate and 128 export bytes read and SHA matched. 8213/1572516 pixels differ only in bbox [596,338,715,428]; 128 RGB export matches LANCZOS pixel-for-pixel. Hair, clothing, ornament, framing and palette outside local region unchanged. Curiosity v002: ocular opening somewhat pronounced; expression restrained but visible next to neutral at 128, not an autonomous gameplay cue. Owner art decision, scene integration and physical device remain unverified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-curiosity-qa-410x502-v002.png"
+            }
+          ]
         }
       }
     },
