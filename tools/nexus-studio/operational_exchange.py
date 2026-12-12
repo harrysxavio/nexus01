@@ -299,7 +299,8 @@ class OperationalExchange:
             command.extend(["--input", "-"])
         completed = self.runner(command, input=json.dumps(payload, ensure_ascii=False) if payload is not None else None,
                                 capture_output=True, text=True, timeout=30, check=False,
-                                cwd=str(self.app.review_root))
+                                cwd=str(self.app.review_root),
+                                env={**os.environ, "GOMAXPROCS": "1"})
         if completed.returncode:
             message = safe_text(completed.stderr or "GitHub API request failed", 1000)
             raise RuntimeError(f"GitHub request failed ({completed.returncode}): {message}")
