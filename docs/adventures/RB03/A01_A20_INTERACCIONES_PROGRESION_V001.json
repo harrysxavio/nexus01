@@ -1,0 +1,2685 @@
+{
+  "schema": "rb03-a01-a20-meaningful-interactions-v001",
+  "revision": "001",
+  "status": "candidate_review_no_runtime_authorization",
+  "owner": "RB03",
+  "reviewers": [
+    "RB10",
+    "RB06",
+    "RB11",
+    "RB07",
+    "RB04",
+    "RB01",
+    "RB05",
+    "RB08",
+    "RB02"
+  ],
+  "date": "2026-12-11",
+  "baseline_prs": [
+    70,
+    71,
+    72
+  ],
+  "sources": [
+    {
+      "path": "docs/adventures/RB03/RB-A01-posada-cartas.md",
+      "blob_sha": "1bc4f9b3207446c3f7f2f4b10af6d2ef3884ed2a"
+    },
+    {
+      "path": "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+      "blob_sha": "defc32cb347affdcb800d1492ea61e343183ccf9"
+    },
+    {
+      "path": "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json",
+      "blob_sha": "609f38fea094d199a4eaf01ac69ac3c9fbc5c52b"
+    },
+    {
+      "path": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json",
+      "blob_sha": "3459e470f94e572bacf372507d41d45572aff14d"
+    },
+    {
+      "path": "docs/PROGRESSION_V011.md",
+      "blob_sha": "b382e40f10afbc14572787afa1191a265f0ce264"
+    },
+    {
+      "path": "docs/RULES_V011.md",
+      "blob_sha": "b05901ca7b61cee1d1faacf0f67452fda79d135c"
+    },
+    {
+      "path": "docs/DUAL_AGENCY_V012.md",
+      "blob_sha": "54c494d089d2290cea36f9af919bb671b0746406"
+    },
+    {
+      "path": "docs/GUIDE_CODEX_V012.md",
+      "blob_sha": "828ce34a155e7aaa5c49603cb79b5ad9bb44efbf"
+    },
+    {
+      "path": "docs/DON_FORGE_V07.md",
+      "blob_sha": "2a60239e3fea27f3b1cb94c32112c05403aae242"
+    },
+    {
+      "path": "design/effects/scene-opportunities-v031.json",
+      "blob_sha": "24de63014715ace24074eae8fedd80bb7735c7c5"
+    },
+    {
+      "path": "design/effects/skill-selection-v032.json",
+      "blob_sha": "bd420bf60c56c22a3b0c76c381b70e4b7286410d"
+    },
+    {
+      "path": "prototype/runemotion-m01/engine.py",
+      "blob_sha": "05190ae7ecefc6dfe8ffd755d07717ca75a3bcb6"
+    },
+    {
+      "path": "tools/nexus-studio/static/app.js",
+      "blob_sha": "ba586b6a1de1a968f034a06f3e5fc08f0e4468fb"
+    },
+    {
+      "path": "tests/test_a01_consent_acceptance.py",
+      "blob_sha": "9d60d1965b9efefd8d8fbca2865995e350ce6e69"
+    },
+    {
+      "path": "docs/RB11_M01_STATUS.md",
+      "blob_sha": "7b58c088301564d62c9933bf0d02d36cd0b9d44e"
+    },
+    {
+      "path": "design/characters/RB07_RIG_REQUIREMENTS_V001.md",
+      "blob_sha": "ed38061f96970606a1c1a291a36d610ef55ca0bb"
+    },
+    {
+      "path": "design/npcs/rb05-a01-neutral-portraits-v001.json",
+      "blob_sha": "dcedb525203cf7aed90f8accf553d85168e381fd"
+    },
+    {
+      "path": "docs/adventures/RB03/SAGA_MEMORIA_CAMINOS_V001.md",
+      "blob_sha": "4c43ee38877afd24db174d45fd4695abac4fc2fd"
+    },
+    {
+      "path": "docs/RB10_MVP_JUGABLE_01.md",
+      "blob_sha": "7369d3f2d800ff2772968e59f7ec264714a80c6b"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "7fe7c86141c1be5229b340494b2e9bac70d72e82"
+    },
+    {
+      "path": ".agents/skills/rune-boy-runemotion-director/SKILL.md",
+      "blob_sha": "4de30f1c5f0bd732561104ee927a4a018708499a"
+    },
+    {
+      "path": "docs/adventures/RB03/ESTANDAR_NARRATIVO.md",
+      "blob_sha": "9ed2aaaf28d43ad17a0ddbee2161bc5af7d09ced"
+    },
+    {
+      "path": "docs/adventures/RB03/CONTINUIDAD_NARRATIVA.md",
+      "blob_sha": "33b3de505f014d4aaffd9e96a4f4ad209e8a24cc"
+    }
+  ],
+  "scope": {
+    "current": "A01 existing MVP and A20 existing MVP through S04; presentation-only delta; no campaign_write",
+    "future": "A20 Jugable-01 existing selected route only after gate; reserved rows are references not implementation tasks",
+    "unchanged": [
+      "A01 consent policy, P/E/O, both families, memory keys and chronicle",
+      "A20 RM02 and selected endings/route",
+      "existing runtime/manifest pins",
+      "art, abilities, maps, numbers and rules"
+    ],
+    "no_new": [
+      "adventures",
+      "dialogue",
+      "powers",
+      "techniques",
+      "universal XP",
+      "loot",
+      "automatic trait/relationship changes",
+      "runtime implementation"
+    ]
+  },
+  "presentation": {
+    "viewport": [
+      410,
+      502
+    ],
+    "one_primary_speaker": "name always visible, expression only if exact approved asset and compatible actor/passage; fallback neutral approved portrait or name+text; Maela/Ivar masters owner-art approved only, 128px exports/runtime pending",
+    "page": "manual page progression, target 20–35 words per page, no clipping, 2 large actions/page, O secondary, keep player in control; preserve all authored words",
+    "sequence": "intent/choice -> authoritative resolution -> commit/readback -> existing matching cue/text -> at most one optional compact result/knowledge/memory card at the relevant moment -> continue; guide feedback if needed in separate line or existing status, never overlay dialogue or action controls",
+    "feedback": "cards are UI labels not new dialogue or reward; no auto toast after every page; no XP, coins, star, glow, unlock sound or moral evaluation; show persistent current facts in chronicle if supported; no additional store write for projecting already recorded memory",
+    "fallback": "no special asset needed for clues or memories; if clip/portrait unsupported, use actual speaker and exact existing text, no imaginary motion; no claim approved exports",
+    "reserved": "Future labels after B gate are proposals only; do not activate R01 or excluded branches."
+  },
+  "interactions": [
+    {
+      "id": "A01-01",
+      "scope": "MVP",
+      "scene": "A01.S01",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s01_open"
+        }
+      ],
+      "interlocutor": "Maela / Tovan",
+      "expression": "Maela: cordial, luego preocupación contenida; Tovan: curiosidad contenida al reconocer carta, no asombro exagerado.",
+      "visual": "Alternar hablante por turno; pose neutral o expresión aceptada; no animar sopa ya terminada.",
+      "proof": "Entrada A01 persistida; Maela presente; carta sellada.",
+      "discovery": "Carta en silla vacía; anomalía visible, no origen.",
+      "opportunity": "Ninguna.",
+      "consequence": "Plantea objetivo de averiguar la carta.",
+      "progress": "Ninguno aún; curiosidad no altera rasgos.",
+      "feedback": "Objetivo existente; sin tarjeta de premio.",
+      "omit": "Sin magia, sin cuerpo nuevo, sin puntos ni consumo."
+    },
+    {
+      "id": "A01-02P",
+      "scope": "MVP",
+      "scene": "A01.S01",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s01_p"
+        }
+      ],
+      "interlocutor": "Maela / Tovan",
+      "expression": "Pregunta discreta; Maela recuerda con sobriedad.",
+      "visual": "Retrato del hablante, escucha neutral; sugerir giro de mirada solo si pose compatible.",
+      "proof": "ask_private resuelto y recibo; fact=letters_maela_testimony.",
+      "discovery": "Cartas aparecen desde tiempos de su madre, testimonio voluntario.",
+      "opportunity": "Ninguna.",
+      "consequence": "Información distinta de examinar; ambas pasan S02.",
+      "progress": "Conocimiento/testimonio existente, sin cambiar vínculo cuantitativo.",
+      "feedback": "Pista · Cartas de otros inviernos",
+      "omit": "Sin VFX ni recompensa."
+    },
+    {
+      "id": "A01-02E",
+      "scope": "MVP",
+      "scene": "A01.S01",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s01_e"
+        }
+      ],
+      "interlocutor": "Tovan / Maela",
+      "expression": "Atención al detalle, Maela incertidumbre.",
+      "visual": "Foco sobre sello externo y dintel solo si anclas/arte reales; si no, texto exacto y retrato neutro.",
+      "proof": "examine_seal resuelto; fact=letters_lintel_seen; recibo.",
+      "discovery": "Mismo dibujo de puerta y tres rayas; comparación no interpretación.",
+      "opportunity": "Ordinaria; no D06 aquí, oportunidad registrada S02.",
+      "consequence": "Nueva pista; S02 sin ruta exclusiva.",
+      "progress": "Sabiduría cualitativa: conocimiento registrado por hecho existente, no XP.",
+      "feedback": "Pista · Sello y dintel coinciden",
+      "omit": "No abrir/sellar carta, ni magia necesaria."
+    },
+    {
+      "id": "A01-02O",
+      "scope": "MVP",
+      "scene": "A01.S01",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s01_o"
+        }
+      ],
+      "interlocutor": "Maela / Tovan",
+      "expression": "Maela seria/discreta; Tovan atento.",
+      "visual": "Turno Maela y luego cajón solo si capa existente válida.",
+      "proof": "observe resuelto; transición S02 persistida; fact=null para O efectivo.",
+      "discovery": "Maela ofrece mostrar cajón; ninguna pista adicional por pulsar O.",
+      "opportunity": "Ninguna.",
+      "consequence": "Mismo S02 por voluntad de NPC; si motor resuelve P/E usar su resultado, no los tres.",
+      "progress": "Ninguno nuevo por observar.",
+      "feedback": "Sin aviso de progreso; diálogo.",
+      "omit": "Sin duplicar apertura s02_drawer; sin VFX ni premio."
+    },
+    {
+      "id": "A01-03",
+      "scope": "MVP",
+      "scene": "A01.S02",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s02_drawer"
+        },
+        {
+          "doc": "a01",
+          "id": "s02_drawer_detail"
+        },
+        {
+          "doc": "a01",
+          "id": "s02_testimony"
+        },
+        {
+          "doc": "a01",
+          "id": "s02_ivar"
+        },
+        {
+          "doc": "a01",
+          "id": "s02_lintel"
+        }
+      ],
+      "interlocutor": "Maela / Ivar / Tovan",
+      "expression": "Maela protectora; Ivar reconocimiento y pesar contenido; Tovan escucha.",
+      "visual": "Ivar solo tras llegada; mostrar nombre del hablante y retrato aprobado si disponible; mano sobre carta/golpes/línea solo con ancla y recurso validados; no lip sync.",
+      "proof": "Contexto S02 del evento confirmado; presencia y voluntad; s02_drawer_detail sustituye apertura repetida si O.",
+      "discovery": "Camino cerrado según Maela, letra familiar según Ivar, metal/dintel observado según hechos. «Lo sé» reconoce no destinatario, no consentimiento.",
+      "opportunity": "D06 RB04-O019 opcional bloqueado; propuesta detallada en d06.",
+      "consequence": "Mediar o custodiar; ambos finales válidos, sin lectura forzada.",
+      "progress": "Pista posible por D06 solo si nueva y autorizada; diálogo normal no añade hecho S01 por inferencia.",
+      "feedback": "Objetivo y opciones; sin +vínculo ni +XP.",
+      "omit": "Sin magia obligatoria, sin inventar origen ni autoría, sin abrir carta."
+    },
+    {
+      "id": "A01-04A",
+      "scope": "MVP",
+      "scene": "A01.S02 → 03A",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s03a"
+        }
+      ],
+      "interlocutor": "Maela / Ivar / Tovan",
+      "expression": "Maela sorpresa contenida y luego serenidad; Ivar asentimiento voluntario y nostalgia; Tovan se aparta.",
+      "visual": "Mostrar reverso únicamente por acto autorizado de Maela; turnos alternos, asentimiento descrito en fuente, no gesto nuevo obligatorio; privacidad fuera de plano.",
+      "proof": "Evento s03a, letters_consent único, memory=table_for_two, decisiones separadas y recibo; usar A01-CONSENT-001 sin cambiar política.",
+      "discovery": "Reverso Para Maela solo en rama autorizada; no contenido.",
+      "opportunity": "Ninguna.",
+      "consequence": "Maela decide compartir recuerdo en privado, Ivar acepta; conversación queda abierta a eco autorado futuro.",
+      "progress": "Recuerdo existente; vínculo narrativo observable, no incremento numérico.",
+      "feedback": "Recuerdo · Una mesa para dos",
+      "omit": "Sin magia, abrir carta en cámara, monedas como botín ni recompensa."
+    },
+    {
+      "id": "A01-04B",
+      "scope": "MVP",
+      "scene": "A01.S02 → 03B",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "s03b"
+        }
+      ],
+      "interlocutor": "Maela / Ivar / Tovan",
+      "expression": "Maela firme sin hostilidad; Ivar incertidumbre y espera; Tovan tranquilo.",
+      "visual": "Cerrar caja solo si prop validado; alternar turnos; hoja en blanco se deja, no recoger.",
+      "proof": "Evento s03b, letters_guarded único, memory=closed_envelope, custodia Maela confirmada, recibo; preservar veto.",
+      "discovery": "Pregunta pendiente; hoja sin sello/nombre/fecha, no clave nueva.",
+      "opportunity": "Ninguna.",
+      "consequence": "Custodia intacta, Ivar decide quedarse; no fracaso, no penalización.",
+      "progress": "Recuerdo existente; vínculo/reserva como consecuencia narrativa, no puntos.",
+      "feedback": "Recuerdo · El sobre cerrado",
+      "omit": "Sin luz mágica inventada, sin abrir carta, sin premio alternativo inferior."
+    },
+    {
+      "id": "A01-05",
+      "scope": "MVP",
+      "scene": "A01.END",
+      "passages": [
+        {
+          "doc": "a01",
+          "id": "end"
+        }
+      ],
+      "interlocutor": "Narrador",
+      "expression": "Cotidiana, descanso.",
+      "visual": "Cierre por texto, ambiente existente opcional.",
+      "proof": "close persistido; A01_seen, finished=true, chronicle=[familia efectiva], memoria intacta.",
+      "discovery": "Ninguno nuevo.",
+      "opportunity": "Ninguna.",
+      "consequence": "Cierra experiencia, libertad ordinaria.",
+      "progress": "Crónica existente; no duplicar aviso de memoria al cerrar.",
+      "feedback": "Mostrar recuerdo en Crónica, sin nuevo desbloqueo.",
+      "omit": "Sin animación especial ni recompensa."
+    },
+    {
+      "id": "A01-06R",
+      "scope": "RESERVADO",
+      "scene": "A01.R01",
+      "passages": [],
+      "interlocutor": "Maela / Ivar condicional",
+      "expression": "Cercanía o incertidumbre según familia; nunca respuesta forzada.",
+      "visual": "Neutral/escucha; foco dintel si permitido.",
+      "proof": "R01 no habilitado; requiere retorno real y autorización testimony_shared o lintel_permission según manuscrito.",
+      "discovery": "Marca antecede a posada si ambos comparten; permiso mirar dintel en custodia.",
+      "opportunity": "No reutilizar D06 para abrir carta o forzar permiso.",
+      "consequence": "Eco de recuerdo previo, no tercer final.",
+      "progress": "Vínculo cualitativo futuro por voluntad real, sin puntos.",
+      "feedback": "No visible en MVP.",
+      "omit": "Sin nueva escena ni desbloqueo ahora."
+    },
+    {
+      "id": "A20-01",
+      "scope": "JUGABLE01",
+      "scene": "A20.S01",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "forest"
+        },
+        {
+          "doc": "a20",
+          "id": "entrance_sound"
+        },
+        {
+          "doc": "a20",
+          "id": "thread_examined"
+        }
+      ],
+      "interlocutor": "Entorno / Tovan; Edris excluida en selección vigente",
+      "expression": "Alerta tranquila, no miedo automático.",
+      "visual": "Plano E existente; mirar hilo desde zona firme; texto si no hay capa.",
+      "proof": "Acción A real, a20_thread_warning_seen confirmado y persistido. MVP solo forest; no otorgar pista por transición.",
+      "discovery": "Hilo se mueve sin contacto directo; no sensor mágico.",
+      "opportunity": "Ninguna.",
+      "consequence": "Advertencia informa entrada/retirada, no obliga a entrar.",
+      "progress": "Conocimiento situacional; sin maestría.",
+      "feedback": "Pista · Hilo en tensión",
+      "omit": "Sin magia, sin nueva animación especial ni recompensa."
+    },
+    {
+      "id": "A20-02",
+      "scope": "JUGABLE01",
+      "scene": "A20.S02",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "chalk"
+        },
+        {
+          "doc": "a20",
+          "id": "chalk_examined"
+        },
+        {
+          "doc": "rm02",
+          "id": "gallery"
+        }
+      ],
+      "interlocutor": "Entorno / Tovan; Fen excluido",
+      "expression": "Atención al entorno.",
+      "visual": "Marca visible/ancla G real; foco discreto o texto.",
+      "proof": "a20_gallery_reference_seen solo comparación confirmada y recibo; tránsito validado. MVP solo texto gallery.",
+      "discovery": "Referencia de regreso, no significado mágico.",
+      "opportunity": "Ninguna.",
+      "consequence": "Puede informar retorno; sin voz/rescate ficticios.",
+      "progress": "Conocimiento situacional; candidato a hito de navegación futuro.",
+      "feedback": "Pista · Referencia de regreso",
+      "omit": "Sin revelar camino inexistente, VFX ni XP."
+    },
+    {
+      "id": "A20-03",
+      "scope": "MVP+JUGABLE01",
+      "scene": "A20.S03",
+      "passages": [
+        {
+          "doc": "rm02",
+          "id": "chamber"
+        },
+        {
+          "doc": "rm02",
+          "id": "reveal"
+        }
+      ],
+      "interlocutor": "Hilandera RB05-055 / Tovan",
+      "expression": "Alerta y atención a tamaño/posición, sin diálogo humanoide.",
+      "visual": "CONTEXTO v004; H01 candidata solo si binding vigente aprobado para uso; no descenso o golpe no resueltos.",
+      "proof": "C visible, amenaza activa y encuentro habilitado según contrato; MVP laboratorio rotulado.",
+      "discovery": "Localiza columna y criatura si visibles.",
+      "opportunity": "Ninguna.",
+      "consequence": "Entiende objetivo Asegurar la salida.",
+      "progress": "Ninguno; preparar pulso.",
+      "feedback": "Mostrar objetivo real.",
+      "omit": "Sin golpe, polvo o daño por entrada; no recompensa."
+    },
+    {
+      "id": "A20-04PRE",
+      "scope": "MVP+JUGABLE01",
+      "scene": "A20.S04",
+      "passages": [
+        {
+          "doc": "rm02",
+          "id": "threat"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Amenaza contenida; Raider en guardia/alerta según pose.",
+      "visual": "T01/H01/H02 HOLD según RM02; H02 v006 cerrada, usar fallback autorizado de última frase si no hay compresión válida.",
+      "proof": "Snapshot PRE_DECISION y amenaza anunciada, ninguna consecuencia.",
+      "discovery": "Anticipación visible/descrita, no daño.",
+      "opportunity": "G01 elegible según binding probado solo laboratorio; A/B/O ordinarios.",
+      "consequence": "Sugiere esquiva/defensa u observa; autonomía.",
+      "progress": "Ninguno por esperar o pulsar.",
+      "feedback": "Intención y acción elegible; sin premio.",
+      "omit": "Sin ataque por reloj, sin contraataque, sin polvo."
+    },
+    {
+      "id": "A20-04A",
+      "scope": "MVP+JUGABLE01",
+      "scene": "A20.S04",
+      "passages": [
+        {
+          "doc": "rm02",
+          "id": "evade"
+        },
+        {
+          "doc": "rm02",
+          "id": "evade_short"
+        },
+        {
+          "doc": "rm02",
+          "id": "evade_failed"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Esquiva y recuperación según resultado; no triunfo automático.",
+      "visual": "Secuencia A #64 candidata, T03/H03/H04/T06/H05 solo predicados y clips compatibles; sin T05 si EVADE_OK.",
+      "proof": "RM02 EVADE_OK completo y recibo, o fallo explícito. A sugerida no basta. Fragmentos/columna reales para texto largo.",
+      "discovery": "Cobertura realmente alcanzada y consecuencia sin daño en EVADE_OK.",
+      "opportunity": "Ordinaria; R05 movilidad existe visualmente, no equivalencia con técnica aprendida.",
+      "consequence": "Posición/condición cambian solo si motor confirma; fallo mantiene estado real.",
+      "progress": "Evidencia táctica local, no técnica adquirida; hito futuro sujeto a uso/retorno real.",
+      "feedback": "Resultado · Cobertura alcanzada (solo EVADE_OK).",
+      "omit": "Sin R04 mágico, ni premio por contacto; recuperación si real."
+    },
+    {
+      "id": "A20-04B",
+      "scope": "MVP+JUGABLE01",
+      "scene": "A20.S04",
+      "passages": [
+        {
+          "doc": "rm02",
+          "id": "deflected_only"
+        },
+        {
+          "doc": "rm02",
+          "id": "defense_failed"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Defensa, tensión o recuperación individual.",
+      "visual": "Secuencia B #64 candidata, guardia/defensa según hechos, contacto T05 solo confirmado, H03/H04 independientes.",
+      "proof": "RM02 DEFEND_OK_NO_COUNTER o DEFEND_FAIL, counter_confirmed=false, recibo; deflected_confirmed solo si real.",
+      "discovery": "Resultado de defensa y condición real; contacto puede no dañar.",
+      "opportunity": "Ordinaria; ninguna técnica nueva.",
+      "consequence": "Defensa efectiva o fallo, sin contraataque.",
+      "progress": "Evidencia táctica del momento, no etapa ni atributo.",
+      "feedback": "Resultado · Defensa confirmada (éxito); condición real y daño si conocido.",
+      "omit": "Sin proclamar desvío/impacto/lesión no confirmados; sin magia automática."
+    },
+    {
+      "id": "A20-04G",
+      "scope": "MVP+JUGABLE01",
+      "scene": "A20.S04",
+      "passages": [
+        {
+          "doc": "rm02",
+          "id": "barrier"
+        }
+      ],
+      "interlocutor": "Guía invisible / Tovan / Hilandera",
+      "expression": "Tovan reacción a resultado, no ve ni agradece avatar del Guía.",
+      "visual": "G01 depth-v003 #69 solo binding válido, pose activa y efecto confirmado; mantener A/B real; fallback texto/estado.",
+      "proof": "RM02 support_confirmed, mitigation_confirmed y recibo; texto si mitigation_before_actor_confirmed e impact_confirmed; costo del laboratorio solo si aplicado.",
+      "discovery": "Mitigación efectiva, no invulnerabilidad.",
+      "opportunity": "G01/BARRIER del Guía, RB04-O001; B requiere autorización propia.",
+      "consequence": "Modifica circunstancia, no voluntad, familia ni resultado independiente.",
+      "progress": "Historial de uso del Guía candidato; no desbloqueo ni maestría Raider.",
+      "feedback": "Guía · Barrera aplicada / Daño mitigado solo si confirmado.",
+      "omit": "Sin enseñar a Tovan G01, sin repetir costo al recargar."
+    },
+    {
+      "id": "A20-05",
+      "scope": "JUGABLE01",
+      "scene": "A20.S05",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "p2_intro"
+        },
+        {
+          "doc": "a20",
+          "id": "p2_clear"
+        },
+        {
+          "doc": "a20",
+          "id": "p2_blocked"
+        },
+        {
+          "doc": "a20",
+          "id": "p2_flank"
+        },
+        {
+          "doc": "a20",
+          "id": "p2_covered"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Concentración, evaluación del paso.",
+      "visual": "Hilo/corredor o flanco real; reutilizar poses compatibles; no abrir por VFX.",
+      "proof": "a20_corridor_clear solo paso comprobado, a20_flank_exposed solo ventana temporal; fallo real; recibo.",
+      "discovery": "Hilo bloquea corredor; flanco temporal si observado.",
+      "opportunity": "G07/ANCHOR RB04-O026 y G03/REVEAL solo manuscrito y affordance, fuera selección B actual hasta autorización; ordinaria A/B.",
+      "consequence": "Paso libre o bloqueado; ventana no victoria.",
+      "progress": "Conocimiento contextual; posible oficio solo si herramienta efectivamente aplicada y catálogo validado.",
+      "feedback": "Paso despejado / Flanco expuesto, si real.",
+      "omit": "No magia necesaria ni premio por cada pulso."
+    },
+    {
+      "id": "A20-06",
+      "scope": "JUGABLE01",
+      "scene": "A20.S06",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "p3_intro"
+        },
+        {
+          "doc": "a20",
+          "id": "p3_exit"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan; Fen excluido",
+      "expression": "Urgencia táctica sin grito inventado.",
+      "visual": "Movimiento propio hacia tramo si ancla/trayectoria confirmadas; reutilizar clip.",
+      "proof": "a20_self_exit_ready y llegada real; sin Fen ni ataque B en selección.",
+      "discovery": "Identifica salida propia.",
+      "opportunity": "G04/SPIRIT_ASSIST RB04-O004 fuera B actual; sin rescate.",
+      "consequence": "Tramo alcanzado o retirada/checkpoint.",
+      "progress": "Ninguno nuevo por llegar; posible evidencia para hito de retorno.",
+      "feedback": "Tramo alcanzado, si confirmado.",
+      "omit": "Sin magia, premio o rescate."
+    },
+    {
+      "id": "A20-07",
+      "scope": "JUGABLE01",
+      "scene": "A20.S07",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "p4_intro"
+        },
+        {
+          "doc": "a20",
+          "id": "p4_access"
+        },
+        {
+          "doc": "a20",
+          "id": "p4_fail"
+        },
+        {
+          "doc": "a20",
+          "id": "p4_repel"
+        },
+        {
+          "doc": "a20",
+          "id": "p4_repel_fail"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Foco en salida o expulsión.",
+      "visual": "Acceso G o retirada de criatura según estado; no colapso/impacto ficticio.",
+      "proof": "a20_escape_corridor_ready o a20_driveoff_window solo hecho confirmado; defensa sostenida y corredor lateral validado.",
+      "discovery": "Oportunidad de salida o expulsión.",
+      "opportunity": "G02/HEAL RB04-O002 fuera B actual; B ofensiva reservada.",
+      "consequence": "Ventana no desenlace; continuar o retornar.",
+      "progress": "Evidencia de preparación; no etapa.",
+      "feedback": "Salida preparada / Ventana de expulsión.",
+      "omit": "Sin magia automática ni XP."
+    },
+    {
+      "id": "A20-08",
+      "scope": "JUGABLE01",
+      "scene": "A20.S08",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "p5_intro"
+        },
+        {
+          "doc": "a20",
+          "id": "p5_repel"
+        },
+        {
+          "doc": "a20",
+          "id": "p5_repel_fail"
+        },
+        {
+          "doc": "a20",
+          "id": "p5_gallery"
+        }
+      ],
+      "interlocutor": "Hilandera / Tovan",
+      "expression": "Tensión final; alivio solo tras estado confirmado.",
+      "visual": "Retirada criatura o desplazamiento a G/E real, clips compatibles; no muerte.",
+      "proof": "B expulsión real con criatura viva retirada, C escape real a E amenaza no neutralizada; fallo -> S09D/S10 según posición.",
+      "discovery": "Resultado del plan táctico.",
+      "opportunity": "Sin habilidad nueva; acción ordinaria compatible.",
+      "consequence": "Dos familias principales distintas, sin exigir matar.",
+      "progress": "Consecuencia significativa, posible hito futuro si evidencia de aprendizaje acumulada.",
+      "feedback": "Amenaza apartada / Salida alcanzada solo hechos reales.",
+      "omit": "Sin botín, brillo de nivel o victoria inventados."
+    },
+    {
+      "id": "A20-09",
+      "scope": "JUGABLE01",
+      "scene": "A20.S09B/C/D",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "end_repel"
+        },
+        {
+          "doc": "a20",
+          "id": "end_repel_memory"
+        },
+        {
+          "doc": "a20",
+          "id": "end_escape"
+        },
+        {
+          "doc": "a20",
+          "id": "end_escape_short"
+        },
+        {
+          "doc": "a20",
+          "id": "end_retreat"
+        },
+        {
+          "doc": "a20",
+          "id": "end_defer"
+        }
+      ],
+      "interlocutor": "Tovan / entorno",
+      "expression": "Alivio o cautela según rama; retirada no fracaso moral.",
+      "visual": "Plano E solo llegada real; mostrar texto de familia exacta.",
+      "proof": "E seguro y familia correspondiente persistidos; a20_boss_driven_off XOR a20_escape_completed XOR a20_retreat_or_defer en cierre seleccionado.",
+      "discovery": "Amenaza apartada, amenaza no neutralizada o retorno/aplazamiento, según hechos.",
+      "opportunity": "Ninguna.",
+      "consequence": "Cierre diferenciado; sin Fen/Edris.",
+      "progress": "Crónica futura por familia; hito retorno solo evidencia adicional.",
+      "feedback": "Resultado real en crónica.",
+      "omit": "Sin medalla universal, muerte, rescate ni logro duplicado."
+    },
+    {
+      "id": "A20-10",
+      "scope": "JUGABLE01",
+      "scene": "A20.S10",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "checkpoint"
+        }
+      ],
+      "interlocutor": "Tovan / entorno",
+      "expression": "Espera, no seguridad inventada.",
+      "visual": "Pose compatible en ancla segura; si técnica, UI sin prosa S10.",
+      "proof": "Recibo, posición segura validada, recuperación pendiente; TECH_CHECKPOINT no es S10.",
+      "discovery": "No hay salida confirmada.",
+      "opportunity": "Ninguna.",
+      "consequence": "Reanudar movimiento existente sin reset ni sexto pulso.",
+      "progress": "Ningún aprendizaje por guardar/recargar.",
+      "feedback": "Pausa / Retorno pendiente.",
+      "omit": "Sin magia, XP, curación automática ni premio."
+    },
+    {
+      "id": "A20-END",
+      "scope": "JUGABLE01",
+      "scene": "A20.END",
+      "passages": [
+        {
+          "doc": "a20",
+          "id": "epilogue"
+        }
+      ],
+      "interlocutor": "Tovan / entorno",
+      "expression": "Respiración narrativa.",
+      "visual": "Plano de bosque y texto breve.",
+      "proof": "E seguro y familia cerrada, a20_seen una vez en instancia local; no campaña.",
+      "discovery": "Sin pista de tránsito en edición sin Edris.",
+      "opportunity": "Ninguna.",
+      "consequence": "Final existente sin pista.",
+      "progress": "Crónica local; hito candidato navegación solo si evidencia real y gate propio.",
+      "feedback": "Cierre existente; tarjeta de conocimiento únicamente si validada.",
+      "omit": "Sin a20_travel_mark_account, recompensa, saga ni magia."
+    },
+    {
+      "id": "A20-RSV",
+      "scope": "RESERVADO",
+      "scene": "A20.S01/S02/S06/S07/S08/S09A/END/R01 (ramas no seleccionadas)",
+      "passages": [],
+      "interlocutor": "Edris/Fen solo presencia confirmada; Hilandera",
+      "expression": "Testimonio, urgencia, alivio únicamente conforme fuente.",
+      "visual": "No producir retratos/ataques/rescate ahora.",
+      "proof": "Selección vigente excluye NPC, ofensiva, S09A y R01; requieren autorización RB10 y validación de manuscrito/mapa/actor/acción.",
+      "discovery": "Testimonio de tránsito, señal de tiza interpretada solo si observación y testimonio Edris real.",
+      "opportunity": "Dones/poderes solo catálogo y affordance validados.",
+      "consequence": "Manuscrito íntegro conservado; no activar ramas.",
+      "progress": "a20_travel_mark_account reservado; no conocimiento ni memoria inventada.",
+      "feedback": "No visible.",
+      "omit": "No trabajo adicional ni assets nuevos."
+    }
+  ],
+  "projection": {
+    "operator_semantics": "eq strict typed, contains exact array member, all/any/not boolean; missing/null never satisfies eq true/false. Flat normalized input from verified event/snapshot not client; reject inconsistent or unverifiable receipts; event_snapshot_match is read-back comparison not UI field. Negative contains only for invariant; require facts verified array.",
+    "mapping": {
+      "a01": "PR72 resolve_a01_action returns action/fact/output_selector/memory/decision/consent_evidence; facts from matching snapshot; flatten exact consent fields from event, never set by client. close emits fact=A01_seen, no new card; existing chronicle/memory read unchanged. No resynthesizing evidence for old unverifiable sessions.",
+      "a20": "map from persisted RM02/RM09 facts and result_id computed by existing projection; scene/experience derive from instance. No extra resolver; only display after existing store receipt. A20 lab session stays local and campaign_write=false.",
+      "render": "dedup presentation by existing instance,event,card id and page cursor; replay may render same already recorded chronicle entry, never append it or grant progression; UI dedup is presentation state only; on mismatch suppress cards; one new Raider card max per event, existing support result in separate Guide line if both."
+    },
+    "cards": [
+      {
+        "id": "a01_testimony",
+        "owner": "raider",
+        "kind": "knowledge",
+        "label": "Pista",
+        "value": "Cartas de otros inviernos",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "action",
+                "ask_private"
+              ]
+            },
+            {
+              "eq": [
+                "fact",
+                "letters_maela_testimony"
+              ]
+            },
+            {
+              "contains": [
+                "facts",
+                "letters_maela_testimony"
+              ]
+            }
+          ]
+        },
+        "source": "A01.S01.P; existing fact",
+        "award": false,
+        "priority": 10
+      },
+      {
+        "id": "a01_lintel",
+        "owner": "raider",
+        "kind": "knowledge",
+        "label": "Pista",
+        "value": "Sello y dintel coinciden",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "action",
+                "examine_seal"
+              ]
+            },
+            {
+              "eq": [
+                "fact",
+                "letters_lintel_seen"
+              ]
+            },
+            {
+              "contains": [
+                "facts",
+                "letters_lintel_seen"
+              ]
+            }
+          ]
+        },
+        "source": "A01.S01.E; existing fact",
+        "award": false,
+        "priority": 10
+      },
+      {
+        "id": "a01_consent_memory",
+        "owner": "raider",
+        "kind": "memory",
+        "label": "Recuerdo",
+        "value": "Una mesa para dos",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "output_selector",
+                "s03a"
+              ]
+            },
+            {
+              "eq": [
+                "fact",
+                "letters_consent"
+              ]
+            },
+            {
+              "eq": [
+                "memory",
+                "table_for_two"
+              ]
+            },
+            {
+              "eq": [
+                "decision",
+                "letters_consent"
+              ]
+            },
+            {
+              "contains": [
+                "facts",
+                "letters_consent"
+              ]
+            },
+            {
+              "not": {
+                "contains": [
+                  "facts",
+                  "letters_guarded"
+                ]
+              }
+            },
+            {
+              "eq": [
+                "npc_consent_inferred",
+                false
+              ]
+            },
+            {
+              "eq": [
+                "maela_mediation_decision",
+                "accepted"
+              ]
+            },
+            {
+              "eq": [
+                "sealed_turn_confirmed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "reverse_addressee",
+                "Maela"
+              ]
+            },
+            {
+              "eq": [
+                "maela_private_share_decision",
+                "accepted"
+              ]
+            },
+            {
+              "eq": [
+                "maela_invitation_confirmed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ivar_invitation_decision",
+                "accepted"
+              ]
+            },
+            {
+              "eq": [
+                "actual_raider_action",
+                "mediate"
+              ]
+            }
+          ]
+        },
+        "source": "A01-CONSENT-001 / 03A; existing memory",
+        "award": false,
+        "priority": 20
+      },
+      {
+        "id": "a01_guarded_memory",
+        "owner": "raider",
+        "kind": "memory",
+        "label": "Recuerdo",
+        "value": "El sobre cerrado",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "output_selector",
+                "s03b"
+              ]
+            },
+            {
+              "eq": [
+                "fact",
+                "letters_guarded"
+              ]
+            },
+            {
+              "eq": [
+                "memory",
+                "closed_envelope"
+              ]
+            },
+            {
+              "eq": [
+                "decision",
+                "letters_guarded"
+              ]
+            },
+            {
+              "contains": [
+                "facts",
+                "letters_guarded"
+              ]
+            },
+            {
+              "not": {
+                "contains": [
+                  "facts",
+                  "letters_consent"
+                ]
+              }
+            },
+            {
+              "eq": [
+                "npc_consent_inferred",
+                false
+              ]
+            },
+            {
+              "eq": [
+                "actual_raider_action",
+                "guard_closed"
+              ]
+            },
+            {
+              "eq": [
+                "maela_custody_decision",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "source": "A01-CONSENT-001 / 03B; existing memory",
+        "award": false,
+        "priority": 20
+      },
+      {
+        "id": "a20_cover",
+        "owner": "raider",
+        "kind": "situational_result",
+        "label": "Resultado",
+        "value": "Cobertura alcanzada",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a20"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A20.S04"
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "result_id",
+                "EVADE_OK"
+              ]
+            },
+            {
+              "eq": [
+                "resolved_action",
+                "evade"
+              ]
+            },
+            {
+              "eq": [
+                "evade_success",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "threat_executed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ground_contact",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "cover_reached",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "actor_hit_confirmed",
+                false
+              ]
+            },
+            {
+              "eq": [
+                "damage_applied",
+                0
+              ]
+            }
+          ]
+        },
+        "source": "RM02 EVADE_OK; result only not new campaign fact",
+        "award": false,
+        "priority": 10
+      },
+      {
+        "id": "a20_defense",
+        "owner": "raider",
+        "kind": "situational_result",
+        "label": "Resultado",
+        "value": "Defensa confirmada",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a20"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A20.S04"
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "result_id",
+                "DEFEND_OK_NO_COUNTER"
+              ]
+            },
+            {
+              "eq": [
+                "resolved_action",
+                "defend"
+              ]
+            },
+            {
+              "eq": [
+                "defense_confirmed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "counter_confirmed",
+                false
+              ]
+            }
+          ]
+        },
+        "source": "RM02 DEFEND_OK_NO_COUNTER; no implied deflection",
+        "award": false,
+        "priority": 10
+      },
+      {
+        "id": "a20_guide_barrier",
+        "owner": "guide",
+        "kind": "support_result",
+        "label": "Guía",
+        "value": "Barrera aplicada",
+        "gate": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a20"
+                  ]
+                },
+                {
+                  "eq": [
+                    "event_snapshot_match",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A20.S04"
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "intervention",
+                "G01"
+              ]
+            },
+            {
+              "eq": [
+                "g01_authorized_at_resolution",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "barrier_applied",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "mitigation_confirmed",
+                true
+              ]
+            }
+          ]
+        },
+        "source": "RM02 G01 modifier, lab only; may present after asset unavailable",
+        "award": false,
+        "priority": 5
+      }
+    ],
+    "chronicle": "A01 memory and family already stored by #72; display by keys table_for_two / closed_envelope; only close writes existing chronicle. Display no new persistent entry in MVP. On repeat/reload, same entry, no second award."
+  },
+  "d06": {
+    "id": "RB04-O019",
+    "catalog_id": "D06",
+    "effect_id": "REVEAL_CLUE",
+    "cue": "VFX_D06",
+    "owner": "raider_gift",
+    "scene": "A01.S02",
+    "status": "BLOCKED_RUNTIME_AUTHORIZATION",
+    "catalog_evidence": "scene-opportunities-v031 RB04-O019 runtime_authorized=false, scene_binding_approved=false; skill-selection-v032 D06 visual_review=approved, runtime_whitelist=false; DON_FORGE_V07 REVEAL_CLUE one authored clue; exact Tovan persistent don not established by these sources",
+    "gate": {
+      "all": [
+        {
+          "eq": [
+            "experience",
+            "a01"
+          ]
+        },
+        {
+          "eq": [
+            "scene_id",
+            "A01.S02"
+          ]
+        },
+        {
+          "eq": [
+            "scene_authorized",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "rule_whitelist",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "opportunity_authorized",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "target_validated",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "binding_validated",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "don_instance_valid",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "gift_owner",
+            "raider"
+          ]
+        },
+        {
+          "eq": [
+            "effect_id",
+            "REVEAL_CLUE"
+          ]
+        },
+        {
+          "eq": [
+            "gift_context_compatible",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "gift_available",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "letter_sealed",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "exterior_observation_authorized",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "public_lintel_observable",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "clue_already_known",
+            false
+          ]
+        },
+        {
+          "eq": [
+            "ordinary_route_available",
+            true
+          ]
+        },
+        {
+          "eq": [
+            "single_intervention_valid",
+            true
+          ]
+        }
+      ]
+    },
+    "target": "One authorized observation relation: exterior seal figure and public visible lintel; no inside, destination, letter contents, hidden marks or origin; binding is to observable marks only",
+    "resolution": "Proposed RB06 mapping only: if actual Raider chooses eligible use in current S02 preparation under existing agency and one-intervention budget, confirm newly acquired existing coincidence; use letters_lintel_seen only as same existing observation fact after RB06 approves additional S02 origin, not a second clue; retain A/B independently and don't grant consent. PR72 only handles terminal mediate/guard_closed; no D06 action implemented. Do not introduce new decision/phase without RB10/RB06 approval; if integrating cannot preserve one intervention and existing terminal paths, keep hidden. S01.E remains ordinary path with no magic. If clue already known (including S01.E), hide/no meaningful use, no debit or mastery. If any permission or effect unverified, hide/no cost. If effect confirmed and later cosmetic missing, existing fact + text fallback; no repeat debit.",
+    "effect_commit": "Require authorized actual gift application, new clue confirmed, valid receipt; atomic cost/cooldown per adopted rules, same event id; no new consent or destination facts. Candidate cooldown (1 activation/scene, 2 later eligible significant scenes) not approved for deployment. Do not count use on input or VFX.",
+    "ui": "If and only if future gate accepted, suggestion 'Examinar con el don' or context prompt chosen by RB06 within one local intervention; no Guía power icon for D06. After confirmed effect, same existing clue card 'Pista · Sello y dintel coinciden'; optional validated VFX on external marks, not envelope transparency.",
+    "ordinary": "S01.E comparison without magic; S02 mediate or guard_closed without clue prerequisite. A01-CONSENT-001 unaffected."
+  },
+  "progression": {
+    "raider": {
+      "dimensions": [
+        "personalidad",
+        "maestría del don",
+        "dominio del arma",
+        "sabiduría",
+        "vínculos",
+        "legado"
+      ],
+      "current": "Display already committed knowledge/memory and situational outcome. A01 memories are not new inventory or unlock; A20 tactical result is not permanent learning.",
+      "hitos": [
+        {
+          "id": "A01-H01-candidate",
+          "name": "Reconocer la coincidencia del sello y el dintel",
+          "dimension": "sabiduría",
+          "status": "existing_fact_projection_eligible_for_review",
+          "evidence": "letters_lintel_seen from A01.S01.E and receipt; same authored clue; source S01.E and PROGRESSION_V011 wisdom; D06 may lead to same fact only after separate authorization",
+          "gate_ref": "a01_lintel",
+          "presentation": "Pista · Sello y dintel coinciden; available in existing knowledge display; no new milestone record or magic ability; avoid grading other path",
+          "benefit": "Remember the relation for future author-authorized comparison; no automatic unlock, no extra flag, no prerequisite to finish."
+        },
+        {
+          "id": "A01-H02-candidate",
+          "name": "Conservar el recuerdo de la decisión",
+          "dimension": "vínculos / memoria",
+          "status": "existing_memory_projection_eligible_for_review",
+          "gate_refs": [
+            "a01_consent_memory",
+            "a01_guarded_memory"
+          ],
+          "evidence": "Existing memory table_for_two or closed_envelope from actual family; both meaningful without ranking or numeric relationship delta.",
+          "benefit": "Later R01 echo already authored but not enabled; no new relationship score or forced NPC willingness."
+        },
+        {
+          "id": "A20-H01-candidate",
+          "name": "Orientarse mediante referencias de regreso",
+          "dimension": "sabiduría",
+          "status": "future_blocked_on_authoritative_evidence_and_gate",
+          "evidence": "A20.S02.A authorado a20_gallery_reference_seen and confirmed E return in selected B/C/D; progression wisdom qualitative; no direct evidence actual use of reference in current resolver",
+          "gate": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "eq": [
+                      "persisted",
+                      true
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "storage_receipt_valid",
+                      true
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "campaign_write",
+                      false
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  "experience",
+                  "a20"
+                ]
+              },
+              {
+                "eq": [
+                  "mode",
+                  "jugable01_local"
+                ]
+              },
+              {
+                "eq": [
+                  "jugable01_authorized",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "milestone_authorized",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "gallery_reference_seen_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "return_reference_used",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "safe_exterior_arrival_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "route_verified",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "terminal_family_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "closure_confirmed",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "milestone_already_recorded",
+                  false
+                ]
+              }
+            ]
+          },
+          "presentation": "Aprendizaje · Referencias de regreso (UI candidate, not prose).",
+          "benefit": "Record understanding once in future local chronicle after actual use. No new route, ability or damage modifier; proposed ID not canonical save key until RB06/RB10 mapping."
+        }
+      ],
+      "personality": "No authored signed evidence e or weight w per trait in A01/A20 current contract; do not invent numerical delta; no reward for 'correct' morality or punishment for guarded, defeat or retreat. Relationship state independent; requires authorized evidence and delta. Preserve existing character identity.",
+      "mastery": "PROGRESSION_V011 stages candidates: Resonancia 2 meaningful uses in distinct scenes + authored understanding milestone; Legado 4 accumulated + previous stage and authored legacy milestone; use confirmed effect only. D06 could contribute at most one new use here after authorization; other opportunities in catalog not enabled. No R05 or R04 unlock from ordinary evade/guard; mechanical_effect_id null, runtime_whitelist=false and no training/unlock event. No weapon upgrade, trait change, don stage or new technique available in current scope."
+    },
+    "guide": {
+      "current": "GuideProfile independent of RaiderInstance; confirmed G01 application can be presented as Guide result in local history; #69 visuals and lab parameters do not authorize campaign or Códice upgrade.",
+      "gate": "Guide learned/active, target, valid reserve, authorized intervention, effect and receipt; no remote or IA in MVP. Replay no cost.",
+      "unlock": "GUIDE_CODEX_V012 allows authored milestone with explicit power/category mapping. No such authorized A01/A20 mapping found in consulted sources; all new Guía unlocks BLOCKED. No XP/maestría shared with Raider, no G01 gained from A01, no D06 in Guía codex."
+    }
+  },
+  "handoff": {
+    "RB06": [
+      "Review exact normalized mapping and fail-closed projection; no client flags; preserve A01-CONSENT-001 C01–C08.",
+      "Validate D06 optional gate or keep hidden; do not add new scorer/resolver/phase or new balance; check candidate future milestone evidence without inventing it.",
+      "Ensure existing Store event/snapshot/readback authority and no campaign writes, no duplicated cost, memory or chronology."
+    ],
+    "RB11": [
+      "First implement only A01 clue/recuerdo UI projection and speaker-turn feedback with approved assets or truthful fallback; no edit of pinned A01 contract or consent policy.",
+      "A20 S04 show actual action and result with existing A/B/O and optional G01; no art approval inferred; keep H02 closed and MVP boundary.",
+      "Playtest at 410x502 both A01 endings from P/E/O, A20 A/B/O and G01, skip/reload/guard fail, legibility, no hidden controls or forced cue; preserve existing memory and chronicle keys.",
+      "B and D06 not authorized by this delta; implement only after RB10/RB06 gate."
+    ],
+    "RB07_RB08_RB01_RB05": "Requests limited to speaker contextual expression (curiosity Tovan, restrained concern/uncertainty Maela/Ivar) and reuse real confirmed cues; expression demands not approvals, no mandatory new art.",
+    "RB02_RB04": "D06 target visibility/binding review if authorized; no new VFX or props required for current presentation."
+  },
+  "qa": {
+    "scope": "Synthetic reference projection only, no engine/Store/browser/physical test; preserve C01–C08 and Q01–Q46 as regression suites for RB06/RB11.",
+    "reference": {
+      "base": {
+        "persisted": true,
+        "storage_receipt_valid": true,
+        "campaign_write": false,
+        "event_snapshot_match": true,
+        "experience": "a01",
+        "facts": []
+      },
+      "tests": [
+        {
+          "id": "P01",
+          "patch": {
+            "action": "ask_private",
+            "fact": "letters_maela_testimony",
+            "facts": [
+              "letters_maela_testimony"
+            ]
+          },
+          "expected": {
+            "cards": [
+              "a01_testimony"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P02",
+          "patch": {
+            "action": "examine_seal",
+            "fact": "letters_lintel_seen",
+            "facts": [
+              "letters_lintel_seen"
+            ]
+          },
+          "expected": {
+            "cards": [
+              "a01_lintel"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P03",
+          "patch": {
+            "action": "observe",
+            "fact": null
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P04",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "mediate",
+            "fact": "letters_consent",
+            "facts": [
+              "letters_consent"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": "accepted"
+          },
+          "expected": {
+            "cards": [
+              "a01_consent_memory"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P05",
+          "patch": {
+            "action": "guard_closed",
+            "actual_raider_action": "guard_closed",
+            "fact": "letters_guarded",
+            "facts": [
+              "letters_guarded"
+            ],
+            "output_selector": "s03b",
+            "decision": "letters_guarded",
+            "memory": "closed_envelope",
+            "npc_consent_inferred": false,
+            "maela_custody_decision": "accepted"
+          },
+          "expected": {
+            "cards": [
+              "a01_guarded_memory"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P06",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "mediate",
+            "fact": "letters_consent",
+            "facts": [
+              "letters_consent"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": null
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P07",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "mediate",
+            "fact": "letters_consent",
+            "facts": [
+              "letters_consent",
+              "letters_guarded"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": "accepted"
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P08",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "guard_closed",
+            "fact": "letters_guarded",
+            "facts": [
+              "letters_guarded"
+            ],
+            "output_selector": "s03b",
+            "decision": "letters_guarded",
+            "memory": "closed_envelope",
+            "npc_consent_inferred": false,
+            "maela_custody_decision": "accepted"
+          },
+          "expected": {
+            "cards": [
+              "a01_guarded_memory"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P09",
+          "patch": {
+            "action": "guard_closed",
+            "actual_raider_action": "guard_closed",
+            "fact": "letters_guarded",
+            "facts": [
+              "letters_guarded"
+            ],
+            "output_selector": "s03b",
+            "decision": "letters_guarded",
+            "memory": "closed_envelope",
+            "npc_consent_inferred": false,
+            "maela_custody_decision": null
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P10",
+          "patch": {
+            "action": "close",
+            "actual_raider_action": "mediate",
+            "fact": "A01_seen",
+            "facts": [
+              "letters_consent"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": "accepted"
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P11",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "mediate",
+            "fact": "letters_consent",
+            "facts": [
+              "letters_consent"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": "accepted",
+            "storage_receipt_valid": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P12",
+          "patch": {
+            "action": "guard_closed",
+            "actual_raider_action": "guard_closed",
+            "fact": "letters_guarded",
+            "facts": [
+              "letters_guarded"
+            ],
+            "output_selector": "s03b",
+            "decision": "letters_guarded",
+            "memory": "closed_envelope",
+            "npc_consent_inferred": false,
+            "maela_custody_decision": "accepted",
+            "event_snapshot_match": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P13",
+          "patch": {
+            "action": "mediate",
+            "actual_raider_action": "mediate",
+            "fact": "letters_consent",
+            "facts": [
+              "letters_consent"
+            ],
+            "output_selector": "s03a",
+            "decision": "letters_consent",
+            "memory": "table_for_two",
+            "npc_consent_inferred": false,
+            "maela_mediation_decision": "accepted",
+            "sealed_turn_confirmed": true,
+            "reverse_addressee": "Maela",
+            "maela_private_share_decision": "accepted",
+            "maela_invitation_confirmed": true,
+            "ivar_invitation_decision": "accepted",
+            "campaign_write": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P14",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "EVADE_OK",
+            "resolved_action": "evade",
+            "evade_success": true,
+            "threat_executed": true,
+            "ground_contact": true,
+            "cover_reached": true,
+            "actor_hit_confirmed": false,
+            "damage_applied": 0
+          },
+          "expected": {
+            "cards": [
+              "a20_cover"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P15",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "EVADE_OK",
+            "resolved_action": "evade",
+            "evade_success": true,
+            "threat_executed": true,
+            "ground_contact": true,
+            "cover_reached": true,
+            "actor_hit_confirmed": null,
+            "damage_applied": 0
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P16",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "EVADE_OK",
+            "resolved_action": "evade",
+            "evade_success": true,
+            "threat_executed": true,
+            "ground_contact": true,
+            "cover_reached": true,
+            "actor_hit_confirmed": false,
+            "damage_applied": 3
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P17",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "DEFEND_OK_NO_COUNTER",
+            "resolved_action": "defend",
+            "defense_confirmed": true,
+            "counter_confirmed": false,
+            "intervention": "O",
+            "actor_hit_confirmed": true,
+            "damage_applied": 0
+          },
+          "expected": {
+            "cards": [
+              "a20_defense"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P18",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "DEFEND_OK_NO_COUNTER",
+            "resolved_action": "defend",
+            "defense_confirmed": true,
+            "counter_confirmed": null
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P19",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "DEFEND_OK_NO_COUNTER",
+            "resolved_action": "defend",
+            "defense_confirmed": true,
+            "counter_confirmed": false,
+            "intervention": "G01",
+            "g01_authorized_at_resolution": true,
+            "barrier_applied": true,
+            "mitigation_confirmed": true
+          },
+          "expected": {
+            "cards": [
+              "a20_defense",
+              "a20_guide_barrier"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P20",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "DEFEND_OK_NO_COUNTER",
+            "resolved_action": "defend",
+            "defense_confirmed": true,
+            "counter_confirmed": false,
+            "intervention": "G01",
+            "g01_authorized_at_resolution": true,
+            "barrier_applied": true,
+            "mitigation_confirmed": null
+          },
+          "expected": {
+            "cards": [
+              "a20_defense"
+            ],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P21",
+          "patch": {
+            "experience": "a20",
+            "scene_id": "A20.S04",
+            "result_id": "DEFEND_OK_NO_COUNTER",
+            "resolved_action": "defend",
+            "defense_confirmed": true,
+            "counter_confirmed": false,
+            "intervention": "G01",
+            "g01_authorized_at_resolution": true,
+            "barrier_applied": true,
+            "mitigation_confirmed": true,
+            "storage_receipt_valid": null
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P22",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": true,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P23",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": false,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P24",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": true,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P25",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "guide",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P26",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": null,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P27",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": false,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P28",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": false,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P29",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": false,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P30",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P31",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": true
+          }
+        },
+        {
+          "id": "P32",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": null,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P33",
+          "patch": {
+            "experience": "a20",
+            "mode": "mvp_lab",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P34",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": false,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P35",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P36",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": false,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P37",
+          "patch": {
+            "experience": "a20",
+            "mode": "jugable01_local",
+            "jugable01_authorized": true,
+            "milestone_authorized": true,
+            "gallery_reference_seen_confirmed": true,
+            "return_reference_used": true,
+            "safe_exterior_arrival_confirmed": true,
+            "route_verified": true,
+            "terminal_family_confirmed": true,
+            "closure_confirmed": true,
+            "milestone_already_recorded": false,
+            "storage_receipt_valid": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P38",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": true,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": false,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P39",
+          "patch": {
+            "experience": "a01",
+            "scene_id": "A01.S02",
+            "scene_authorized": true,
+            "rule_whitelist": true,
+            "opportunity_authorized": true,
+            "target_validated": true,
+            "binding_validated": true,
+            "don_instance_valid": null,
+            "gift_owner": "raider",
+            "effect_id": "REVEAL_CLUE",
+            "gift_context_compatible": true,
+            "gift_available": true,
+            "letter_sealed": true,
+            "exterior_observation_authorized": true,
+            "public_lintel_observable": true,
+            "clue_already_known": false,
+            "ordinary_route_available": true,
+            "single_intervention_valid": true
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        },
+        {
+          "id": "P40",
+          "patch": {
+            "action": "guard_closed",
+            "actual_raider_action": "guard_closed",
+            "fact": "letters_guarded",
+            "facts": [
+              "letters_guarded"
+            ],
+            "output_selector": "s03b",
+            "decision": "letters_guarded",
+            "memory": "closed_envelope",
+            "npc_consent_inferred": false,
+            "maela_custody_decision": "accepted",
+            "persisted": false
+          },
+          "expected": {
+            "cards": [],
+            "d06_candidate": false,
+            "future_hito_candidate": false
+          }
+        }
+      ],
+      "observed": {
+        "passed": 40,
+        "failed": 0,
+        "interaction_rows": 24,
+        "referenced_passages": 51,
+        "missing_passages": 0,
+        "repeat_pure": true
+      },
+      "note": "Positive D06 and future hito cases hypothetical all gates true; not authorization. Current catalog gate false. Projection pure replay only; no actual storage replay verified."
+    },
+    "integration_required": [
+      "C01–C08 remain PASS on actual RM09 + browser; P/E/O both endings, no new facts by page, no private contents.",
+      "No new cards on observe/pending/close unless exact stored clue/memory event; reload same memory/chronicle, no duplicates; failed receipt suppresses result.",
+      "A20 A/B/O from same initial state, no result on HOLD; G01 separate Guide feedback and cost unchanged; no new A20 progress in MVP; fallback on missing portrait/clip; H02 closed.",
+      "D06 hidden now and if incompatible/known/null/veto/no binding; after authorization same clue once, no changed consent, no new phase or cost on no effect, no mandatory magic. Future hito not present before B gate or actual reference use.",
+      "410x502 page and buttons tested in Studio; no overlap; exact dialogue, speaker identity and no forced animations; check text readability on real hardware only after authorization."
+    ]
+  }
+}
