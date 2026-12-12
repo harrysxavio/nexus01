@@ -79,3 +79,5 @@
 .mvp-choice-nav button{height:58px;min-height:58px;max-height:64px;font-size:15px;padding:7px}
 .sim-stage .sim-threat{font-size:14px;min-height:32px;height:32px;line-height:1.2}
 @media(max-width:780px){.a01-story{top:19%;max-height:45%}.a01-story p{font-size:24px}.a01-controls{left:24px;right:24px}.a01-choice-actions .button{min-height:62px;font-size:16px}.mvp-actions{left:18px;right:18px;bottom:14px}.mvp-actions>button{height:64px;min-height:64px;font-size:16px}.mvp-choice-nav button{height:56px;min-height:56px;font-size:14px}.watch-calibration-tools{padding-inline:8px}}
+.mvp-story{font-size:20px;line-height:1.3;max-height:245px;bottom:112px;overflow:hidden}
+@media(max-width:560px){.mvp-story{font-size:20px;line-height:1.3;max-height:245px;bottom:112px}}
