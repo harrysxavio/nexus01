@@ -63,7 +63,8 @@ class VisualCollectionTests(unittest.TestCase):
             {"id": "c" * 64, "resource_type": "document", "source_path": "docs/test.md",
              "discipline": "RB03", "label": "Narrativa", "sha256": "c" * 64, "version": "v001", "status": "Aprobado"},
         ]
-        scene_gate=[{"primary":{"source_path":records[0]["source_path"],"sha256":records[0]["sha256"]},
+        scene_gate=[{"primary":{"source_path":records[0]["source_path"],"sha256":records[0]["sha256"],
+                     "asset_id":records[0]["id"],"version":records[0]["version"],"available":True},
                      "visual_lock":"PASS","eligible_for_owner_decision":False}]
         with patch.object(self.app, "assets", return_value=records), \
              patch.object(self.app, "resource_path", return_value=Path(self.temp.name)/"verified-image.png"), \
