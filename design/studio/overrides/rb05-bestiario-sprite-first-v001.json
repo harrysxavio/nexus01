@@ -55,7 +55,7 @@
           "path": "design/enemies/centinela-cenizas-qa/centinela-k0-v001.png",
           "sha256": "c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de",
           "bytes": 40553,
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "dimensions": [
@@ -108,6 +108,10 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -123,9 +127,13 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_BESTIARIO_SPRITE_FIRST_AMPLIACION_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local PNG dimensions, RGBA binary alpha, SHA-256 and Drive unique name/byte sizes. Remote SHA and extraction contour QA not certified."
+          "scope": "Local PNG dimensions, RGBA binary alpha, SHA-256 and Drive unique name/byte sizes. Remote SHA and extraction contour QA not certified. Lectura de retorno Drive: 1/3 artefactos de este record SHA/bytes/dimensiones comprobados en esta sesión; otras evidencias conservan su alcance previo."
         },
         "perceptual": {
           "state": "pass",
@@ -145,6 +153,20 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identidad estática PASS RB05, extracción de maestro V08, corona, armadura, núcleo y faldones conservados."
         }
       },
       "production": {
