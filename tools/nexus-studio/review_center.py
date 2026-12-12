@@ -85,7 +85,7 @@ def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
 def _visual_lock(record: dict[str, Any]) -> str:
     if record.get("lifecycle") != "candidate":
         return "NOT_APPLICABLE"
-    state = record.get("qa", {}).get("perceptual", {}).get("state")
+    state = str(record.get("qa", {}).get("perceptual", {}).get("state", "")).casefold()
     return "FAIL" if state == "fail" else "PASS" if state == "pass" else "NOT_VERIFIED"
 
 
@@ -121,8 +121,17 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
                    and item.get("revision") == primary.get("version") and item.get("scope") == decision_scope]
         if matches:
             row["owner_decision"] = matches[0]["decision"]
-            row["decision_required"] = matches[0]["decision"] not in {"approved", "rejected"}
+            latest = matches[0]
+            row["owner_decision"] = latest["decision"]
+            row["deferred"] = latest["decision"] == "pending" and str(latest.get("justification", "")).startswith("REVIEW_LATER:")
+            row["decision_required"] = latest["decision"] not in {"approved", "rejected"} and not row["deferred"]
     row["visual_lock"] = _visual_lock(row)
+    available = bool(primary and primary.get("available") and primary.get("asset_id")
+                     and primary.get("sha256") and primary.get("version"))
+    # Owner approval is offered only after the exact source is present and Visual Lock passes.
+    row["eligible_for_owner_decision"] = bool(row["decision_required"] and available and row["visual_lock"] == "PASS")
+    if row["visual_lock"] != "PASS":
+        row["decision_required"] = False
     row["integration_blocked"] = (row["visual_lock"] in {"FAIL", "NOT_VERIFIED"}
                                    or bool(production.get("blocked") or production.get("integrated") is False))
     # A preview or QA sheet can be opened, but is never an individual approval target.
@@ -248,6 +257,56 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 blocker=env.get("production", {}).get("blocker"), decision_scope=scope))
     except (OSError, ValueError, TypeError):
         pass
+    # Accept the normalized delivery exchange format from any discipline. A new
+    # candidate can arrive by adding a record to an existing/new override manifest;
+    # Studio does not need a PR-specific adapter in code. Old/historical packages
+    # are kept in the source but excluded from the owner decision queue.
+    existing = {row["record_id"] for row in result}
+    overrides = repo / "design/studio/overrides"
+    for path in sorted(overrides.glob("*.json")) if overrides.exists() else []:
+        if path.name == "rb05-a01-expressions-v001.json":
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if payload.get("schema") != "nexus-studio-delivery-v001":
+            continue
+        for record in payload.get("records", []):
+            record_id = record.get("record_id")
+            if (not isinstance(record_id, str) or record_id in existing
+                    or record.get("lifecycle") != "candidate"):
+                continue
+            artifacts = record.get("artifacts")
+            if not isinstance(artifacts, list) or not artifacts:
+                continue
+            visible = [item for item in artifacts if item.get("role") in {
+                "master", "pose", "sprite", "spritesheet", "animation", "map", "effect"}]
+            if not visible:
+                continue
+            reference = next((ref for ref in record.get("references", [])
+                              if ref.get("kind") == "pull_request"), {})
+            try:
+                pr = int(reference.get("locator"))
+            except (TypeError, ValueError):
+                pr = 0
+            category = str(record.get("category", "functionality"))
+            scope = str((record.get("approval") or {}).get("scope") or
+                        (record.get("qa") or {}).get("perceptual", {}).get("scope") or "art")
+            comparison = []
+            dependency = next(iter(record.get("dependencies") or []), {})
+            master_ref = dependency.get("master") if isinstance(dependency, dict) else None
+            if isinstance(master_ref, dict):
+                comparison.append({"role": "master", **master_ref})
+            result.append(_make_delivery(app, record_id=record_id,
+                title=str(record.get("title") or record_id),
+                discipline=str(record.get("discipline") or "Sin disciplina confirmada"),
+                category=category, revision=str(record.get("revision") or "Sin revisión"), pr=pr,
+                lifecycle="candidate", approval=record.get("approval") or {}, qa=record.get("qa") or {},
+                production=record.get("production") or {}, artifacts=artifacts,
+                source_manifest=str(path.relative_to(repo)), decision_scope=scope,
+                blocker=(record.get("production") or {}).get("blocker"), comparison=comparison))
+            existing.add(record_id)
     return result
 
 
