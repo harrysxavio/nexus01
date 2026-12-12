@@ -1,0 +1,181 @@
+{
+  "schema": "rb05-owner-expression-correction-v001",
+  "date": "2026-12-12",
+  "owner": "RB05",
+  "support": "RB01",
+  "operational_source": {
+    "branch": "studio-state",
+    "path": "operational/studio-state.json",
+    "blob": "33d2751cfc66e0acc31a78dd4c1c34965750118a",
+    "cursor": 25,
+    "correction_status_at_read": "pending_assignment",
+    "receipt_new_assets": "NOT_VERIFIED"
+  },
+  "neutral": {
+    "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png",
+    "sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4dad1d9dabf086b044d99069adc",
+    "dimensions": [
+      887,
+      887
+    ],
+    "unchanged": true
+  },
+  "dimensional_contract": {
+    "issue": 106,
+    "source": "design/studio/resource-dimension-contract-v001.json",
+    "master": [
+      887,
+      887
+    ],
+    "runtime": [
+      128,
+      128
+    ],
+    "display_slot": [
+      112,
+      112
+    ],
+    "scene": [
+      410,
+      502
+    ],
+    "comparison_sheet": [
+      1290,
+      680
+    ],
+    "slot_is_not_export": true
+  },
+  "corrections": [
+    {
+      "issue": 104,
+      "group_key": "ac411f543fa6027c5987",
+      "source_id": "83a3d57a4c1a373bd649f29b0608a95e0b2d1447a2045eb9b4d0a92f174a28fe",
+      "source_revision": "v001",
+      "source_sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+      "source_path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png",
+      "requests": [
+        {
+          "id": 10,
+          "created_at": "2026-12-12T14:11:10+00:00",
+          "comment": "veo ambas caras iguales, no entiendo que deberia ver aquí, si es cambio de expresión debería notarse mas"
+        },
+        {
+          "id": 11,
+          "created_at": "2026-12-12T14:12:26+00:00",
+          "comment": "verificar, no veo cambios en la expresion"
+        },
+        {
+          "id": 12,
+          "created_at": "2026-12-12T14:32:08+00:00",
+          "comment": "por favor esta es la 3ra vez que pido que revisen este recurso, no tiene cambio en la expresión, evaluar y cambiar"
+        },
+        {
+          "id": 14,
+          "created_at": "2026-12-12T15:23:06+00:00",
+          "comment": "dar mas expresión a su cara de reconocimiento"
+        }
+      ],
+      "candidate": {
+        "record_id": "RB05-006:expression:reconocimiento:v002",
+        "revision": "v002",
+        "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-master.png",
+        "sha256": "b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6",
+        "bytes": 1014331,
+        "export": {
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-128.png",
+          "sha256": "7758df3c60c3b4f546fb3e815c5165c281df67901cdc5849b7516e8c23d13bac",
+          "bytes": 29650
+        },
+        "comparison": {
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-reconocimiento-comparativa-410x502.png",
+          "sha256": "1a14247f610806e60d4e85b89a2371353103b770ef598c0b64e7b0f0880938e1",
+          "bytes": 207457
+        },
+        "changed_pixels": 23195
+      },
+      "request_ids": [
+        10,
+        11,
+        12,
+        14
+      ],
+      "state": "in_progress",
+      "drive_transfer": "PASS_NAME_SIZE",
+      "local_dimension_qa": "PASS",
+      "identity": "PASS_RB05_STATIC_IDENTITY; facial contour finish review RB01 pending",
+      "perceptual": "CANDIDATE_VISIBLE_AT_128_AND_112; semantic nuance and art finish independent NOT_VERIFIED",
+      "owner_approval": "pending",
+      "studio_receipt": "NOT_VERIFIED",
+      "functional": "NOT_APPLICABLE",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "issue": 105,
+      "group_key": "b050e8a7933c7564fc1c",
+      "source_id": "3fb00687de2cec54632229637bb98edcd402ce1c3bb7adb11278fe91380b76da",
+      "source_revision": "v003",
+      "source_sha256": "40a693e03609798d268c1b3d38ae8717dd135a1a8037a70aacabee588291ed0c",
+      "source_path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-master.png",
+      "requests": [
+        {
+          "id": 13,
+          "created_at": "2026-12-12T15:22:34+00:00",
+          "comment": "solo cambiaron los ojos, no tiene suficiente cambio de expresión"
+        }
+      ],
+      "candidate": {
+        "record_id": "RB05-006:expression:incertidumbre:v004",
+        "revision": "v004",
+        "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-master.png",
+        "sha256": "d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c",
+        "bytes": 1016576,
+        "export": {
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-128.png",
+          "sha256": "f15a1d5f6994a19cf59ae8d0dac50a446ce0b5beeefb048c3bde6856b35bf1dc",
+          "bytes": 29694
+        },
+        "comparison": {
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-comparativa-410x502.png",
+          "sha256": "32c72923f9bbfae2fa044c8f2089b6b28eaa9aa252729ee4aeb44a38fa519e85",
+          "bytes": 203532
+        },
+        "changed_pixels": 18960
+      },
+      "request_ids": [
+        13
+      ],
+      "state": "in_progress",
+      "drive_transfer": "PASS_NAME_SIZE",
+      "local_dimension_qa": "PASS",
+      "identity": "PASS_RB05_STATIC_IDENTITY; facial contour finish review RB01 pending",
+      "perceptual": "CANDIDATE_VISIBLE_AT_128_AND_112; semantic nuance and art finish independent NOT_VERIFIED",
+      "owner_approval": "pending",
+      "studio_receipt": "NOT_VERIFIED",
+      "functional": "NOT_APPLICABLE",
+      "hardware": "NOT_VERIFIED"
+    }
+  ],
+  "comparison_face": {
+    "path": "design/npcs/a01-portrait-candidates-v001/ivar-expresiones-comparativa-facial.png",
+    "sha256": "35f762fe7dfcc90914d30270d26b27576adc2e8da37601da1aa16af1f4e4efa3",
+    "bytes": 164526,
+    "dimensions": [
+      800,
+      435
+    ]
+  },
+  "scene": {
+    "path": "design/environments/posada/salon/posada-salon-master-v001.png",
+    "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "method": "static diagnostic composition using exact Watch-First rectangles and authored text, not running Studio"
+  },
+  "limitations": [
+    "Generated whole portrait drafts from preceding turn not accepted as replacement masters; recognition uses only registered eye-area donor patch plus localized manual mouth art; uncertainty uses exact neutral and local redrawing. No separate donor full portrait promoted.",
+    "Local source and candidate SHA recorded, seven Drive files verified by exact name and bytes, remote hashes not independently checked.",
+    "New artwork contours at large scale require RB01 review; no owner approval, Studio receipt or hardware validation. No new enemies in this correction increment."
+  ]
+}

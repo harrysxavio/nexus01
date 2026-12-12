@@ -313,7 +313,7 @@
       "title": "Ivar — Reconocimiento",
       "revision": "expression-reconocimiento-v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -402,6 +402,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+          "section": "Issue #104 / requests 10,11,12,14"
         }
       ],
       "acceptance_criteria": [
@@ -422,14 +431,19 @@
           "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
         },
         "perceptual": {
-          "state": "pass",
+          "state": "fail",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+              "section": "Issue #104 / requests 10,11,12,14"
             }
           ],
-          "scope": "RB05 direct static identity PASS and legibility PASS corroborated by #81. No scene or hardware validation."
+          "scope": "Identity retained; owner explicitly found expression insufficiently distinguishable, not an identity failure. Historical superseded candidate."
         },
         "functional": {
           "state": "not_applicable",
@@ -445,7 +459,7 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
+        "blocker": "Owner correction #104; replacement candidate RB05-006:expression:reconocimiento:v002"
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png; source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
@@ -454,7 +468,8 @@
         "Exact local generated diff mask SHA 668aad63f8fce5298a0f8ee9e57504b9fbbd24ba9374419cc9c76807ae1309f0 (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
         "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
-        "Raw source/candidate PNGs compared, exact 128 export reproduced."
+        "Raw source/candidate PNGs compared, exact 128 export reproduced.",
+        "Original owner requests 10,11,12,14 preserved verbatim in design/npcs/rb05-ivar-corrections-v001.json; no approval or closure inherited."
       ]
     },
     {
@@ -737,6 +752,410 @@
       },
       "notes": [
         "RB01 direct inspection of both comparison PNGs; local SHA matches manifest and Drive metadata. All ten artifact remote SHA and bytes match PR80. Identity preserved; Maela cordial subtle, Ivar uncertainty insufficient as sole cue. Owner and scene gates unchanged."
+      ]
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v002",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Ivar — Reconocimiento v002",
+      "revision": "expression-reconocimiento-v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+            "section": "Issue #104 / requests 10,11,12,14"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-master.png",
+          "bytes": 1014331,
+          "sha256": "b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6",
+          "dimensions": [
+            887,
+            887
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-006:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-128.png",
+          "bytes": 29650,
+          "sha256": "7758df3c60c3b4f546fb3e815c5165c281df67901cdc5849b7516e8c23d13bac",
+          "dimensions": [
+            128,
+            128
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "context-review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-reconocimiento-comparativa-410x502.png",
+          "bytes": 207457,
+          "sha256": "1a14247f610806e60d4e85b89a2371353103b770ef598c0b64e7b0f0880938e1",
+          "dimensions": [
+            1290,
+            680
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR59",
+          "relation": "Exact neutral approved 887x887, source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+          "section": "Issue #104 / requests 10,11,12,14"
+        }
+      ],
+      "acceptance_criteria": [
+        "Exact identity and framing retained, local artistic expression differs clearly at 128 and 112 display slot",
+        "Independent RB01 review of facial finish and contextual semantic legibility; owner exact revision approval",
+        "No inference of consent; no runtime or hardware approval"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            }
+          ],
+          "scope": "Local decoded RGB master 887×887, export 128×128, declared SHA and Drive name/size verified; remote hash and Studio receipt pending."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            }
+          ],
+          "scope": "RB05 static Visual Lock identity PASS (same species, framing, shell and attire); expressive mouth and eye changes visible at 128/112 in static real-background comparison. Independent RB01 finish and semantic review pending; not owner approval or runtime test."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static art candidate; no integration"
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB01 independent perceptual/finish review, RB11 exact receipt and owner art decision pending; no runtime promotion."
+      },
+      "notes": [
+        "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #104 requests 10,11,12,14.",
+        "Changed pixels 23195; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export."
+      ],
+      "supersedes": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "expression-reconocimiento-v001",
+          "relation": "Owner correction issue #104; original request IDs 10,11,12,14"
+        }
+      ]
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v004",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Ivar — Incertidumbre v004",
+      "revision": "expression-incertidumbre-v004",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+            "section": "Issue #105 / requests 13"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-master.png",
+          "bytes": 1016576,
+          "sha256": "d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c",
+          "dimensions": [
+            887,
+            887
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-006:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-128.png",
+          "bytes": 29694,
+          "sha256": "f15a1d5f6994a19cf59ae8d0dac50a446ce0b5beeefb048c3bde6856b35bf1dc",
+          "dimensions": [
+            128,
+            128
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "context-review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-comparativa-410x502.png",
+          "bytes": 203532,
+          "sha256": "32c72923f9bbfae2fa044c8f2089b6b28eaa9aa252729ee4aeb44a38fa519e85",
+          "dimensions": [
+            1290,
+            680
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR59",
+          "relation": "Exact neutral approved 887x887, source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+          "section": "Issue #105 / requests 13"
+        }
+      ],
+      "acceptance_criteria": [
+        "Exact identity and framing retained, local artistic expression differs clearly at 128 and 112 display slot",
+        "Independent RB01 review of facial finish and contextual semantic legibility; owner exact revision approval",
+        "No inference of consent; no runtime or hardware approval"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            }
+          ],
+          "scope": "Local decoded RGB master 887×887, export 128×128, declared SHA and Drive name/size verified; remote hash and Studio receipt pending."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            }
+          ],
+          "scope": "RB05 static Visual Lock identity PASS (same species, framing, shell and attire); expressive mouth and eye changes visible at 128/112 in static real-background comparison. Independent RB01 finish and semantic review pending; not owner approval or runtime test."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static art candidate; no integration"
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB01 independent perceptual/finish review, RB11 exact receipt and owner art decision pending; no runtime promotion."
+      },
+      "notes": [
+        "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #105 requests 13.",
+        "Changed pixels 18960; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export."
+      ],
+      "supersedes": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "expression-incertidumbre-v003",
+          "relation": "Owner correction issue #105; original request IDs 13"
+        }
+      ]
+    },
+    {
+      "record_id": "RB05:ivar-owner-correction-review:v001",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "test",
+      "title": "Ivar — comparación facial de correcciones #104/#105",
+      "revision": "owner-correction-review-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "comparison-face",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-expresiones-comparativa-facial.png",
+          "bytes": 164526,
+          "sha256": "35f762fe7dfcc90914d30270d26b27576adc2e8da37601da1aa16af1f4e4efa3",
+          "dimensions": [
+            800,
+            435
+          ],
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-006:expression:reconocimiento:v002",
+            "RB05-006:expression:incertidumbre:v004"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Evidence only; not independently approvable or runtime portrait"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            }
+          ],
+          "scope": "Local SHA, dimensions and Drive unique name/size verified"
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "QA evidence only."
+      },
+      "notes": [
+        "Compare exact old and new PNGs, not generated comparison."
       ]
     }
   ]

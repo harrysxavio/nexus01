@@ -1120,7 +1120,7 @@
       "title": "Ivar — Incertidumbre contextual corregida",
       "revision": "expression-incertidumbre-v003",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -1233,6 +1233,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+          "section": "Issue #105 / requests 13"
         }
       ],
       "acceptance_criteria": [
@@ -1252,14 +1261,19 @@
           "scope": "Local exact source/candidate hashes, decoded dimensions and targeted pixel checks; Drive listed once with expected bytes, remote SHA not independently measured."
         },
         "perceptual": {
-          "state": "pass",
+          "state": "fail",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "design/npcs/rb05-ivar-corrections-v001.json",
+              "section": "Issue #105 / requests 13"
             }
           ],
-          "scope": "RB05 static identity PASS; contextual worried/uncertain expression more differentiated than v002. Use with authored dialogue, not standalone cue; no consent inference. No scene/hardware QA."
+          "scope": "Identity retained; owner explicitly found expression insufficiently distinguishable, not an identity failure. Historical superseded candidate."
         },
         "functional": {
           "state": "not_applicable",
@@ -1275,10 +1289,11 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner art decision, narrative species canon and contextual binding pending."
+        "blocker": "Owner correction #105; replacement candidate RB05-006:expression:incertidumbre:v004"
       },
       "notes": [
-        "Exact neutral retained; two local trials, moderate selected. 13555 pixels changed, bbox [479,169,697,354), outside ellipse union exact. LANCZOS 128. Controls and method in report. Prior v001/v002 legibility failures retained."
+        "Exact neutral retained; two local trials, moderate selected. 13555 pixels changed, bbox [479,169,697,354), outside ellipse union exact. LANCZOS 128. Controls and method in report. Prior v001/v002 legibility failures retained.",
+        "Original owner requests 13 preserved verbatim in design/npcs/rb05-ivar-corrections-v001.json; no approval or closure inherited."
       ],
       "supersedes": [
         {
