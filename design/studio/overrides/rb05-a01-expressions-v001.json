@@ -1,0 +1,696 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB05-005:expression:cordial:v001",
+      "resource_id": "RB05-005",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Maela — Cordial",
+      "revision": "expression-cordial-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+          },
+          {
+            "kind": "repo_manifest",
+            "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "72"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-master.png",
+          "sha256": "185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af",
+          "bytes": 1011217,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "RB05-005:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-128.png",
+          "sha256": "9938f51ddf50ff439d102c6b4a7e7f5637f9cdcd3b015d3f0a60cf0f4d5b56ba",
+          "bytes": 29160,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "RB05-005:expression:cordial:v001:expression-source"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "PR59",
+          "relation": "Exact neutral portrait owner art approved per PR72, source SHA256 d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "72"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve source identity, position, scale and all pixels outside authorized local edit support; original master remains unique",
+        "Evaluate emotion at 128x128 and within 410x502; neutral fallback if ambiguous",
+        "Only contextual authored cue; no consent, new fact, personality or world state inferred",
+        "Separate RB03 identity/canon confirmation and owner decision on exact candidate hash before runtime"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            }
+          ],
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "RB05 static enlarged and 128 comparison inspected; mouth/eyelid local texture and expression legibility require independent review; Ivar subtle. Owner variant decision pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static candidate artwork only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+      },
+      "notes": [
+        "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+        "Cue: A01.S01, recepción/conversación cordial cuando el texto la represente; no implica voluntad de mediar",
+        "Local pixel diff 10664 / 786769, bbox [424,253,625,456] half-open; local control tuples at 444 reference: [[253,211,25,13,0,-8],[276,219,24,11,0,2],[303,217,12,10,0,-2],[236,165,24,12,0,-2],[236,135,30,11,0,-2]]",
+        "Exact local generated diff mask SHA 0ac1422282d7d445bb520cc34496fc835b4b7666f152d8b71966a96b2fd59b38 (reproducible from method; not transferred as separate binary).",
+        "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements."
+      ]
+    },
+    {
+      "record_id": "RB05-005:expression:seria:v001",
+      "resource_id": "RB05-005",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Maela — Seria",
+      "revision": "expression-seria-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+          },
+          {
+            "kind": "repo_manifest",
+            "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "72"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-master.png",
+          "sha256": "40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42",
+          "bytes": 1010834,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "RB05-005:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-128.png",
+          "sha256": "90a9a9e1572dcbec01679f8cea6eae1e70095041d657ffe392e538c8bad0bb89",
+          "bytes": 29151,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "RB05-005:expression:seria:v001:expression-source"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "PR59",
+          "relation": "Exact neutral portrait owner art approved per PR72, source SHA256 d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "72"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve source identity, position, scale and all pixels outside authorized local edit support; original master remains unique",
+        "Evaluate emotion at 128x128 and within 410x502; neutral fallback if ambiguous",
+        "Only contextual authored cue; no consent, new fact, personality or world state inferred",
+        "Separate RB03 identity/canon confirmation and owner decision on exact candidate hash before runtime"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            }
+          ],
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "RB05 static enlarged and 128 comparison inspected; mouth/eyelid local texture and expression legibility require independent review; Ivar subtle. Owner variant decision pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static candidate artwork only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+      },
+      "notes": [
+        "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+        "Cue: A01.S01 regreso sin sonrisa / S02 protección de correspondencia; solo cuando lo indique el texto",
+        "Local pixel diff 10306 / 786769, bbox [433,251,628,454] half-open; local control tuples at 444 reference: [[253,211,25,13,0,9],[277,219,25,10,0,-2],[259,140,15,10,0,6],[229,134,18,10,0,-1],[302,136,14,12,0,4],[240,155,20,8,0,2]]",
+        "Exact local generated diff mask SHA 69d483f3770a3837dbd2ba4e00a2edab5c24f73eb6e21362d558eacfc544fc9b (reproducible from method; not transferred as separate binary).",
+        "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements."
+      ]
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v001",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Ivar — Reconocimiento",
+      "revision": "expression-reconocimiento-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+          },
+          {
+            "kind": "repo_manifest",
+            "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "72"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png",
+          "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+          "bytes": 1020456,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "RB05-006:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-128.png",
+          "sha256": "4bdbfae7e9648bb9a82161e35be48789ec90bdc26214f6b248411d84db59ffb4",
+          "bytes": 29709,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "RB05-006:expression:reconocimiento:v001:expression-source"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR59",
+          "relation": "Exact neutral portrait owner art approved per PR72, source SHA256 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "72"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve source identity, position, scale and all pixels outside authorized local edit support; original master remains unique",
+        "Evaluate emotion at 128x128 and within 410x502; neutral fallback if ambiguous",
+        "Only contextual authored cue; no consent, new fact, personality or world state inferred",
+        "Separate RB03 identity/canon confirmation and owner decision on exact candidate hash before runtime"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            }
+          ],
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "RB05 static enlarged and 128 comparison inspected; mouth/eyelid local texture and expression legibility require independent review; Ivar subtle. Owner variant decision pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static candidate artwork only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+      },
+      "notes": [
+        "Source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png; source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
+        "Cue: A01.S02 reconocimiento de letra/carta solo tras indicio autorado; nunca consentimiento inferido",
+        "Local pixel diff 11302 / 786769, bbox [497,177,746,366] half-open; local control tuples at 444 reference: [[272,103,26,16,0,-7],[273,128,20,10,0,4],[363,108,12,12,0,-3],[287,172,34,13,0,3]]",
+        "Exact local generated diff mask SHA 668aad63f8fce5298a0f8ee9e57504b9fbbd24ba9374419cc9c76807ae1309f0 (reproducible from method; not transferred as separate binary).",
+        "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements."
+      ]
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v001",
+      "resource_id": "RB05-006",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Ivar — Incertidumbre",
+      "revision": "expression-incertidumbre-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+          },
+          {
+            "kind": "repo_manifest",
+            "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+          },
+          {
+            "kind": "repo_document",
+            "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+          },
+          {
+            "kind": "pull_request",
+            "locator": "72"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v001-master.png",
+          "sha256": "4d0a02391b07cf13c1f554cd18d4b9020d4308ed94390d455992c4a03ffa7e23",
+          "bytes": 1020889,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "RB05-006:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v001-128.png",
+          "sha256": "2432bc862ccaec596e17d862bd985d5bd20a98253ba7cddc88b8b62b7b09fb53",
+          "bytes": 29647,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "RB05-006:expression:incertidumbre:v001:expression-source"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR59",
+          "relation": "Exact neutral portrait owner art approved per PR72, source SHA256 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "72"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve source identity, position, scale and all pixels outside authorized local edit support; original master remains unique",
+        "Evaluate emotion at 128x128 and within 410x502; neutral fallback if ambiguous",
+        "Only contextual authored cue; no consent, new fact, personality or world state inferred",
+        "Separate RB03 identity/canon confirmation and owner decision on exact candidate hash before runtime"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            }
+          ],
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "RB05 static enlarged and 128 comparison inspected; mouth/eyelid local texture and expression legibility require independent review; Ivar subtle. Owner variant decision pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": [],
+          "scope": "Static candidate artwork only."
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+      },
+      "notes": [
+        "Source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png; source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
+        "Cue: A01.S03B pregunta pendiente / carta custodiada, solo estado narrativo confirmado",
+        "Local pixel diff 10853 / 786769, bbox [480,179,726,362] half-open; local control tuples at 444 reference: [[298,101,16,13,0,-6],[256,102,19,13,0,3],[269,114,25,10,0,2],[277,170,27,12,0,6],[348,164,19,11,0,-2]]",
+        "Exact local generated diff mask SHA 2e7890ee5084e3bcc9a695cf7f61a238f2eaad10831a30742ca81b708e146bb7 (reproducible from method; not transferred as separate binary).",
+        "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements."
+      ]
+    },
+    {
+      "record_id": "RB05:A01:expressions-review:v001",
+      "resource_id": "A01",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "A01 — Comparativas de expresiones contextuales",
+      "revision": "expressions-review-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "comparison-large",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/a01-expresiones-comparativa-v001.png",
+          "sha256": "49f14518fe863823a6758afecc6885c73a17fed36226076f0460b9df7226b9aa",
+          "bytes": 538789,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1200,
+            916
+          ],
+          "derived_from": [
+            "RB05-005:expression:cordial:v001",
+            "RB05-005:expression:seria:v001",
+            "RB05-006:expression:reconocimiento:v001",
+            "RB05-006:expression:incertidumbre:v001"
+          ]
+        },
+        {
+          "artifact_id": "comparison-native",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/a01-expresiones-128-v001.png",
+          "sha256": "6f5000794e5db2f13728831c7b9343717d50e1b5621a7546c9bbb1612473c291",
+          "bytes": 70542,
+          "integrity": "declared",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            408,
+            296
+          ],
+          "derived_from": [
+            "RB05-005:expression:cordial:v001",
+            "RB05-005:expression:seria:v001",
+            "RB05-006:expression:reconocimiento:v001",
+            "RB05-006:expression:incertidumbre:v001"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "expression-v001",
+          "relation": "Maela neutral and two variants"
+        },
+        {
+          "resource_id": "RB05-006",
+          "revision": "expression-v001",
+          "relation": "Ivar neutral and two variants"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A01-posada-cartas.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "72"
+        }
+      ],
+      "acceptance_criteria": [
+        "Show comparative evidence as QA, not approvable independent master or runtime image"
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            }
+          ],
+          "scope": "Local files read; unique Drive name and size checked"
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Evidence only; not a gameplay asset."
+      }
+    }
+  ]
+}

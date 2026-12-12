@@ -12,16 +12,20 @@
       "name": "Maela",
       "species_candidate": "Ruvani",
       "role": "innkeeper",
-      "canon_state": "pending RB03 confirmation",
-      "visual_proposal": "adult russet fox, cream muzzle, tied hair, linen blouse, olive-brown apron; no mission props"
+      "canon_state": "pending RB03/RB10 confirmation of species; role supported by A01 manuscript",
+      "visual_proposal": "adult russet fox, cream muzzle, tied hair, linen blouse, olive-brown apron; no mission props",
+      "visual_gate": "RB05_ACCEPTED_SOURCE_FOR_CONTEXTUAL_EXPRESSION",
+      "visual_review_reference": "docs/RB05_A01_EXPRESIONES_V001.md"
     },
     {
       "id": "RB05-006",
       "name": "Ivar",
       "species_candidate": "Talmeri",
       "role": "traveler",
-      "canon_state": "pending RB03 confirmation",
-      "visual_proposal": "adult tortoise, ochre scales, visible shell, weathered travel cloak and scarf; no weapon or letter"
+      "canon_state": "pending RB03/RB10 confirmation of species; role supported by A01 manuscript",
+      "visual_proposal": "adult tortoise, ochre scales, visible shell, weathered travel cloak and scarf; no weapon or letter",
+      "visual_gate": "RB05_ACCEPTED_SOURCE_FOR_CONTEXTUAL_EXPRESSION",
+      "visual_review_reference": "docs/RB05_A01_EXPRESIONES_V001.md"
     }
   ],
   "reference_sources": [
@@ -212,9 +216,9 @@
     }
   ],
   "review": {
-    "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Owner art decisions are now recorded only for the two exact neutral master hashes; identity canon confirmation, discipline QA, exports, and scene integration remain separate.",
+    "static": "RB05 inspected real equal-size comparison and real salon diagnostic; species silhouettes recognizable, costumes coherent with role, candidate facial expressions neutral/contained. Owner art decisions are now recorded only for the two exact neutral master hashes; identity canon confirmation, discipline QA, exports, and scene integration remain separate. RB05 current direct read of both locked master PNGs and reproducible 128 crops: visual identity accepted as expression source; contextual derivatives have their own pending approvals.",
     "technical": "6/6 Drive name/size reconfirmed by RB05; exact six entries match RB11 manifest, remote/local integrity and gallery delivery reported by RB11 #64. Art approval separate.",
-    "state": "OWNER_ART_REVIEWED_AND_CANON_PENDING"
+    "state": "OWNER_ART_APPROVED_RB05_SOURCE_IDENTITY_ACCEPTED_CANON_PENDING"
   },
   "hilandera": {
     "K0": "v003 unchanged accepted source",
@@ -228,7 +232,7 @@
     "RB10_owner": "Owner art decisions for the exact Maela/Ivar neutral master revisions are recorded in portal_owner_review; retain RB03 identity and RB01/RB05 discipline gates. Only after those gates, request expressions actually needed by A01. No body pose or full turnarounds in this stage."
   },
   "production": {
-    "expressions_created": 0,
+    "expressions_created": 4,
     "body_poses_created": 0,
     "new_characters": 0,
     "approved": false,
@@ -263,13 +267,35 @@
         "runtime_integration": false
       },
       "RB03": "species confirmation not located; PR #62 addresses consent, not species",
-      "owner": "pending explicit master approvals"
+      "owner": "Both exact neutral master owner art decisions recorded in portal_owner_review per PR #72; derivatives remain pending."
     },
     "next": {
-      "gate": "Only after owner and identity confirmation, edit exact accepted master for Maela cordial/serious and Ivar recognition/uncertainty; no full regeneration. Preserve outside expression mask and compare at 128 and real scene. Publish new approved-for-review candidates with provenance and hashes in existing Drive structure; update this manifest via PR, RB11 verify delta and report Studio availability.",
+      "gate": "RB03 confirms species; RB01/RB08 and owner review contextual variant candidates at native 128 and scene; do not regenerate the approved neutrals or activate runtime.",
       "fallback": "neutral only after approval; otherwise text",
       "hilandera": "K0/H01 retained; H01 candidate in Studio per RB11 #64, perceptual approval pending; v006 closed non-animable, no new pose unless essential and authorized."
     },
     "new_binary_count": 0
+  },
+  "expression_delivery": {
+    "date": "2026-12-11",
+    "manifest": "design/studio/overrides/rb05-a01-expressions-v001.json",
+    "report": "docs/RB05_A01_EXPRESIONES_V001.md",
+    "reproducible_builder": "tools/runemotion-m01/build_a01_contextual_portraits.py",
+    "source_master_unchanged": true,
+    "local_master_sha_verified": true,
+    "neutral_128_reproduced_exact": true,
+    "variants": [
+      "Maela cordial",
+      "Maela seria",
+      "Ivar reconocimiento",
+      "Ivar incertidumbre"
+    ],
+    "drive_new_png": 10,
+    "drive_unique_name_size_verified": 10,
+    "remote_sha256_verified": false,
+    "owner_variant_approval": "pending",
+    "rb03_canon": "pending",
+    "integrated": false,
+    "hardware": false
   }
 }
