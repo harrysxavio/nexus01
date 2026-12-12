@@ -470,6 +470,16 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 static identity review: real base v014, guard key and existing comparison inspected. Head, dress, colors and silhouette coherent; arms occlude part of brooch naturally. No temporal, physical or owner approval. Key material SHA/bytes verified in Drive; original sources preserved.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-visual-lock-v001.png"
+            }
+          ]
         }
       },
       "production": {
@@ -709,14 +719,14 @@
           "evidence": []
         },
         "visual_lock": {
-          "state": "not_verified",
+          "state": "pass",
+          "scope": "RB01 static identity review: real meditate v016 atlas, corrected v017 atlas and comparison inspected. Head, seated body, ornament and posture preserved; no temporal or physical approval. Studio request #8 linked to exact v017 GIF in operational projection; not closed. Key material SHA/bytes verified in Drive; original sources preserved.",
           "evidence": [
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-visual-lock-v017.png"
             }
-          ],
-          "scope": "La hoja comparativa está disponible; falta confirmación del especialista de identidad RB01."
+          ]
         }
       },
       "production": {
