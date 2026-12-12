@@ -88,88 +88,184 @@
         }
       },
       "visualLock": {
-        "revision": "v001",
-        "status": "identity_gate_failed_rework_required",
+        "revision": "v002",
+        "status": "candidate_review_pending",
         "expression": "curiosity",
+        "source": {
+          "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+          "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "method": "Direct localized compact-support nearest-neighbor pixel displacement of exact source, left eyebrow and upper eyelid only; no generated redraw used. Original unchanged."
+        },
+        "technicalIdentityQA": {
+          "status": "pass_pixel_preservation_only",
+          "changedPixels": 8213,
+          "totalPixels": 1572516,
+          "unchangedFraction": 0.9947771596600608,
+          "changedBoundsXYXY": [
+            596,
+            338,
+            715,
+            428
+          ],
+          "perceptualAt128": "subtle, requires owner/RB01 review",
+          "hardware": "not_verified"
+        },
         "artifacts": [
           {
-            "id": "tovan-curiosity-review-v001",
-            "role": "generated_concept_review_board",
-            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-curiosity-review-v001.png",
             "storage": "google_drive",
             "format": "PNG",
             "mode": "RGB",
-            "dimensions": [
-              1448,
-              1086
-            ],
-            "bytes": 2419834,
-            "sha256": "f3a2337a4f96b10a99a2190da52299a3d7e12e2f4a81ec32e79098b732389a6b",
             "integrity": "local_bytes_match_drive_metadata_sha256",
             "availability": "verified_in_drive",
-            "reference": {
-              "id": "RB01-P01",
-              "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
-              "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
-              "relation": "intended_artistic_reference_not_verified_pixel_preserving_derivation"
-            },
-            "approval": "pending_owner_not_recommended_for_production",
-            "technicalIdentityQA": "fail_registration_and_visual_consistency",
-            "previewQA": "not_verified",
-            "exported": false,
             "integrated": false,
-            "notes": "One generated composite with three panels; apparent master panel is not exact original, 410x502 label is illustrative, no independent portrait or native screen render. Do not use as runtime portrait or certify visual lock."
+            "id": "tovan-portrait-curiosity-local-v002",
+            "role": "portrait_expression_candidate",
+            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-curiosity-local-v002.png",
+            "dimensions": [
+              1254,
+              1254
+            ],
+            "bytes": 1892036,
+            "sha256": "5bbe7c08f900b58bd7f4f166298882001b6af36d70c4de7b6ce1e37626b4e3ee",
+            "approval": "pending",
+            "exported": false
           },
           {
-            "id": "tovan-visual-lock-comparison-v001",
-            "role": "qa_comparison_not_portrait",
-            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-visual-lock-comparison-v001.png",
-            "dimensions": [
-              1024,
-              624
-            ],
-            "bytes": 603009,
-            "sha256": "a7a6a73f2345884e2f795c2d8df6344ea1988bae632ddc83d445226b6da7f5d4",
+            "storage": "google_drive",
             "format": "PNG",
             "mode": "RGB",
-            "storage": "google_drive",
             "integrity": "local_bytes_match_drive_metadata_sha256",
             "availability": "verified_in_drive",
-            "approval": "not_applicable_qa_evidence",
-            "exported": false,
-            "integrated": false
+            "integrated": false,
+            "id": "tovan-portrait-curiosity-128-v002",
+            "role": "portrait_review_export",
+            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-curiosity-128-v002.png",
+            "dimensions": [
+              128,
+              128
+            ],
+            "bytes": 31443,
+            "sha256": "f5ed7e288a12f50aba36f6d8b6f7bad3c12396fd258202b2562aeffe49db8ee3",
+            "approval": "pending_not_inherited",
+            "exported": true
           },
           {
-            "id": "tovan-visual-lock-context-410x502-v001",
-            "role": "qa_context_not_runtime_capture",
-            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-visual-lock-context-410x502-v001.png",
+            "storage": "google_drive",
+            "format": "PNG",
+            "mode": "RGB",
+            "integrity": "local_bytes_match_drive_metadata_sha256",
+            "availability": "verified_in_drive",
+            "integrated": false,
+            "id": "tovan-curiosity-qa-410x502-v002",
+            "role": "qa_comparison_not_runtime_capture",
+            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-curiosity-qa-410x502-v002.png",
             "dimensions": [
               410,
               502
             ],
-            "bytes": 314776,
-            "sha256": "18b1091eb3223a17f3405f5f0f92dce32d12ec5ad62aebf0dba9990e6ffb5184",
-            "format": "PNG",
-            "mode": "RGB",
-            "storage": "google_drive",
-            "integrity": "local_bytes_match_drive_metadata_sha256",
-            "availability": "verified_in_drive",
+            "bytes": 86838,
+            "sha256": "f2de36d762688404e456fa645f0a0907b9987e07e80495768bf23696c3d7a5b8",
             "approval": "not_applicable_qa_evidence",
-            "exported": false,
-            "integrated": false
+            "exported": false
           }
         ],
-        "nextAction": "RB11 edit high-resolution approved neutral directly with explicit local face mask, identical square canvas/registration, protect outside mask exactly; produce one curiosity or restrained surprise candidate, independent PNG and real master comparison plus native 410x502 review. RB01 review before other expressions; owner approval by hash. Neutral fallback.",
-        "review": {
-          "date": "2026-12-10",
-          "source_snapshot": "57fe62f14096114aa977bd34dc3ce36fdb379e28",
-          "method": "Recovered master and board, opened and hashed exact bytes; actual interior central-panel crop xyxy [486,141,926,881), 440x740; fit into shared boxes preserving aspect ratio, no facial landmark alignment or pixel-lock claim. Native 410x502 diagnostic reuses top background from RB05 A01 context image y30:333 and fits original/crop in 128x128 slots. No independent portrait extracted or exported.",
-          "result": "FAIL Visual Lock registration and art consistency for production; recognizable general identity, changed framing and apparent face/hair proportions and clothing details. No approval of the candidate or other expressions.",
-          "nativeContextReference": {
-            "path": "design/npcs/a01-portrait-candidates-v001/a01-posada-portraits-review-410x502-v001.png",
-            "sha256": "9749f588b321bf28b1dc4b6c6193e7cd21acc29f414ac9e0be1ff2a9148efcb6"
+        "previousRevision": {
+          "revision": "v001",
+          "status": "rejected_historical_not_active",
+          "expression": "curiosity",
+          "artifacts": [
+            {
+              "id": "tovan-curiosity-review-v001",
+              "role": "generated_concept_review_board",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-curiosity-review-v001.png",
+              "storage": "google_drive",
+              "format": "PNG",
+              "mode": "RGB",
+              "dimensions": [
+                1448,
+                1086
+              ],
+              "bytes": 2419834,
+              "sha256": "f3a2337a4f96b10a99a2190da52299a3d7e12e2f4a81ec32e79098b732389a6b",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "reference": {
+                "id": "RB01-P01",
+                "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+                "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
+                "relation": "intended_artistic_reference_not_verified_pixel_preserving_derivation"
+              },
+              "approval": "owner_rejected_do_not_reuse",
+              "technicalIdentityQA": "fail_registration_and_visual_consistency",
+              "previewQA": "not_verified",
+              "exported": false,
+              "integrated": false,
+              "notes": "One generated composite with three panels; apparent master panel is not exact original, 410x502 label is illustrative, no independent portrait or native screen render. Do not use as runtime portrait or certify visual lock."
+            },
+            {
+              "id": "tovan-visual-lock-comparison-v001",
+              "role": "qa_comparison_not_portrait",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-visual-lock-comparison-v001.png",
+              "dimensions": [
+                1024,
+                624
+              ],
+              "bytes": 603009,
+              "sha256": "a7a6a73f2345884e2f795c2d8df6344ea1988bae632ddc83d445226b6da7f5d4",
+              "format": "PNG",
+              "mode": "RGB",
+              "storage": "google_drive",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "approval": "not_applicable_qa_evidence",
+              "exported": false,
+              "integrated": false
+            },
+            {
+              "id": "tovan-visual-lock-context-410x502-v001",
+              "role": "qa_context_not_runtime_capture",
+              "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-visual-lock-context-410x502-v001.png",
+              "dimensions": [
+                410,
+                502
+              ],
+              "bytes": 314776,
+              "sha256": "18b1091eb3223a17f3405f5f0f92dce32d12ec5ad62aebf0dba9990e6ffb5184",
+              "format": "PNG",
+              "mode": "RGB",
+              "storage": "google_drive",
+              "integrity": "local_bytes_match_drive_metadata_sha256",
+              "availability": "verified_in_drive",
+              "approval": "not_applicable_qa_evidence",
+              "exported": false,
+              "integrated": false
+            }
+          ],
+          "nextAction": "RB11 edit high-resolution approved neutral directly with explicit local face mask, identical square canvas/registration, protect outside mask exactly; produce one curiosity or restrained surprise candidate, independent PNG and real master comparison plus native 410x502 review. RB01 review before other expressions; owner approval by hash. Neutral fallback.",
+          "review": {
+            "date": "2026-12-10",
+            "source_snapshot": "57fe62f14096114aa977bd34dc3ce36fdb379e28",
+            "method": "Recovered master and board, opened and hashed exact bytes; actual interior central-panel crop xyxy [486,141,926,881), 440x740; fit into shared boxes preserving aspect ratio, no facial landmark alignment or pixel-lock claim. Native 410x502 diagnostic reuses top background from RB05 A01 context image y30:333 and fits original/crop in 128x128 slots. No independent portrait extracted or exported.",
+            "result": "FAIL Visual Lock registration and art consistency for production; recognizable general identity, changed framing and apparent face/hair proportions and clothing details. No approval of the candidate or other expressions.",
+            "nativeContextReference": {
+              "path": "design/npcs/a01-portrait-candidates-v001/a01-posada-portraits-review-410x502-v001.png",
+              "sha256": "9749f588b321bf28b1dc4b6c6193e7cd21acc29f414ac9e0be1ff2a9148efcb6"
+            },
+            "studio": "PR #60 merged; exact artifact presence not independently verified; request RB11 readback by path and SHA; do not promote board or QA images as standalone portraits."
+          }
+        },
+        "nextAction": "RB11 sync exact paths, verify all three SHA256 and dimensions, index one expression candidate plus review export and QA comparison; mark v001 rejected/historical, do not request approval for QA, do not promote runtime. Confirm Studio readback. Owner evaluate whether expression is recognizable at 128; neutral fallback. No new NPC expressions until discipline and canon gates confirmed.",
+        "combatReview": {
+          "status": "blocked_visual_lock",
+          "sourceBase": {
+            "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+            "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122"
           },
-          "studio": "PR #60 merged; exact artifact presence not independently verified; request RB11 readback by path and SHA; do not promote board or QA images as standalone portraits."
+          "notes": "Two pre-existing chat-only boards were recovered, not regenerated; visual review fails canon attire, proportion and pixel style against exact v014. Not uploaded, not imported. RB08/RB07 coordinate full-body key poses from approved base, guard/anticipation/strike/recovery, no new gear or skill assignment."
         }
       }
     },
