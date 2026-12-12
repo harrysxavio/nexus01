@@ -74,7 +74,7 @@
     "registry_receipt": "24e9da8e7f234ef477078b107e9ebf5c855f230ce7895d48345df4dada472c02",
     "matrix_receipt": "e03bb6420d77ba6f4d4ee105cdbd7bb88a1e7415dc17e0deb4d02b11ed019153"
   },
-  "scope": "Source manifests v025 declarations versus published studio receipts; not new local decoding except D03 separate report. No approval promotion, runtime authority, or new catalog.",
+  "scope": "Read-only direct Drive downloads of all 63 primary artifacts, compared to v025 and Studio receipts. No artwork modified. Technical PASS does not confer owner, perceptual motion, gameplay or hardware approval.",
   "rows": [
     {
       "skill_id": "G01",
@@ -137,7 +137,7 @@
       },
       "preview": {
         "path": "design/effects/v002/G01/G01_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "694e45a4e3cefba39d6c6a39b1a7f7fb7701a5aa7024ffc6a0a8b41920162dbc",
         "receipt_sha256": "694e45a4e3cefba39d6c6a39b1a7f7fb7701a5aa7024ffc6a0a8b41920162dbc",
         "bytes": 514475,
         "dimensions": [
@@ -148,9 +148,15 @@
         "studio_asset_id": "f61c085b0f9e86e2dd6d4c91b1e79795397bafb018b400d6bb85713927bc8754",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
-        "dimension_match": false,
-        "frame_count_match": true
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true,
+        "expected_dimensions": [
+          320,
+          320
+        ],
+        "scale": 2,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v002/G01/G01_manifest.json",
@@ -176,8 +182,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+        "manifest_sha256": "16ee6fd5f51d75170c4baf54e5e4fb87d55030a53e342e4da6592b124f655e91",
+        "preview_sha256": "694e45a4e3cefba39d6c6a39b1a7f7fb7701a5aa7024ffc6a0a8b41920162dbc",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G02",
@@ -240,7 +259,7 @@
       },
       "preview": {
         "path": "design/effects/v003/G02/G02_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "e2dbbe5e7ed9c0f767eb5ea1753bdb986c636b51558fba9d0f67c9708e996f42",
         "receipt_sha256": "e2dbbe5e7ed9c0f767eb5ea1753bdb986c636b51558fba9d0f67c9708e996f42",
         "bytes": 505342,
         "dimensions": [
@@ -251,9 +270,15 @@
         "studio_asset_id": "6bff43256090739ab5a2c02b6074effa91567b07e419160160ddb35c14de2d8c",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
-        "dimension_match": false,
-        "frame_count_match": true
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true,
+        "expected_dimensions": [
+          384,
+          384
+        ],
+        "scale": 2,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v003/G02/G02_manifest.json",
@@ -279,8 +304,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+        "manifest_sha256": "300792f9730cfd0c05aa72051a5b4c9ebc5b25130290dbe960cc808d764a0cbd",
+        "preview_sha256": "e2dbbe5e7ed9c0f767eb5ea1753bdb986c636b51558fba9d0f67c9708e996f42",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G03",
@@ -343,7 +381,7 @@
       },
       "preview": {
         "path": "design/effects/v004/G03/G03_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "ccc03dc42ee07dc94100cefea4fe44bd2f3b8e01af5300e316660463098c4949",
         "receipt_sha256": "ccc03dc42ee07dc94100cefea4fe44bd2f3b8e01af5300e316660463098c4949",
         "bytes": 149969,
         "dimensions": [
@@ -354,9 +392,15 @@
         "studio_asset_id": "dc93959d2816162b12d2fa2e50f16279c123d7ebc4f03712e9472c5fe7c87e4b",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v004/G03/G03_manifest.json",
@@ -382,8 +426,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "fbd23dd8e6bf905e79452d1789d6774e66aea64110f53e026d0c9dc88fe4f6a3",
+        "manifest_sha256": "738c4514282307e2e70d2e86bcd1b26d996d857a996102bacedd616ee9d99d40",
+        "preview_sha256": "ccc03dc42ee07dc94100cefea4fe44bd2f3b8e01af5300e316660463098c4949",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G04",
@@ -446,7 +503,7 @@
       },
       "preview": {
         "path": "design/effects/v005/G04/G04_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "233abd46abf79926e677dc8a2da35eb64feeb6cfacf2b3c6f5e29ee16d69f2b6",
         "receipt_sha256": "233abd46abf79926e677dc8a2da35eb64feeb6cfacf2b3c6f5e29ee16d69f2b6",
         "bytes": 122927,
         "dimensions": [
@@ -457,9 +514,15 @@
         "studio_asset_id": "a5fdddd2b0b280412eea1c9e2d2e97313b2088b82de771b4b8a8e7e24235d962",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v005/G04/G04_manifest.json",
@@ -485,8 +548,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "e276754b228bd4b8796abfbe87efa9b382f391532931038bd72d2d6f4535b54e",
+        "manifest_sha256": "e2006f2c507d0c347d2651546a70b5f19b7419c31e5ea6f259601ed80f9ccc02",
+        "preview_sha256": "233abd46abf79926e677dc8a2da35eb64feeb6cfacf2b3c6f5e29ee16d69f2b6",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G05",
@@ -549,7 +625,7 @@
       },
       "preview": {
         "path": "design/effects/v006/G05/G05_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "4ac7667875158ec0cd9b94d629b2337d01c58fe899722863612c380f3c55b910",
         "receipt_sha256": "4ac7667875158ec0cd9b94d629b2337d01c58fe899722863612c380f3c55b910",
         "bytes": 227078,
         "dimensions": [
@@ -560,9 +636,15 @@
         "studio_asset_id": "cdb98680494d380338431ac818e7cfcb44d3fe2a6f0cd0b2c10ee6ba1bd777e6",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v006/G05/G05_manifest.json",
@@ -588,8 +670,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "c5d4273747f3b137b9bf0fc5373166ea64804350211f82b82f612db9f0650cf5",
+        "manifest_sha256": "bf300d1b988bd8b2c3ecb02cf45118ef57e7f6b296a38e2f7d9b49d0c4907f5d",
+        "preview_sha256": "4ac7667875158ec0cd9b94d629b2337d01c58fe899722863612c380f3c55b910",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G06",
@@ -658,7 +753,7 @@
       },
       "preview": {
         "path": "design/effects/v007/G06/G06_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "96f03b1491dadd98edd03456ac451a4e1fa45bee171c2ec25c40ea845793c061",
         "receipt_sha256": "96f03b1491dadd98edd03456ac451a4e1fa45bee171c2ec25c40ea845793c061",
         "bytes": 385598,
         "dimensions": [
@@ -669,9 +764,15 @@
         "studio_asset_id": "8d8c7af8053a4e575c078d4099b9d09ec150e6ae137e3906360de203240b952c",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          240,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v007/G06/G06_manifest.json",
@@ -697,8 +798,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "812f1f607a747ec688c074028c5f24c7726ee6e464c66a89267ff8604c626330",
+        "manifest_sha256": "17e4ec11966672b93a7aab0ca4b33cc5ec383f77198f91ab244bb909820a9546",
+        "preview_sha256": "96f03b1491dadd98edd03456ac451a4e1fa45bee171c2ec25c40ea845793c061",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "G07",
@@ -763,7 +877,7 @@
       },
       "preview": {
         "path": "design/effects/v008/G07/G07_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "7a56edf9bde1cdb9615758a2f6d8ffd5e544b785958a5aa0e80ecb524df39900",
         "receipt_sha256": "7a56edf9bde1cdb9615758a2f6d8ffd5e544b785958a5aa0e80ecb524df39900",
         "bytes": 207320,
         "dimensions": [
@@ -774,9 +888,15 @@
         "studio_asset_id": "5d593d59db6a6c47312735da433d575f386350aa925ee44ca590ba2ac93b6ef4",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v008/G07/G07_manifest.json",
@@ -802,8 +922,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "4ce91bc8c4d10dea0b98e9a0ba9b536b5903ac7a54bbf914d18758bb85d0d203",
+        "manifest_sha256": "2f80704ee9d3b01dc60316f5670c85b06ee8e591d8373bfa59d3b60fe0490e0e",
+        "preview_sha256": "7a56edf9bde1cdb9615758a2f6d8ffd5e544b785958a5aa0e80ecb524df39900",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R01",
@@ -868,7 +1001,7 @@
       },
       "preview": {
         "path": "design/effects/v009/R01/R01_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "27a3fe38d27712224b386402b7fd17d08eaad7d3adcde9f11a8b635c6307f961",
         "receipt_sha256": "27a3fe38d27712224b386402b7fd17d08eaad7d3adcde9f11a8b635c6307f961",
         "bytes": 255492,
         "dimensions": [
@@ -879,9 +1012,15 @@
         "studio_asset_id": "2ee8a6e91c59494e820355444cf7f7800884ad09e6281a84eb769684bf99fb76",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v009/R01/R01_manifest.json",
@@ -907,8 +1046,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_REVIEW_SUSPECT_MATTE_OR_MATERIAL_NEEDS_SOURCE_COMPARISON",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "c3b349eba076725c9a769a8808d251822ea3f97c3b00952af916c04ce688e0d3",
+        "manifest_sha256": "f7ad8540b3a7a87aac6c5c7a000f7c62a97a796f0cdec9230792dd87ffaa4507",
+        "preview_sha256": "27a3fe38d27712224b386402b7fd17d08eaad7d3adcde9f11a8b635c6307f961",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R02",
@@ -973,7 +1125,7 @@
       },
       "preview": {
         "path": "design/effects/v010/R02/R02_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "ef65563b43777a02f9051b69d1f99c5e9165dc1fc6d2885d7f61ad19367f007a",
         "receipt_sha256": "ef65563b43777a02f9051b69d1f99c5e9165dc1fc6d2885d7f61ad19367f007a",
         "bytes": 218435,
         "dimensions": [
@@ -984,9 +1136,15 @@
         "studio_asset_id": "b3e2ddbcf090988b8ee8990a3a4c6517b5e80c70c87ad3a128fae84a48f87e7d",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          224,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v010/R02/R02_manifest.json",
@@ -1012,8 +1170,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "3f8feaf28e0b0f23ed6c5ac6826e6a575ec1b1a6dc97ec3cbf449adf78a308bf",
+        "manifest_sha256": "3a25af089baa6be261d3a3b5ff33d21eab1d169729d5bfa4e38a6ee581865901",
+        "preview_sha256": "ef65563b43777a02f9051b69d1f99c5e9165dc1fc6d2885d7f61ad19367f007a",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R03",
@@ -1078,7 +1249,7 @@
       },
       "preview": {
         "path": "design/effects/v011/R03/R03_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "43421a1b49251e309bc8b803ab472357474387ccec3e568ebf421a1ea2c7d55c",
         "receipt_sha256": "43421a1b49251e309bc8b803ab472357474387ccec3e568ebf421a1ea2c7d55c",
         "bytes": 209616,
         "dimensions": [
@@ -1089,9 +1260,15 @@
         "studio_asset_id": "577270371931a4f5f0a05d29bdbd7c954176546d84e3f997de80498744468965",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v011/R03/R03_manifest.json",
@@ -1117,8 +1294,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "1e57219d40a2d1ebd6cfeffae273e38b407bae185d36b53f5cfc1456f7b71662",
+        "manifest_sha256": "c31f462444eebcd32ef0ef0243c729636fb860a50bf757f00154c4659554a222",
+        "preview_sha256": "43421a1b49251e309bc8b803ab472357474387ccec3e568ebf421a1ea2c7d55c",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R04",
@@ -1181,7 +1371,7 @@
       },
       "preview": {
         "path": "design/effects/v012/R04/R04_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "688b5beaf82c5e5f7c527a7c1dc6421af9d7f0cf03be6857d2ca2252728e6bc6",
         "receipt_sha256": "688b5beaf82c5e5f7c527a7c1dc6421af9d7f0cf03be6857d2ca2252728e6bc6",
         "bytes": 225653,
         "dimensions": [
@@ -1192,9 +1382,15 @@
         "studio_asset_id": "49442e35374772303df9e27dab06dadcf1ec325cbc0b8049fae2c1017bd88f85",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          224,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "supplemental_RB04_direct_Drive_and_Studio_receipt"
       },
       "manifest": {
         "path": "design/effects/v012/R04/R04_manifest.json",
@@ -1220,8 +1416,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "735d012927ce981b76cddfac9652215fa7140a4628de4a53145f0b62f02e433e",
+        "manifest_sha256": "64fcaf2d2860c2e0f2bdb956b6e703938e02366170d130bbaf0bfe47a5de3a83",
+        "preview_sha256": "688b5beaf82c5e5f7c527a7c1dc6421af9d7f0cf03be6857d2ca2252728e6bc6",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R05",
@@ -1286,7 +1495,7 @@
       },
       "preview": {
         "path": "design/effects/v013/R05/R05_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "126ccf2256a6e31bf396ef2bafcabc6fbe3197ec5f97cf2c8a9ab8463a311d49",
         "receipt_sha256": "126ccf2256a6e31bf396ef2bafcabc6fbe3197ec5f97cf2c8a9ab8463a311d49",
         "bytes": 124156,
         "dimensions": [
@@ -1297,9 +1506,15 @@
         "studio_asset_id": "c1fa59471e390ad346c36d0b426d5298fb2b38af304c91f3028599ebe84cf9f9",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          224,
+          144
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v013/R05/R05_manifest.json",
@@ -1325,8 +1540,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "ec52c75d58a7f5ef549b5af49ceee759345934dc2370c57faa86f11e2f805aa2",
+        "manifest_sha256": "b067a053a0bced42fc52694d9d497d1afa57a039ab3bb3799905e989e7db650e",
+        "preview_sha256": "126ccf2256a6e31bf396ef2bafcabc6fbe3197ec5f97cf2c8a9ab8463a311d49",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "R06",
@@ -1391,7 +1619,7 @@
       },
       "preview": {
         "path": "design/effects/v014/R06/R06_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "a2e892de4c416e84bd1837a215dfc2d091a5de8cbbea9cb8ed74e0045a1b8727",
         "receipt_sha256": "a2e892de4c416e84bd1837a215dfc2d091a5de8cbbea9cb8ed74e0045a1b8727",
         "bytes": 204726,
         "dimensions": [
@@ -1402,9 +1630,15 @@
         "studio_asset_id": "2ac7001df3d1fd61247aff8f610044d87317174cec18bc15098d68aef5472777",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v014/R06/R06_manifest.json",
@@ -1430,8 +1664,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "6e291a359ffbc540b71e43ab74f4f3650658b9be995aaff4d82e061275f4c2b2",
+        "manifest_sha256": "731212507fd2d7ff3d35fce090aeec7bb8ec11373be5e9f34d0a7aedcfd4c6e8",
+        "preview_sha256": "a2e892de4c416e84bd1837a215dfc2d091a5de8cbbea9cb8ed74e0045a1b8727",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D01",
@@ -1496,7 +1743,7 @@
       },
       "preview": {
         "path": "design/effects/v016/D01/D01_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "d77007eab36ac20a115662e763afc6375610c62686a751205ca29f668dbf147c",
         "receipt_sha256": "d77007eab36ac20a115662e763afc6375610c62686a751205ca29f668dbf147c",
         "bytes": 130727,
         "dimensions": [
@@ -1507,9 +1754,15 @@
         "studio_asset_id": "1ace297474e2ccc65b74edb3bb79d126b3edf257a77db32fb8be4e8b737fa378",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          208,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v016/D01/D01_manifest.json",
@@ -1535,8 +1788,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "ec2b8790cfe79a51abf5c37a7cfdd42a634ac6eceb462c2eab3db02d49b2d822",
+        "manifest_sha256": "d0df2f3aedbebffc4db27b0fdd585d29146aee0ff6ba13087fd07f169ce80d2f",
+        "preview_sha256": "d77007eab36ac20a115662e763afc6375610c62686a751205ca29f668dbf147c",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D02",
@@ -1601,7 +1867,7 @@
       },
       "preview": {
         "path": "design/effects/v018/D02/D02_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "5eb58f305e42c8f1a0b83981866bf95fc161aea12ecc92b52f9e76fa593b5a2f",
         "receipt_sha256": "5eb58f305e42c8f1a0b83981866bf95fc161aea12ecc92b52f9e76fa593b5a2f",
         "bytes": 119609,
         "dimensions": [
@@ -1612,9 +1878,15 @@
         "studio_asset_id": "ff671c3ae07db6b68876404a3a3ade67fc7135bba8e4d86b8e69fb92f54a8b51",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          208,
+          160
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v018/D02/D02_manifest.json",
@@ -1640,8 +1912,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "db71cb9aac2a92627b8af2cd37bc1ed5e1627eb615c80feac565f70427b2ce61",
+        "manifest_sha256": "0894f8f54119ede71cb6f623a748f498e047f2b654e0b64a8c1fd0df8d84b5b7",
+        "preview_sha256": "5eb58f305e42c8f1a0b83981866bf95fc161aea12ecc92b52f9e76fa593b5a2f",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D03",
@@ -1706,7 +1991,7 @@
       },
       "preview": {
         "path": "design/effects/v019/D03/D03_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "05afb22f5ed47cef56b64342ab76201cf2413f784e4f13745f0a22054ddba048",
         "receipt_sha256": "05afb22f5ed47cef56b64342ab76201cf2413f784e4f13745f0a22054ddba048",
         "bytes": 176558,
         "dimensions": [
@@ -1717,9 +2002,15 @@
         "studio_asset_id": "f3d921522003fd66e161f601f2e71599c2dfc70c03108002879edc8dd88848bd",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v019/D03/D03_manifest.json",
@@ -1745,8 +2036,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_DAY_NIGHT_PEAK_FAVORABLE_OWNER_EXPORT_PENDING",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "90f2aa89fd3fa64878f7e0b92effcbf03e795d7f8228e7ddf1ccf35dc0e3b5a3",
+        "manifest_sha256": "4cdd8eb8c26a7b92505497a7f1037da136dcd17c937a95e4610fc59100b71d6a",
+        "preview_sha256": "05afb22f5ed47cef56b64342ab76201cf2413f784e4f13745f0a22054ddba048",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D04",
@@ -1811,7 +2115,7 @@
       },
       "preview": {
         "path": "design/effects/v020/D04/D04_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "1cf7b2ffed5b773d0f807f4cbb0f10f6a6b1aaf22b50d9edcbc96d74ca86358f",
         "receipt_sha256": "1cf7b2ffed5b773d0f807f4cbb0f10f6a6b1aaf22b50d9edcbc96d74ca86358f",
         "bytes": 236063,
         "dimensions": [
@@ -1822,9 +2126,15 @@
         "studio_asset_id": "5686caea1fcb70fa3c10f307ab2050b99d63ed55dfd27d53021a8c1f197d5c7a",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v020/D04/D04_manifest.json",
@@ -1850,8 +2160,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "ac7128e913abdd56c6a45611570a672a0c61f87ecbc0dd7c53e0db8f32c2df14",
+        "manifest_sha256": "83b9e4a2998584d717d30463c1a26a3736d5bf8856c8eae0c5572445034b8817",
+        "preview_sha256": "1cf7b2ffed5b773d0f807f4cbb0f10f6a6b1aaf22b50d9edcbc96d74ca86358f",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D05",
@@ -1916,7 +2239,7 @@
       },
       "preview": {
         "path": "design/effects/v021/D05/D05_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "2706fec46b93427dca3abd32a317275a20acb9d262b839c44cbac546a54958f6",
         "receipt_sha256": "2706fec46b93427dca3abd32a317275a20acb9d262b839c44cbac546a54958f6",
         "bytes": 195699,
         "dimensions": [
@@ -1927,9 +2250,15 @@
         "studio_asset_id": "725e815ebf92bf27ad6b57230e5a72e9d0c672961b4242dd087554d3f5a9d003",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v021/D05/D05_manifest.json",
@@ -1955,8 +2284,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "687de117d6e4ce1f6da717eeb62ebb8205ba3abcaa6a04d92c58bb9a9907b05e",
+        "manifest_sha256": "cd3cd38fa0de82d1ffd56cae2cd8e6da5a8ce78fc9ab207acf180e027f9384f7",
+        "preview_sha256": "2706fec46b93427dca3abd32a317275a20acb9d262b839c44cbac546a54958f6",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D06",
@@ -2021,7 +2363,7 @@
       },
       "preview": {
         "path": "design/effects/v022/D06/D06_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "193856d08c261595cdc6660bf0e8a75b35d3c06d7f60243475f458fc54773b8c",
         "receipt_sha256": "193856d08c261595cdc6660bf0e8a75b35d3c06d7f60243475f458fc54773b8c",
         "bytes": 416219,
         "dimensions": [
@@ -2032,9 +2374,15 @@
         "studio_asset_id": "cc699b55d8b9c98d6c37c19ea031697774643e19e4cbcce414c1e2842d9a8fa1",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v022/D06/D06_manifest.json",
@@ -2060,8 +2408,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "241fcd694edec690639b4fcdad4e8b51aeec1fb6477251d4c7b57f6393f3256c",
+        "manifest_sha256": "24d88a5d1274312f154cd7a37a3ebd8087b4618f232bcc87e689ccfad08966ea",
+        "preview_sha256": "193856d08c261595cdc6660bf0e8a75b35d3c06d7f60243475f458fc54773b8c",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D07",
@@ -2126,7 +2487,7 @@
       },
       "preview": {
         "path": "design/effects/v023/D07/D07_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "34580b802beaa08963da85076fe2992ca44e3601e183d6a6490537d1f34ba1c1",
         "receipt_sha256": "34580b802beaa08963da85076fe2992ca44e3601e183d6a6490537d1f34ba1c1",
         "bytes": 195904,
         "dimensions": [
@@ -2137,9 +2498,15 @@
         "studio_asset_id": "645eb7f23248a7c600d5068cd71eb5225c4b18ab7289d71545c1888e40c4cc39",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          192,
+          192
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v023/D07/D07_manifest.json",
@@ -2165,8 +2532,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "493fa148d983b83713f407e47990a250a54a5341c7bea4521ac7128c4826486a",
+        "manifest_sha256": "89dc3f2045d1c31e9885682ba8f1f45007dd479c4b71ed01189b69594ffc57e5",
+        "preview_sha256": "34580b802beaa08963da85076fe2992ca44e3601e183d6a6490537d1f34ba1c1",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     },
     {
       "skill_id": "D08",
@@ -2231,7 +2611,7 @@
       },
       "preview": {
         "path": "design/effects/v024/D08/D08_preview.gif",
-        "expected_sha256": null,
+        "expected_sha256": "179ddf2d01d7db390ec44d4d3afaabbfd9efc27f2b474be0e22102dbcf875e24",
         "receipt_sha256": "179ddf2d01d7db390ec44d4d3afaabbfd9efc27f2b474be0e22102dbcf875e24",
         "bytes": 334343,
         "dimensions": [
@@ -2242,9 +2622,15 @@
         "studio_asset_id": "1a0f2f9fa5200b2cb32502f44dd9b7238f49ae97d2fcae7986155bf569c4bcda",
         "receipt_status": "RECEIVED_HASH_VERIFIED",
         "drive_md5_match": true,
-        "expected_hash_match": null,
+        "expected_hash_match": true,
         "dimension_match": true,
-        "frame_count_match": true
+        "frame_count_match": true,
+        "expected_dimensions": [
+          256,
+          256
+        ],
+        "scale": 1,
+        "hash_authority": "original_family_manifest_direct_read"
       },
       "manifest": {
         "path": "design/effects/v024/D08/D08_manifest.json",
@@ -2270,8 +2656,21 @@
         "registry_atlas_match": true,
         "registry_revision_match": true
       },
-      "perceptual": "NOT_VERIFIED",
-      "hardware": "NOT_VERIFIED"
+      "perceptual": "STATIC_PEAK_REVIEW_ONLY",
+      "hardware": "NOT_VERIFIED",
+      "local_binary_audit": {
+        "state": "PASS",
+        "checks": 13,
+        "atlas_sha256": "a0078849b8ebe93e3ed9abe279b0818d9b3cedb92220a27d0d088cb97e631fa2",
+        "manifest_sha256": "3a2e777be82e51304fe0911a578604075d63c853d15dedbee847c9323ddf5943",
+        "preview_sha256": "179ddf2d01d7db390ec44d4d3afaabbfd9efc27f2b474be0e22102dbcf875e24",
+        "all_frame_delays_match": true,
+        "rgba": true,
+        "graded_alpha": true,
+        "blank_endpoints": true,
+        "edge_frames": [],
+        "pivot_inside": true
+      }
     }
   ],
   "summary": {
@@ -2279,9 +2678,23 @@
     "atlasHash": 21,
     "manifestHash": 21,
     "atlasDims": 21,
-    "gifDims": 19,
+    "gifDims": 21,
     "gifFrames": 21,
     "receipts": 21,
-    "geometry": 21
+    "geometry": 21,
+    "previewHash": 21,
+    "direct_triplets": 21,
+    "direct_files": 63,
+    "technical_checks": 273,
+    "technical_pass": 273,
+    "decoded_frames": 412,
+    "edge_frames": 0
+  },
+  "exceptions": {
+    "G01": "Explicit preview_scale 2 in original manifest; preserve 320x320 preview, cell 160x160.",
+    "G02": "Observed 384x384 preview locked by original SHA and 18 exact delays, cell 192x192. Do not resize.",
+    "R04": "Original manifest omits GIF hash; supplement exact digest after independent download and receipt comparison. All 18 frames compared against atlas composited on first-frame RGB(24,32,41), worst frame mean absolute RGB difference 1.105/255 (GIF quantization; maximum individual channel error 71). No change to original.",
+    "R01": "At static peak, angular gray areas around flame visible. Possible residual matte or intended material; requires source comparison. No claim of proven defect, no new approval.",
+    "D03": "Source approved; export still pending explicit owner decision. Seven direct manifest-listed images/GIFs hash match; 20-frame 2100ms isolated and day/night, reduced 7-frame 1450ms. Day/night peak inspected, no face overlap in demo. No runtime assignment."
   }
 }
