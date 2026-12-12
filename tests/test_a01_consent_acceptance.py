@@ -309,6 +309,56 @@ class A01ConsentAcceptance(unittest.TestCase):
                     self.assertEqual(out["presentation"]["boundary"], "TECH_CHECKPOINT")
                 self.assertEqual(self.rows(session), corrupted)
 
+    def test_C07_result_mismatch_cannot_certify_or_close(self):
+        # P-F01 residual: corrupt ONLY the stored result, not the request hash
+        # or the two matching snapshots. Use the real Store through CLI/bridge.
+        # Each operation gets an independent temporary session.
+        i = 200
+        for choice, family, other, memory, selector in (
+                ("mediate", "letters_consent", "letters_guarded",
+                 "closed_envelope", "s03b"),
+                ("guard_closed", "letters_guarded", "letters_consent",
+                 "table_for_two", "s03a")):
+            for corruption in ("family", "decision_evidence"):
+                for operation in ("resume", "init", "replay", "close"):
+                    i += 1
+                    session = f"{i:040x}"
+                    with self.subTest(family=family, corruption=corruption, operation=operation):
+                        self.enter(session, "observe")
+                        self.family(session, self.bridge.a01_action(session, choice, 1), family)
+                        db = self.bridge.database_for(session)
+                        with sqlite3.connect(db) as conn:
+                            raw = conn.execute(
+                                "SELECT result_json FROM lab_events WHERE namespace='a01' AND revision=2"
+                            ).fetchone()[0]
+                            broken = json.loads(raw)
+                            if corruption == "family":
+                                broken.update(fact=other, decision=other, memory=memory,
+                                              output_selector=selector, text_id=selector)
+                            elif family == "letters_consent":
+                                broken["consent_evidence"]["ivar_invitation_decision"] = "rejected"
+                            else:
+                                broken["consent_evidence"]["maela_custody_decision"] = "withdrawn"
+                            conn.execute(
+                                "UPDATE lab_events SET result_json=? WHERE namespace='a01' AND revision=2",
+                                (json.dumps(broken),))
+                        before = self.rows(session)
+                        if operation == "resume":
+                            out = self.bridge.a01_resume(session)
+                        elif operation == "init":
+                            out = self.bridge.a01_start(session)
+                        elif operation == "replay":
+                            out = self.bridge.a01_action(session, choice, 1)
+                        else:
+                            out = self.bridge.a01_action(session, "close", 2)
+                        self.assertEqual(self.rows(session), before,
+                                         "contradictory evidence must not authorize another transition")
+                        self.assertIn(out["status"], {"save_error", "conflict", "rejected"}, out)
+                        self.assertIsNone(out["event"])
+                        self.assertEqual(out["presentation"]["boundary"], "TECH_CHECKPOINT")
+                        self.assertNotIn(out["presentation"].get("text_id"),
+                                         {"s03a", "s03b", "consent", "guarded", "closing", "end"})
+
     def test_C07_invalid_terminal_family_cannot_close(self):
         for facts in ([],["letters_consent","letters_guarded"]):
             state = self.direct_s02()
