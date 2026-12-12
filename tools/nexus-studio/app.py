@@ -83,6 +83,7 @@ class StudioApplication:
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
         self.mvp_action_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
         self.g01_depth_binding_path = APP_DIR.parents[1] / "design/effects/g01-depth-binding-v003.json"
+        self.a01_ambient_receipts_path = APP_DIR.parents[1] / "design/environments/rb02-dimension-audit-increment-v001.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
         self.a01_contract_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
         self.character_review_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-character-review-v001.json"
@@ -1054,7 +1055,86 @@ class StudioApplication:
         else:
             scene["available"] = True
             scene["url"] = f"{self.base_path}/api/v1/game-assets/a01Posada"
+        manifest["ambient_layers"] = self.a01_ambient_manifest()
         return manifest
+
+    def a01_ambient_manifest(self) -> dict[str, Any]:
+        """Expose only the hash-pinned rain/fire candidate layers from RB02's receipt."""
+        receipt = json.loads(self.a01_ambient_receipts_path.read_text(encoding="utf-8"))
+        by_path = {item.get("path"): item for item in receipt.get("artifacts", [])
+                   if isinstance(item, dict) and isinstance(item.get("path"), str)}
+        root = self.drive_root / "design/environments/posada/salon/ambient-v001"
+        manifest_path = root / "manifest.json"
+        manifest_receipt = by_path.get("design/environments/posada/salon/ambient-v001/manifest.json")
+        if not manifest_receipt or not manifest_path.is_file():
+            return {"status": "unavailable", "layers": {}, "reason": "Manifiesto ambiental no recibido."}
+        try:
+            data = manifest_path.read_bytes()
+            if (len(data) != manifest_receipt.get("bytes")
+                    or hashlib.sha256(data).hexdigest() != manifest_receipt.get("sha256")):
+                return {"status": "blocked", "layers": {}, "reason": "SHA del manifiesto ambiental divergente."}
+            source = json.loads(data)
+        except (OSError, ValueError):
+            return {"status": "unavailable", "layers": {}, "reason": "No se pudo leer el manifiesto ambiental."}
+        layers: dict[str, Any] = {}
+        for layer_id in ("rain", "fire"):
+            layer = source.get("ambient", {}).get(layer_id)
+            if not isinstance(layer, dict):
+                continue
+            artifacts = {}
+            valid = True
+            for kind, name in (("atlas", layer.get("path")), ("mask", layer.get("mask"))):
+                if not isinstance(name, str) or "/" in name or "\\" in name:
+                    valid = False
+                    break
+                rel = f"design/environments/posada/salon/ambient-v001/{name}"
+                expected = by_path.get(rel)
+                target = (root / name).resolve()
+                if (not expected or not target.is_relative_to(root.resolve()) or not target.is_file()):
+                    valid = False
+                    break
+                try:
+                    raw = target.read_bytes()
+                except OSError:
+                    valid = False
+                    break
+                if (len(raw) != expected.get("bytes")
+                        or hashlib.sha256(raw).hexdigest() != expected.get("sha256")
+                        or not self.verify_png(target, expected.get("dimensions"))):
+                    valid = False
+                    break
+                artifacts[kind] = {"url": f"{self.base_path}/api/v1/game-assets/a01-ambient-{layer_id}-{kind}",
+                                   "sha256": expected["sha256"], "dimensions": expected.get("dimensions")}
+            cell = layer.get("cell")
+            if not (valid and len(cell or []) == 2 and layer.get("frames") == 12
+                    and layer.get("rect_xyxy") == [*layer.get("offset_xy", []),
+                                                    layer.get("offset_xy", [0, 0])[0] + cell[0],
+                                                    layer.get("offset_xy", [0, 0])[1] + cell[1]]
+                    and layer.get("activation")):
+                continue
+            layers[layer_id] = {"id": layer_id, "status": "candidate_not_runtime_approved",
+                "rect": layer["rect_xyxy"], "offset": layer["offset_xy"], "cell": cell,
+                "frames": layer["frames"], "delays_ms": layer.get("delay_ms") or [100] * 12,
+                "activation": layer["activation"], "atlas": artifacts["atlas"], "mask": artifacts["mask"]}
+        return {"status": "candidate_visual_test", "layers": layers,
+                "note": "Capa candidata para laboratorio A01; no implica aprobación artística ni integración de producción."}
+
+    def a01_ambient_asset_path(self, asset_key: str) -> tuple[Path, str] | None:
+        parts = asset_key.split("-")
+        if len(parts) != 4 or parts[:2] != ["a01", "ambient"] or parts[2] not in {"rain", "fire"} or parts[3] not in {"atlas", "mask"}:
+            return None
+        try:
+            layer = self.a01_ambient_manifest().get("layers", {}).get(parts[2])
+            if not layer:
+                return None
+            artifact = layer[parts[3]]
+            filename = "posada-" + parts[2] + ("-atlas.png" if parts[3] == "atlas" else "-mask.png")
+            path = (self.drive_root / "design/environments/posada/salon/ambient-v001" / filename).resolve()
+            if not path.is_relative_to(self.drive_root) or hashlib.sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
+                return None
+            return path, ".png"
+        except (KeyError, OSError, ValueError):
+            return None
 
     @staticmethod
     def verify_png(path: Path, expected_dimensions: Any) -> bool:
@@ -1405,7 +1485,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 target = self.app.character_review_asset_path(key.removeprefix("character-review-"))
                 asset = (target, Path(target).suffix.lower()) if target is not None else None
             else:
-                asset = self.app.sanctuary_asset_path(key) or self.app.mvp_asset_path(key)
+                asset = (self.app.a01_ambient_asset_path(key) or self.app.sanctuary_asset_path(key)
+                         or self.app.mvp_asset_path(key))
             if asset is None:
                 self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no disponible o hash divergente."})
                 return
