@@ -1,0 +1,391 @@
+"""Review inbox projection and correction follow-up for the existing Studio DB."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+import struct
+import uuid
+import zlib
+from pathlib import Path
+from typing import Any
+
+STATES = {
+    "pending_assignment": "Pendiente de asignación",
+    "assigned": "Asignada",
+    "in_progress": "En corrección",
+    "blocked": "Bloqueada",
+    "ready_for_review": "Lista para revisar",
+    "closed_by_approval": "Cerrada por aprobación",
+}
+TRANSITIONS = {
+    "pending_assignment": {"assigned", "blocked"},
+    "assigned": {"in_progress", "blocked", "pending_assignment"},
+    "in_progress": {"blocked", "ready_for_review", "pending_assignment"},
+    "blocked": {"assigned", "in_progress", "pending_assignment"},
+    "ready_for_review": {"in_progress", "closed_by_approval", "blocked"},
+    "closed_by_approval": set(),
+}
+GENERAL_CATEGORIES = {
+    "characters": "Personajes y NPC", "expressions": "Expresiones", "creatures": "Criaturas",
+    "animations": "Animaciones", "effects": "Habilidades y efectos", "scenarios": "Escenarios",
+    "objects": "Objetos y equipamiento", "narrative": "Narrativa", "interface": "Interfaz",
+    "gameplay": "Jugabilidad", "functionality": "Funcionalidad",
+}
+GENERAL_OWNER_DISCIPLINE = {
+    "characters": "RB01", "expressions": "RB01/RB05", "creatures": "RB05", "animations": "RB08",
+    "effects": "RB04", "scenarios": "RB02", "objects": "RB01/RB04", "narrative": "RB03",
+    "interface": "RB07/RB11", "gameplay": "RB06/RB07", "functionality": "RB06/RB11",
+}
+
+
+def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
+    rel, expected_sha, expected_bytes = artifact.get("path"), artifact.get("sha256"), artifact.get("bytes")
+    result = {key: artifact.get(key) for key in
+              ("artifact_id", "role", "path", "sha256", "bytes", "dimensions", "mime", "frames", "frame_delays_ms")}
+    result["available"] = False
+    if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
+        return result
+    root = app.drive_root.resolve()
+    target = (root / rel).resolve()
+    try:
+        if not target.is_relative_to(root) or not target.is_file():
+            return result
+        actual_bytes = target.stat().st_size
+        if expected_bytes is not None and actual_bytes != expected_bytes:
+            return result
+        data = target.read_bytes()
+        result["bytes"] = actual_bytes
+        if hashlib.sha256(data).hexdigest() != expected_sha:
+            return result
+        dims = artifact.get("dimensions")
+        if dims and target.suffix.lower() == ".png" and not app.verify_png(target, dims):
+            return result
+        if dims and target.suffix.lower() == ".gif":
+            if not data.startswith((b"GIF87a", b"GIF89a")) or len(data) < 10:
+                return result
+            if list(struct.unpack_from("<HH", data, 6)) != dims:
+                return result
+        result["available"] = True
+        if isinstance(expected_sha, str) and re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+            with app.review_artifact_paths_lock:
+                app.review_artifact_paths[expected_sha] = target
+        result["url"] = f"{app.base_path}/api/v1/review-center/files/{expected_sha}"
+        item = next((asset for asset in app.assets() if asset.get("source") == "drive"
+                     and asset.get("source_path") == rel and asset.get("sha256") == expected_sha), None)
+        if item:
+            result.update(asset_id=item["id"], version=item.get("version"),
+                          label=item.get("label") or item.get("name"))
+    except (OSError, TypeError, ValueError, struct.error, zlib.error):
+        return result
+    return result
+
+
+def _visual_lock(record: dict[str, Any]) -> str:
+    if record.get("lifecycle") != "candidate":
+        return "NOT_APPLICABLE"
+    state = record.get("qa", {}).get("perceptual", {}).get("state")
+    return "FAIL" if state == "fail" else "PASS" if state == "pass" else "NOT_VERIFIED"
+
+
+def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, category: str,
+                   revision: str, pr: int, lifecycle: str, approval: dict[str, Any],
+                   qa: dict[str, Any], production: dict[str, Any], artifacts: list[dict[str, Any]],
+                   source_manifest: str, decision_scope: str, blocker: str | None = None,
+                   comparison: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    all_artifacts = [_review_artifact(app, item) for item in artifacts]
+    visible_roles = {"master", "pose", "sprite", "spritesheet", "animation", "map", "effect",
+                     "portrait_expression_candidate", "portrait_master_candidate"}
+    visible = [item for item in all_artifacts if item.get("role") in visible_roles and item["available"]]
+    primary = next((item for item in visible if item.get("role") == "animation"), None)
+    if primary is None:
+        primary = next((item for item in visible if item.get("role") in {"portrait_expression_candidate",
+                      "pose", "master", "portrait_master_candidate"}), None)
+    if primary is None:
+        primary = next((item for item in visible if item.get("role") not in {"evidence", "preview"}), None)
+    if primary is None:
+        primary = next((item for item in visible if item.get("role") in {"preview", "evidence"}), None)
+    row = {"record_id": record_id, "title": title, "discipline": discipline, "category": category,
+           "revision": revision, "pr": pr, "lifecycle": lifecycle, "approval": approval, "qa": qa,
+           "production": production, "blocker": blocker or production.get("blocker"),
+           "source_manifest": source_manifest, "artifacts": all_artifacts,
+           "visible_artifacts": visible, "primary": primary,
+           "auxiliary_count": max(0, len(artifacts) - len(visible)),
+           "comparison": [_review_artifact(app, item) for item in (comparison or [])],
+           "decision_scope": decision_scope, "owner_decision": None,
+           "decision_required": bool(primary and primary.get("asset_id") and lifecycle == "candidate")}
+    if primary and primary.get("asset_id"):
+        matches = [item for item in app.decisions(asset_id=primary["asset_id"], limit=200)
+                   if item.get("artifact_sha256") == primary.get("sha256")
+                   and item.get("revision") == primary.get("version") and item.get("scope") == decision_scope]
+        if matches:
+            row["owner_decision"] = matches[0]["decision"]
+            row["decision_required"] = matches[0]["decision"] not in {"approved", "rejected"}
+    row["visual_lock"] = _visual_lock(row)
+    row["integration_blocked"] = (row["visual_lock"] in {"FAIL", "NOT_VERIFIED"}
+                                   or bool(production.get("blocked") or production.get("integrated") is False))
+    # A preview or QA sheet can be opened, but is never an individual approval target.
+    if primary and primary.get("role") in {"preview", "evidence"}:
+        row["decision_required"] = False
+    return row
+
+
+def delivery_updates(app: Any) -> list[dict[str, Any]]:
+    repo = app.repo_root
+    result: list[dict[str, Any]] = []
+    try:
+        portraits = json.loads((repo / "design/asset-manifest-raider-portraits.json").read_text(encoding="utf-8"))
+        neutral = json.loads((repo / "design/npcs/rb05-a01-neutral-portraits-v001.json").read_text(encoding="utf-8"))
+        for portrait in portraits.get("portraits", []):
+            lock = portrait.get("visualLock")
+            if portrait.get("id") != "tovan" or not isinstance(lock, dict) or lock.get("revision") != "v002":
+                continue
+            source = lock.get("source", {})
+            candidate_artifacts = lock.get("artifacts", [])
+            comparison = [{"artifact_id": "neutral-master", "role": "master", **source},
+                          *[item for item in candidate_artifacts if item.get("role") == "portrait_expression_candidate"]]
+            result.append(_make_delivery(app, record_id="RB01:tovan:curiosity:v002",
+                title="Tovan · curiosidad contenida", discipline="RB01", category="expression",
+                revision="v002", pr=75, lifecycle="candidate",
+                approval={"state": "pending", "scope": "art", "authority": "RB01/propietario"},
+                qa={"technical": lock.get("technicalIdentityQA", {}),
+                    "perceptual": {"state": "not_verified", "scope": lock.get("technicalIdentityQA", {}).get("perceptualAt128", "Revisión perceptual pendiente")}},
+                production={"blocked": True, "integrated": False, "blocker": "La legibilidad perceptual y la aprobación exacta siguen pendientes."},
+                artifacts=candidate_artifacts, comparison=comparison,
+                source_manifest="design/asset-manifest-raider-portraits.json", decision_scope="art"))
+            determination = portrait.get("spriteFirst", {}).get("determinationCandidate")
+            if isinstance(determination, dict) and isinstance(determination.get("artifacts"), list):
+                source = determination.get("source", {})
+                comparison = [{"artifact_id": "neutral-master", "role": "master", **source}]
+                result.append(_make_delivery(app, record_id="RB01:tovan:determination:v001",
+                    title="Tovan · determinación contenida", discipline="RB01", category="expression",
+                    revision=determination.get("revision", "v001"), pr=81, lifecycle="candidate",
+                    approval={"state": "pending", "scope": "art", "authority": "RB01/propietario"},
+                    qa={"technical": determination.get("technicalIdentityQA", {}),
+                        "perceptual": {"state": "not_verified", "scope": determination.get("technicalIdentityQA", {}).get("perceptual", "Revisión del propietario pendiente.")}},
+                    production={"blocked": True, "integrated": False,
+                        "blocker": "La expresión es sutil a 128 px; sigue pendiente de revisión del propietario y no está integrada."},
+                    artifacts=determination["artifacts"], comparison=comparison,
+                    source_manifest="design/asset-manifest-raider-portraits.json", decision_scope="art"))
+        # The owner has already made exact-hash art decisions on the two neutral NPC masters.
+        # Keep the identity/canon and discipline gates visible without asking for the same art decision again.
+        for asset in neutral.get("assets", []):
+            if asset.get("role") != "portrait_master_candidate" or not asset.get("portal_owner_review"):
+                continue
+            prior = asset["portal_owner_review"]
+            row = _make_delivery(app, record_id=f"RB05:{asset.get('id')}:neutral-master:{asset.get('sha256')}",
+                title=f"{asset.get('id')} · retrato neutral candidato", discipline="RB05", category="characters",
+                revision=prior.get("artifact_revision", "PR #59"), pr=65, lifecycle="candidate",
+                approval={"state": "owner_art_approved_exact_source_hash", "scope": "art"},
+                qa={"perceptual": {"state": "not_verified"}},
+                production={"blocked": True, "integrated": False,
+                            "blocker": "La aprobación artística del maestro no confirma canon, revisión disciplinar ni integración."},
+                artifacts=[asset], source_manifest="design/npcs/rb05-a01-neutral-portraits-v001.json",
+                decision_scope="art")
+            exact = prior.get("artifact_sha256") == asset.get("sha256") and prior.get("decision") == "approved"
+            if exact:
+                row["owner_decision"] = "approved · maestro exacto según manifiesto"
+                row["decision_required"] = False
+            result.append(row)
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        pack = json.loads((repo / "design/studio/overrides/rb08-v001.json").read_text(encoding="utf-8"))
+        for record in pack.get("records", []):
+            if record.get("record_id") not in {"RB08:RB05-049:idle-light:v001", "RB08:Tovan:guard-local:v001"}:
+                continue
+            is_guard = record.get("record_id") == "RB08:Tovan:guard-local:v001"
+            comparison = ([{"artifact_id": "tovan-v014-master", "role": "master",
+                "path": "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+                "sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+                "dimensions": [96, 112], "mime": "image/png"}] if is_guard else [])
+            result.append(_make_delivery(app, record_id=record["record_id"], title=record["title"],
+                discipline=record["discipline"], category="animation" if is_guard else "creature_animation", revision=record["revision"],
+                pr=82 if is_guard else 78, lifecycle=record["lifecycle"], approval=record.get("approval", {}), qa=record.get("qa", {}),
+                production=record.get("production", {}), artifacts=record.get("artifacts", []),
+                source_manifest="design/studio/overrides/rb08-v001.json", decision_scope="perceptual" if is_guard else "art",
+                comparison=comparison))
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        expressions = json.loads((repo / "design/studio/overrides/rb05-a01-expressions-v001.json").read_text(encoding="utf-8"))
+        masters = {item.get("id"): item for item in neutral.get("assets", [])
+                   if isinstance(item, dict) and item.get("role") == "portrait_master_candidate"}
+        for record in expressions.get("records", []):
+            if record.get("category") != "portrait" or record.get("lifecycle") != "candidate":
+                continue
+            artifacts = record.get("artifacts", [])
+            if artifacts and all(item.get("role") in {"evidence", "qa_preview", "manifest", "code"} for item in artifacts):
+                continue
+            dependency = (record.get("dependencies") or [{}])[0]
+            master = masters.get(dependency.get("resource_id"))
+            comparison = []
+            if master:
+                comparison.append({"artifact_id": "neutral-master", "role": "master", "path": master.get("path"),
+                    "sha256": master.get("sha256"), "bytes": master.get("bytes"),
+                    "dimensions": master.get("dimensions"), "mime": "image/png"})
+            result.append(_make_delivery(app, record_id=record["record_id"], title=record["title"],
+                discipline=record["discipline"], category="expression", revision=record["revision"], pr=80,
+                lifecycle=record["lifecycle"], approval=record.get("approval", {}), qa=record.get("qa", {}),
+                production=record.get("production", {}), artifacts=record.get("artifacts", []),
+                source_manifest="design/studio/overrides/rb05-a01-expressions-v001.json",
+                blocker=record.get("production", {}).get("blocker"), comparison=comparison, decision_scope="art"))
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        env = json.loads((repo / "design/environments/rb02-mvp-ambient-anchors-v001.json").read_text(encoding="utf-8"))
+        for slug, title, paths, scope in (
+            ("posada-ambient", "Posada · lluvia, fuego y capas ambientales", "/posada/", "perceptual"),
+            ("santuario-anchors", "Santuario · anclas de actividad", "/santuario/", "functional"),
+        ):
+            artifacts = [item for item in env.get("assets", []) if paths in str(item.get("path", ""))]
+            result.append(_make_delivery(app, record_id=f"RB02:{slug}:v001", title=title,
+                discipline="RB02", category="environment", revision="v001", pr=79,
+                lifecycle=env.get("lifecycle", "candidate"), approval=env.get("approval", {}),
+                qa=env.get("qa", {}), production=env.get("production", {}), artifacts=artifacts,
+                source_manifest="design/environments/rb02-mvp-ambient-anchors-v001.json",
+                blocker=env.get("production", {}).get("blocker"), decision_scope=scope))
+    except (OSError, ValueError, TypeError):
+        pass
+    return result
+
+
+def correction_workboard(app: Any) -> dict[str, Any]:
+    requests = app.corrections(limit=1000)
+    with app.connect() as conn:
+        events = [dict(row) for row in conn.execute("SELECT * FROM correction_status_events ORDER BY id").fetchall()]
+    event_map: dict[int, list[dict[str, Any]]] = {}
+    for event in events:
+        event_map.setdefault(event["correction_id"], []).append(event)
+    assets = app.assets()
+    for request in requests:
+        request_type = request.get("request_type", "asset_correction")
+        request["test_record"] = "prueba de navegador" in request.get("value", "").casefold() or (
+            request_type == "asset_correction" and not request.get("source_path"))
+        asset = app.asset(request["asset_id"]) if request_type != "general" else None
+        request["resource"] = asset
+        request["category"] = request.get("category") or ((asset or {}).get("category"))
+        path = request.get("source_path") or ""
+        discipline = (asset or {}).get("discipline")
+        if "tovan" in path or "ursak" in path:
+            request["responsibility"] = {"primary": "RB08", "supporting": ["RB01"],
+                "reason": "RB08 dirige movimiento y clips; RB01 conserva la custodia visual de Tovan."}
+        elif discipline:
+            request["responsibility"] = {"primary": discipline, "supporting": [],
+                "reason": "Responsable propuesto por disciplina y recurso; todavía no asignado."}
+        else:
+            suggested = GENERAL_OWNER_DISCIPLINE.get(request.get("category")) if request_type == "general" else None
+            request["responsibility"] = {"primary": suggested, "supporting": [],
+                "reason": "Disciplina sugerida por categoría; no asignada ni notificada." if suggested else
+                          "Responsable no confirmado con la referencia persistida."}
+        history = event_map.get(request["id"], [])
+        latest = history[-1] if history else None
+        request["state"] = latest["state"] if latest else "pending_assignment"
+        request["state_label"] = STATES[request["state"]]
+        request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
+        request["related_revisions"] = []
+        if path:
+            parent = Path(path).parent
+            stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(path).stem, flags=re.IGNORECASE)
+            for candidate in assets:
+                candidate_path = candidate.get("source_path", "")
+                candidate_stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(candidate_path).stem, flags=re.IGNORECASE)
+                if (Path(candidate_path).parent == parent and candidate_stem == stem
+                        and candidate.get("sha256") != request.get("artifact_sha256")):
+                    request["related_revisions"].append({key: candidate.get(key) for key in
+                        ("id", "label", "version", "sha256", "source_path", "source", "resource_type")})
+    safe_requests = []
+    for item in requests:
+        item["work_order"] = work_order_message(item)
+        safe_requests.append({key: value for key, value in item.items() if key != "principal"})
+    return {"requests": safe_requests,
+            "real_count": sum(not item["test_record"] for item in requests),
+            "test_history_count": sum(item["test_record"] for item in requests)}
+
+
+def work_order_message(request: dict[str, Any]) -> str:
+    responsible = request.get("responsibility", {})
+    support = ", ".join(responsible.get("supporting", []))
+    return (f"NEXUS correction request #{request['id']} — {request.get('resource', {}).get('label') if request.get('resource') else request.get('asset_id')}\n"
+            f"Responsible discipline proposal: {responsible.get('primary') or 'unconfirmed'}"
+            f"{f' · coordinate with {support}' if support else ''}. Assignment has not been sent.\n"
+            f"Resource: {request.get('source_path') or 'general request'}\nRevision: {request.get('revision') or 'not recorded'}\n"
+            f"SHA-256: {request.get('artifact_sha256') or 'not recorded'}\nCreated: {request.get('created_at')}\n"
+            f"Owner request (verbatim): {request.get('value')}\n"
+            "Create a new version linked to this correction ID. Preserve the source master, record exact input master ID/revision/SHA and requested change, evaluate Visual Lock, and leave approval independent. Do not overwrite the source. Return the candidate and evidence through the NEXUS delivery manifest/PR. Keep status pending assignment until the custodian actually accepts.")
+
+
+def review_center_data(app: Any) -> dict[str, Any]:
+    workboard = correction_workboard(app)
+    deliveries = delivery_updates(app)
+    test_ids = {row["id"] for row in workboard["requests"] if row["test_record"]}
+    history = app.review_projection([{**row, "kind": "owner_decision",
+        "value": f"{row.get('decision')} · {row.get('scope')} · {row.get('justification')}"}
+        for row in app.decisions(limit=1000)])
+    review_events = app.review_events(limit=1000)
+    for row in review_events:
+        if "browser persistence verification" in row.get("value", "").casefold():
+            row["test_record"] = True
+    history.extend(app.review_projection(review_events))
+    history.extend(app.review_projection([{**row, "kind": "correction_request", "test_record": row["id"] in test_ids}
+        for row in app.corrections(limit=1000)]))
+    with app.connect() as conn:
+        status_events = [dict(row) for row in conn.execute(
+            "SELECT * FROM correction_status_events ORDER BY id DESC LIMIT 1000").fetchall()]
+    history.extend(app.review_projection([{**row, "asset_id": f"correction:{row['correction_id']}",
+        "kind": "correction_status", "value": f"{STATES.get(row['state'], row['state'])} · {row['note']}"}
+        for row in status_events]))
+    history.sort(key=lambda row: (row.get("created_at", ""), row.get("id", 0)), reverse=True)
+    requests = workboard["requests"]
+    return {"sync": app.sync_status(), "corrections": requests, "deliveries": deliveries,
+        "history": [row for row in history if not row.get("test_record")],
+        "history_test_records_excluded": sum(bool(row.get("test_record")) for row in history),
+        "counts": {"corrections_real": workboard["real_count"], "corrections_test_history": workboard["test_history_count"],
+                   "corrections_pending": sum(row["state"] == "pending_assignment" and not row["test_record"] for row in requests),
+                   "corrections_active": sum(row["state"] in {"assigned", "in_progress"} and not row["test_record"] for row in requests),
+                   "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in requests),
+                   "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in requests),
+                   "deliveries": len(deliveries), "approvals_pending": sum(row["decision_required"] for row in deliveries)}}
+
+
+def record_status(app: Any, data: dict[str, Any], principal: str) -> dict[str, Any]:
+    correction_id, state = data.get("correction_id"), data.get("state")
+    if not isinstance(correction_id, int) or state not in STATES:
+        raise ValueError("Solicitud o estado inválido.")
+    note = data.get("note", "")
+    if not isinstance(note, str) or not note.strip() or len(note.strip()) > 4000:
+        raise ValueError("El seguimiento requiere una nota de 1 a 4000 caracteres.")
+    with app.connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        original = conn.execute("SELECT * FROM correction_requests WHERE id=?", (correction_id,)).fetchone()
+        if not original:
+            raise LookupError("Solicitud de corrección no encontrada.")
+        previous = conn.execute("SELECT state FROM correction_status_events WHERE correction_id=? ORDER BY id DESC LIMIT 1",
+                                (correction_id,)).fetchone()
+        current = previous[0] if previous else "pending_assignment"
+        if state not in TRANSITIONS[current]:
+            raise ValueError(f"Transición no permitida desde {STATES[current]}.")
+        responsible = data.get("responsible")
+        if state in {"assigned", "in_progress"} and responsible not in {"RB01","RB02","RB03","RB04","RB05","RB06","RB07","RB08","RB10","RB11"}:
+            raise ValueError("Indica la disciplina que realmente aceptó o inició el encargo.")
+        linked_id, linked_revision, linked_sha = data.get("linked_asset_id"), data.get("linked_revision"), data.get("linked_sha256")
+        evidence = data.get("evidence_reference")
+        if state == "ready_for_review":
+            asset = app.asset(linked_id) if isinstance(linked_id, str) else None
+            if not asset or linked_revision != asset.get("version") or linked_sha != asset.get("sha256"):
+                raise ValueError("Lista para revisar requiere vincular la revisión nueva y su SHA exactos del catálogo.")
+            if not isinstance(evidence, str) or not evidence.strip():
+                raise ValueError("La nueva revisión requiere referencia a PR o manifiesto.")
+        if state == "closed_by_approval":
+            if current != "ready_for_review" or not linked_id or not linked_sha:
+                raise ValueError("Primero vincula una revisión y registra su aprobación exacta.")
+            approved = conn.execute("SELECT 1 FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision=? AND decision='approved' AND scope IN ('art','perceptual','narrative','functional') LIMIT 1",
+                                    (linked_id, linked_sha, linked_revision)).fetchone()
+            if not approved:
+                raise ValueError("No existe aprobación para el ID, revisión y SHA vinculados.")
+        conn.execute("INSERT INTO correction_status_events(correction_id,state,responsible,note,linked_asset_id,linked_revision,linked_sha256,evidence_reference,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                     (correction_id, state, responsible, note.strip(), linked_id, linked_revision, linked_sha,
+                      evidence.strip() if isinstance(evidence, str) and evidence.strip() else None, principal,
+                      app.utc_now() if hasattr(app, "utc_now") else __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")))
+    return {"saved": True, "correction_id": correction_id, "state": state}
