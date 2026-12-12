@@ -16,26 +16,36 @@ EVIDENCE = Path(os.environ["NEXUS_STUDIO_EVIDENCE_DIR"])
 BROWSER = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
 
 
-async def advance_pages(page):
-    while await page.locator("[data-a01-next]").count():
+async def advance_pages(page, feedback=None):
+    # Stable semantic IDs expose the existing RB03 projection, not new rewards.
+    # Collect each visible card throughout the paged passage.
+    while True:
+        if feedback is not None:
+            cards = page.locator(".a01-device [data-progression-card]")
+            for card in await cards.all():
+                if await card.is_visible():
+                    key = await card.get_attribute("data-progression-card")
+                    feedback.setdefault(key, set()).add((await card.inner_text()).strip())
+        if not await page.locator("[data-a01-next]").count():
+            break
         await page.locator("[data-a01-next]").click()
 
 
-async def begin_a01(page):
+async def begin_a01(page, entry="observe", feedback=None):
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="a01"]').click()
     await page.locator("[data-a01-start]").click()
     await page.get_by_text("Estado guardado · S01").wait_for()
     await advance_pages(page)
-    await page.locator('[data-a01-choice="observe"]').click()
+    await page.locator(f'[data-a01-choice="{entry}"]').click()
     await page.locator("[data-a01-confirm]").click()
     await page.get_by_text("Estado guardado · S02").wait_for()
-    await advance_pages(page)
+    await advance_pages(page, feedback)
     await page.locator("[data-a01-mediate]").wait_for()
 
 
 async def check_branch(browser, name, action, expected_decision, expected_selector,
-                       expected_first, expected_last):
+                       expected_first, expected_last, entry="observe"):
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
                                        extra_http_headers={"Tailscale-User-Login": IDENTITY})
     page = await context.new_page()
@@ -45,7 +55,17 @@ async def check_branch(browser, name, action, expected_decision, expected_select
             if message.type == "error" else None)
     page.on("response", lambda response: errors.append(f"http-{response.status}:{response.url}")
             if response.status >= 400 else None)
-    await begin_a01(page)
+    knowledge = {}
+    await begin_a01(page, entry, knowledge)
+    expected_knowledge = {
+        "ask_private": ("a01_testimony", "Cartas de otros inviernos"),
+        "examine_seal": ("a01_lintel", "Sello y dintel coinciden"),
+        "observe": (None, None),
+    }[entry]
+    card_id, card_text = expected_knowledge
+    assert set(knowledge) == ({card_id} if card_id else set()), knowledge
+    if card_id:
+        assert any(card_text in text for text in knowledge[card_id]), knowledge
     stage_path = EVIDENCE / f"a01-c08-{name}-decision.png"
     await page.locator(".a01-device").screenshot(path=str(stage_path))
     if action == "mediate":
@@ -65,6 +85,21 @@ async def check_branch(browser, name, action, expected_decision, expected_select
     assert snapshot["decision"] == expected_decision, snapshot
     assert event["output_selector"] == expected_selector, event
     assert event["campaign_write"] is False
+    # Read the whole committed outcome, collecting the exact authorized memory.
+    # Replay may show a stored memory, but must never create another acquisition.
+    memories = {}
+    await advance_pages(page, memories)
+    memory_id, memory_text = {
+        "letters_consent": ("a01_consent_memory", "Una mesa para dos"),
+        "letters_guarded": ("a01_guarded_memory", "El sobre cerrado"),
+    }[expected_decision]
+    assert set(memories) == {memory_id}, memories
+    assert any(memory_text in text for text in memories[memory_id]), memories
+    assert snapshot["facts"].count(expected_decision) == 1
+    assert snapshot["chronicle"] == []
+    assert snapshot["memory"] == {
+        "letters_consent": "table_for_two", "letters_guarded": "closed_envelope"
+    }[expected_decision]
     # The persisted state survives an actual browser reload and restores authored dialogue.
     await page.reload(wait_until="networkidle")
     await page.locator('.nav-item[data-nav="a01"]').click()
@@ -79,6 +114,9 @@ async def check_branch(browser, name, action, expected_decision, expected_select
     closed_state = (await closed.json())["result"]["snapshot"]
     assert closed_state["stage"] == "DONE"
     assert closed_state["chronicle"] == [expected_decision]
+    assert closed_state["facts"].count(expected_decision) == 1
+    assert closed_state["facts"].count("A01_seen") == 1
+    assert closed_state["memory"] == snapshot["memory"]
     assert closed_state["campaign_write"] is False
     assert not errors, errors
     done = {"route": name, "decision": expected_decision, "selector": expected_selector,
@@ -143,10 +181,18 @@ async def main():
                                      "Para Maela", "Precisamente por eso he vuelto.")
         guarded = await check_branch(browser, "guarded", "guard_closed", "letters_guarded", "s03b",
                                      "guardó la carta en una caja nueva", "La dejó donde estaba.")
+        # Both ordinary discoveries are tested through real UI/CLI/Store paths.
+        testimony = await check_branch(browser, "testimony-consent", "mediate",
+                                       "letters_consent", "s03a", "Para Maela",
+                                       "Precisamente por eso he vuelto.", entry="ask_private")
+        lintel = await check_branch(browser, "lintel-guarded", "guard_closed",
+                                    "letters_guarded", "s03b",
+                                    "guardó la carta en una caja nueva",
+                                    "La dejó donde estaba.", entry="examine_seal")
         await browser.close()
     report = {"case": "A01-C08", "browser": "Chromium headless / Playwright",
               "approval_gallery": gallery, "visual_galleries": visual_galleries,
-              "results": [consent, guarded], "passed": True}
+              "results": [consent, guarded, testimony, lintel], "passed": True}
     target = EVIDENCE / "a01-c08-report.json"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.chmod(target, 0o600)
