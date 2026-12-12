@@ -483,6 +483,243 @@
         "Ciclos correctivos: sustitución de cabeza sobre listen conservó identidad pero gesto social; rotación local de antebrazos originales mostró muñeca y uniones poco claras; tercera estrategia composición de antebrazos ya flexionados de listen, tras prueba de ajuste local, conserva base por máscaras y traslaciones, no interpola. Solo resultado seleccionado publicado. No importar pruebas descartadas.",
         "Ataque T07, esquiva/defensa completas y reacciones requieren arte completo compatible; no convertir guardia en ataque. No alterar #64/#69/#78, no solicitud general nueva a RB11. El PR deja delta disponible para revisión ordinaria."
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:meditate-calm:v017",
+      "resource_id": "RB08:Tovan:meditate-calm",
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Tovan — meditación tranquila v017 · solicitud Studio #8",
+      "revision": "v017",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "83"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-atlas-v017.png",
+          "sha256": "cc83ddb5245512a481b205aaccb5b2ff882e351e3ec6e7581f69455c1bcd9499",
+          "bytes": 10919,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            288,
+            112
+          ],
+          "frames": 3
+        },
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-key-v017.png",
+          "sha256": "2a94c7af997f218ffa0bdf860db7dc7aee6e1db0a785599e67a6762f0f7235ce",
+          "bytes": 8246,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "corrected-gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-v017.gif",
+          "sha256": "87d00103359602d11e51e29d0d7b8c8b341d7167887d77ea5cd4a0926273bed7",
+          "bytes": 37124,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 4,
+          "frame_delays_ms": [
+            1500,
+            1000,
+            1500,
+            1200
+          ],
+          "derived_from": [
+            "atlas"
+          ]
+        },
+        {
+          "artifact_id": "native",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-native-410x502-v017.png",
+          "sha256": "628943d791cb063fbc1d6a3dd06b903e7554802cfbcde8ad2863a383c705cd09",
+          "bytes": 11755,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "before-after",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-before-after-v017.gif",
+          "sha256": "96fb87e42e725ea2056d30609a3bb07e565bc93ec2e75af4f0ef48d04a2894c7",
+          "bytes": 218785,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            820,
+            534
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            650,
+            450,
+            400,
+            300,
+            700,
+            300,
+            700,
+            450,
+            50,
+            600,
+            450,
+            150
+          ]
+        },
+        {
+          "artifact_id": "visual-lock",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-visual-lock-v017.png",
+          "sha256": "454ca879c421db3d6cbfc1a724cd950f8f81b63403500ccde844031134d0616d",
+          "bytes": 28707,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            534
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-manifest-v017.json",
+          "sha256": "f2ec2324b93a58e2ac4c58408d1daa371e28af8b0e0758b187978266e672264c",
+          "bytes": 4428,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/build_meditate_calm_v017.py",
+          "sha256": "0073d2a78f6e0fc730a3f34ea7f683dd47f0ba9457661a00e0ac8a38ec26dcf2",
+          "bytes": 6521,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v016",
+          "relation": "Original meditate-v016.gif SHA256 8ec8ba3c136542ed05945e8feaad18390a39ca22448d998bcd0a18282a5b3bd0; atlas SHA256 1e1b5e2050e17eac9f1406d884efd6ed1b6d575cac5e8cb84503eeec3d716c99; source artistic strip SHA256 c5bb29bfff1a50e308cd55ff5ec14053370c03282885e5d7edd2ad4fe5798dc4; original preserved."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "approved turnaround",
+          "relation": "Master SHA256 fa8921c74fcec392597bea0afdad19e6f182aae59e185ec4c304b0186707e1e3; no new drawing."
+        }
+      ],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "83"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v016.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/characters/ursak/bambu/tovan/QA_V016.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Solicitud Studio #8 exacta: reducir ascenso visible, conservar meditación tranquila, postura e identidad; no sobreescribir v016.",
+        "Comparar ambos GIF a velocidad nominal y escala 410x502; validar que variación torácica no se perciba como parpadeo de textura, luego aprobar revisión exacta por propietario.",
+        "Mantener estado y anclas del Santuario según RB02/RB11, sin añadir movimiento raíz o consecuencias."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-calm-manifest-v017.json"
+            }
+          ],
+          "scope": "8/8 archivos Drive verificados por descarga y SHA; original GIF coincide con solicitud exacta y tiempos 3950 ms; nuevo 5200 ms, 3 celdas 96x112, 4 cuadros, 0 px variación del límite superior vs 2 px fuente/4 px pantalla; misma caja alfa y apoyo inferior; cabeza y filas 85+ exactas, cambios 0/407/566 RGBA, alfa 0/17/27. Todos los colores de las fuentes."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-visual-lock-v017.png"
+            }
+          ],
+          "scope": "Comparación estática real inspeccionada a 2x y ampliada, identidad/postura conservadas; no observación continua nominal en Studio ni validación de hardware. Respiración sutil candidata."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Vinculación explícita con solicitud #8: comentario literal «me gusta pero se mueve mucho para arriba, debería ser mas tranquilo, es meditación», target design/characters/ursak/bambu/tovan/previews/meditate-v016.gif SHA 8ec8ba3c136542ed05945e8feaad18390a39ca22448d998bcd0a18282a5b3bd0. Nueva revisión a vincular: corrected-gif v017 SHA 87d00103359602d11e51e29d0d7b8c8b341d7167887d77ea5cd4a0926273bed7. Studio #83 requiere asset_id real/revisión/SHA de catálogo para ready_for_review; RB11 debe vincular tras indexar, no inventar ID ni cerrar solicitud. No modificar SQLite desde RB08.",
+        "Celda 96x112, pivote48,108, escala2, secuencia 0,1,2,1, tiempos1500,1000,1500,1200 ms. Fondo neutro 410x502, ancla lab205,335 no es ancla oficial Santuario; conservar original. Comparativa ejecuta original a 3950 ms y corregido a 5200 ms, reinicia la comparación al final de 5200 ms; cada clip mantiene sus tiempos propios.",
+        "Ciclos correctivos: se descartaron recortes torácicos pequeños con cambios de textura poco coherentes; se seleccionó reutilizar bandas del torso de pose 1 sobre pose 0, bloqueo cabeza y asiento, sin nuevo dibujo ni interpolación. No promover pruebas rechazadas.",
+        "#82 guardia local permanece candidata, no ataque. #84 añade clave baja candidata; solo pose estática, no implica clip de ataque. Otras solicitudes de Studio se consumen desde encargo consolidado RB11; no atribuir IDs ni contenido inferido."
+      ]
     }
   ]
 }
