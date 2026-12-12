@@ -2706,5 +2706,1294 @@
       }
     ],
     "qa": "Reproduced by static string inspection; no claim the defect was exercised on private deployed Studio. RB11 browser test after change; current C08 reported by RB11 only."
+  },
+  "mvp_closure_83": {
+    "revision": "MVP-close-83-v001",
+    "date": "2026-12-12",
+    "baseline_pr": 83,
+    "consumes_prs": [
+      73,
+      74,
+      76,
+      77,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "status": "documentary_acceptance_candidate; new narrative build not published in baseline; no direct runtime QA",
+    "precedence": "This focused delta supersedes presentation sequencing/conditions only; 24 rows and previous 40 reference tests remain unchanged, A01/A20/RM02 pinned contracts and mechanics untouched.",
+    "sources": [
+      {
+        "path": "tools/nexus-studio/static/app.js",
+        "blob_sha": "2959d0029a1da9001b49f4c3292c679c5e05e446"
+      },
+      {
+        "path": "prototype/runemotion-m01/engine.py",
+        "blob_sha": "05190ae7ecefc6dfe8ffd755d07717ca75a3bcb6"
+      },
+      {
+        "path": "prototype/runemotion-m01/rm09_cli.py",
+        "blob_sha": "4423e75bd8e775c26846964d4146060ad8ab8087"
+      },
+      {
+        "path": "docs/RB06_A01_SIGNIFICANT_PROGRESSION_V001.md",
+        "blob_sha": "6c9c161939f663b86b1cc9257e24ec36dca135f1"
+      },
+      {
+        "path": "design/ux/watch-first-v001.json",
+        "blob_sha": "224f2b9738992282abce0477da259ebec19b51aa"
+      },
+      {
+        "path": "design/effects/RB04_D06_A01_CONTEXT_REVIEW_V001.md",
+        "blob_sha": "73c838ab98c6ff7748209cfdfd0800462106f771"
+      },
+      {
+        "path": "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json",
+        "blob_sha": "609f38fea094d199a4eaf01ac69ac3c9fbc5c52b"
+      },
+      {
+        "path": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json",
+        "blob_sha": "3459e470f94e572bacf372507d41d45572aff14d"
+      },
+      {
+        "path": "docs/adventures/RB03/RM02_A20_M01.json",
+        "blob_sha": "29df30eceb3c6fc765637629273937e589176219"
+      }
+    ],
+    "defects_static": [
+      {
+        "id": "NAR-01",
+        "priority": "P0",
+        "baseline": "app.js A20_INTRO embeds Edris and Fen; A20_PAGES split before start; current route has no source text selection at G/C",
+        "fix": "Use selected existing A20/RM02 passages per stage; omit excluded NPC, use truthful threat fallback; no new exploration action or fact."
+      },
+      {
+        "id": "A01-FEEDBACK-01",
+        "priority": "P0",
+        "baseline": "renderA01 branch P omits s02_lintel, E omits s02_testimony, O omits both; branch default falls to O; s02_ivar included regardless of proof",
+        "fix": "Project actual branch and per-passage eligibility from verified entry event; pending retry retains source entry, no O default."
+      },
+      {
+        "id": "A01-FEEDBACK-02",
+        "priority": "P0",
+        "baseline": "END and DONE choose consent vs default guarded; acceptA01 stores snapshot only and resets cursor; DONE renders first page only",
+        "fix": "Verified source event/identity and snapshot; no default family; keep old outcome evidence across close; all END pages accessible; no duplicate card."
+      },
+      {
+        "id": "NAR-02",
+        "priority": "P1",
+        "baseline": "a01SourcePages maps each line to a page without fit measurement; 37/50-word blocks and 2/3-word replies treated equally; no Previous; resume resets page to zero",
+        "fix": "Implement #73 measurement and stable cursor; merge consecutive same-speaker passages if fit; mixed-turn reading layout only after RB07 confirms with explicit inline speaker names."
+      },
+      {
+        "id": "NAR-03",
+        "priority": "P1",
+        "baseline": "A01 S01 has 3 primary choices at once, S02 directly commits on click; A20 renders A/B/O/G01 in one group and labels any non-evade as Defensa",
+        "fix": "Two visible intervention options max; choose/confirm; O secondary only if eligible. A20 derive label from actual confirmed enum/result (unknown -> no success label), show existing consequence/pista/memory inline, not forced extra screen."
+      },
+      {
+        "id": "P-F01",
+        "priority": "P0",
+        "baseline": "RB06 #74; engine lab_commit_once prior guard only if prior exists; lab_latest_event may return None at revision>0; CLI readback_ok without event",
+        "fix": "RB06/RB11 enforce latest event and history provenance, pass P07 before success text/recall."
+      },
+      {
+        "id": "P-F02",
+        "priority": "P0 before new build acceptance",
+        "baseline": "RB06 #74; resolve_a01_action uses not in {rejected,withdrawn}, allows malformed/null will",
+        "fix": "RB06 validates author-authorized pending/accepted states with evidence; explicit veto/unknown handled by original policy, no fabricated consent."
+      }
+    ],
+    "a01": {
+      "entry_sequences": {
+        "ask_private": [
+          "s01_p",
+          "s02_drawer",
+          "s02_testimony",
+          "s02_ivar",
+          "s02_lintel"
+        ],
+        "examine_seal": [
+          "s01_e",
+          "s02_drawer",
+          "s02_testimony",
+          "s02_ivar",
+          "s02_lintel"
+        ],
+        "observe": [
+          "s01_o",
+          "s02_drawer_detail",
+          "s02_testimony",
+          "s02_ivar",
+          "s02_lintel"
+        ]
+      },
+      "passage_gates": {
+        "s01_p": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "initial_action",
+                "ask_private"
+              ]
+            },
+            {
+              "eq": [
+                "initial_testimony_confirmed",
+                true
+              ]
+            }
+          ]
+        },
+        "s01_e": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "initial_action",
+                "examine_seal"
+              ]
+            },
+            {
+              "eq": [
+                "initial_seal_comparison_confirmed",
+                true
+              ]
+            }
+          ]
+        },
+        "s01_o": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "initial_action",
+                "observe"
+              ]
+            },
+            {
+              "eq": [
+                "drawer_opened_voluntarily",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "drawer_exterior_display_authorized",
+                true
+              ]
+            }
+          ]
+        },
+        "s02_drawer": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "drawer_opened_voluntarily",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "drawer_exterior_display_authorized",
+                true
+              ]
+            }
+          ]
+        },
+        "s02_drawer_detail": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "initial_action",
+                "observe"
+              ]
+            },
+            {
+              "eq": [
+                "drawer_opened_voluntarily",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "drawer_exterior_display_authorized",
+                true
+              ]
+            }
+          ]
+        },
+        "s02_testimony": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "s02_maela_testimony_confirmed",
+                true
+              ]
+            }
+          ]
+        },
+        "s02_ivar": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "ivar_arrival_confirmed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ivar_handwriting_recognition_confirmed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "ivar_not_addressee_acknowledged",
+                true
+              ]
+            }
+          ]
+        },
+        "s02_lintel": {
+          "all": [
+            {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "eq": [
+                        "persisted",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "storage_receipt_valid",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "event_snapshot_match",
+                        true
+                      ]
+                    },
+                    {
+                      "eq": [
+                        "campaign_write",
+                        false
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    "experience",
+                    "a01"
+                  ]
+                },
+                {
+                  "eq": [
+                    "scene_id",
+                    "A01.S02"
+                  ]
+                },
+                {
+                  "eq": [
+                    "npc_context_valid",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "ivar_present",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "conversation_voluntary",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "letter_sealed",
+                    true
+                  ]
+                },
+                {
+                  "eq": [
+                    "maela_custodian",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                "lintel_knocks_observed",
+                true
+              ]
+            },
+            {
+              "eq": [
+                "lintel_metal_line_observed",
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "authority": "RB03 authorizes these already-authored common S02 events in the complete valid nominal laboratory context across P/E/O. RB06/RB11 map proof from the entry transaction itself: actual drawer opening/exterior permission, voluntary testimony, Ivar arrival and recognition, three knocks and thin metal observed. Current _a01_default_consent_context confirms presence/recognition and participation, not all drawer/testimony/lintel predicates. These semantic proof names are candidate mapping, not new canonical facts nor UI inputs. Record proof only when authored event is actually resolved by existing transition and authorized context; otherwise omit dependent passage, no inference from page/choice/absence of veto. Don't change family policy. If necessary context not confirmed remain pending, not fabricate story. Reading never writes letters_maela_testimony or letters_lintel_seen from common S02. S01.P/E remain sole currently approved fact origins. Original initial_action must come from verified entry event (or existing validated metadata), not snapshot.text_id=pending fallback. If no verifiable origin, pause/omit, do not choose O.",
+      "memory": "At END after verified 03A/03B, reveal matching #76 memory at final authored outcome beat, not before; combine with Continue/Cerrar or final page if fits. At DONE use actual persisted memory and chronicle family plus verified origin receipt (not last close event alone); re-read only within authorized instance, not current snapshot compared to historical snapshot as if identical. P-F01 verify entire required evidence chain and current snapshot/latest event. For older sessions missing evidence, fail closed, no reconstruction from guessed default. One semantic knowledge/memory identity per instance; reload shows existing record, not acquisition. No second memory or new write at close; close adds original A01_seen and chronicle. Closing text may be paged in DONE with Previous/Continue; no force repeat closure or extra world event.",
+      "context_expression": "Use source speaker name and neutral/accepted expression if exact approval and runtime binding. #80/#81: Maela cordial/serious, Ivar recognition/uncertainty; uncertainty insufficient at 128 per RB01, rely on words and neutral; Tovan curiosity/determination candidate. No new art requested, no approval inferred. #79 rain/fire masks candidate, only validated compositor use; vapor conditional, no letter/dintel/cuenco binding. No opening letter art or interior text."
+    },
+    "a20": {
+      "sequence": [
+        {
+          "scene": "A20.S01",
+          "when": "E confirmed or explicitly labeled E introduction preview; no claim of actual movement",
+          "refs": [
+            {
+              "doc": "a20",
+              "id": "forest"
+            }
+          ],
+          "next": "existing route E-U-G"
+        },
+        {
+          "scene": "A20.S02",
+          "when": "G reached/scene committed under MVP route authority",
+          "refs": [
+            {
+              "doc": "rm02",
+              "id": "gallery"
+            }
+          ],
+          "next": "existing G-C transition"
+        },
+        {
+          "scene": "A20.S03",
+          "when": "C visible and encounter prepared; column/enemy visibility as RM02",
+          "refs": [
+            {
+              "doc": "rm02",
+              "id": "chamber"
+            },
+            {
+              "doc": "rm02",
+              "id": "reveal"
+            }
+          ],
+          "next": "A20.S04 existing threat action"
+        },
+        {
+          "scene": "A20.S04",
+          "when": "PRE_DECISION authorized; enemy active, H02 unavailable",
+          "refs": [
+            {
+              "doc": "rm02",
+              "id": "threat"
+            }
+          ],
+          "variant": "Only final exact sentence of threat if H02 not valid: Estaba a punto de lanzarse. No previous compression/weight-shift prose unless confirmed and presentation compatible.",
+          "next": "A/B/O or authorized G01; result via original RM02 + #76 cards"
+        },
+        {
+          "scene": "A20.S04/FIN",
+          "when": "committed result + receipt verified, presentation completed/skipped",
+          "refs": [],
+          "next": "FIN DE PRUEBA; no A20.END, safe checkpoint, return, loot, or campaign."
+        }
+      ],
+      "source": "A20_MVP_JUGABLE01_V001.mvp and RM02, not full A20 manuscript; no new adventure, B gate preserved.",
+      "result": "Existing #76 gates a20_cover/a20_defense/a20_guide_barrier; after commit actual cue/action, exact eligible text, real damage/condition, feedback inline; no card if unsupported. H02 remains closed; guard #82 candidate not automatic combat binding. G01 #69 same director; use only applied effect, separate owner; no new learning. At most one primary result in existing reading/result screen, no additional confirmation for feedback."
+    },
+    "watch_paging": {
+      "ref": "design/ux/watch-first-v001.json #73",
+      "native": [
+        410,
+        502
+      ],
+      "font": "30px/38px baseline with measured loaded font; explicit accessibility preference only 28–32 per #73, repaginate instead of shrinking; no fixed word count or line count",
+      "packing": "Group contiguous same-speaker sentences/paragraphs if measurement permits. Preserve punctuation and exact words, source order, whitespace-normalized reconstruction; split long blocks at natural sentence/punctuation then word boundary. Keep one speaker portrait/name per conversation page. For very short rapid alternating exchanges, propose RB07-approved reading-layout grouped turns with explicit name per line and no misleading portrait header, preserving exact dialogue text; until accepted use #73 single-speaker pages. No auto advance, no timers, no scroll normally. Never combine across actual decision, receipt or privacy boundary.",
+      "controls": "Previous/Next change cursor only; final page can transition directly to existing next decision or close if it fits, without redundant confirmation of reading; decision itself requires explicit selection+Confirm, max two options/page; no mandatory separate feedback card. Same semantic action IDs, no second motor.",
+      "metrics": "Record before/after number of pages and presses per complete path separately from choices, percentage of filled lines and actual fit; no fabricated target or claimed reduction. QA: if adjacent eligible same-speaker sentences fit together and no boundary, no separate pages; 2–3-word response can be grouped with compatible reading turns only if RB07 approves. Record actual screenshots and font measurement. Cursor stable by instance/revision/passage/line/offset, back/next no mutations; reload retain cursor or nearest verified offset."
+    },
+    "learning": {
+      "decision": "A01-H01 authentic qualitative acquired knowledge: the seal and lintel share a mark (letters_lintel_seen, S01.E committed); A01-H02 existing memory per family. Display 'Pista · Sello y dintel coinciden' and 'Recuerdo · ...' from existing cards, optionally existing knowledge/chronicle grouping; do not label as new technique or mechanical advancement. The learned fact is actual, not separate acquired skill. No numerical evolution/trait/relationship, mastery, XP, weapon or new milestone ledger; no Guía unlock. A20 S04 result only, no authentic permanent learning event confirmed. Future A20-H01 reference-used/return gate from #76 remains blocked. RB06 P03 synthetic seam not real author milestone; no QA_* technique in game.",
+      "d06": "BLOCKED. #77 visual direct reuse FAIL, target/anchors null, no exact don assignment/whitelist/phase approval. RB03 confirms only literary compatibility of same exterior clue if future authorization, not runtime S02 fact origin now. Keep #76 d06 gate unchanged, all 18 predicates required; no new action, phase, cost or forced magic, no letter content. Ordinary E and both endings independent."
+    },
+    "acceptance": [
+      {
+        "id": "N01",
+        "case": "A01 P→A",
+        "steps": "start, ask_private, read S02, mediate, read 03A, close",
+        "expected": "P clue only, all common passages with proof, s03a, table_for_two, chronicle letters_consent, no content.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N02",
+        "case": "A01 P→B",
+        "steps": "start, ask_private, read S02, guard_closed, read 03B, close",
+        "expected": "P clue only, all common passages with proof, s03b, closed_envelope, chronicle letters_guarded.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N03",
+        "case": "A01 E→A",
+        "steps": "start, examine_seal, read S02, mediate, read 03A, close",
+        "expected": "E clue only; both finals need no magic; s03a, table_for_two, no extra skill.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N04",
+        "case": "A01 E→B",
+        "steps": "start, examine_seal, read S02, guard_closed, read 03B, close",
+        "expected": "E clue only, s03b, closed_envelope; guarded is not failure.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N05",
+        "case": "A01 O→A",
+        "steps": "start, observe, read S02, mediate, read 03A, close",
+        "expected": "No P/E clue, drawer opening once; testimony and lintel if confirmed, s03a and existing memory.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N06",
+        "case": "A01 O→B",
+        "steps": "start, observe, read S02, guard_closed, read 03B, close",
+        "expected": "No P/E clue, drawer detail only; s03b and existing memory.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N07",
+        "case": "A01 veto/unknown",
+        "steps": "Run existing C04–C06 plus P-F02 malformed values; read actual pending/guarded response",
+        "expected": "No acceptance from 'Lo sé', no unknown coerced to accepted, no s03a or memory without proof; preserve independent custody.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N08",
+        "case": "A01 integrity",
+        "steps": "Run P07 orphan state, conflict, receipt fail, snapshot mismatch; resume/init/close",
+        "expected": "TECH_CHECKPOINT or explicit existing error, no new family/text/card or mutations; preserve actual valid last snapshot.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N09",
+        "case": "A01 read cursor",
+        "steps": "mid S01, S02, outcome, DONE: previous/next, reload and resume; change reading layout",
+        "expected": "Same story offset or nearest safe sentence, no resolver requests from page navigation, no repeated acquisition or wrong outcome; complete end text available.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N10",
+        "case": "A01 pacing and visual",
+        "steps": "at native 410x502 measure every page P/E/O and both endings; try missing portrait and reduction",
+        "expected": "Exact normalized source, correct speakers, no clipped text or one-line forced screens when group fits, 2 choices max per page; approved asset or name + text; no extra reward page.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N11",
+        "case": "A20 exploration",
+        "steps": "new MVP via existing E→U→G→C route; inspect each stage and reload",
+        "expected": "No Fen/Edris, no future room reveal before entry; forest/gallery/chamber/reveal only eligible; movement cue only confirmed position/ancla, no knowledge grant by navigation.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N12",
+        "case": "A20 A",
+        "steps": "hold, select A, confirm, watch or skip, finish",
+        "expected": "Actual outcome from RM02; if EVADE_OK, coverage feedback and exact text; no hit/damage, no claim of learnt technique or escape.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N13",
+        "case": "A20 B",
+        "steps": "same initial state, select B, confirm, watch or skip, finish",
+        "expected": "Actual defense result and condition; no T07 or invented deflection; T05 only contact if confirmed, damage independent; no victory.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N14",
+        "case": "A20 O/G01",
+        "steps": "O from same initial state, separate eligible G01 session",
+        "expected": "Actual action not chosen button; guide effect independent, G01 only authorized/applied; no guide unlock, no charge replay, no mandatory magic.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N15",
+        "case": "A20 persistence/fallback",
+        "steps": "hold without selection; fail save; reload; missing H02/clip; reduced motion",
+        "expected": "No attack by timer; no consequence before receipt; exact truthful fallback, no invented motion; no replay of cost or movement; finite test boundary.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N16",
+        "case": "D06 negative",
+        "steps": "try incompatible/no don/known clue/veto/no binding in S02; normal P/E/O→both families",
+        "expected": "D06 hidden, no success VFX, no cooldown/charge or change in consent; all normal paths work.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      },
+      {
+        "id": "N17",
+        "case": "A01 knowledge vs skill",
+        "steps": "Inspect E clue and both memories before/after reload and in DONE; inspect A20 results",
+        "expected": "Existing fact/knowledge and memory visible, no XP/technique/trait/relationship numerical changes, no new milestone record; A20 future learning and Guide unlock blocked.",
+        "status": "NOT_RUN_ON_NEW_BUILD"
+      }
+    ],
+    "review": {
+      "owner": "RB11 publishes runnable candidate, build/commit, route and screenshots + test results; RB06 C01–C08/P01–P07/Q01–Q46; RB07 confirms actual font/fit/paging; RB03 reviews exact build directly when available.",
+      "stop": "Only concrete observed defects with case ID, build, input path, expected/actual and evidence; static findings above distinguished from runtime. No repeat inventory/24-row evaluation. No claim access to private Studio or future work automatically. No new assets, Drive writes, runtime or firmware."
+    },
+    "qa": {
+      "synthetic_reference": {
+        "base": {
+          "persisted": true,
+          "storage_receipt_valid": true,
+          "event_snapshot_match": true,
+          "campaign_write": false,
+          "experience": "a01",
+          "scene_id": "A01.S02",
+          "npc_context_valid": true,
+          "maela_present": true,
+          "ivar_present": true,
+          "conversation_voluntary": true,
+          "letter_sealed": true,
+          "maela_custodian": true,
+          "initial_testimony_confirmed": true,
+          "initial_seal_comparison_confirmed": true,
+          "drawer_opened_voluntarily": true,
+          "drawer_exterior_display_authorized": true,
+          "s02_maela_testimony_confirmed": true,
+          "ivar_arrival_confirmed": true,
+          "ivar_handwriting_recognition_confirmed": true,
+          "ivar_not_addressee_acknowledged": true,
+          "lintel_knocks_observed": true,
+          "lintel_metal_line_observed": true
+        },
+        "vectors": [
+          {
+            "patch": {
+              "initial_action": "ask_private"
+            },
+            "expected": [
+              "s01_p",
+              "s02_drawer",
+              "s02_testimony",
+              "s02_ivar",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "examine_seal"
+            },
+            "expected": [
+              "s01_e",
+              "s02_drawer",
+              "s02_testimony",
+              "s02_ivar",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "observe"
+            },
+            "expected": [
+              "s01_o",
+              "s02_drawer_detail",
+              "s02_testimony",
+              "s02_ivar",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "observe",
+              "s02_maela_testimony_confirmed": null
+            },
+            "expected": [
+              "s01_o",
+              "s02_drawer_detail",
+              "s02_ivar",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "ask_private",
+              "lintel_metal_line_observed": null
+            },
+            "expected": [
+              "s01_p",
+              "s02_drawer",
+              "s02_testimony",
+              "s02_ivar"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "examine_seal",
+              "storage_receipt_valid": false
+            },
+            "expected": []
+          },
+          {
+            "patch": {
+              "initial_action": "pending"
+            },
+            "expected": []
+          },
+          {
+            "patch": {
+              "initial_action": "observe",
+              "event_snapshot_match": false
+            },
+            "expected": []
+          },
+          {
+            "patch": {
+              "initial_action": "ask_private",
+              "ivar_arrival_confirmed": false
+            },
+            "expected": [
+              "s01_p",
+              "s02_drawer",
+              "s02_testimony",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "observe",
+              "drawer_exterior_display_authorized": null
+            },
+            "expected": [
+              "s02_testimony",
+              "s02_ivar",
+              "s02_lintel"
+            ]
+          },
+          {
+            "patch": {
+              "initial_action": "ask_private",
+              "campaign_write": true
+            },
+            "expected": []
+          },
+          {
+            "patch": {
+              "initial_action": "observe",
+              "npc_context_valid": null
+            },
+            "expected": []
+          }
+        ],
+        "passed": 12,
+        "failed": 0,
+        "method": "merge shallow base + patch, select sequence by verified initial_action then filter strict predicates. No engine/Store/UI invoked."
+      },
+      "source_refs_checked": 20,
+      "source_refs_missing": 0,
+      "baseline_static_pagination": {
+        "old_line_pages": {
+          "ask_private": 12,
+          "examine_seal": 11,
+          "observe": 10
+        },
+        "new_source_lines_not_pages": {
+          "ask_private": 13,
+          "examine_seal": 12,
+          "observe": 12
+        },
+        "intro_source_lines": 8,
+        "intro_word_counts": [
+          37,
+          17,
+          7,
+          3,
+          12,
+          50,
+          11,
+          3
+        ]
+      },
+      "actual_browser_playtest": "NOT_RUN",
+      "original_24_interactions_reassessed": false,
+      "original_40_vectors_rerun": false
+    }
   }
 }
