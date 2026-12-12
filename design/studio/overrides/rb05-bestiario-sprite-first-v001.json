@@ -104,6 +104,10 @@
         {
           "kind": "repo_document",
           "locator": "docs/adventures/RB03/RB-A15-fortaleza-sin-alba.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -124,9 +128,14 @@
           "scope": "Local PNG dimensions, RGBA binary alpha, SHA-256 and Drive unique name/byte sizes. Remote SHA and extraction contour QA not certified."
         },
         "perceptual": {
-          "state": "not_verified",
-          "evidence": [],
-          "scope": "Static preview inspected by RB05; feet edge/matte and full Visual Lock review pending RB08; no temporal evaluation."
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 direct static identity PASS: V08 source, crown, mineral materials, core, cloth, proportions and silhouette conserved. No temporal or physical QA."
         },
         "functional": {
           "state": "not_applicable",
@@ -142,12 +151,13 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Only K0 candidate exists; dynamic pose generation rejected for identity drift. No animation or MVP integration."
+        "blocker": "Owner exact-hash art decision and subsequent animation/integration gates pending."
       },
       "notes": [
         "A15.S02–S06 guardian; do not confuse A08 or add weapon, power, or autonomous gameplay.",
         "No private IDs in repo. Three files transferred to existing logical enemies hierarchy; local hashes declared until RB11 independently reads remote bytes.",
-        "Candidate 3/4 screen left V08, no mirror. Cell 160x256; registration (80,238) provisional, visible bounds [31,19,129,238). See report for source crop, scale and support evidence."
+        "Candidate 3/4 screen left V08, no mirror. Cell 160x256; registration (80,238) provisional, visible bounds [31,19,129,238). See report for source crop, scale and support evidence.",
+        "Visual Lock identity PASS by custodian, not owner approval. Preserve exact K0 and independent RB08 idle #78; review evidence in docs/RB05_VISUAL_LOCK_REVISION_V003.md"
       ]
     }
   ]
