@@ -1,7 +1,8 @@
 """Real-browser C08 playtest for a deployed private Studio instance.
 
-Set NEXUS_STUDIO_BASE_URL, NEXUS_STUDIO_TEST_IDENTITY,
-PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, and NEXUS_STUDIO_EVIDENCE_DIR.
+Set NEXUS_STUDIO_BASE_URL, PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, and
+NEXUS_STUDIO_EVIDENCE_DIR. Set NEXUS_STUDIO_TEST_IDENTITY only for an isolated
+loopback test server; omit it for Tailscale Serve, which supplies the identity.
 This script creates isolated A01 lab sessions in RM09; it does not write campaign state.
 """
 import asyncio
@@ -11,15 +12,17 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = os.environ["NEXUS_STUDIO_BASE_URL"].rstrip("/") + "/"
-IDENTITY = os.environ["NEXUS_STUDIO_TEST_IDENTITY"]
+IDENTITY = os.environ.get("NEXUS_STUDIO_TEST_IDENTITY")
 EVIDENCE = Path(os.environ["NEXUS_STUDIO_EVIDENCE_DIR"])
 BROWSER = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
 
 
-async def advance_pages(page, feedback=None):
+async def advance_pages(page, feedback=None, page_text=None):
     # Stable semantic IDs expose the existing RB03 projection, not new rewards.
     # Collect each visible card throughout the paged passage.
     while True:
+        if page_text is not None:
+            page_text.append((await page.locator(".a01-story p").inner_text()).strip())
         if feedback is not None:
             cards = page.locator(".a01-device [data-progression-card]")
             for card in await cards.all():
@@ -31,23 +34,36 @@ async def advance_pages(page, feedback=None):
         await page.locator("[data-a01-next]").click()
 
 
+async def advance_until_text(page, text):
+    for _ in range(30):
+        if await page.locator(".a01-story").get_by_text(text, exact=False).count():
+            return
+        if not await page.locator("[data-a01-next]").count():
+            break
+        await page.locator("[data-a01-next]").click()
+    raise AssertionError(f"Authored passage text was not found: {text}")
+
+
 async def begin_a01(page, entry="observe", feedback=None):
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="a01"]').click()
     await page.locator("[data-a01-start]").click()
-    await page.get_by_text("Estado guardado · S01").wait_for()
+    await page.locator('.a01-screen[data-stage="S01"]').wait_for()
     await advance_pages(page)
+    if not await page.locator(f'[data-a01-choice="{entry}"]').count():
+        await page.locator('[data-a01-choice-page="1"]').click()
     await page.locator(f'[data-a01-choice="{entry}"]').click()
     await page.locator("[data-a01-confirm]").click()
-    await page.get_by_text("Estado guardado · S02").wait_for()
+    await page.locator('.a01-screen[data-stage="S02"]').wait_for()
     await advance_pages(page, feedback)
     await page.locator("[data-a01-mediate]").wait_for()
 
 
 async def check_branch(browser, name, action, expected_decision, expected_selector,
                        expected_first, expected_last, entry="observe"):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(f"page:{error}"))
@@ -73,7 +89,7 @@ async def check_branch(browser, name, action, expected_decision, expected_select
     else:
         await page.locator("[data-a01-guard]").click()
     await page.locator(".a01-kicker").get_by_text("DESENLACE", exact=False).wait_for()
-    await page.locator(".a01-story").get_by_text(expected_first, exact=False).wait_for()
+    await advance_until_text(page, expected_first)
     result_path = EVIDENCE / f"a01-c08-{name}-ending.png"
     await page.locator(".a01-device").screenshot(path=str(result_path))
     session_id = await page.evaluate("localStorage.getItem('nexusStudio.a01.session')")
@@ -104,11 +120,12 @@ async def check_branch(browser, name, action, expected_decision, expected_select
     await page.reload(wait_until="networkidle")
     await page.locator('.nav-item[data-nav="a01"]').click()
     await page.locator(".a01-kicker").get_by_text("DESENLACE", exact=False).wait_for()
-    await page.locator(".a01-story").get_by_text(expected_first, exact=False).wait_for()
-    await advance_pages(page)
-    await page.locator(".a01-story").get_by_text(expected_last, exact=False).wait_for()
+    await advance_until_text(page, expected_first)
+    ending_pages = []
+    await advance_pages(page, page_text=ending_pages)
+    assert expected_last in " ".join(ending_pages), ending_pages
     await page.locator("[data-a01-close]").click()
-    await page.get_by_text("FIN DE PRUEBA").wait_for()
+    await page.locator('.a01-screen[data-stage="DONE"]').wait_for()
     closed = await page.request.get(f"{BASE}api/v1/a01/sessions/{session_id}")
     assert closed.ok
     closed_state = (await closed.json())["result"]["snapshot"]
@@ -128,8 +145,9 @@ async def check_branch(browser, name, action, expected_decision, expected_select
 
 
 async def check_approval_gallery(browser):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="portrait-review"]').click()
@@ -137,7 +155,7 @@ async def check_approval_gallery(browser):
     approvals = page.locator(".owner-approval")
     assert await approvals.count() == 2
     states = await page.locator(".owner-approval-state").all_inner_texts()
-    assert len(states) == 2 and all("Aprobación del propietario" in state for state in states), states
+    assert len(states) == 2 and all("Aprobación del propietario · revisión exacta" in state for state in states), states
     assert await page.locator("[data-owner-approve]").count() == 0
     assert await page.locator("[data-owner-correction]").count() == 2
     screenshot = EVIDENCE / "a01-c08-approved-candidates-gallery.png"
@@ -149,8 +167,9 @@ async def check_approval_gallery(browser):
 
 
 async def check_animation_and_skill_approval_galleries(browser):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="lab"]').click()

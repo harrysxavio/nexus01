@@ -251,6 +251,16 @@ def _a01_context_valid(context: Any, keys: tuple[str, ...]) -> bool:
     return isinstance(context, dict) and all(context.get(key) is True for key in keys)
 
 
+def _a01_decisions_well_formed(context: Any) -> bool:
+    """Malformed NPC decision values must never be interpreted as consent."""
+    if not isinstance(context, dict):
+        return False
+    allowed = {"pending", "accepted", "rejected", "withdrawn"}
+    return all(isinstance(context.get(key), str) and context[key] in allowed for key in (
+        "maela_mediation_decision", "maela_private_share_decision",
+        "maela_custody_decision", "ivar_invitation_decision"))
+
+
 def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
     """A01 lab reducer. It commits only authored facts and never grants NPC consent."""
     if action not in A01_ACTIONS or snapshot.get("experience") != "a01":
@@ -274,7 +284,7 @@ def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str,
         required = ("maela_present", "ivar_present", "conversation_voluntary", "letter_sealed",
                     "maela_custodian", "ivar_handwriting_recognition_confirmed",
                     "ivar_not_addressee_acknowledged", "private_conversation_possible", "npc_context_valid")
-        valid = _a01_context_valid(context, required)
+        valid = _a01_context_valid(context, required) and _a01_decisions_well_formed(context)
         evidence = {
             "scene_id": "A01.S02",
             **({key: context.get(key) for key in required} if isinstance(context, dict) else {}),
@@ -284,9 +294,9 @@ def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str,
         family = None
         if action == "mediate":
             consent = (valid and context.get("mediation_viable") is True
-                       and context.get("maela_mediation_decision") not in {"rejected", "withdrawn"}
-                       and context.get("maela_private_share_decision") not in {"rejected", "withdrawn"}
-                       and context.get("ivar_invitation_decision") not in {"rejected", "withdrawn"})
+                       and context.get("maela_mediation_decision") in {"pending", "accepted"}
+                       and context.get("maela_private_share_decision") in {"pending", "accepted"}
+                       and context.get("ivar_invitation_decision") in {"pending", "accepted"})
             if consent:
                 # Authored A01-CONSENT-001 policy for this exact, validated S02 context.
                 evidence.update(maela_mediation_decision="accepted", sealed_turn_confirmed=True,
@@ -339,6 +349,43 @@ def resolve_a01_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str,
         raise ConflictError("A01 action is not available in the current scene")
     after["revision"] = int(snapshot["revision"]) + 1
     return result, after
+
+
+def apply_authorized_learning(snapshot: dict[str, Any], result: dict[str, Any],
+                              rules: dict[str, Any]) -> dict[str, Any]:
+    """Pure, internal projection for an explicitly authorized Raider technique.
+
+    This helper is deliberately not wired to a player action or exposed over HTTP.
+    It requires a persisted-result-shaped input and an exact authored rule; callers
+    may invoke it from a reducer only after the Store has confirmed the event.
+    """
+    import copy
+    after = copy.deepcopy(snapshot)
+    if not isinstance(snapshot, dict) or not isinstance(result, dict) or not isinstance(rules, dict):
+        return after
+    milestone = result.get("milestone_id")
+    rule = rules.get(milestone) if isinstance(milestone, str) else None
+    if not isinstance(rule, dict):
+        return after
+    required = ("actor_id", "scene_id", "actual_action", "outcome_id")
+    if (not all(isinstance(result.get(key), str) and result[key] for key in required)
+            or result.get("effect_applied") is not True
+            or rule.get("authorized") is not True or rule.get("compatible") is not True
+            or rule.get("owner_kind") != "raider_technique"
+            or not all(rule.get(key) == result.get(key) for key in required)):
+        return after
+    capability = rule.get("capability_id")
+    if not isinstance(capability, str) or not capability or len(capability) > 160:
+        return after
+    techniques = after.get("techniques", [])
+    milestones = after.get("milestone_ids", [])
+    if not isinstance(techniques, list) or not isinstance(milestones, list):
+        return copy.deepcopy(snapshot)
+    if milestone not in milestones:
+        after["milestone_ids"] = [*milestones, milestone]
+    if capability not in techniques:
+        after["techniques"] = [*techniques, capability]
+    return after
 
 
 def project_reference(facts: dict[str, Any]) -> dict[str, Any]:
@@ -496,7 +543,10 @@ class EventStore:
             row = db.execute("SELECT snapshot_json FROM lab_states WHERE namespace=?", (namespace,)).fetchone()
             if row:
                 db.execute("ROLLBACK")
-                return self._json(row["snapshot_json"], "lab snapshot"), False
+                existing = self.lab_state(namespace)
+                if existing is None:
+                    raise PersistenceError("existing lab state disappeared during validation")
+                return existing, False
             db.execute("INSERT INTO lab_states VALUES(?,?,?)", (namespace, 0, canonical(snapshot)))
             db.execute("COMMIT")
         state = self.lab_state(namespace)
@@ -506,12 +556,47 @@ class EventStore:
 
     def lab_state(self, namespace: str) -> dict[str, Any] | None:
         with self._connection() as db:
+            db.execute("BEGIN")
             row = db.execute("SELECT revision,snapshot_json FROM lab_states WHERE namespace=?", (namespace,)).fetchone()
-        if not row:
-            return None
-        snapshot = self._json(row["snapshot_json"], "lab snapshot")
-        if snapshot.get("namespace") != namespace or snapshot.get("revision") != row["revision"]:
+            if not row:
+                db.execute("COMMIT")
+                return None
+            snapshot = self._validate_lab_history(db, namespace, row)
+            db.execute("COMMIT")
+            return snapshot
+
+    def _validate_lab_history(self, db: sqlite3.Connection, namespace: str,
+                              state_row: sqlite3.Row) -> dict[str, Any]:
+        """Validate state/event identity and payload chain inside the caller's SQLite snapshot."""
+        snapshot = self._json(state_row["snapshot_json"], "lab snapshot")
+        revision = state_row["revision"]
+        if snapshot.get("namespace") != namespace or snapshot.get("revision") != revision:
             raise PersistenceError("lab snapshot identity/revision mismatch")
+        events = db.execute("SELECT event_id,revision,request_json,result_json,snapshot_json,payload_sha256 "
+                            "FROM lab_events WHERE namespace=? ORDER BY revision", (namespace,)).fetchall()
+        if revision == 0:
+            if events or snapshot.get("last_event_id") is not None:
+                raise PersistenceError("initial lab state conflicts with event history")
+            return snapshot
+        if len(events) != revision:
+            raise PersistenceError("lab event history is incomplete")
+        for expected, event in enumerate(events, 1):
+            request = self._json(event["request_json"], "lab event request")
+            result = self._json(event["result_json"], "lab event result")
+            event_snapshot = self._json(event["snapshot_json"], "lab event snapshot")
+            digest = hashlib.sha256(canonical(request).encode("utf-8")).hexdigest()
+            if (event["revision"] != expected or request.get("namespace") != namespace
+                    or request.get("revision") != expected or request.get("event_id") != event["event_id"]
+                    or event["payload_sha256"] != digest
+                    or event_snapshot.get("namespace") != namespace
+                    or event_snapshot.get("revision") != expected
+                    or event_snapshot.get("last_event_id") != event["event_id"]
+                    or not isinstance(result, dict)):
+                raise PersistenceError("lab event identity, payload, or revision chain is invalid")
+        latest = events[-1]
+        if (latest["event_id"] != snapshot.get("last_event_id")
+                or self._json(latest["snapshot_json"], "latest lab event snapshot") != snapshot):
+            raise PersistenceError("lab snapshot does not match its committed event")
         return snapshot
 
     def lab_latest_event(self, namespace: str) -> dict[str, Any] | None:
@@ -549,6 +634,12 @@ class EventStore:
                     raise ConflictError("lab event ID has a different payload")
                 live = db.execute("SELECT revision,snapshot_json FROM lab_states WHERE namespace=?",
                                   (namespace,)).fetchone()
+                if live:
+                    try:
+                        self._validate_lab_history(db, namespace, live)
+                    except PersistenceError:
+                        db.execute("ROLLBACK")
+                        raise
                 committed_snapshot = self._json(old["snapshot_json"], "lab event snapshot")
                 if (not live or live["revision"] < old["revision"]
                         or self._json(live["snapshot_json"], "lab snapshot") != committed_snapshot):
@@ -568,11 +659,19 @@ class EventStore:
             if not live or live["revision"] + 1 != request["revision"]:
                 db.execute("ROLLBACK")
                 raise ConflictError("lab state is missing or stale")
+            try:
+                self._validate_lab_history(db, namespace, live)
+            except PersistenceError:
+                db.execute("ROLLBACK")
+                raise
             before = self._json(live["snapshot_json"], "lab snapshot")
-            prior = db.execute("SELECT revision,snapshot_json FROM lab_events WHERE namespace=? ORDER BY revision DESC LIMIT 1",
+            prior = db.execute("SELECT event_id,revision,snapshot_json FROM lab_events WHERE namespace=? ORDER BY revision DESC LIMIT 1",
                                (namespace,)).fetchone()
-            if prior and (prior["revision"] != live["revision"]
-                          or self._json(prior["snapshot_json"], "prior lab event snapshot") != before):
+            if ((live["revision"] == 0 and (prior is not None or before.get("last_event_id") is not None))
+                    or (live["revision"] > 0 and (prior is None
+                        or prior["revision"] != live["revision"]
+                        or prior["event_id"] != before.get("last_event_id")
+                        or self._json(prior["snapshot_json"], "prior lab event snapshot") != before))):
                 db.execute("ROLLBACK")
                 raise ConflictError("lab live state differs from the last committed event")
             result, after = reducer(before, request["action"])

@@ -51,7 +51,7 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         exports = [a for a in manifest["assets"] if a.get("role") == "portrait_review_export"]
         self.assertTrue(exports)
         self.assertTrue(all(a["approval"] == "pending" for a in exports))
-        self.assertEqual(manifest["review"]["state"], "OWNER_ART_REVIEWED_AND_CANON_PENDING")
+        self.assertEqual(manifest["review"]["state"], "OWNER_ART_APPROVED_RB05_SOURCE_IDENTITY_ACCEPTED_CANON_PENDING")
 
     def test_review_gallery_keeps_qa_sheets_out_of_character_asset_lists(self):
         manifest = json.loads((ROOT / "prototype/runemotion-m01/manifest-character-review-v001.json").read_text())
