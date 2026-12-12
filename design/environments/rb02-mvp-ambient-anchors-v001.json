@@ -1,0 +1,769 @@
+{
+  "schema": "rb02-ambient-anchors-mvp-v001",
+  "resource_id": "RB02-AMBIENTES-MVP",
+  "revision": "001",
+  "owner": "RB02",
+  "date": "2026-12-11",
+  "classification": "confirmed_scope",
+  "lifecycle": "candidate",
+  "approval": {
+    "state": "pending",
+    "scope": "art_and_integration",
+    "authority": "owner/RB11"
+  },
+  "canvas": [
+    410,
+    502
+  ],
+  "coordinates": "top-left x right y down; rect XYXY exclusive; offsets are crop origins not pivots",
+  "scope": [
+    "SC-posada-salon",
+    "santuario v002"
+  ],
+  "sources": [
+    {
+      "path": "design/environments/posada/salon/posada-salon-master-v001.png",
+      "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "approval": "master approved",
+      "integrity": "local SHA matches runtime manifest"
+    },
+    {
+      "path": "design/environments/santuario/v002/santuario-dia-410x502.png",
+      "sha256": "2064c47c4ad55233df1bbe8f865cd7f9cb837b0ea49181b2a260462fb5d58849",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "path": "design/environments/santuario/v002/santuario-noche-410x502.png",
+      "sha256": "ecec2024a41e9aa724786af43c75228d283111ed4b37a724f6adac57bc72fd52",
+      "dimensions": [
+        410,
+        502
+      ]
+    }
+  ],
+  "references": [
+    "docs/RB10_MVP_JUGABLE_01.md",
+    "docs/RB10_NEXUS_STUDIO_STANDARD_V001.md",
+    "design/DELIVERY_PROTOCOL.md",
+    "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json",
+    "docs/adventures/RB03/RB-A01-posada-cartas.md",
+    "prototype/runemotion-m01/manifest-a01-v001.json",
+    "prototype/runemotion-m01/manifest-sanctuary-v001.json",
+    "PR #72"
+  ],
+  "assets": [
+    {
+      "artifact_id": "posada-salon-410x502-v001.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-salon-410x502-v001.png",
+      "bytes": 392711,
+      "sha256": "8e5284d35753aa933794c806e760e5c25a6442c3ce1ffc672ca2842180bdfdca",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "map"
+    },
+    {
+      "artifact_id": "posada-rain-mask.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-rain-mask.png",
+      "bytes": 894,
+      "sha256": "499ad657cb7c51e193675ffb4e2a739763dcdb733a5eae210290f0a9987dda13",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "posada-rain-atlas.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-rain-atlas.png",
+      "bytes": 5629,
+      "sha256": "cdf036da8ccb171ce88c8e0b5670417e360479c5be80e700b927e6b911c26de3",
+      "dimensions": [
+        1872,
+        151
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "effect"
+    },
+    {
+      "artifact_id": "posada-fire-mask.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-fire-mask.png",
+      "bytes": 1405,
+      "sha256": "27bead4e39667c69663ed1c02a1f3f16dba856c19514a5fbf84e4dab3393ef7f",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "posada-fire-atlas.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-fire-atlas.png",
+      "bytes": 63831,
+      "sha256": "806df4f7dcfdb481b64d35728b45c80bce4eb30edd000bad7fbc48a7ce20794d",
+      "dimensions": [
+        576,
+        46
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "effect"
+    },
+    {
+      "artifact_id": "posada-steam-zone.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-zone.png",
+      "bytes": 396,
+      "sha256": "25f6d8304d2da6c20889c715f3bb5c3215b26bae7747bc44adf19d7f09c88925",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "posada-steam-atlas.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-atlas.png",
+      "bytes": 6292,
+      "sha256": "f4ef31ab99106bbe0a148e73cc4a4e739729c2e49adc5f2450e78196d4865779",
+      "dimensions": [
+        216,
+        30
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "effect"
+    },
+    {
+      "artifact_id": "posada-lantern-mask.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-lantern-mask.png",
+      "bytes": 606,
+      "sha256": "4ddd10baf5e29d15fe0b1260cd2db5d15d59bc60cdbf2c4766d21a31a12540b6",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "posada-lantern-atlas.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-lantern-atlas.png",
+      "bytes": 12963,
+      "sha256": "ed2e4326bc550013352ab368ecea41f455c5751ed7fdf69f358446ecc68039c0",
+      "dimensions": [
+        276,
+        20
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "effect"
+    },
+    {
+      "artifact_id": "posada-ambient-preview.gif",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.gif",
+      "bytes": 2414817,
+      "sha256": "f4f42582e0fbba18923358ca34d46892a1c6277d70b804a83510055a7843ab7f",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "preview"
+    },
+    {
+      "artifact_id": "posada-ambient-preview.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.png",
+      "bytes": 392540,
+      "sha256": "13233570560cf320f77b53ad2b437c8f4b063b3e3b2416b4753a378a4b732092",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "preview"
+    },
+    {
+      "artifact_id": "posada-steam-diagnostic.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-diagnostic.png",
+      "bytes": 442968,
+      "sha256": "016e2558c147a9ec7c63353fe85ebc3962b90b8d7f3df2e4bd176524226d2aa3",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "preview"
+    },
+    {
+      "artifact_id": "posada-cues-review.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/posada-cues-review.png",
+      "bytes": 33949,
+      "sha256": "5c80c8e2ee60845fd83671775359056ad211dfa17b3e5d5266862ab4afdca714",
+      "dimensions": [
+        760,
+        230
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "preview"
+    },
+    {
+      "artifact_id": "manifest.json",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/manifest.json",
+      "bytes": 6873,
+      "sha256": "42ed4d68a6450a8eef0d8ed47201ef68dc7eb0daad3ef21a0e5ead12d29d14c6",
+      "dimensions": null,
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "manifest"
+    },
+    {
+      "artifact_id": "RB02_AMBIENTES_MVP_V001.zip",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/RB02_AMBIENTES_MVP_V001.zip",
+      "bytes": 4755766,
+      "sha256": "eda700d8c23f969c8c5c2d9cf6b88201abd08b2aad98c40d999fb2cd36750899",
+      "dimensions": null,
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "package"
+    },
+    {
+      "artifact_id": "santuario-floor-mask.png",
+      "store": "drive",
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-floor-mask.png",
+      "bytes": 770,
+      "sha256": "81e1e435d57c97799edb9e088d99a841256bef9d13155d139bfbc941b392efa0",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "santuario-obstacle-mask.png",
+      "store": "drive",
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-obstacle-mask.png",
+      "bytes": 1077,
+      "sha256": "08e54905287ead07fe642ca166aac3ea36194027b87207953b209dd8f4edaf20",
+      "dimensions": [
+        410,
+        502
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "mask"
+    },
+    {
+      "artifact_id": "santuario-anchor-review.png",
+      "store": "drive",
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-anchor-review.png",
+      "bytes": 1012123,
+      "sha256": "c27bc6a234cdd2856e98b8460d9d965bdc6b23fd6eafd322c88327108261c8b7",
+      "dimensions": [
+        1640,
+        1004
+      ],
+      "integrity": "local_sha256_computed; remote_size_verified",
+      "availability": "available",
+      "role": "preview"
+    }
+  ],
+  "posada": {
+    "native_background": "design/environments/posada/salon/ambient-v001/posada-salon-410x502-v001.png",
+    "source_transform": "Pillow ImageOps.fit center crop LANCZOS no distortion",
+    "anchors": {
+      "fire": [
+        54,
+        211
+      ],
+      "upper_window": [
+        289,
+        48
+      ],
+      "lower_window": [
+        161,
+        165
+      ],
+      "visible_mug_diagnostic": [
+        69,
+        241
+      ],
+      "table_surface": [
+        81,
+        250
+      ],
+      "counter": [
+        333,
+        204
+      ],
+      "quest_chair": null,
+      "quest_milk_bowl": null,
+      "lintel_story_line": null
+    },
+    "layers": [
+      {
+        "id": "rain",
+        "atlas": "design/environments/posada/salon/ambient-v001/posada-rain-atlas.png",
+        "mask": "design/environments/posada/salon/ambient-v001/posada-rain-mask.png",
+        "rect_xyxy": [
+          151,
+          26,
+          307,
+          177
+        ],
+        "offset_xy": [
+          151,
+          26
+        ],
+        "cell": [
+          156,
+          151
+        ],
+        "frames": 12,
+        "frame_delay_ms": 100,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "loop": true,
+        "alpha": "RGBA",
+        "scale": 1,
+        "gate": "S01/S02/03B only if rain context; omit END absent confirmed weather",
+        "mutates_game_state": false
+      },
+      {
+        "id": "fire",
+        "atlas": "design/environments/posada/salon/ambient-v001/posada-fire-atlas.png",
+        "mask": "design/environments/posada/salon/ambient-v001/posada-fire-mask.png",
+        "rect_xyxy": [
+          30,
+          173,
+          78,
+          219
+        ],
+        "offset_xy": [
+          30,
+          173
+        ],
+        "cell": [
+          48,
+          46
+        ],
+        "frames": 12,
+        "frame_delay_ms": 100,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "loop": true,
+        "alpha": "RGBA",
+        "scale": 1,
+        "gate": "existing hearth visible",
+        "mutates_game_state": false
+      },
+      {
+        "id": "steam",
+        "atlas": "design/environments/posada/salon/ambient-v001/posada-steam-atlas.png",
+        "mask": "design/environments/posada/salon/ambient-v001/posada-steam-zone.png",
+        "rect_xyxy": [
+          61,
+          214,
+          79,
+          244
+        ],
+        "offset_xy": [
+          61,
+          214
+        ],
+        "cell": [
+          18,
+          30
+        ],
+        "frames": 12,
+        "frame_delay_ms": 100,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "loop": true,
+        "alpha": "RGBA",
+        "scale": 1,
+        "gate": "OFF until actual hot vessel confirmed and visually bound",
+        "mutates_game_state": false
+      },
+      {
+        "id": "lantern",
+        "atlas": "design/environments/posada/salon/ambient-v001/posada-lantern-atlas.png",
+        "mask": "design/environments/posada/salon/ambient-v001/posada-lantern-mask.png",
+        "rect_xyxy": [
+          23,
+          240,
+          46,
+          260
+        ],
+        "offset_xy": [
+          23,
+          240
+        ],
+        "cell": [
+          23,
+          20
+        ],
+        "frames": 12,
+        "frame_delay_ms": 100,
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "loop": true,
+        "alpha": "RGBA",
+        "scale": 1,
+        "gate": "existing lamp, optional",
+        "mutates_game_state": false
+      }
+    ],
+    "composition": [
+      "native background",
+      "ambient layers in image coordinates",
+      "actor/portrait if applicable",
+      "screen shade",
+      "HUD/story/controls"
+    ],
+    "reduce_motion": "hide ambient overlays or hold original; no narrative consequences",
+    "fallback": "original background unchanged",
+    "quest_prop_binding": "NOT_VERIFIED; no letter/opening/dintel effect; no false milk/consumption",
+    "runtime_ui": "RB11 must use same 410x502 content box for native background and overlays; current object-fit cover + border may introduce offset; test screen shade and text occlusion"
+  },
+  "sanctuary": {
+    "anchors": [
+      [
+        150,
+        310
+      ],
+      [
+        260,
+        310
+      ]
+    ],
+    "walk_segment": [
+      [
+        150,
+        310
+      ],
+      [
+        260,
+        310
+      ]
+    ],
+    "source": "runtime manifest v001",
+    "scale": 2,
+    "cell": [
+      96,
+      112
+    ],
+    "pivot": [
+      48,
+      108
+    ],
+    "placement": "anchor minus (96,216)",
+    "floor_polygon": [
+      [
+        55,
+        288
+      ],
+      [
+        350,
+        288
+      ],
+      [
+        353,
+        359
+      ],
+      [
+        333,
+        393
+      ],
+      [
+        320,
+        420
+      ],
+      [
+        85,
+        420
+      ],
+      [
+        66,
+        389
+      ],
+      [
+        52,
+        351
+      ]
+    ],
+    "obstacle_polygons": [
+      [
+        [
+          138,
+          218
+        ],
+        [
+          302,
+          218
+        ],
+        [
+          296,
+          260
+        ],
+        [
+          160,
+          272
+        ],
+        [
+          139,
+          254
+        ]
+      ],
+      [
+        [
+          0,
+          365
+        ],
+        [
+          40,
+          368
+        ],
+        [
+          80,
+          425
+        ],
+        [
+          80,
+          502
+        ],
+        [
+          0,
+          502
+        ]
+      ],
+      [
+        [
+          355,
+          361
+        ],
+        [
+          410,
+          351
+        ],
+        [
+          410,
+          502
+        ],
+        [
+          329,
+          502
+        ],
+        [
+          333,
+          426
+        ]
+      ]
+    ],
+    "mask_semantics": "technical screen space floor and obstacle approximations; not foreground alpha mask",
+    "read": "existing seated-on-floor pose, book baked; no table attach",
+    "rest": "seat/rock integrated; no bench attach",
+    "layering": "actor above rear table at anchor; no verified foreground crossing; no mask as occluder",
+    "table_attachment": null,
+    "taburete_attachment": null,
+    "altar_attachment": null,
+    "qa": {
+      "support_screen_cases": 2728,
+      "failed": 0,
+      "clips": [
+        "idle-v014",
+        "walk-v014",
+        "read-v016",
+        "rest-v016"
+      ],
+      "registration": [
+        {
+          "point": [
+            85,
+            139
+          ],
+          "correlation": 0.8616,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            235,
+            128
+          ],
+          "correlation": 0.7962,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            220,
+            224
+          ],
+          "correlation": 0.9033,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            110,
+            275
+          ],
+          "correlation": 0.7413,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            340,
+            268
+          ],
+          "correlation": 0.8565,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            205,
+            341
+          ],
+          "correlation": 0.7947,
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "point": [
+            285,
+            398
+          ],
+          "correlation": 0.6683,
+          "delta": [
+            0,
+            0
+          ]
+        }
+      ],
+      "limit": "support alpha bottom row and screen containment only; not physical route, animation seam or perception"
+    }
+  },
+  "qa": {
+    "ambient_alpha_containment": {
+      "pass": 48,
+      "fail": 0
+    },
+    "unique_nonempty_frames_per_atlas": 12,
+    "gif_frames": 12,
+    "gif_delay_ms": 100,
+    "zip_crc": "PASS 19 entries",
+    "qa_detail": "design/environments/posada/salon/ambient-v001/RB02_AMBIENTES_MVP_V001.zip!/qa.json",
+    "remote_hash": "not independently compared",
+    "drive_retry_duplicates": "two retry copies renamed historical, not listed as active assets",
+    "perceptual_motion": "NOT_VERIFIED",
+    "runtime": "NOT_VERIFIED",
+    "physical": "NOT_VERIFIED"
+  },
+  "production": {
+    "blocked": false,
+    "exported": true,
+    "integrated": false,
+    "scope": "candidate PNG masks and atlases only, not production gameplay"
+  }
+}
