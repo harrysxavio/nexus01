@@ -25,9 +25,10 @@
       "profile": "npc_expression_source_887",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-005:expression:cordial:v001",
@@ -42,9 +43,10 @@
       "profile": "runtime_portrait_128",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-005:expression:seria:v001",
@@ -59,9 +61,10 @@
       "profile": "npc_expression_source_887",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-005:expression:seria:v001",
@@ -76,9 +79,10 @@
       "profile": "runtime_portrait_128",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:reconocimiento:v001",
@@ -229,9 +233,10 @@
       "profile": "declared_actor_cell",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-032:sprite-first-base:v001",
@@ -331,9 +336,10 @@
       "profile": "declared_actor_cell",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-049:anticipacion:v003",
@@ -365,9 +371,10 @@
       "profile": "declared_actor_cell",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-032:sprite-first-base:v002",
@@ -518,9 +525,10 @@
       "profile": "declared_actor_cell",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-049:sprite-first-base:v001",
@@ -552,9 +560,10 @@
       "profile": "npc_expression_source_887",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:reconocimiento:v002",
@@ -569,9 +578,10 @@
       "profile": "runtime_portrait_128",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:reconocimiento:v002",
@@ -586,9 +596,10 @@
       "profile": "qa_reference_own_dimensions",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:incertidumbre:v004",
@@ -603,9 +614,10 @@
       "profile": "npc_expression_source_887",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:incertidumbre:v004",
@@ -620,9 +632,10 @@
       "profile": "runtime_portrait_128",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05-006:expression:incertidumbre:v004",
@@ -637,9 +650,10 @@
       "profile": "qa_reference_own_dimensions",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     },
     {
       "record_id": "RB05:ivar-owner-correction-review:v001",
@@ -654,9 +668,17 @@
       "profile": "qa_reference_own_dimensions",
       "local_decoded_dimensions": "PASS",
       "local_sha_and_bytes": "PASS",
-      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "remote_receipt": "DRIVE_READBACK_SHA256_BYTES_DIMENSIONS_PASS",
       "visual_lock": "separate per record",
-      "physical": "NOT_VERIFIED"
+      "physical": "NOT_VERIFIED",
+      "receipt_evidence": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
     }
-  ]
+  ],
+  "latest_reconciliation": {
+    "source_state_blob": "16a788e255ca293b947104394f3756a640a6779a",
+    "override_files_readback": 15,
+    "additional_neutral_masters_readback": 2,
+    "report": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md",
+    "studio_receipt": "NOT_VERIFIED"
+  }
 }
