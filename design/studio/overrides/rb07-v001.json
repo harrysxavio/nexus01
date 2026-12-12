@@ -1,0 +1,199 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB07:history:63c63d0387447afc",
+      "resource_id": "63c63d0387447afcd92de77c6a71c8af060d6424c9147c9951c80aa0f4f94377",
+      "discipline": "RB07",
+      "category": "combat",
+      "title": "context-v003-overlay-410x502.png",
+      "revision": "v003",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "design/combat/rb07/runemotion-m01/README.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "existing",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/ola3/context-v003-overlay-410x502.png",
+          "sha256": "88dddc0708282b7fd1be70250a92979854cedd1bbf97db2f69e2d541b445a24d",
+          "bytes": 161452,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/qa-ola3-v003.json",
+          "commit": "efb2d4513300fc0bc0d105ce76c9c03a6d2d2224"
+        },
+        {
+          "kind": "commit",
+          "locator": "e8ac35765a6b4c081a5bccd202f4ca07a8c9bd42"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/combat/rb07/runemotion-m01/README.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Same existing catalog ID/path/SHA; preserve original, no new asset or owner art review. Historical technical reference only."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "410×502, original QA SHA/bytes and Studio receipt exact match; not a fresh image decode.",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/combat/rb07/runemotion-m01/qa-ola3-v003.json",
+              "commit": "efb2d4513300fc0bc0d105ce76c9c03a6d2d2224"
+            },
+            {
+              "kind": "commit",
+              "locator": "e8ac35765a6b4c081a5bccd202f4ca07a8c9bd42"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "design/combat/rb07/runemotion-m01/README.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Superseded by CONTEXTO v004; Archivo técnico, do not promote or duplicate."
+      ]
+    },
+    {
+      "record_id": "RB07:history:220c25fed005671e",
+      "resource_id": "220c25fed005671e319d9f16d0e541220d86576a9f7d2b949e28c1675461152e",
+      "discipline": "RB07",
+      "category": "combat",
+      "title": "context-v003-preview-410x502.png",
+      "revision": "v003",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "design/combat/rb07/runemotion-m01/README.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "existing",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/ola3/context-v003-preview-410x502.png",
+          "sha256": "0532241561964813185fdba09b08c76bfc156bc262fcb3e995b85af9e6853e17",
+          "bytes": 160759,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/qa-ola3-v003.json",
+          "commit": "efb2d4513300fc0bc0d105ce76c9c03a6d2d2224"
+        },
+        {
+          "kind": "commit",
+          "locator": "e8ac35765a6b4c081a5bccd202f4ca07a8c9bd42"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/combat/rb07/runemotion-m01/README.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Same existing catalog ID/path/SHA; preserve original, no new asset or owner art review. Historical technical reference only."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "410×502, original QA SHA/bytes and Studio receipt exact match; not a fresh image decode.",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/combat/rb07/runemotion-m01/qa-ola3-v003.json",
+              "commit": "efb2d4513300fc0bc0d105ce76c9c03a6d2d2224"
+            },
+            {
+              "kind": "commit",
+              "locator": "e8ac35765a6b4c081a5bccd202f4ca07a8c9bd42"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "design/combat/rb07/runemotion-m01/README.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Superseded by CONTEXTO v004; Archivo técnico, do not promote or duplicate."
+      ]
+    }
+  ]
+}
