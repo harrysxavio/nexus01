@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from rm09_bridge import EngineError, RM09Bridge, SESSION_RE
+from review_center import review_center_data, record_status
 
 
 APP_DIR = Path(__file__).resolve().parent
@@ -92,6 +93,8 @@ class StudioApplication:
         self.frame_extract_lock = threading.Lock()
         self.sync_guard = threading.Lock()
         self.sync_thread: threading.Thread | None = None
+        self.review_artifact_paths: dict[str, Path] = {}
+        self.review_artifact_paths_lock = threading.RLock()
         self.catalog_cache: dict[str, Any] | None = None
         self.catalog_mtime_ns = -1
         build_hash = hashlib.sha256()
@@ -159,7 +162,7 @@ class StudioApplication:
                     source TEXT NOT NULL,
                     revision TEXT,
                     decision TEXT NOT NULL CHECK(decision IN ('pending','candidate','approved','rejected')),
-                    scope TEXT NOT NULL CHECK(scope IN ('art','narrative','functional','technical','reference','not_applicable','unknown')),
+                    scope TEXT NOT NULL CHECK(scope IN ('art','perceptual','narrative','functional','technical','reference','not_applicable','unknown')),
                     justification TEXT NOT NULL,
                     evidence_reference TEXT,
                     prior_decision_id INTEGER,
@@ -198,7 +201,75 @@ class StudioApplication:
                 );
             """)
             self.migrate_review_metadata(conn)
+            self.migrate_review_center(conn)
         os.chmod(self.db_path, 0o600)
+
+    def migrate_review_center(self, conn: sqlite3.Connection) -> None:
+        """Add append-only follow-up events and perceptual decisions to the existing private DB."""
+        request_columns = {row[1] for row in conn.execute("PRAGMA table_info(correction_requests)")}
+        decision_sql = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='review_decisions'").fetchone()[0]
+        needs_decision_rebuild = "'perceptual'" not in decision_sql
+        needs_status_table = not conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='correction_status_events'").fetchone()
+        additions = [(name, sql) for name, sql in (
+            ("request_type", "TEXT NOT NULL DEFAULT 'asset_correction'"),
+            ("category", "TEXT"),
+        ) if name not in request_columns]
+        if not additions and not needs_decision_rebuild and not needs_status_table:
+            return
+        backup_path = self.state_dir / f"studio.sqlite3.pre-review-center-{int(datetime.now().timestamp())}.bak"
+        target = sqlite3.connect(backup_path)
+        try:
+            conn.backup(target)
+        finally:
+            target.close()
+        os.chmod(backup_path, 0o600)
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            for name, sql in additions:
+                conn.execute(f"ALTER TABLE correction_requests ADD COLUMN {name} {sql}")
+            if needs_decision_rebuild:
+                conn.execute("DROP INDEX IF EXISTS decision_asset_idx")
+                conn.execute("ALTER TABLE review_decisions RENAME TO review_decisions_pre_perceptual")
+                conn.execute("""CREATE TABLE review_decisions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    asset_id TEXT NOT NULL,
+                    artifact_sha256 TEXT NOT NULL,
+                    source_path TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    revision TEXT,
+                    decision TEXT NOT NULL CHECK(decision IN ('pending','candidate','approved','rejected')),
+                    scope TEXT NOT NULL CHECK(scope IN ('art','perceptual','narrative','functional','technical','reference','not_applicable','unknown')),
+                    justification TEXT NOT NULL,
+                    evidence_reference TEXT,
+                    prior_decision_id INTEGER,
+                    principal TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )""")
+                conn.execute("""INSERT INTO review_decisions
+                    SELECT id,asset_id,artifact_sha256,source_path,source,revision,decision,scope,
+                           justification,evidence_reference,prior_decision_id,principal,created_at
+                    FROM review_decisions_pre_perceptual""")
+                conn.execute("DROP TABLE review_decisions_pre_perceptual")
+                conn.execute("CREATE INDEX decision_asset_idx ON review_decisions(asset_id, artifact_sha256, id DESC)")
+            conn.execute("""CREATE TABLE IF NOT EXISTS correction_status_events (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                correction_id INTEGER NOT NULL,
+                state TEXT NOT NULL CHECK(state IN ('pending_assignment','assigned','in_progress','blocked','ready_for_review','closed_by_approval')),
+                responsible TEXT,
+                note TEXT NOT NULL,
+                linked_asset_id TEXT,
+                linked_revision TEXT,
+                linked_sha256 TEXT,
+                evidence_reference TEXT,
+                principal TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )""")
+            conn.execute("CREATE INDEX IF NOT EXISTS correction_status_idx ON correction_status_events(correction_id, id DESC)")
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
 
     def migrate_review_metadata(self, conn: sqlite3.Connection) -> None:
         required = {
@@ -1231,10 +1302,32 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             events.sort(key=lambda event: (event["created_at"], event["id"]), reverse=True)
             self.send_json(HTTPStatus.OK, {"events": self.app.review_projection(events[:200])})
             return
+        if path == "/api/v1/review-center":
+            self.send_json(HTTPStatus.OK, review_center_data(self.app))
+            return
+        if path.startswith("/api/v1/review-center/files/"):
+            digest = path.rsplit("/", 1)[-1]
+            if not HEX_RE.fullmatch(digest):
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+                return
+            with self.app.review_artifact_paths_lock:
+                target = self.app.review_artifact_paths.get(digest)
+            if target is None or not target.is_file():
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso sin SHA verificado en el Centro de revisión."})
+                return
+            self.send_file(target, MIME.get(target.suffix.lower(), "application/octet-stream"))
+            return
         if path == "/api/v1/reviews/export.json":
+            with self.app.connect() as conn:
+                status_events = self.app.review_projection([
+                    {**dict(row), "asset_id": f"correction:{row['correction_id']}",
+                     "kind": "correction_status", "value": row["note"]}
+                    for row in conn.execute("SELECT * FROM correction_status_events ORDER BY id").fetchall()
+                ])
             self.send_json(HTTPStatus.OK, {"exported_at": utc_now(), "project_approval": False,
                                            "observations": self.app.review_projection(self.app.review_events(limit=10000)),
                                            "correction_requests": self.app.review_projection(self.app.corrections(limit=10000)),
+                                           "correction_status_events": status_events,
                                            "owner_decisions": self.app.review_projection(self.app.decisions(limit=10000))})
             return
         if path == "/api/v1/catalog/download.json":
@@ -1587,6 +1680,20 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/corrections":
             self.post_correction(data)
             return
+        if path == "/api/v1/corrections/status":
+            try:
+                saved = record_status(self.app, data, self.principal())
+            except LookupError as exc:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
+                return
+            except ValueError as exc:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+            except sqlite3.Error:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "No se pudo guardar el seguimiento."})
+                return
+            self.send_json(HTTPStatus.CREATED, saved)
+            return
         if path == "/api/v1/decisions":
             self.post_decision(data)
             return
@@ -1719,13 +1826,31 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id, "kind": kind, "value": value})
 
     def post_correction(self, data: dict[str, Any]) -> None:
+        request_type = data.get("request_type", "asset_correction")
         asset_id = data.get("asset_id")
         value = data.get("value")
-        if not isinstance(asset_id, str) or not self.app.asset(asset_id):
-            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
-            return
         if not isinstance(value, str) or not value.strip() or len(value.strip()) > 4000:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La solicitud debe tener entre 1 y 4000 caracteres."})
+            return
+        if request_type == "general":
+            from review_center import GENERAL_CATEGORIES
+            category = data.get("category")
+            if category not in GENERAL_CATEGORIES:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Selecciona una categoría válida."})
+                return
+            asset_id = f"general:{uuid.uuid4()}"
+            with self.app.connect() as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                cursor = conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,request_type,category) VALUES(?,?,?,?,?,?)",
+                             (asset_id, value.strip(), self.principal(), utc_now(), "general", category))
+            self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id,
+                                                "id": cursor.lastrowid, "kind": "general_request", "category": category})
+            return
+        if request_type != "asset_correction":
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Tipo de solicitud inválido."})
+            return
+        if not isinstance(asset_id, str) or not self.app.asset(asset_id):
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
             return
         asset = self.app.asset(asset_id)
         if (data.get("artifact_sha256") != asset.get("sha256")
@@ -1734,11 +1859,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision) VALUES(?,?,?,?,?,?,?,?)",
+            cursor = conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type,category) VALUES(?,?,?,?,?,?,?,?,?,?)",
                          (asset_id, value.strip(), self.principal(), utc_now(), asset.get("sha256"),
-                          asset.get("source_path"), asset.get("source"), asset.get("version")))
+                          asset.get("source_path"), asset.get("source"), asset.get("version"),
+                          "asset_correction", asset.get("category")))
         self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id,
-                                           "kind": "correction_request", "value": value.strip()})
+                                           "id": cursor.lastrowid, "kind": "correction_request", "value": value.strip()})
 
     def post_decision(self, data: dict[str, Any]) -> None:
         asset_id = data.get("asset_id")
@@ -1750,7 +1876,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         justification = data.get("justification")
         evidence = data.get("evidence_reference")
         allowed_decisions = {"pending", "candidate", "approved", "rejected"}
-        allowed_scopes = {"art", "narrative", "functional", "technical", "reference", "not_applicable", "unknown"}
+        allowed_scopes = {"art", "perceptual", "narrative", "functional", "technical", "reference", "not_applicable", "unknown"}
         if decision not in allowed_decisions or scope not in allowed_scopes:
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Decisión o alcance inválido."})
             return
@@ -1782,6 +1908,18 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                           asset.get("source") or "package", asset.get("version"),
                           decision, scope, justification.strip(), evidence or None, previous_id,
                           self.principal(), utc_now()))
+            if decision == "approved":
+                ready = conn.execute("""SELECT e.correction_id,e.evidence_reference FROM correction_status_events e
+                    WHERE e.state='ready_for_review' AND e.linked_asset_id=? AND e.linked_revision=?
+                    AND e.linked_sha256=? AND e.id=(SELECT MAX(latest.id) FROM correction_status_events latest
+                        WHERE latest.correction_id=e.correction_id)""",
+                    (asset_id, asset.get("version"), asset.get("sha256"))).fetchall()
+                for item in ready:
+                    conn.execute("INSERT INTO correction_status_events(correction_id,state,responsible,note,linked_asset_id,linked_revision,linked_sha256,evidence_reference,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                        (item["correction_id"], "closed_by_approval", None,
+                         f"Cerrada por decisión explícita aprobada en alcance {scope}.", asset_id,
+                         asset.get("version"), asset.get("sha256"), evidence or item["evidence_reference"],
+                         self.principal(), utc_now()))
         self.send_json(HTTPStatus.CREATED, {"saved": True, "asset_id": asset_id, "decision": decision, "scope": scope,
                                            "artifact_sha256": asset["sha256"], "project_approval_changed": False})
 
