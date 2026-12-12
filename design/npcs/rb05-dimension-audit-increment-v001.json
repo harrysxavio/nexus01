@@ -1,0 +1,662 @@
+{
+  "schema": "rb05-dimension-audit-increment-v001",
+  "issue": 106,
+  "scope": "Three existing RB05 Studio overrides, local copies including exact-hash aliases, plus seven newly published Ivar PNGs. Not entire RB05/Studio catalog.",
+  "source_state_blob": "33d2751cfc66e0acc31a78dd4c1c34965750118a",
+  "contract": "design/studio/resource-dimension-contract-v001.json",
+  "display_slot_rule": "112×112 presentation of 128×128 runtime portrait; no redundant 112 export",
+  "counts": {
+    "local_pass": 38,
+    "prior": 31,
+    "new": 7,
+    "global": "NOT_VERIFIED"
+  },
+  "entries": [
+    {
+      "record_id": "RB05-005:expression:cordial:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-master.png",
+      "role": "pose",
+      "sha256": "185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af",
+      "bytes": 1011217,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-005:expression:cordial:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-128.png",
+      "role": "sprite",
+      "sha256": "9938f51ddf50ff439d102c6b4a7e7f5637f9cdcd3b015d3f0a60cf0f4d5b56ba",
+      "bytes": 29160,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-005:expression:seria:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-master.png",
+      "role": "pose",
+      "sha256": "40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42",
+      "bytes": 1010834,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-005:expression:seria:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-128.png",
+      "role": "sprite",
+      "sha256": "90a9a9e1572dcbec01679f8cea6eae1e70095041d657ffe392e538c8bad0bb89",
+      "bytes": 29151,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png",
+      "role": "pose",
+      "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+      "bytes": 1020456,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-128.png",
+      "role": "sprite",
+      "sha256": "4bdbfae7e9648bb9a82161e35be48789ec90bdc26214f6b248411d84db59ffb4",
+      "bytes": 29709,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v001-master.png",
+      "role": "pose",
+      "sha256": "4d0a02391b07cf13c1f554cd18d4b9020d4308ed94390d455992c4a03ffa7e23",
+      "bytes": 1020889,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v001-128.png",
+      "role": "sprite",
+      "sha256": "2432bc862ccaec596e17d862bd985d5bd20a98253ba7cddc88b8b62b7b09fb53",
+      "bytes": 29647,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:A01:expressions-review:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-expresiones-comparativa-v001.png",
+      "role": "evidence",
+      "sha256": "49f14518fe863823a6758afecc6885c73a17fed36226076f0460b9df7226b9aa",
+      "bytes": 538789,
+      "dimensions": [
+        1200,
+        916
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:A01:expressions-review:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/a01-expresiones-128-v001.png",
+      "role": "evidence",
+      "sha256": "6f5000794e5db2f13728831c7b9343717d50e1b5621a7546c9bbb1612473c291",
+      "bytes": 70542,
+      "dimensions": [
+        408,
+        296
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:anticipacion:v002",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-poses-referencia-v002.png",
+      "role": "evidence",
+      "sha256": "889248edb90ed73818b6b98aa83f3beff9b8aaf6afdb85fb0f0e77c8fbd4318a",
+      "bytes": 1731224,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:anticipacion:v002",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-anticipacion-v002.png",
+      "role": "pose",
+      "sha256": "646ad1acae040efff2335b3c60ceeef0f60154b451883a04723546a1926f11e0",
+      "bytes": 40536,
+      "dimensions": [
+        160,
+        256
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-060:sprite-first-base:v001",
+      "path": "design/enemies/capitan-cordon-rojo-qa/capitan-k0-v001.png",
+      "role": "pose",
+      "sha256": "74ac4b1807b87992840768e716adf5e268947c8624b5b1d9adc3941800a93d11",
+      "bytes": 42372,
+      "dimensions": [
+        160,
+        256
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-032:sprite-first-base:v001",
+      "path": "design/enemies/acechadores-ceniza-qa/acechador-k0-v001.png",
+      "role": "pose",
+      "sha256": "a5f1a2da9a8ef5ab89afb563832c59607d80a14d265ac7b5952d31c6bbfb345b",
+      "bytes": 32994,
+      "dimensions": [
+        192,
+        160
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v002-master.png",
+      "role": "pose",
+      "sha256": "846b9bc106309ea4b5d765644f25ce987fa4875582bc13a53281923dfc4fede9",
+      "bytes": 1020804,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v002-128.png",
+      "role": "sprite",
+      "sha256": "c896c8bc372f41735496f21edc448eabf30b63b2e2453fecf685d89ffa2919e0",
+      "bytes": 29648,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-qa-v002.png",
+      "role": "evidence",
+      "sha256": "433af1afcc74ca38200c8506b3f078e02ed818e9c1ff8a2578abe7bb0b99827d",
+      "bytes": 78861,
+      "dimensions": [
+        600,
+        440
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:bestiario-continuidad-review:v002",
+      "path": "design/enemies/bestiario-comparativa-v002.png",
+      "role": "evidence",
+      "sha256": "826a30d43a3353f71c5c42a86ac0d3bb23520313853614d415bfc255076ee47e",
+      "bytes": 244204,
+      "dimensions": [
+        960,
+        600
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:anticipacion:v003",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-anticipacion-v003.png",
+      "role": "pose",
+      "sha256": "178768ba766ca29428e7254b467974bad27dcda4b77bc691e8fa1600b7b8464f",
+      "bytes": 40558,
+      "dimensions": [
+        160,
+        256
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:anticipacion:v003",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-anticipacion-review-v003.png",
+      "role": "evidence",
+      "sha256": "bbcf0c620330f82abe7ae44e57c5f2ba9cb08633084495dafb12c330248fe974",
+      "bytes": 103418,
+      "dimensions": [
+        1120,
+        512
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-032:sprite-first-base:v002",
+      "path": "design/enemies/acechadores-ceniza-qa/acechador-k0-v002.png",
+      "role": "pose",
+      "sha256": "c461d698e95c6315b9f3cde13fff3f83c6cdcb2597779df275ff2c0ce1561b51",
+      "bytes": 32300,
+      "dimensions": [
+        192,
+        160
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-032:sprite-first-base:v002",
+      "path": "design/enemies/acechadores-ceniza-qa/acechador-k0-sombra-mask-v002.png",
+      "role": "mask",
+      "sha256": "f78dc34d6772339e3d4cbdf69a7ac8018e34e7ef9d480ae56c50b7006b7edf08",
+      "bytes": 234,
+      "dimensions": [
+        192,
+        160
+      ],
+      "profile": "mask_same_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-032:sprite-first-base:v002",
+      "path": "design/enemies/acechadores-ceniza-qa/acechador-shadow-review-v002.png",
+      "role": "evidence",
+      "sha256": "d8c157fad6074ea371e349d060b0fdccee1d94855f01bfc3b5d7252cd157fff8",
+      "bytes": 42076,
+      "dimensions": [
+        768,
+        340
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v003",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-master.png",
+      "role": "pose",
+      "sha256": "40a693e03609798d268c1b3d38ae8717dd135a1a8037a70aacabee588291ed0c",
+      "bytes": 1020090,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v003",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-128.png",
+      "role": "sprite",
+      "sha256": "9e6a1a3fca5282038d87765630cd8813f991c02e66ab1f9cc29808144242ebd1",
+      "bytes": 29666,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v003",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-review-v003.png",
+      "role": "evidence",
+      "sha256": "cea9811999db40d4bb325cb44923dd370257f603a554d983e8b85968e058aef2",
+      "bytes": 51747,
+      "dimensions": [
+        1024,
+        296
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:visual-lock-review:v003",
+      "path": "design/enemies/bestiario-revision-identidad-v003.png",
+      "role": "evidence",
+      "sha256": "0dd893ef1abe1329d1b630c442941c57963b0209bfc4ac125937f86f714ee809",
+      "bytes": 364802,
+      "dimensions": [
+        1120,
+        840
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:visual-lock-review:v003",
+      "path": "design/npcs/a01-portrait-candidates-v001/npc-revision-identidad-v003.png",
+      "role": "evidence",
+      "sha256": "0365b06072c649de227b49a74deb5e9580ea7d860f87f18b731eb4e0ab9e2b16",
+      "bytes": 103174,
+      "dimensions": [
+        1056,
+        580
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:sprite-first-base:v001",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-source-rgba-v001.png",
+      "role": "sprite",
+      "sha256": "7544b01ce121eac95b87442e6f88f7bd0cd681ca80e8f8fdadab4a1489f7a493",
+      "bytes": 173740,
+      "dimensions": [
+        260,
+        525
+      ],
+      "profile": "source_extraction_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:sprite-first-base:v001",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-k0-v001.png",
+      "role": "pose",
+      "sha256": "c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de",
+      "bytes": 40553,
+      "dimensions": [
+        160,
+        256
+      ],
+      "profile": "declared_actor_cell",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-049:sprite-first-base:v001",
+      "path": "design/enemies/centinela-cenizas-qa/centinela-k0-review-v001.png",
+      "role": "preview",
+      "sha256": "6070f529a4bddbb63237f6845193b36cdbb91a3c3ab1161cd5bc99af12f96658",
+      "bytes": 56503,
+      "dimensions": [
+        480,
+        768
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-master.png",
+      "role": "pose",
+      "sha256": "b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6",
+      "bytes": 1014331,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v002-128.png",
+      "role": "sprite",
+      "sha256": "7758df3c60c3b4f546fb3e815c5165c281df67901cdc5849b7516e8c23d13bac",
+      "bytes": 29650,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:reconocimiento:v002",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-reconocimiento-comparativa-410x502.png",
+      "role": "evidence",
+      "sha256": "1a14247f610806e60d4e85b89a2371353103b770ef598c0b64e7b0f0880938e1",
+      "bytes": 207457,
+      "dimensions": [
+        1290,
+        680
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v004",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-master.png",
+      "role": "pose",
+      "sha256": "d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c",
+      "bytes": 1016576,
+      "dimensions": [
+        887,
+        887
+      ],
+      "profile": "npc_expression_source_887",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v004",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v004-128.png",
+      "role": "sprite",
+      "sha256": "f15a1d5f6994a19cf59ae8d0dac50a446ce0b5beeefb048c3bde6856b35bf1dc",
+      "bytes": 29694,
+      "dimensions": [
+        128,
+        128
+      ],
+      "profile": "runtime_portrait_128",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05-006:expression:incertidumbre:v004",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-incertidumbre-comparativa-410x502.png",
+      "role": "evidence",
+      "sha256": "32c72923f9bbfae2fa044c8f2089b6b28eaa9aa252729ee4aeb44a38fa519e85",
+      "bytes": 203532,
+      "dimensions": [
+        1290,
+        680
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    },
+    {
+      "record_id": "RB05:ivar-owner-correction-review:v001",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-expresiones-comparativa-facial.png",
+      "role": "evidence",
+      "sha256": "35f762fe7dfcc90914d30270d26b27576adc2e8da37601da1aa16af1f4e4efa3",
+      "bytes": 164526,
+      "dimensions": [
+        800,
+        435
+      ],
+      "profile": "qa_reference_own_dimensions",
+      "local_decoded_dimensions": "PASS",
+      "local_sha_and_bytes": "PASS",
+      "remote_receipt": "NOT_VERIFIED_THIS_RUN",
+      "visual_lock": "separate per record",
+      "physical": "NOT_VERIFIED"
+    }
+  ]
+}
