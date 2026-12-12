@@ -1,7 +1,8 @@
 """Real-browser C08 playtest for a deployed private Studio instance.
 
-Set NEXUS_STUDIO_BASE_URL, NEXUS_STUDIO_TEST_IDENTITY,
-PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, and NEXUS_STUDIO_EVIDENCE_DIR.
+Set NEXUS_STUDIO_BASE_URL, PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, and
+NEXUS_STUDIO_EVIDENCE_DIR. Set NEXUS_STUDIO_TEST_IDENTITY only for an isolated
+loopback test server; omit it for Tailscale Serve, which supplies the identity.
 This script creates isolated A01 lab sessions in RM09; it does not write campaign state.
 """
 import asyncio
@@ -11,7 +12,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = os.environ["NEXUS_STUDIO_BASE_URL"].rstrip("/") + "/"
-IDENTITY = os.environ["NEXUS_STUDIO_TEST_IDENTITY"]
+IDENTITY = os.environ.get("NEXUS_STUDIO_TEST_IDENTITY")
 EVIDENCE = Path(os.environ["NEXUS_STUDIO_EVIDENCE_DIR"])
 BROWSER = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
 
@@ -60,8 +61,9 @@ async def begin_a01(page, entry="observe", feedback=None):
 
 async def check_branch(browser, name, action, expected_decision, expected_selector,
                        expected_first, expected_last, entry="observe"):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(f"page:{error}"))
@@ -143,8 +145,9 @@ async def check_branch(browser, name, action, expected_decision, expected_select
 
 
 async def check_approval_gallery(browser):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="portrait-review"]').click()
@@ -164,8 +167,9 @@ async def check_approval_gallery(browser):
 
 
 async def check_animation_and_skill_approval_galleries(browser):
+    headers = {"Tailscale-User-Login": IDENTITY} if IDENTITY else None
     context = await browser.new_context(viewport={"width": 1440, "height": 1000},
-                                       extra_http_headers={"Tailscale-User-Login": IDENTITY})
+                                       extra_http_headers=headers)
     page = await context.new_page()
     await page.goto(BASE, wait_until="networkidle")
     await page.locator('.nav-item[data-nav="lab"]').click()
