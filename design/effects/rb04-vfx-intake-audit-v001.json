@@ -1,0 +1,2287 @@
+{
+  "schema": "rb04-vfx-intake-audit-v001",
+  "source": {
+    "registry_path": "design/effects/v025/skills_registry.json",
+    "matrix_path": "design/effects/v025/integration-v025.json",
+    "receipt_blob": "16a788e255ca293b947104394f3756a640a6779a",
+    "receipt_manifest": {
+      "records": 1195,
+      "records_per_shard": 100,
+      "schema": "nexus-studio-receipt-shards-v001",
+      "shards": [
+        {
+          "path": "operational/receipts/a4c81a1c5f64aa033ea488f81fca40e5698f88422fa081c4e84f7b8e0e5844fc.json",
+          "records": 100,
+          "sha256": "a4c81a1c5f64aa033ea488f81fca40e5698f88422fa081c4e84f7b8e0e5844fc"
+        },
+        {
+          "path": "operational/receipts/a9952db0459e66cd2780b910765212144948e39e38a6d548d11a42ddc421beef.json",
+          "records": 100,
+          "sha256": "a9952db0459e66cd2780b910765212144948e39e38a6d548d11a42ddc421beef"
+        },
+        {
+          "path": "operational/receipts/beaafa5d241c9d344da0794c426261bdba06cd2caabf2dee31da8572f634bda4.json",
+          "records": 100,
+          "sha256": "beaafa5d241c9d344da0794c426261bdba06cd2caabf2dee31da8572f634bda4"
+        },
+        {
+          "path": "operational/receipts/e6e7c0f8b75b32179fd86c2a78dc4a3d3eacdc57283aebc999704ab3be109a02.json",
+          "records": 100,
+          "sha256": "e6e7c0f8b75b32179fd86c2a78dc4a3d3eacdc57283aebc999704ab3be109a02"
+        },
+        {
+          "path": "operational/receipts/cb8055e9efef485ba38d8e3820d52b7053321ab264581e24489c4f9fe1cecdc7.json",
+          "records": 100,
+          "sha256": "cb8055e9efef485ba38d8e3820d52b7053321ab264581e24489c4f9fe1cecdc7"
+        },
+        {
+          "path": "operational/receipts/e873a45c0e68aa7d3c91de6b89886b1a82d63e033dbba2efeb3193935c9cca93.json",
+          "records": 100,
+          "sha256": "e873a45c0e68aa7d3c91de6b89886b1a82d63e033dbba2efeb3193935c9cca93"
+        },
+        {
+          "path": "operational/receipts/223b16d42b6a399e01b4553ab313bddea90be63fa035ebb3f3ce5a39e2b67ab3.json",
+          "records": 100,
+          "sha256": "223b16d42b6a399e01b4553ab313bddea90be63fa035ebb3f3ce5a39e2b67ab3"
+        },
+        {
+          "path": "operational/receipts/157906cf21c333695ebc14836caa81a688bb7ab779aab91679cfbbb1337db0ef.json",
+          "records": 100,
+          "sha256": "157906cf21c333695ebc14836caa81a688bb7ab779aab91679cfbbb1337db0ef"
+        },
+        {
+          "path": "operational/receipts/6460d6b43bab323a80764c38a0edf0a74f325170cf98a5088381503ec471ad04.json",
+          "records": 100,
+          "sha256": "6460d6b43bab323a80764c38a0edf0a74f325170cf98a5088381503ec471ad04"
+        },
+        {
+          "path": "operational/receipts/2f5ffd1228443e5cb71b8cf86836cebe994f3eee69858ea38144f90436f9a565.json",
+          "records": 100,
+          "sha256": "2f5ffd1228443e5cb71b8cf86836cebe994f3eee69858ea38144f90436f9a565"
+        },
+        {
+          "path": "operational/receipts/dcc066a281dd9cbb15ab6dcdcc958bded884b0d92260d0b45c46b59973d86147.json",
+          "records": 100,
+          "sha256": "dcc066a281dd9cbb15ab6dcdcc958bded884b0d92260d0b45c46b59973d86147"
+        },
+        {
+          "path": "operational/receipts/6360654e16751750980cb7ab5b58ff247a4900581ad3a3a6fd1173b1193c1cb3.json",
+          "records": 95,
+          "sha256": "6360654e16751750980cb7ab5b58ff247a4900581ad3a3a6fd1173b1193c1cb3"
+        }
+      ]
+    },
+    "registry_receipt": "24e9da8e7f234ef477078b107e9ebf5c855f230ce7895d48345df4dada472c02",
+    "matrix_receipt": "e03bb6420d77ba6f4d4ee105cdbd7bb88a1e7415dc17e0deb4d02b11ed019153"
+  },
+  "scope": "Source manifests v025 declarations versus published studio receipts; not new local decoding except D03 separate report. No approval promotion, runtime authority, or new catalog.",
+  "rows": [
+    {
+      "skill_id": "G01",
+      "revision": "v002",
+      "art_direction": "direction_approved",
+      "registry_approval": "direction_approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        80,
+        145
+      ],
+      "frame_count": 18,
+      "duration_ms": 1790,
+      "frame_durations_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        130,
+        150
+      ],
+      "anchor": "recipient.ground",
+      "layer": "behind_and_foreground_masked",
+      "atlas": {
+        "path": "design/effects/v002/G01/G01_atlas.png",
+        "expected_sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+        "receipt_sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+        "bytes": 341328,
+        "dimensions": [
+          960,
+          480
+        ],
+        "frames": 1,
+        "studio_asset_id": "15b6dbcc0608af8c97565543bec11fb1b1b4381bd25473fd2c9efa456d0ff7e2",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v002/G01/G01_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "694e45a4e3cefba39d6c6a39b1a7f7fb7701a5aa7024ffc6a0a8b41920162dbc",
+        "bytes": 514475,
+        "dimensions": [
+          320,
+          320
+        ],
+        "frames": 18,
+        "studio_asset_id": "f61c085b0f9e86e2dd6d4c91b1e79795397bafb018b400d6bb85713927bc8754",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": false,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v002/G01/G01_manifest.json",
+        "expected_sha256": "16ee6fd5f51d75170c4baf54e5e4fb87d55030a53e342e4da6592b124f655e91",
+        "receipt_sha256": "16ee6fd5f51d75170c4baf54e5e4fb87d55030a53e342e4da6592b124f655e91",
+        "bytes": 1477,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "ac8a59888369dce08f1b2f758e3c6a998c1ff7b4760fb139713f10edc3f5f9b8",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G02",
+      "revision": "v003",
+      "art_direction": "direction_approved",
+      "registry_approval": "direction_approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "frame_count": 18,
+      "duration_ms": 1900,
+      "frame_durations_ms": [
+        70,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110,
+        110,
+        120,
+        150,
+        150,
+        110,
+        110,
+        100,
+        100,
+        100,
+        130
+      ],
+      "anchor": "recipient.ground",
+      "layer": "behind_and_foreground_masked",
+      "atlas": {
+        "path": "design/effects/v003/G02/G02_atlas.png",
+        "expected_sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+        "receipt_sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+        "bytes": 543446,
+        "dimensions": [
+          1152,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "6c05d180845b3258f2c7c2971bddeab593c14d025f655e0973c1b4c34690ae62",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v003/G02/G02_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "e2dbbe5e7ed9c0f767eb5ea1753bdb986c636b51558fba9d0f67c9708e996f42",
+        "bytes": 505342,
+        "dimensions": [
+          384,
+          384
+        ],
+        "frames": 18,
+        "studio_asset_id": "6bff43256090739ab5a2c02b6074effa91567b07e419160160ddb35c14de2d8c",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": false,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v003/G02/G02_manifest.json",
+        "expected_sha256": "300792f9730cfd0c05aa72051a5b4c9ebc5b25130290dbe960cc808d764a0cbd",
+        "receipt_sha256": "300792f9730cfd0c05aa72051a5b4c9ebc5b25130290dbe960cc808d764a0cbd",
+        "bytes": 2089,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "de5a621a1c44d507f167a26da2cbf1351688314945cd2936bb3aaa42c7f93435",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G03",
+      "revision": "v004",
+      "art_direction": "direction_approved",
+      "registry_approval": "direction_approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "frame_count": 18,
+      "duration_ms": 1810,
+      "frame_durations_ms": [
+        60,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        120,
+        160,
+        160,
+        120,
+        100,
+        100,
+        90,
+        90,
+        90,
+        60
+      ],
+      "anchor": "scene.marked_target",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v004/G03/G03_atlas.png",
+        "expected_sha256": "fbd23dd8e6bf905e79452d1789d6774e66aea64110f53e026d0c9dc88fe4f6a3",
+        "receipt_sha256": "fbd23dd8e6bf905e79452d1789d6774e66aea64110f53e026d0c9dc88fe4f6a3",
+        "bytes": 375398,
+        "dimensions": [
+          1152,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "ebb4a4383309e846bd586560573a70869668326acc4685fbc9933d909f259794",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v004/G03/G03_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "ccc03dc42ee07dc94100cefea4fe44bd2f3b8e01af5300e316660463098c4949",
+        "bytes": 149969,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 18,
+        "studio_asset_id": "dc93959d2816162b12d2fa2e50f16279c123d7ebc4f03712e9472c5fe7c87e4b",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v004/G03/G03_manifest.json",
+        "expected_sha256": "738c4514282307e2e70d2e86bcd1b26d996d857a996102bacedd616ee9d99d40",
+        "receipt_sha256": "738c4514282307e2e70d2e86bcd1b26d996d857a996102bacedd616ee9d99d40",
+        "bytes": 2330,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "93078d3240ec72863ab6b11c090ec9762eaf7198bdbba00ceb06ef77aeb2bd8b",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G04",
+      "revision": "v005",
+      "art_direction": "direction_approved",
+      "registry_approval": "direction_approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        166,
+        140
+      ],
+      "frame_count": 18,
+      "duration_ms": 1810,
+      "frame_durations_ms": [
+        60,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        120,
+        160,
+        160,
+        120,
+        100,
+        100,
+        90,
+        90,
+        90,
+        60
+      ],
+      "anchor": "scene.marked_target",
+      "layer": "directional_overlay",
+      "atlas": {
+        "path": "design/effects/v005/G04/G04_atlas.png",
+        "expected_sha256": "e276754b228bd4b8796abfbe87efa9b382f391532931038bd72d2d6f4535b54e",
+        "receipt_sha256": "e276754b228bd4b8796abfbe87efa9b382f391532931038bd72d2d6f4535b54e",
+        "bytes": 294237,
+        "dimensions": [
+          1152,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "8f57468be8dad808486b2ae196aa6c363ae90a773f91a66863fc30ef9f4299dc",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v005/G04/G04_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "233abd46abf79926e677dc8a2da35eb64feeb6cfacf2b3c6f5e29ee16d69f2b6",
+        "bytes": 122927,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 18,
+        "studio_asset_id": "a5fdddd2b0b280412eea1c9e2d2e97313b2088b82de771b4b8a8e7e24235d962",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v005/G04/G04_manifest.json",
+        "expected_sha256": "e2006f2c507d0c347d2651546a70b5f19b7419c31e5ea6f259601ed80f9ccc02",
+        "receipt_sha256": "e2006f2c507d0c347d2651546a70b5f19b7419c31e5ea6f259601ed80f9ccc02",
+        "bytes": 2590,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "27bfac242b310dd6dfa291e3846f3ef68b32b698236a52d4a891b8499fbe05dd",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G05",
+      "revision": "v006",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 18,
+      "duration_ms": 1810,
+      "frame_durations_ms": [
+        60,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        120,
+        160,
+        160,
+        120,
+        100,
+        100,
+        90,
+        90,
+        90,
+        60
+      ],
+      "anchor": "scene.marked_threat",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v006/G05/G05_atlas.png",
+        "expected_sha256": "c5d4273747f3b137b9bf0fc5373166ea64804350211f82b82f612db9f0650cf5",
+        "receipt_sha256": "c5d4273747f3b137b9bf0fc5373166ea64804350211f82b82f612db9f0650cf5",
+        "bytes": 529940,
+        "dimensions": [
+          1152,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "5ea9629f9269d229b38f24594ff6d9317f7c8cdd427b64d667700c7ac9c0b205",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v006/G05/G05_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "4ac7667875158ec0cd9b94d629b2337d01c58fe899722863612c380f3c55b910",
+        "bytes": 227078,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 18,
+        "studio_asset_id": "cdb98680494d380338431ac818e7cfcb44d3fe2a6f0cd0b2c10ee6ba1bd777e6",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v006/G05/G05_manifest.json",
+        "expected_sha256": "bf300d1b988bd8b2c3ecb02cf45118ef57e7f6b296a38e2f7d9b49d0c4907f5d",
+        "receipt_sha256": "bf300d1b988bd8b2c3ecb02cf45118ef57e7f6b296a38e2f7d9b49d0c4907f5d",
+        "bytes": 2568,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "c7bb317c176b434ff61dad70d6fda72beebedebbefc754d450f2a2bbac0bcbe5",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G06",
+      "revision": "v007",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        240,
+        192
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "pivot": [
+        120,
+        172
+      ],
+      "frame_count": 24,
+      "duration_ms": 2010,
+      "frame_durations_ms": [
+        70,
+        70,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        100,
+        100,
+        100,
+        100,
+        100,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        70,
+        100
+      ],
+      "anchor": "link.midpoint",
+      "layer": "between_endpoints",
+      "atlas": {
+        "path": "design/effects/v007/G06/G06_atlas.png",
+        "expected_sha256": "812f1f607a747ec688c074028c5f24c7726ee6e464c66a89267ff8604c626330",
+        "receipt_sha256": "812f1f607a747ec688c074028c5f24c7726ee6e464c66a89267ff8604c626330",
+        "bytes": 1104684,
+        "dimensions": [
+          1440,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "4ad9fbdce1fc87e881f6ffb77dec4e49b1be6cc03ea094e0a7132091916fc740",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v007/G06/G06_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "96f03b1491dadd98edd03456ac451a4e1fa45bee171c2ec25c40ea845793c061",
+        "bytes": 385598,
+        "dimensions": [
+          240,
+          192
+        ],
+        "frames": 24,
+        "studio_asset_id": "8d8c7af8053a4e575c078d4099b9d09ec150e6ae137e3906360de203240b952c",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v007/G06/G06_manifest.json",
+        "expected_sha256": "17e4ec11966672b93a7aab0ca4b33cc5ec383f77198f91ab244bb909820a9546",
+        "receipt_sha256": "17e4ec11966672b93a7aab0ca4b33cc5ec383f77198f91ab244bb909820a9546",
+        "bytes": 2125,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "3bbad42b74d60d101849003d388f2049c4608f6046d55f2ebc8136cb660c3ae8",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "G07",
+      "revision": "v008",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        151
+      ],
+      "frame_count": 20,
+      "duration_ms": 1900,
+      "frame_durations_ms": [
+        100,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        130,
+        130,
+        130,
+        130,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        80,
+        100
+      ],
+      "anchor": "scene.marked_element",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v008/G07/G07_atlas.png",
+        "expected_sha256": "4ce91bc8c4d10dea0b98e9a0ba9b536b5903ac7a54bbf914d18758bb85d0d203",
+        "receipt_sha256": "4ce91bc8c4d10dea0b98e9a0ba9b536b5903ac7a54bbf914d18758bb85d0d203",
+        "bytes": 509679,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "905c83d8374aab3ce966df8465d9dfc4c27c92f83a7d6582b3995f78e5be59e6",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v008/G07/G07_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "7a56edf9bde1cdb9615758a2f6d8ffd5e544b785958a5aa0e80ecb524df39900",
+        "bytes": 207320,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "5d593d59db6a6c47312735da433d575f386350aa925ee44ca590ba2ac93b6ef4",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v008/G07/G07_manifest.json",
+        "expected_sha256": "2f80704ee9d3b01dc60316f5670c85b06ee8e591d8373bfa59d3b60fe0490e0e",
+        "receipt_sha256": "2f80704ee9d3b01dc60316f5670c85b06ee8e591d8373bfa59d3b60fe0490e0e",
+        "bytes": 2411,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "2c4af98fed6600a08c0ad244f483cb2a40c08b2933f7d3fd3e7be34ff4eda480",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R01",
+      "revision": "v009",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        30,
+        159
+      ],
+      "frame_count": 20,
+      "duration_ms": 1440,
+      "frame_durations_ms": [
+        80,
+        60,
+        60,
+        60,
+        60,
+        60,
+        50,
+        50,
+        50,
+        50,
+        70,
+        70,
+        70,
+        70,
+        100,
+        100,
+        100,
+        100,
+        80,
+        100
+      ],
+      "anchor": "actor.hand_or_weapon",
+      "layer": "directional_overlay",
+      "atlas": {
+        "path": "design/effects/v009/R01/R01_atlas.png",
+        "expected_sha256": "c3b349eba076725c9a769a8808d251822ea3f97c3b00952af916c04ce688e0d3",
+        "receipt_sha256": "c3b349eba076725c9a769a8808d251822ea3f97c3b00952af916c04ce688e0d3",
+        "bytes": 684349,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "35de74c97d16d4e9f63771760df00cfd66e88e576587c6058c148ba89c8c5a95",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v009/R01/R01_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "27a3fe38d27712224b386402b7fd17d08eaad7d3adcde9f11a8b635c6307f961",
+        "bytes": 255492,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "2ee8a6e91c59494e820355444cf7f7800884ad09e6281a84eb769684bf99fb76",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v009/R01/R01_manifest.json",
+        "expected_sha256": "f7ad8540b3a7a87aac6c5c7a000f7c62a97a796f0cdec9230792dd87ffaa4507",
+        "receipt_sha256": "f7ad8540b3a7a87aac6c5c7a000f7c62a97a796f0cdec9230792dd87ffaa4507",
+        "bytes": 2653,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "887e2dad5f8b27c69c36ada14ecb27a2a59c174d16eab38bb3213dd914a75b5a",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R02",
+      "revision": "v010",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        224,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        29,
+        129
+      ],
+      "frame_count": 20,
+      "duration_ms": 1700,
+      "frame_durations_ms": [
+        80,
+        70,
+        80,
+        80,
+        80,
+        80,
+        70,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        80,
+        110,
+        110,
+        110,
+        110,
+        90,
+        100
+      ],
+      "anchor": "actor.compatible_emitter",
+      "layer": "directional_overlay",
+      "atlas": {
+        "path": "design/effects/v010/R02/R02_atlas.png",
+        "expected_sha256": "3f8feaf28e0b0f23ed6c5ac6826e6a575ec1b1a6dc97ec3cbf449adf78a308bf",
+        "receipt_sha256": "3f8feaf28e0b0f23ed6c5ac6826e6a575ec1b1a6dc97ec3cbf449adf78a308bf",
+        "bytes": 613651,
+        "dimensions": [
+          1120,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "ec1740cc34d8f058968421d0a187f53764e83ba5d0c967e13e4d2cc00f04f0bf",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v010/R02/R02_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "ef65563b43777a02f9051b69d1f99c5e9165dc1fc6d2885d7f61ad19367f007a",
+        "bytes": 218435,
+        "dimensions": [
+          224,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "b3e2ddbcf090988b8ee8990a3a4c6517b5e80c70c87ad3a128fae84a48f87e7d",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v010/R02/R02_manifest.json",
+        "expected_sha256": "3a25af089baa6be261d3a3b5ff33d21eab1d169729d5bfa4e38a6ee581865901",
+        "receipt_sha256": "3a25af089baa6be261d3a3b5ff33d21eab1d169729d5bfa4e38a6ee581865901",
+        "bytes": 2640,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "e24bbd19cf1e9a78d2bf42584998119a93c4e9a7de6ba6f216fe10cacaad483d",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R03",
+      "revision": "v011",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        169
+      ],
+      "frame_count": 20,
+      "duration_ms": 1940,
+      "frame_durations_ms": [
+        80,
+        80,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        110,
+        110,
+        110,
+        110,
+        90,
+        90
+      ],
+      "anchor": "scene.marked_ground",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v011/R03/R03_atlas.png",
+        "expected_sha256": "1e57219d40a2d1ebd6cfeffae273e38b407bae185d36b53f5cfc1456f7b71662",
+        "receipt_sha256": "1e57219d40a2d1ebd6cfeffae273e38b407bae185d36b53f5cfc1456f7b71662",
+        "bytes": 556218,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "421698f5944e2a4ebf773b8a827fce30645533f3d0e6127bb7cab8f1f8d9b4db",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v011/R03/R03_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "43421a1b49251e309bc8b803ab472357474387ccec3e568ebf421a1ea2c7d55c",
+        "bytes": 209616,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "577270371931a4f5f0a05d29bdbd7c954176546d84e3f997de80498744468965",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v011/R03/R03_manifest.json",
+        "expected_sha256": "c31f462444eebcd32ef0ef0243c729636fb860a50bf757f00154c4659554a222",
+        "receipt_sha256": "c31f462444eebcd32ef0ef0243c729636fb860a50bf757f00154c4659554a222",
+        "bytes": 2728,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "eb49f6bf68d41fa75e84fe797e7388bd3df112305a0bb66e2b763bde55c4328d",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R04",
+      "revision": "v012",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        224,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "pivot": [
+        112,
+        165
+      ],
+      "frame_count": 18,
+      "duration_ms": 1730,
+      "frame_durations_ms": [
+        80,
+        60,
+        60,
+        60,
+        60,
+        70,
+        80,
+        90,
+        110,
+        110,
+        100,
+        100,
+        100,
+        100,
+        110,
+        120,
+        140,
+        180
+      ],
+      "anchor": "scene.contact_point",
+      "layer": "ground_overlay",
+      "atlas": {
+        "path": "design/effects/v012/R04/R04_atlas.png",
+        "expected_sha256": "735d012927ce981b76cddfac9652215fa7140a4628de4a53145f0b62f02e433e",
+        "receipt_sha256": "735d012927ce981b76cddfac9652215fa7140a4628de4a53145f0b62f02e433e",
+        "bytes": 670195,
+        "dimensions": [
+          1344,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "2da962faf9edc874b717c30fdc6f0bab3c90a54574b32b382113d24d76c27405",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v012/R04/R04_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "688b5beaf82c5e5f7c527a7c1dc6421af9d7f0cf03be6857d2ca2252728e6bc6",
+        "bytes": 225653,
+        "dimensions": [
+          224,
+          192
+        ],
+        "frames": 18,
+        "studio_asset_id": "49442e35374772303df9e27dab06dadcf1ec325cbc0b8049fae2c1017bd88f85",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v012/R04/R04_manifest.json",
+        "expected_sha256": "64fcaf2d2860c2e0f2bdb956b6e703938e02366170d130bbaf0bfe47a5de3a83",
+        "receipt_sha256": "64fcaf2d2860c2e0f2bdb956b6e703938e02366170d130bbaf0bfe47a5de3a83",
+        "bytes": 1186,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "5d66a0a43059810c0b5ad95d57f9a25f291688ea166bebb4de8d076664e88e16",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R05",
+      "revision": "v013",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        224,
+        144
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        207,
+        120
+      ],
+      "frame_count": 20,
+      "duration_ms": 1340,
+      "frame_durations_ms": [
+        100,
+        60,
+        60,
+        60,
+        60,
+        60,
+        50,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        70,
+        90,
+        130
+      ],
+      "anchor": "actor.ground",
+      "layer": "behind_actor",
+      "atlas": {
+        "path": "design/effects/v013/R05/R05_atlas.png",
+        "expected_sha256": "ec52c75d58a7f5ef549b5af49ceee759345934dc2370c57faa86f11e2f805aa2",
+        "receipt_sha256": "ec52c75d58a7f5ef549b5af49ceee759345934dc2370c57faa86f11e2f805aa2",
+        "bytes": 309309,
+        "dimensions": [
+          1120,
+          576
+        ],
+        "frames": 1,
+        "studio_asset_id": "b81addd5cf29cdbec809f2689f6a3c886202b71c7453a1cd0a7743dad1faf702",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v013/R05/R05_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "126ccf2256a6e31bf396ef2bafcabc6fbe3197ec5f97cf2c8a9ab8463a311d49",
+        "bytes": 124156,
+        "dimensions": [
+          224,
+          144
+        ],
+        "frames": 20,
+        "studio_asset_id": "c1fa59471e390ad346c36d0b426d5298fb2b38af304c91f3028599ebe84cf9f9",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v013/R05/R05_manifest.json",
+        "expected_sha256": "b067a053a0bced42fc52694d9d497d1afa57a039ab3bb3799905e989e7db650e",
+        "receipt_sha256": "b067a053a0bced42fc52694d9d497d1afa57a039ab3bb3799905e989e7db650e",
+        "bytes": 2644,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "f674b071ce48e648f5a598a9c87d0dcf0e74506a0ded1179ffb423ab933925e6",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "R06",
+      "revision": "v014",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        166
+      ],
+      "frame_count": 20,
+      "duration_ms": 1690,
+      "frame_durations_ms": [
+        60,
+        60,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        100,
+        100,
+        100,
+        100,
+        90,
+        90,
+        90,
+        90,
+        90,
+        80,
+        80
+      ],
+      "anchor": "scene.marked_ground",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v014/R06/R06_atlas.png",
+        "expected_sha256": "6e291a359ffbc540b71e43ab74f4f3650658b9be995aaff4d82e061275f4c2b2",
+        "receipt_sha256": "6e291a359ffbc540b71e43ab74f4f3650658b9be995aaff4d82e061275f4c2b2",
+        "bytes": 472267,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "e1f6b92534f9a718e18236566c8e277e7f5f6258091bbe58a3afb6166754cec0",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v014/R06/R06_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "a2e892de4c416e84bd1837a215dfc2d091a5de8cbbea9cb8ed74e0045a1b8727",
+        "bytes": 204726,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "2ac7001df3d1fd61247aff8f610044d87317174cec18bc15098d68aef5472777",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v014/R06/R06_manifest.json",
+        "expected_sha256": "731212507fd2d7ff3d35fce090aeec7bb8ec11373be5e9f34d0a7aedcfd4c6e8",
+        "receipt_sha256": "731212507fd2d7ff3d35fce090aeec7bb8ec11373be5e9f34d0a7aedcfd4c6e8",
+        "bytes": 2257,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "0424f1492180dca3efc5eec99594806cc2473d8288745ac94812763e287d1fba",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D01",
+      "revision": "v016",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        208,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        41,
+        166
+      ],
+      "frame_count": 20,
+      "duration_ms": 2060,
+      "frame_durations_ms": [
+        60,
+        90,
+        100,
+        100,
+        100,
+        110,
+        110,
+        110,
+        120,
+        150,
+        150,
+        120,
+        110,
+        110,
+        100,
+        100,
+        90,
+        90,
+        80,
+        60
+      ],
+      "anchor": "actor.compatible_emitter",
+      "layer": "directional_overlay",
+      "atlas": {
+        "path": "design/effects/v016/D01/D01_atlas.png",
+        "expected_sha256": "ec2b8790cfe79a51abf5c37a7cfdd42a634ac6eceb462c2eab3db02d49b2d822",
+        "receipt_sha256": "ec2b8790cfe79a51abf5c37a7cfdd42a634ac6eceb462c2eab3db02d49b2d822",
+        "bytes": 340852,
+        "dimensions": [
+          1040,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "f734718a53774f73f290e2840a056602d73c5b8bba47be32551daf95a723093b",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v016/D01/D01_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "d77007eab36ac20a115662e763afc6375610c62686a751205ca29f668dbf147c",
+        "bytes": 130727,
+        "dimensions": [
+          208,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "1ace297474e2ccc65b74edb3bb79d126b3edf257a77db32fb8be4e8b737fa378",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v016/D01/D01_manifest.json",
+        "expected_sha256": "d0df2f3aedbebffc4db27b0fdd585d29146aee0ff6ba13087fd07f169ce80d2f",
+        "receipt_sha256": "d0df2f3aedbebffc4db27b0fdd585d29146aee0ff6ba13087fd07f169ce80d2f",
+        "bytes": 2238,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "3bf32844e8a2c21d2948f33b67ee412804bb21100f25f0661a4b271d3b8b46d0",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D02",
+      "revision": "v018",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        208,
+        160
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        63,
+        128
+      ],
+      "frame_count": 20,
+      "duration_ms": 2180,
+      "frame_durations_ms": [
+        60,
+        90,
+        100,
+        110,
+        110,
+        110,
+        120,
+        120,
+        130,
+        160,
+        160,
+        130,
+        120,
+        120,
+        110,
+        100,
+        100,
+        90,
+        80,
+        60
+      ],
+      "anchor": "route.authorized_start",
+      "layer": "ground_overlay",
+      "atlas": {
+        "path": "design/effects/v018/D02/D02_atlas.png",
+        "expected_sha256": "db71cb9aac2a92627b8af2cd37bc1ed5e1627eb615c80feac565f70427b2ce61",
+        "receipt_sha256": "db71cb9aac2a92627b8af2cd37bc1ed5e1627eb615c80feac565f70427b2ce61",
+        "bytes": 290964,
+        "dimensions": [
+          1040,
+          640
+        ],
+        "frames": 1,
+        "studio_asset_id": "35eaa8b918badcf935c9285f8da7cfd6a73a7064914dd696a1a4b3331bb19941",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v018/D02/D02_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "5eb58f305e42c8f1a0b83981866bf95fc161aea12ecc92b52f9e76fa593b5a2f",
+        "bytes": 119609,
+        "dimensions": [
+          208,
+          160
+        ],
+        "frames": 20,
+        "studio_asset_id": "ff671c3ae07db6b68876404a3a3ade67fc7135bba8e4d86b8e69fb92f54a8b51",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v018/D02/D02_manifest.json",
+        "expected_sha256": "0894f8f54119ede71cb6f623a748f498e047f2b654e0b64a8c1fd0df8d84b5b7",
+        "receipt_sha256": "0894f8f54119ede71cb6f623a748f498e047f2b654e0b64a8c1fd0df8d84b5b7",
+        "bytes": 2665,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "bb18950fc2d8450cc5e856a9d923d4cd671b5e4b76ae10251ce5e9bb352eeafd",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D03",
+      "revision": "v019",
+      "art_direction": "source_approved",
+      "registry_approval": "source_approved",
+      "export_review": "pending_explicit",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 20,
+      "duration_ms": 2100,
+      "frame_durations_ms": [
+        60,
+        80,
+        90,
+        90,
+        100,
+        100,
+        100,
+        110,
+        120,
+        160,
+        180,
+        160,
+        120,
+        110,
+        100,
+        100,
+        90,
+        90,
+        80,
+        60
+      ],
+      "anchor": "scene.context_point",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v019/D03/D03_atlas.png",
+        "expected_sha256": "90f2aa89fd3fa64878f7e0b92effcbf03e795d7f8228e7ddf1ccf35dc0e3b5a3",
+        "receipt_sha256": "90f2aa89fd3fa64878f7e0b92effcbf03e795d7f8228e7ddf1ccf35dc0e3b5a3",
+        "bytes": 438506,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "0044f8793355cc81645b61e92d8cdc873b4e813bc85025570575884219ac8154",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v019/D03/D03_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "05afb22f5ed47cef56b64342ab76201cf2413f784e4f13745f0a22054ddba048",
+        "bytes": 176558,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "f3d921522003fd66e161f601f2e71599c2dfc70c03108002879edc8dd88848bd",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v019/D03/D03_manifest.json",
+        "expected_sha256": "4cdd8eb8c26a7b92505497a7f1037da136dcd17c937a95e4610fc59100b71d6a",
+        "receipt_sha256": "4cdd8eb8c26a7b92505497a7f1037da136dcd17c937a95e4610fc59100b71d6a",
+        "bytes": 2167,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "050f27486ac190b76a4b13b1d1b60cc95b8175ed37f510edc804af43bc96d858",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D04",
+      "revision": "v020",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 20,
+      "duration_ms": 2100,
+      "frame_durations_ms": [
+        60,
+        80,
+        90,
+        90,
+        100,
+        100,
+        100,
+        110,
+        120,
+        160,
+        180,
+        160,
+        120,
+        110,
+        100,
+        100,
+        90,
+        90,
+        80,
+        60
+      ],
+      "anchor": "scene.marked_object",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v020/D04/D04_atlas.png",
+        "expected_sha256": "ac7128e913abdd56c6a45611570a672a0c61f87ecbc0dd7c53e0db8f32c2df14",
+        "receipt_sha256": "ac7128e913abdd56c6a45611570a672a0c61f87ecbc0dd7c53e0db8f32c2df14",
+        "bytes": 583251,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "f04b1f413bd5c7321025a596c25a20118a60ca4775f9e20868dd54822a68629f",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v020/D04/D04_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "1cf7b2ffed5b773d0f807f4cbb0f10f6a6b1aaf22b50d9edcbc96d74ca86358f",
+        "bytes": 236063,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "5686caea1fcb70fa3c10f307ab2050b99d63ed55dfd27d53021a8c1f197d5c7a",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v020/D04/D04_manifest.json",
+        "expected_sha256": "83b9e4a2998584d717d30463c1a26a3736d5bf8856c8eae0c5572445034b8817",
+        "receipt_sha256": "83b9e4a2998584d717d30463c1a26a3736d5bf8856c8eae0c5572445034b8817",
+        "bytes": 2161,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "38415120110eba98400af2c87fbad050b1d5aae885772a66a99da3c84078fd18",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D05",
+      "revision": "v021",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 20,
+      "duration_ms": 2100,
+      "frame_durations_ms": [
+        60,
+        80,
+        90,
+        90,
+        100,
+        100,
+        100,
+        110,
+        120,
+        160,
+        180,
+        160,
+        120,
+        110,
+        100,
+        100,
+        90,
+        90,
+        80,
+        60
+      ],
+      "anchor": "actor.ground_or_signal_point",
+      "layer": "behind_actor_or_point",
+      "atlas": {
+        "path": "design/effects/v021/D05/D05_atlas.png",
+        "expected_sha256": "687de117d6e4ce1f6da717eeb62ebb8205ba3abcaa6a04d92c58bb9a9907b05e",
+        "receipt_sha256": "687de117d6e4ce1f6da717eeb62ebb8205ba3abcaa6a04d92c58bb9a9907b05e",
+        "bytes": 493418,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "67ba694c2af0a385720acb274e9981de413dbd8b076ef5b6e7b2536567fa7f72",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v021/D05/D05_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "2706fec46b93427dca3abd32a317275a20acb9d262b839c44cbac546a54958f6",
+        "bytes": 195699,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "725e815ebf92bf27ad6b57230e5a72e9d0c672961b4242dd087554d3f5a9d003",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v021/D05/D05_manifest.json",
+        "expected_sha256": "cd3cd38fa0de82d1ffd56cae2cd8e6da5a8ce78fc9ab207acf180e027f9384f7",
+        "receipt_sha256": "cd3cd38fa0de82d1ffd56cae2cd8e6da5a8ce78fc9ab207acf180e027f9384f7",
+        "bytes": 2159,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "8b5ea4dc35ce38339efd09482f266a586c75b2b5831a550863e3c23359fcbcdf",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D06",
+      "revision": "v022",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 20,
+      "duration_ms": 2090,
+      "frame_durations_ms": [
+        60,
+        80,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        120,
+        160,
+        180,
+        160,
+        130,
+        110,
+        100,
+        90,
+        90,
+        90,
+        80,
+        60
+      ],
+      "anchor": "scene.marked_surface",
+      "layer": "surface_overlay",
+      "atlas": {
+        "path": "design/effects/v022/D06/D06_atlas.png",
+        "expected_sha256": "241fcd694edec690639b4fcdad4e8b51aeec1fb6477251d4c7b57f6393f3256c",
+        "receipt_sha256": "241fcd694edec690639b4fcdad4e8b51aeec1fb6477251d4c7b57f6393f3256c",
+        "bytes": 213810,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "7c0ff828d34bb56e56a0badf0f0d5ab753d83a5e27ee19ec9549c586fa51baee",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v022/D06/D06_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "193856d08c261595cdc6660bf0e8a75b35d3c06d7f60243475f458fc54773b8c",
+        "bytes": 416219,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "cc699b55d8b9c98d6c37c19ea031697774643e19e4cbcce414c1e2842d9a8fa1",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v022/D06/D06_manifest.json",
+        "expected_sha256": "24d88a5d1274312f154cd7a37a3ebd8087b4618f232bcc87e689ccfad08966ea",
+        "receipt_sha256": "24d88a5d1274312f154cd7a37a3ebd8087b4618f232bcc87e689ccfad08966ea",
+        "bytes": 2214,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "271b76e79628e2acc5b6d9411d40f9e8c07f3380e7f2cee03c716c1bdad407f3",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D07",
+      "revision": "v023",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "frame_count": 20,
+      "duration_ms": 2000,
+      "frame_durations_ms": [
+        60,
+        70,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        120,
+        140,
+        160,
+        160,
+        130,
+        110,
+        100,
+        90,
+        90,
+        80,
+        70,
+        50
+      ],
+      "anchor": "scene.marked_object",
+      "layer": "target_overlay",
+      "atlas": {
+        "path": "design/effects/v023/D07/D07_atlas.png",
+        "expected_sha256": "493fa148d983b83713f407e47990a250a54a5341c7bea4521ac7128c4826486a",
+        "receipt_sha256": "493fa148d983b83713f407e47990a250a54a5341c7bea4521ac7128c4826486a",
+        "bytes": 491775,
+        "dimensions": [
+          960,
+          768
+        ],
+        "frames": 1,
+        "studio_asset_id": "e2d704296c02fae70c2c5429b10225d47fd9b0c75f8cc642f062f8e88bb87f14",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v023/D07/D07_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "34580b802beaa08963da85076fe2992ca44e3601e183d6a6490537d1f34ba1c1",
+        "bytes": 195904,
+        "dimensions": [
+          192,
+          192
+        ],
+        "frames": 20,
+        "studio_asset_id": "645eb7f23248a7c600d5068cd71eb5225c4b18ab7289d71545c1888e40c4cc39",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v023/D07/D07_manifest.json",
+        "expected_sha256": "89dc3f2045d1c31e9885682ba8f1f45007dd479c4b71ed01189b69594ffc57e5",
+        "receipt_sha256": "89dc3f2045d1c31e9885682ba8f1f45007dd479c4b71ed01189b69594ffc57e5",
+        "bytes": 2129,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "fe1a712c66af0a4a29934a3464a975217639534f3bb8cb1da6497e78b11cee91",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    },
+    {
+      "skill_id": "D08",
+      "revision": "v024",
+      "art_direction": "approved",
+      "registry_approval": "approved",
+      "export_review": "not_certified_for_runtime",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        5,
+        4
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "frame_count": 20,
+      "duration_ms": 2030,
+      "frame_durations_ms": [
+        60,
+        70,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        120,
+        160,
+        180,
+        160,
+        120,
+        100,
+        100,
+        90,
+        80,
+        80,
+        70,
+        60
+      ],
+      "anchor": "recipient.ground",
+      "layer": "behind_recipient",
+      "atlas": {
+        "path": "design/effects/v024/D08/D08_atlas.png",
+        "expected_sha256": "a0078849b8ebe93e3ed9abe279b0818d9b3cedb92220a27d0d088cb97e631fa2",
+        "receipt_sha256": "a0078849b8ebe93e3ed9abe279b0818d9b3cedb92220a27d0d088cb97e631fa2",
+        "bytes": 876346,
+        "dimensions": [
+          1280,
+          1024
+        ],
+        "frames": 1,
+        "studio_asset_id": "cf892f5e2a52baa879a2feb6ef16d53d717c214fb3a7866980ebbcb0623c1089",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "preview": {
+        "path": "design/effects/v024/D08/D08_preview.gif",
+        "expected_sha256": null,
+        "receipt_sha256": "179ddf2d01d7db390ec44d4d3afaabbfd9efc27f2b474be0e22102dbcf875e24",
+        "bytes": 334343,
+        "dimensions": [
+          256,
+          256
+        ],
+        "frames": 20,
+        "studio_asset_id": "1a0f2f9fa5200b2cb32502f44dd9b7238f49ae97d2fcae7986155bf569c4bcda",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": null,
+        "dimension_match": true,
+        "frame_count_match": true
+      },
+      "manifest": {
+        "path": "design/effects/v024/D08/D08_manifest.json",
+        "expected_sha256": "3a2e777be82e51304fe0911a578604075d63c853d15dedbee847c9323ddf5943",
+        "receipt_sha256": "3a2e777be82e51304fe0911a578604075d63c853d15dedbee847c9323ddf5943",
+        "bytes": 2586,
+        "dimensions": [
+          null,
+          null
+        ],
+        "frames": null,
+        "studio_asset_id": "0571ce16f970e74125b462c858152ff55158396cb1cdce21934339be55f72594",
+        "receipt_status": "RECEIVED_HASH_VERIFIED",
+        "drive_md5_match": true,
+        "expected_hash_match": true,
+        "dimension_match": null,
+        "frame_count_match": null
+      },
+      "geometry_checks": {
+        "capacity": true,
+        "pivot_inside": true,
+        "duration_sum": true,
+        "registry_atlas_match": true,
+        "registry_revision_match": true
+      },
+      "perceptual": "NOT_VERIFIED",
+      "hardware": "NOT_VERIFIED"
+    }
+  ],
+  "summary": {
+    "families": 21,
+    "atlasHash": 21,
+    "manifestHash": 21,
+    "atlasDims": 21,
+    "gifDims": 19,
+    "gifFrames": 21,
+    "receipts": 21,
+    "geometry": 21
+  }
+}
