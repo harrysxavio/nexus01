@@ -23,6 +23,7 @@ from typing import Any
 
 from rm09_bridge import EngineError, RM09Bridge, SESSION_RE
 from review_center import review_center_data, record_status
+from operational_exchange import OperationalExchange, initialize_outbox
 
 
 APP_DIR = Path(__file__).resolve().parent
@@ -102,7 +103,7 @@ class StudioApplication:
         self.catalog_cache: dict[str, Any] | None = None
         self.catalog_mtime_ns = -1
         build_hash = hashlib.sha256()
-        for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
+        for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
@@ -206,6 +207,7 @@ class StudioApplication:
             """)
             self.migrate_review_metadata(conn)
             self.migrate_review_center(conn)
+            initialize_outbox(conn)
         os.chmod(self.db_path, 0o600)
 
     def migrate_review_center(self, conn: sqlite3.Connection) -> None:
@@ -597,6 +599,11 @@ class StudioApplication:
             return {"state": "unavailable", "message": "El estado de sincronización no se pudo leer."}
         return {key: value for key, value in status.items() if key != "drive_divergent_paths"}
 
+    def queue_operational_publication(self, event_key: str, event_type: str) -> None:
+        with self.connect() as conn:
+            conn.execute("INSERT OR IGNORE INTO operational_outbox(event_key,event_type,created_at) VALUES(?,?,?)",
+                         (event_key[:240], event_type[:80], utc_now()))
+
     def animation_lab_manifest(self) -> dict[str, Any]:
         try:
             manifest = json.loads(self.animation_lab_manifest_path.read_text(encoding="utf-8"))
@@ -706,6 +713,7 @@ class StudioApplication:
                     with open(os.devnull, "wb") as sink:
                         completed = subprocess.run(command, cwd=APP_DIR, stdin=subprocess.DEVNULL,
                                                    stdout=sink, stderr=sink, timeout=3600, check=False)
+                    self.queue_operational_publication(f"catalog-sync:{utc_now()}", "catalog_sync")
                     if completed.returncode != 0 and self.sync_status().get("state") == "running":
                         failed = {"state": "failed", "started_at": None, "finished_at": utc_now(),
                                   "message": "No se pudo completar la actualización; revisar logs locales."}
@@ -1333,6 +1341,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/v1/sync/status":
             self.send_json(HTTPStatus.OK, self.app.sync_status())
+            return
+        if path == "/api/v1/ops/status":
+            self.send_json(HTTPStatus.OK, OperationalExchange(self.app).status())
             return
         if path == "/api/v1/evidence":
             evidence = json.loads(self.app.evidence_path.read_text(encoding="utf-8"))
@@ -2044,6 +2055,8 @@ def main() -> None:
     port = int(os.environ.get("NEXUS_STUDIO_PORT", "7318"))
     if host not in {"127.0.0.1", "::1", "localhost"} or not 1024 <= port <= 65535:
         raise SystemExit("NEXUS Studio must bind to loopback on a high port")
+    publisher = OperationalExchange(app)
+    publisher.start(interval_seconds=300)
     server = LimitedThreadingHTTPServer((host, port), app)
     print(f"NEXUS Studio listening on loopback port {port}", flush=True)
     try:
@@ -2051,6 +2064,7 @@ def main() -> None:
     except KeyboardInterrupt:
         pass
     finally:
+        publisher.stop_event.set()
         server.server_close()
 
 
