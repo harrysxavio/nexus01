@@ -167,19 +167,12 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
     page = max(1, int(page))
     catalog_assets = [asset for asset in app.assets() if asset.get("resource_type") == "image"]
     decisions, corrections = _decisions(app)
-    review_gates: dict[tuple[str, str], dict[str, Any]] = {}
+    # Warm the application's exact Visual Lock cache once. The same projection
+    # is then reused by asset details and owner controls during this process.
     try:
-        from review_center import delivery_updates
-        for delivery in delivery_updates(app):
-            primary = delivery.get("primary") or {}
-            if primary.get("source_path") and primary.get("sha256"):
-                review_gates[(primary["source_path"], primary["sha256"])] = {
-                    "visual_lock": delivery.get("visual_lock"),
-                    "eligible": bool(delivery.get("eligible_for_owner_decision")),
-                    "blocker": delivery.get("decision_blocked_reason"),
-                }
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError):
-        review_gates = {}
+        app.visual_decision_gate(catalog_assets[0] if catalog_assets else {})
+    except (AttributeError, OSError, ValueError, RuntimeError, KeyError, TypeError):
+        pass
     classified: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for asset in catalog_assets:
         if _is_auxiliary(asset):
@@ -191,12 +184,15 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
             categories.append("animations")
         if categories:
             state, decision, correction = _approval(asset, decisions, corrections)
-            gate = review_gates.get((str(asset.get("source_path") or ""), str(asset.get("sha256") or "")), {})
+            try:
+                gate = app.visual_decision_gate(asset)
+            except (AttributeError, OSError, ValueError, RuntimeError, KeyError, TypeError):
+                gate = {}
             available = bool(app.resource_path(asset))
             for selected_category in categories:
                 classified[selected_category].append({**asset, "collection_state": state,
                                          "visual_lock": gate.get("visual_lock") or "NOT_VERIFIED",
-                                         "decision_eligible": gate.get("eligible", False),
+                                         "decision_eligible": bool(gate.get("visual_lock") == "PASS" and gate.get("available")),
                                          "decision_blocker": gate.get("blocker"),
                                          "preview_available": available,
                                          "decision_revision": decision.get("revision") if decision else None,
@@ -289,6 +285,21 @@ def _safe_resource(app: Any, row: dict[str, Any]) -> dict[str, Any]:
     item = app.asset_detail(row["id"]) or {}
     digest = str(row.get("sha256") or "")
     revision = str(row.get("version") or "s/revisión")
+    owner_decision = item.get("owner_art_decision")
+    if item.get("owner_correction_pending") or str(row.get("collection_state") or "").startswith("Corrección solicitada"):
+        approval_label = "Corrección solicitada"
+    elif owner_decision == "approved":
+        approval_label = "Arte revisado por el propietario"
+    elif owner_decision == "rejected":
+        approval_label = "Rechazado por el propietario"
+    elif owner_decision == "pending":
+        approval_label = "Revisar después"
+    else:
+        source_state = str(row.get("status") or "").casefold()
+        approval_label = ("Pendiente de revisión" if source_state in {"candidato", "candidate"} else
+                          "Aprobación fuente registrada" if source_state in {"aprobado", "approved"} else
+                          "En revisión" if source_state in {"en revisión", "in review"} else
+                          "Estado por confirmar")
     return {"id": row.get("id"), "label": row.get("label") or row.get("name"),
             "version": row.get("version"), "role": _resource_role(row),
             "state": row.get("collection_state"), "decision_revision": row.get("decision_revision"),
@@ -299,6 +310,7 @@ def _safe_resource(app: Any, row: dict[str, Any]) -> dict[str, Any]:
             "short_id": f"{str(row.get('id') or digest)[:8]}-{re.sub(r'[^a-z0-9]+', '', revision.casefold())[-8:] or 'rev'}",
             "vigency": "Vigente" if str(row.get("collection_state") or "").startswith("Aprobado") and row.get("visual_lock") == "PASS" else "Candidato",
             "owner_decision": item.get("owner_art_decision"), "owner_art_decision": item.get("owner_art_decision"),
+            "approval_label": approval_label,
             "owner_correction_pending": bool(item.get("owner_correction_pending")),
             "source_status": row.get("status"), "sha256": digest,
             "decision_required": bool(item.get("decision_required") and row.get("decision_eligible")), "resource_type": "image",
