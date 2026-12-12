@@ -1,0 +1,785 @@
+{
+  "schema": "rb02-dimensional-receipt-delta-v001",
+  "date": "2026-12-12",
+  "scope": "MVP Santuario v002 and Posada A01, PR79/87 plus existing masters and native derivatives; no global claim",
+  "refs": {
+    "operational_state_blob": "0e9bcab3c4b323145dc3f96d84f43528ac91c548",
+    "receipt_count": 1195,
+    "publisher_source_commit": "9478953afeb917889ee15c08ff0fe211ba423e49",
+    "deployed_commit": "179ff20eb53558691a43f65f10ccd2e3735913d1",
+    "owner_requests_rb02": [],
+    "source_approval": [
+      "design/environments/POSADA_SALON_V001.md",
+      "design/environments/SANTUARIO_V002.md"
+    ],
+    "manifests": [
+      "design/environments/rb02-mvp-ambient-anchors-v001.json",
+      "design/environments/rb02-mvp-visual-acceptance-v001.json"
+    ],
+    "dimensional_contract": "design/studio/resource-dimension-contract-v001.json"
+  },
+  "counts": {
+    "total": 33,
+    "integrity_pass": 33,
+    "images_dimensional_pass": 27,
+    "nonimage_not_applicable": 6,
+    "failed": 0
+  },
+  "profiles": {
+    "master_original": {
+      "rule": "preserve exact approved bytes/dimensions; no imposed target"
+    },
+    "watch_scene_410x502": {
+      "dimensions": [
+        410,
+        502
+      ],
+      "mode": "RGB",
+      "rule": "existing proportional centre crop LANCZOS; all three native maps equal recomputed approved source pixel-for-pixel"
+    },
+    "rb02_native_mask": {
+      "dimensions": [
+        410,
+        502
+      ],
+      "mode": "L",
+      "rule": "native scene coords; technical mask not foreground silhouette, no resize"
+    },
+    "rb02_ambient_atlas": {
+      "mode": "RGBA",
+      "columns": 12,
+      "rows": 1,
+      "cell_delays_ms": 100,
+      "scale": 1,
+      "layers": [
+        {
+          "id": "rain",
+          "cell": [
+            156,
+            151
+          ],
+          "offset": [
+            151,
+            26
+          ],
+          "rect": [
+            151,
+            26,
+            307,
+            177
+          ],
+          "mask": "design/environments/posada/salon/ambient-v001/posada-rain-mask.png",
+          "atlas": "design/environments/posada/salon/ambient-v001/posada-rain-atlas.png",
+          "anchor_kind": "top-left offset, not actor pivot",
+          "activation": "S01/S02/03B only if rain context; omit END absent confirmed weather"
+        },
+        {
+          "id": "fire",
+          "cell": [
+            48,
+            46
+          ],
+          "offset": [
+            30,
+            173
+          ],
+          "rect": [
+            30,
+            173,
+            78,
+            219
+          ],
+          "mask": "design/environments/posada/salon/ambient-v001/posada-fire-mask.png",
+          "atlas": "design/environments/posada/salon/ambient-v001/posada-fire-atlas.png",
+          "anchor_kind": "top-left offset, not actor pivot",
+          "activation": "existing hearth visible"
+        },
+        {
+          "id": "steam",
+          "cell": [
+            18,
+            30
+          ],
+          "offset": [
+            61,
+            214
+          ],
+          "rect": [
+            61,
+            214,
+            79,
+            244
+          ],
+          "mask": "design/environments/posada/salon/ambient-v001/posada-steam-zone.png",
+          "atlas": "design/environments/posada/salon/ambient-v001/posada-steam-atlas.png",
+          "anchor_kind": "top-left offset, not actor pivot",
+          "activation": "OFF until actual hot vessel confirmed and visually bound"
+        },
+        {
+          "id": "lantern",
+          "cell": [
+            23,
+            20
+          ],
+          "offset": [
+            23,
+            240
+          ],
+          "rect": [
+            23,
+            240,
+            46,
+            260
+          ],
+          "mask": "design/environments/posada/salon/ambient-v001/posada-lantern-mask.png",
+          "atlas": "design/environments/posada/salon/ambient-v001/posada-lantern-atlas.png",
+          "anchor_kind": "top-left offset, not actor pivot",
+          "activation": "existing lamp, optional"
+        }
+      ],
+      "rule": "12 individual cells, match declared bounds and alpha containment; no actor cell/pivot inference"
+    },
+    "rb02_evidence_declared_dimensions": {
+      "rule": "evidence/preview keep own declared dimensions; never new approved scene or runtime atlas"
+    }
+  },
+  "actual_checks": {
+    "local_decode_and_hash": "33/33 opened/read and computed SHA, sizes and declared dimensions compared to receipts; 27 images decoded all frames",
+    "pixel_exact_crops": 3,
+    "rgb565_recomputed": 2,
+    "atlas_cells_unique": 48,
+    "alpha_outside_mask_pixels": 0,
+    "zip_crc": 3,
+    "notes": "RB02 static Visual Lock for unchanged masters and native scene geometry PASS. Effect containment PASS; live motion/perceptual and UI integration NOT_VERIFIED. Archive technical roles NOT_APPLICABLE to owner approval. No new art/owner decision. Evidence PR87 remains diagnostic."
+  },
+  "artifacts": [
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-salon-410x502-v001.png",
+      "sha256": "8e5284d35753aa933794c806e760e5c25a6442c3ce1ffc672ca2842180bdfdca",
+      "bytes": 392711,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "map",
+      "profile": "watch_scene_410x502",
+      "frames": 1,
+      "receipt_id": "bba5f6c4ebfbc92749105c90a77beb057655a271aed9f743e067526984f9289e",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "technical_derivative_of_approved_source_no_separate_owner_approval",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-rain-mask.png",
+      "sha256": "499ad657cb7c51e193675ffb4e2a739763dcdb733a5eae210290f0a9987dda13",
+      "bytes": 894,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "e6fda6eb7d21b5d6424a86067d9055017aa63d296d71ca42f0081db121f894e9",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-rain-atlas.png",
+      "sha256": "cdf036da8ccb171ce88c8e0b5670417e360479c5be80e700b927e6b911c26de3",
+      "bytes": 5629,
+      "dimensions": [
+        1872,
+        151
+      ],
+      "role": "effect",
+      "profile": "rb02_ambient_atlas",
+      "frames": 12,
+      "receipt_id": "ff09f56b8897ab2e3b1f1c99c47ee1d651806d333fe4eba4e13ca696d36b4e82",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-fire-mask.png",
+      "sha256": "27bead4e39667c69663ed1c02a1f3f16dba856c19514a5fbf84e4dab3393ef7f",
+      "bytes": 1405,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "f81e7444d8fa7673956d912a3784409906a9906afce0f567fcb53a872992ffe6",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-fire-atlas.png",
+      "sha256": "806df4f7dcfdb481b64d35728b45c80bce4eb30edd000bad7fbc48a7ce20794d",
+      "bytes": 63831,
+      "dimensions": [
+        576,
+        46
+      ],
+      "role": "effect",
+      "profile": "rb02_ambient_atlas",
+      "frames": 12,
+      "receipt_id": "3dff45e89dcfd11894886aa4cfd77925265bb246650623e7c564922166ead391",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-zone.png",
+      "sha256": "25f6d8304d2da6c20889c715f3bb5c3215b26bae7747bc44adf19d7f09c88925",
+      "bytes": 396,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "14db143299fa737b080f551c6562c531502f0b3aacd0d8770c9d076c4bb86ae7",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-atlas.png",
+      "sha256": "f4ef31ab99106bbe0a148e73cc4a4e739729c2e49adc5f2450e78196d4865779",
+      "bytes": 6292,
+      "dimensions": [
+        216,
+        30
+      ],
+      "role": "effect",
+      "profile": "rb02_ambient_atlas",
+      "frames": 12,
+      "receipt_id": "076fba53e8cb31ac7f2fd555df8af39e7bb0c5221ab016805ebe6070b3dd61e9",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-lantern-mask.png",
+      "sha256": "4ddd10baf5e29d15fe0b1260cd2db5d15d59bc60cdbf2c4766d21a31a12540b6",
+      "bytes": 606,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "270517816ab3d1e15c135eedf702e2da37b02ec31525f37acb9cda4c61e2e10a",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-lantern-atlas.png",
+      "sha256": "ed2e4326bc550013352ab368ecea41f455c5751ed7fdf69f358446ecc68039c0",
+      "bytes": 12963,
+      "dimensions": [
+        276,
+        20
+      ],
+      "role": "effect",
+      "profile": "rb02_ambient_atlas",
+      "frames": 12,
+      "receipt_id": "a68453bd90cf23b54592f61dbdbc49f1f1200dc86e386a31841da1d39b87374c",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.gif",
+      "sha256": "f4f42582e0fbba18923358ca34d46892a1c6277d70b804a83510055a7843ab7f",
+      "bytes": 2414817,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 12,
+      "receipt_id": "124d221f2a4bf04fb44e7ae2891b7b11f349dad03fa6f46eafc8d6b83a6812f2",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.png",
+      "sha256": "13233570560cf320f77b53ad2b437c8f4b063b3e3b2416b4753a378a4b732092",
+      "bytes": 392540,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "b1b666b8b61882d3f1451b9b15f7e36c6b6241238848c7b51d8e4dd0dab35e73",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-steam-diagnostic.png",
+      "sha256": "016e2558c147a9ec7c63353fe85ebc3962b90b8d7f3df2e4bd176524226d2aa3",
+      "bytes": 442968,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "d2aaf85bd878cc52e69c9f2a590094daf3f33d79bc0aeea3e13668163aeba580",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/posada-cues-review.png",
+      "sha256": "5c80c8e2ee60845fd83671775359056ad211dfa17b3e5d5266862ab4afdca714",
+      "bytes": 33949,
+      "dimensions": [
+        760,
+        230
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "80d24bdf916b1d8432adead75e3393a3d64a49165d97cf8eded73e7eff87ba3c",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/manifest.json",
+      "sha256": "42ed4d68a6450a8eef0d8ed47201ef68dc7eb0daad3ef21a0e5ead12d29d14c6",
+      "bytes": 6873,
+      "dimensions": null,
+      "role": "manifest",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "ffc5a655a226e12351383b1ffeeea8e73b42b0eeaca2935e28b1755d24bb2ae3",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/RB02_AMBIENTES_MVP_V001.zip",
+      "sha256": "eda700d8c23f969c8c5c2d9cf6b88201abd08b2aad98c40d999fb2cd36750899",
+      "bytes": 4755766,
+      "dimensions": null,
+      "role": "package",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "640a524bbba348d492193cb6665c6487a5473227f220b093cc794ca2200ddacc",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-floor-mask.png",
+      "sha256": "81e1e435d57c97799edb9e088d99a841256bef9d13155d139bfbc941b392efa0",
+      "bytes": 770,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "9753250a708b53bdb5ee1a1693de41dcad8fed13af3c9c454a36b4d994ea57d3",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-obstacle-mask.png",
+      "sha256": "08e54905287ead07fe642ca166aac3ea36194027b87207953b209dd8f4edaf20",
+      "bytes": 1077,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "profile": "rb02_native_mask",
+      "frames": 1,
+      "receipt_id": "102e8b445df6e89b9392b949c0a938f47b40a1d0d2cefbae4edf9b47735fb0a9",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/santuario-anchor-review.png",
+      "sha256": "c27bc6a234cdd2856e98b8460d9d965bdc6b23fd6eafd322c88327108261c8b7",
+      "bytes": 1012123,
+      "dimensions": [
+        1640,
+        1004
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "2b6dea2a8d630f1414c767edac36ca4dfcaf52c2650689802b47816b15b782e0",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/comparativa-css83-offline.png",
+      "sha256": "6ab2a25835505129a6d61348593412f70f3d8769cec98929b8c8346c9e38c35d",
+      "bytes": 912213,
+      "dimensions": [
+        820,
+        1048
+      ],
+      "role": "evidence",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "bba66a918c2e58fd7e69ba1dc306d23f4de154f50bcb658161090b699346845b",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/posada-alternativa-presentacion-offline.png",
+      "sha256": "0776c76db74f390e2f55d077e395062ae07726ac3fb1efef19790bc9b8e8edb6",
+      "bytes": 290139,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "evidence",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "39073b546a07c77ca938048064519e6d2f3ddce2f014ff26e42d7eafd557a45c",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/qa-visual-v001.json",
+      "sha256": "c835a63037698dffd981b29e2f649ab99f0886c96e10c043161d98b1e7b192f0",
+      "bytes": 13424,
+      "dimensions": null,
+      "role": "evidence",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "94fa4e287d5ef09f9a327bf4976b4860b3c64900efa7f2a0dde1b689abbc95ab",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/manifest-evidencia.json",
+      "sha256": "5cf44ec6af00c50a111d61cbd78b9664805a11ca2accffbe279421434f658af0",
+      "bytes": 2756,
+      "dimensions": null,
+      "role": "evidence",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "3cecba48763853d09b00378346188300fa8c2230e7cea0c086d9e485a3138b78",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/RB02_MVP_VISUAL_QA_V001.zip",
+      "sha256": "5a49fbee0faf637027eabf1dc5df33a5c4c622bfc52ec9358526f32f2b2ef124",
+      "bytes": 3750190,
+      "dimensions": null,
+      "role": "evidence",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "565c4524a7bedc746fff5cca619c7bb8c424f234e9e485d016ac4b5b69c4661c",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/posada/salon/posada-salon-master-v001.png",
+      "sha256": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+      "bytes": 2835287,
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "role": "master",
+      "profile": "master_original",
+      "frames": 1,
+      "receipt_id": "6d95bc9127585ac4bf28e02431c495463b444c7d42bd838d92e9ffebe52bf08e",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "source_document_approved_exact_master",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/master-dia.png",
+      "sha256": "b12a5d7a46f2812269b0b250a9bfe50006d93d2e812aac5e48f337dfe67b81ec",
+      "bytes": 3384269,
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "role": "master",
+      "profile": "master_original",
+      "frames": 1,
+      "receipt_id": "4c12ff604de8236a787c474f9395c792fa8992c75bc7a4f5a4402b8e7aad7dbd",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "source_document_approved_exact_master",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/master-noche.png",
+      "sha256": "72ef784fd9f0e35df9b86d1678a7b05702c03c73c405081952c6bb33309d0e2d",
+      "bytes": 2843260,
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "role": "master",
+      "profile": "master_original",
+      "frames": 1,
+      "receipt_id": "a9c1bb356c48c8dd1c468465df78f4bf94b069070a8a068e4ca10eec5c4f1cc2",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "source_document_approved_exact_master",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/santuario-dia-410x502.png",
+      "sha256": "2064c47c4ad55233df1bbe8f865cd7f9cb837b0ea49181b2a260462fb5d58849",
+      "bytes": 456473,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "map",
+      "profile": "watch_scene_410x502",
+      "frames": 1,
+      "receipt_id": "fd76a49009e1f914efb1b8195a5029227dcecc083d3b3a00b02690cfab59a78a",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "technical_derivative_of_approved_source_no_separate_owner_approval",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/santuario-noche-410x502.png",
+      "sha256": "ecec2024a41e9aa724786af43c75228d283111ed4b37a724f6adac57bc72fd52",
+      "bytes": 410947,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "map",
+      "profile": "watch_scene_410x502",
+      "frames": 1,
+      "receipt_id": "407a66c7b3240ed98f167a453058f6a4d6586bbbc63f585fca53dd7527635345",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": true,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "technical_derivative_of_approved_source_no_separate_owner_approval",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/alternancia-dia-noche.gif",
+      "sha256": "aa094cc8ad8f2a2d45316e9130d220a765bc77206c5d0ffd2daa33f618a8d04f",
+      "bytes": 403596,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 2,
+      "receipt_id": "f5d48c785ecdb421b130ded5f95b2adfca5583c5dea8c411dd5c151a64b64579",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/comparacion-dia-noche.png",
+      "sha256": "6370fbd096d222a0105f022694a4eaf636d4e83c771b5fa2f17dff96b75cd211",
+      "bytes": 870838,
+      "dimensions": [
+        820,
+        502
+      ],
+      "role": "evidence",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "9463034af80192c5b4bc4fe4e1944583ece8d312799c35d7e63820b677333385",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/preview-dia.png",
+      "sha256": "e53fb4867e20e2fa973586c24b564182c2f040759fd3d872a2e8bb52b39e73f6",
+      "bytes": 446072,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "ab0e3b430ea5b1b245703487be526ba141d9d66ec163d61f4b10667f5c3482ff",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/preview-noche.png",
+      "sha256": "b6c50a6cbacd274e82ed11d6d20bb36334111a819518d3fa741375d3f1ecb736",
+      "bytes": 402475,
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "preview",
+      "profile": "rb02_evidence_declared_dimensions",
+      "frames": 1,
+      "receipt_id": "84c4e0c26e5c5b65b1139e647006f5caf2e1c36bdc78b2d6996e319d536a8485",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "PASS",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    },
+    {
+      "path": "design/environments/santuario/v002/RB_MAP_03_10_Santuario_v002.zip",
+      "sha256": "f5e2edc7015df4de341ccfc9a912c43481af96d1b3a79b6b7510e1346af90e90",
+      "bytes": 9686716,
+      "dimensions": null,
+      "role": "package",
+      "profile": "not_applicable",
+      "frames": null,
+      "receipt_id": "abda8172a57124fb8618495c9375962e4946305ce87fcb1b6cd6626e70fea8a2",
+      "receipt_state": "RECEIVED_HASH_VERIFIED",
+      "manifest_hash_match": null,
+      "integrity": "PASS",
+      "dimension_status": "NOT_APPLICABLE",
+      "approval": "auxiliary_or_candidate_not_owner_approved",
+      "runtime_status": "NOT_VERIFIED"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "RB02-UI-AMBIENT",
+      "status": "awaiting_RB11",
+      "detail": "Current main app.js has no ambient-v001 or posada-rain binding; A01 story overlay remains at top22%. PR87 diagnostic is not current deployed acceptance. Execute A01-V01..06/SAN-V01..03/BUILD-V01 on exact build."
+    },
+    {
+      "id": "RB02-STEAM",
+      "status": "blocked_narrative_binding",
+      "detail": "No confirmed hot-vessel rim, leave OFF."
+    },
+    {
+      "id": "RB02-STUDIO-METADATA",
+      "status": "awaiting_RB11_adapter_readback",
+      "detail": "Consume review_groups in existing manifest, exact references; legacy adapter shares QA and selects visible role map/effect, ignores preview-only anchors. Avoid art approval on baseline or technical evidence; no duplicate records."
+    }
+  ],
+  "historical_retry_copies": "Two duplicate masks retained historical by PR79, excluded from counts and active selection.",
+  "no_global_certification": true
+}
