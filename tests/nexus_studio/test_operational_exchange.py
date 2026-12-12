@@ -235,6 +235,11 @@ class OperationalExchangeTests(unittest.TestCase):
         self.exchange.run_once()
         self.exchange.remote_comments[101] = [{"id": 9002, "user": {"login": "harrysxavio"},
             "body": "NEXUS-STATUS: in_progress\nNEXUS-RESPONSIBLE: RB08\nRecibo exacto y corrección en curso."}]
+        # Simulate the old importer state: comment cursor advanced although the
+        # transition was rejected before an event reached the ledger.
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO operational_imported_comments(comment_id,issue_number,imported_at) VALUES(?,?,?)",
+                         (9002, 101, "2026-12-12T00:01:00Z"))
         self.exchange.run_once(force=True)
         self.exchange.run_once(force=True)
         with self.app.connect() as conn:

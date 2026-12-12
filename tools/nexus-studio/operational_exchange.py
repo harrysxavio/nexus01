@@ -482,19 +482,29 @@ class OperationalExchange:
                 comment_id = comment.get("id")
                 if not isinstance(comment_id, int):
                     continue
-                with self.app.connect() as conn:
-                    seen = conn.execute("SELECT 1 FROM operational_imported_comments WHERE comment_id=?", (comment_id,)).fetchone()
-                if seen:
-                    continue
                 state = status_match.group(1).casefold()
-                first_request = requests.get(int(correction_ids[0]), {}) if correction_ids else {}
-                discipline, _ = self._discipline(first_request)
                 responsible_match = RESPONSIBLE_RE.search(body)
                 responsible = responsible_match.group(1).upper() if responsible_match else None
-                if state in {"assigned", "in_progress"}:
-                    if not responsible or responsible != discipline:
-                        raise RuntimeError("Specialist status requires the responsible RB and it must match the resource custodian.")
-                for cid in correction_ids:
+                principal = f"github:{safe_text((comment.get('user') or {}).get('login'),80)}"
+                with self.app.connect() as conn:
+                    seen = conn.execute("SELECT 1 FROM operational_imported_comments WHERE comment_id=?", (comment_id,)).fetchone()
+                    materialized = {int(row[0]) for row in conn.execute(
+                        "SELECT correction_id FROM correction_status_events WHERE state=? AND COALESCE(responsible,'')=COALESCE(?,'')",
+                        (state, responsible))}
+                unresolved_ids = [int(cid) for cid in correction_ids if int(cid) not in materialized]
+                # Earlier versions marked invalid transitions as imported. Revisit those
+                # exact comments until every linked correction has a corresponding event.
+                if seen and not unresolved_ids:
+                    continue
+                unresolved = False
+                for cid in unresolved_ids:
+                    member = requests.get(int(cid), {})
+                    discipline, _ = self._discipline(member)
+                    if state in {"assigned", "in_progress"} and responsible != discipline:
+                        # A stale or misrouted comment must not break unrelated publishing;
+                        # leave it unconsumed so a corrected custodian receipt can be read.
+                        unresolved = True
+                        continue
                     asset_match = ID_RE.search(body)
                     revision_match = REV_RE.search(body)
                     sha_match = SHA_RE.search(body)
@@ -509,14 +519,19 @@ class OperationalExchange:
                               "linked_revision": linked_revision, "linked_sha256": linked_sha,
                               "evidence_reference": evidence}
                     try:
-                        record_status(self.app, fields,
-                                      f"github:{safe_text((comment.get('user') or {}).get('login'),80)}",
+                        record_status(self.app, fields, principal,
                                       verified_custodian_receipt=bool(responsible and responsible == discipline))
                     except ValueError as exc:
-                        # A duplicate status is idempotent; a conflicting transition stays pending
-                        # and is surfaced as a publisher error for RB11 rather than guessed.
-                        if "Transición no permitida" not in str(exc):
+                        if "Transición no permitida" in str(exc):
+                            unresolved = True
+                            continue
+                        else:
                             raise
+                if unresolved:
+                    continue
+                # Keep the exact comment receipt idempotent, but only after its requested
+                # state has been represented in the local append-only status ledger.
+                if correction_ids:
                     with self.app.connect() as conn:
                         conn.execute("INSERT OR IGNORE INTO operational_imported_comments(comment_id,issue_number,imported_at) VALUES(?,?,?)",
                                      (comment_id, remote["number"], now_utc()))
