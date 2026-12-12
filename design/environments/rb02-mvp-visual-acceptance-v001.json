@@ -1,0 +1,237 @@
+{
+  "schema": "rb02-mvp-visual-acceptance-v001",
+  "resource_id": "RB02-MVP-VISUAL-QA",
+  "revision": "001",
+  "owner": "RB02",
+  "status": "diagnostic_not_runtime",
+  "date": "2026-12-12",
+  "sources": {
+    "pr79_merge": "c70819751f252e2babdeaf5ae4444489f31d8594",
+    "pr83_merge": "075b0387c1fdd94308f5c49e3f66b61c0aa76457",
+    "ambient_manifest": "design/environments/rb02-mvp-ambient-anchors-v001.json",
+    "css_blob": "22be797381d835026def09f27071ef0d7927c693",
+    "js_blob": "2959d0029a1da9001b49f4c3292c679c5e05e446"
+  },
+  "qa": {
+    "local_assertions": {
+      "pass": 74,
+      "fail": 0
+    },
+    "source_sha_match": 8,
+    "alpha_containment_frames": 48,
+    "zip_crc": "PASS 13 new evidence entries; PR79 ZIP also checked",
+    "source_crop_pixel_match": true,
+    "ui_test": "local Chromium with selected CSS rules, simplified controls and literal S01 text, NOT deployed runtime",
+    "posada": {
+      "median_pixels_max_channel_delta_gt15": {
+        "rain": {
+          "raw": 41,
+          "css83": 3.5,
+          "mitigation": 48
+        },
+        "fire": {
+          "raw": 701,
+          "css83": 0,
+          "mitigation": 610.5
+        },
+        "lantern": {
+          "raw": 15,
+          "css83": 0,
+          "mitigation": 8
+        }
+      },
+      "seam_ratio_to_median_transition": {
+        "rain": 0.733,
+        "fire": 1.466,
+        "steam": 0.96,
+        "lantern": 0.841
+      },
+      "story_rect": [
+        25.46875,
+        111,
+        359.0625,
+        204.4375
+      ],
+      "defect": "FAIL diagnostic current story panel and shade conceal effects; do not regenerate atlas",
+      "mitigation": {
+        "story_rect": [
+          25.46875,
+          271,
+          359.0625,
+          80.671875
+        ],
+        "continue_rect": [
+          21.390625,
+          393,
+          367.21875,
+          88
+        ],
+        "sample_overflow": false,
+        "scope": "one literal sentence only, not full UI",
+        "recommendation": "reserve top through y260; paginate literal text; recheck all decisions and portraits, one coordinate transform; no source art changes"
+      },
+      "steam": "OFF, missing confirmed visual hot vessel",
+      "perceptual": "NOT_VERIFIED"
+    },
+    "sanctuary": {
+      "anchors": [
+        [
+          150,
+          310
+        ],
+        [
+          260,
+          310
+        ]
+      ],
+      "six_browser_static_samples": "PASS support line above copy panel at y316; margin ~6.24 px",
+      "depth": "PASS limited static floor placement; furniture contact and live movement NOT_VERIFIED; rest/meditate/walk correction requests remain",
+      "text": "sample no actor contact with panel; all actual pages and mobile NOT_VERIFIED"
+    },
+    "visual_lock": "PASS local hash and exact crop; no masters or original assets changed",
+    "deployed_build": "NOT_VERIFIED; #83 has no ambient binding in app.js consulted",
+    "physical": "NOT_VERIFIED"
+  },
+  "acceptance_tests": [
+    {
+      "id": "A01-V01",
+      "criteria": "verify exact master/native/atlas hashes and transform; compare layer-off screenshot against master; all layers within masks",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "A01-V02",
+      "criteria": "S01 and S02: observe both window regions across >=2 loops, no rain through frames or furniture, no text/portrait overlap; test S03B and END gate",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "A01-V03",
+      "criteria": "hearth and lantern visible, localized subtle changes, no flash or whole-scene light change; >=2 loops; no rain/flicker on dialogue",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "A01-V04",
+      "criteria": "steam off until confirmed hot vessel and rim anchor; no duplicated narrative prop; if absent label not available",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "A01-V05",
+      "criteria": "all narrative pages/choices in both outcomes at 410x502 and mobile, no clipping, overlap, hidden text; preserve wording and hit targets; compare actual screenshot",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "A01-V06",
+      "criteria": "switch pages, pause/reduced motion, exit/reenter and resume; no leaked overlay, no state changes from decorative cues",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "SAN-V01",
+      "criteria": "day/night, both anchors, idle and walk at nominal times; maintain alpha supports and fixed scale; no floating or foreground crossing",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "SAN-V02",
+      "criteria": "read/rest at authorized state; book/seat integrated, no furniture contact invented; verify approved clip exact SHA, pending rest/walk visual corrections",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "SAN-V03",
+      "criteria": "all pages/copy with actual sprite and UI, feet and face visible; test long strings and narrow viewport; sample margin only",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    },
+    {
+      "id": "BUILD-V01",
+      "criteria": "record deployed commit/build ID, source SHA, 410x502 captures and two-cycle recording; compare to prior reference and owner decision; no hardware claim",
+      "status": "NOT_VERIFIED_DEPLOYED"
+    }
+  ],
+  "reuse": [
+    {
+      "scene": "Santuario v002",
+      "decision": "reuse day/night; lantern luminance method only on its own masked lamps if authorized; do not paste Posada atlas"
+    },
+    {
+      "scene": "Campamento v001",
+      "decision": "reuse luminance method on own approved hearth pixels; Posada fire atlas contains baked texture and geometry, not transferable; no production requested"
+    },
+    {
+      "scene": "Puente v001",
+      "decision": "reuse rain motion logic only after new outdoor mask/authorized context; preclipped window atlas not transferable; green lanterns retain original palette and state"
+    },
+    {
+      "scene": "Any approved hot vessel",
+      "decision": "steam atlas conceptually independent; rebind only actual rim/hot narrative state, no auto reuse"
+    }
+  ],
+  "assets": [
+    {
+      "artifact_id": "comparativa-css83-offline.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/comparativa-css83-offline.png",
+      "bytes": 912213,
+      "sha256": "6ab2a25835505129a6d61348593412f70f3d8769cec98929b8c8346c9e38c35d",
+      "dimensions": [
+        820,
+        1048
+      ],
+      "role": "evidence",
+      "integrity": "local_sha_computed_remote_name_size_verified",
+      "availability": "available"
+    },
+    {
+      "artifact_id": "posada-alternativa-presentacion-offline.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/posada-alternativa-presentacion-offline.png",
+      "bytes": 290139,
+      "sha256": "0776c76db74f390e2f55d077e395062ae07726ac3fb1efef19790bc9b8e8edb6",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "evidence",
+      "integrity": "local_sha_computed_remote_name_size_verified",
+      "availability": "available"
+    },
+    {
+      "artifact_id": "qa-visual-v001.json",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/qa-visual-v001.json",
+      "bytes": 13424,
+      "sha256": "c835a63037698dffd981b29e2f649ab99f0886c96e10c043161d98b1e7b192f0",
+      "dimensions": null,
+      "role": "evidence",
+      "integrity": "local_sha_computed_remote_name_size_verified",
+      "availability": "available"
+    },
+    {
+      "artifact_id": "manifest-evidencia.json",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/manifest-evidencia.json",
+      "bytes": 2756,
+      "sha256": "5cf44ec6af00c50a111d61cbd78b9664805a11ca2accffbe279421434f658af0",
+      "dimensions": null,
+      "role": "evidence",
+      "integrity": "local_sha_computed_remote_name_size_verified",
+      "availability": "available"
+    },
+    {
+      "artifact_id": "RB02_MVP_VISUAL_QA_V001.zip",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-visual-v001/RB02_MVP_VISUAL_QA_V001.zip",
+      "bytes": 3750190,
+      "sha256": "5a49fbee0faf637027eabf1dc5df33a5c4c622bfc52ec9358526f32f2b2ef124",
+      "dimensions": null,
+      "role": "evidence",
+      "integrity": "local_sha_computed_remote_name_size_verified",
+      "availability": "available"
+    }
+  ],
+  "production": {
+    "new_scenarios": 0,
+    "regenerated_pr79_assets": 0,
+    "corrected_production_assets": 0,
+    "engine_changes": false,
+    "runtime_integrated": false,
+    "owner_approval": "PENDING",
+    "notes": "only diagnostic QA evidence; not an approval item or replacement art"
+  }
+}
