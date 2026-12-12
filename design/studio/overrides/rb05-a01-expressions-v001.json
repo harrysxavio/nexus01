@@ -41,7 +41,7 @@
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-master.png",
           "sha256": "185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af",
           "bytes": 1011217,
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "dimensions": [
@@ -59,7 +59,7 @@
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-128.png",
           "sha256": "9938f51ddf50ff439d102c6b4a7e7f5637f9cdcd3b015d3f0a60cf0f4d5b56ba",
           "bytes": 29160,
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "dimensions": [
@@ -98,6 +98,10 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -113,9 +117,13 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked. Lectura de retorno Drive: 2/2 artefactos de este record SHA/bytes/dimensiones comprobados en esta sesión; otras evidencias conservan su alcance previo."
         },
         "perceptual": {
           "state": "pass",
@@ -135,6 +143,20 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identidad estática del maestro aprobado conservada; cordialidad sutil contextual. No aprobación de variante."
         }
       },
       "production": {
@@ -193,7 +215,7 @@
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-master.png",
           "sha256": "40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42",
           "bytes": 1010834,
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "dimensions": [
@@ -211,7 +233,7 @@
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-128.png",
           "sha256": "90a9a9e1572dcbec01679f8cea6eae1e70095041d657ffe392e538c8bad0bb89",
           "bytes": 29151,
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "dimensions": [
@@ -250,6 +272,10 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -265,9 +291,13 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_A01_EXPRESIONES_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
+          "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked. Lectura de retorno Drive: 2/2 artefactos de este record SHA/bytes/dimensiones comprobados en esta sesión; otras evidencias conservan su alcance previo."
         },
         "perceptual": {
           "state": "pass",
@@ -287,6 +317,20 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identidad estática del maestro aprobado conservada; legibilidad de seriedad favorable en #81."
         }
       },
       "production": {
@@ -453,6 +497,16 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identidad estática preservada en revisión histórica #94; no promover: defecto de expresión o presentación ya corregido."
         }
       },
       "production": {
@@ -606,6 +660,16 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identidad estática preservada en revisión histórica #94; no promover: defecto de expresión o presentación ya corregido."
         }
       },
       "production": {
@@ -791,7 +855,7 @@
             887,
             887
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -809,7 +873,7 @@
             128,
             128
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -827,7 +891,7 @@
             1290,
             680
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -856,6 +920,10 @@
           "kind": "repo_document",
           "locator": "design/npcs/rb05-ivar-corrections-v001.json",
           "section": "Issue #104 / requests 10,11,12,14"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -869,20 +937,20 @@
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local decoded RGB master 887×887, export 128×128, declared SHA and Drive name/size verified; remote hash and Studio receipt pending."
+          "scope": "3/3 PNG de este record descargados nuevamente desde Drive, SHA/bytes/dimensiones coincidentes; export 128 LANCZOS exacto. Recepción Studio pendiente."
         },
         "perceptual": {
           "state": "pass",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "RB05 static Visual Lock identity PASS (same species, framing, shell and attire); expressive mouth and eye changes visible at 128/112 in static real-background comparison. Independent RB01 finish and semantic review pending; not owner approval or runtime test."
+          "scope": "RB05/RB01: boca y ojos claramente diferentes a 128, reconocimiento cordial/sonrisa contextual en A01.S02; no sorpresa inequívoca ni aprobación del propietario. Maqueta 112/410×502 inspeccionada, no runtime."
         },
         "functional": {
           "state": "not_applicable",
@@ -892,23 +960,96 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            }
+          ],
+          "scope": "Identidad PASS RB05 y RB01 sobre SHA exacto, misma anatomía, caparazón, vestimenta y encuadre. Reacción cordial de reconocimiento contextual, no sorpresa inequívoca."
         }
       },
       "production": {
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB01 independent perceptual/finish review, RB11 exact receipt and owner art decision pending; no runtime promotion."
+        "blocker": "Recepción e identificación exacta de los nuevos SHA en Studio, decisión artística del propietario y binding narrativo pendientes. Revisión estática independiente RB01 favorable; no integración ni placa."
       },
       "notes": [
         "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #104 requests 10,11,12,14.",
-        "Changed pixels 23195; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export."
+        "Changed pixels 23195; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export.",
+        "RB01 revisión independiente real: Issue #104 comentario 7657412626. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard."
       ],
       "supersedes": [
         {
           "resource_id": "RB05-006",
           "revision": "expression-reconocimiento-v001",
           "relation": "Owner correction issue #104; original request IDs 10,11,12,14"
+        }
+      ],
+      "correction_links": [
+        {
+          "correction_id": 10,
+          "source": {
+            "asset_id": "83a3d57a4c1a373bd649f29b0608a95e0b2d1447a2045eb9b4d0a92f174a28fe",
+            "revision": "v001",
+            "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+            "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png"
+          },
+          "target_artifact_id": "expression-source",
+          "evidence_artifact_ids": [
+            "context-review",
+            "portrait-128"
+          ],
+          "status": "candidate"
+        },
+        {
+          "correction_id": 11,
+          "source": {
+            "asset_id": "83a3d57a4c1a373bd649f29b0608a95e0b2d1447a2045eb9b4d0a92f174a28fe",
+            "revision": "v001",
+            "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+            "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png"
+          },
+          "target_artifact_id": "expression-source",
+          "evidence_artifact_ids": [
+            "context-review",
+            "portrait-128"
+          ],
+          "status": "candidate"
+        },
+        {
+          "correction_id": 12,
+          "source": {
+            "asset_id": "83a3d57a4c1a373bd649f29b0608a95e0b2d1447a2045eb9b4d0a92f174a28fe",
+            "revision": "v001",
+            "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+            "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png"
+          },
+          "target_artifact_id": "expression-source",
+          "evidence_artifact_ids": [
+            "context-review",
+            "portrait-128"
+          ],
+          "status": "candidate"
+        },
+        {
+          "correction_id": 14,
+          "source": {
+            "asset_id": "83a3d57a4c1a373bd649f29b0608a95e0b2d1447a2045eb9b4d0a92f174a28fe",
+            "revision": "v001",
+            "sha256": "e35903ad63e6ab69b8e7041b973159c4d36f679697ac29f32123e26c229206f1",
+            "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-reconocimiento-v001-master.png"
+          },
+          "target_artifact_id": "expression-source",
+          "evidence_artifact_ids": [
+            "context-review",
+            "portrait-128"
+          ],
+          "status": "candidate"
         }
       ]
     },
@@ -949,7 +1090,7 @@
             887,
             887
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -967,7 +1108,7 @@
             128,
             128
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -985,7 +1126,7 @@
             1290,
             680
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -1014,6 +1155,10 @@
           "kind": "repo_document",
           "locator": "design/npcs/rb05-ivar-corrections-v001.json",
           "section": "Issue #105 / requests 13"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -1027,20 +1172,20 @@
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local decoded RGB master 887×887, export 128×128, declared SHA and Drive name/size verified; remote hash and Studio receipt pending."
+          "scope": "3/3 PNG de este record descargados nuevamente desde Drive, SHA/bytes/dimensiones coincidentes; export 128 LANCZOS exacto. Recepción Studio pendiente."
         },
         "perceptual": {
           "state": "pass",
           "evidence": [
             {
               "kind": "repo_document",
-              "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "RB05 static Visual Lock identity PASS (same species, framing, shell and attire); expressive mouth and eye changes visible at 128/112 in static real-background comparison. Independent RB01 finish and semantic review pending; not owner approval or runtime test."
+          "scope": "RB05/RB01: preocupación diferenciada por boca, cejas y ojos a 128; favorable para revisión del propietario en contexto. Maqueta 112/410×502 inspeccionada, no runtime."
         },
         "functional": {
           "state": "not_applicable",
@@ -1050,23 +1195,51 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            }
+          ],
+          "scope": "Identidad PASS RB05 y RB01 sobre SHA exacto, misma anatomía, caparazón, vestimenta y encuadre. Preocupación diferenciable por boca, ojo y ceja."
         }
       },
       "production": {
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB01 independent perceptual/finish review, RB11 exact receipt and owner art decision pending; no runtime promotion."
+        "blocker": "Recepción e identificación exacta de los nuevos SHA en Studio, decisión artística del propietario y binding narrativo pendientes. Revisión estática independiente RB01 favorable; no integración ni placa."
       },
       "notes": [
         "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #105 requests 13.",
-        "Changed pixels 18960; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export."
+        "Changed pixels 18960; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export.",
+        "RB01 revisión independiente real: Issue #105 comentario 7657413073. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard."
       ],
       "supersedes": [
         {
           "resource_id": "RB05-006",
           "revision": "expression-incertidumbre-v003",
           "relation": "Owner correction issue #105; original request IDs 13"
+        }
+      ],
+      "correction_links": [
+        {
+          "correction_id": 13,
+          "source": {
+            "asset_id": "3fb00687de2cec54632229637bb98edcd402ce1c3bb7adb11278fe91380b76da",
+            "revision": "v003",
+            "sha256": "40a693e03609798d268c1b3d38ae8717dd135a1a8037a70aacabee588291ed0c",
+            "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-incertidumbre-v003-master.png"
+          },
+          "target_artifact_id": "expression-source",
+          "evidence_artifact_ids": [
+            "context-review",
+            "portrait-128"
+          ],
+          "status": "candidate"
         }
       ]
     },
@@ -1101,7 +1274,7 @@
             800,
             435
           ],
-          "integrity": "declared",
+          "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
           "derived_from": [
@@ -1119,6 +1292,10 @@
         {
           "kind": "repo_manifest",
           "locator": "design/npcs/rb05-ivar-corrections-v001.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
         }
       ],
       "acceptance_criteria": [
@@ -1131,9 +1308,13 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_IVAR_CORRECCIONES_PROPIETARIO_V001.md"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
             }
           ],
-          "scope": "Local SHA, dimensions and Drive unique name/size verified"
+          "scope": "Local SHA, dimensions and Drive unique name/size verified Lectura de retorno Drive: 1/1 artefactos de este record SHA/bytes/dimensiones comprobados en esta sesión; otras evidencias conservan su alcance previo."
         },
         "perceptual": {
           "state": "not_verified",
