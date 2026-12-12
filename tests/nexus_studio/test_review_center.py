@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import LimitedThreadingHTTPServer, StudioApplication
+from review_center import _visual_lock
 
 
 class ReviewCenterTests(unittest.TestCase):
@@ -61,6 +62,45 @@ class ReviewCenterTests(unittest.TestCase):
         with self.app.connect() as conn:
             row = conn.execute("SELECT request_type,category FROM correction_requests ORDER BY id DESC LIMIT 1").fetchone()
         self.assertEqual(tuple(row), ("general", "gameplay"))
+
+    def test_visual_lock_uses_specialist_identity_gate_not_owner_perceptual_review(self):
+        self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"perceptual": {"state": "pass"}}}), "NOT_VERIFIED")
+        self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "pass"},
+                                                                          "perceptual": {"state": "not_verified"}}}), "PASS")
+        self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "fail"},
+                                                                          "perceptual": {"state": "pass"}}}), "FAIL")
+
+    def test_detail_api_resolves_exact_id_without_catalog_prefetch(self):
+        asset = self.assets[-1]
+        status, raw, _, _ = self.call(f"/api/v1/assets/by-id/{asset['id']}")
+        self.assertEqual(status, 200)
+        item = json.loads(raw)
+        self.assertEqual(item["id"], asset["id"])
+        self.assertIn(f"/api/v1/assets/{asset['id']}/file", item["url"])
+        self.assertEqual(self.call("/api/v1/assets/by-id/not-an-exact-id")[0], 404)
+
+    def test_review_build_manifests_are_separate_from_main_sync_checkout(self):
+        other_source = self.data / "canonical-main-checkout"
+        app = StudioApplication(self.data, base_path="/studio",
+                                allowed_users={OWNER}, repo_root=other_source)
+        self.assertEqual(app.repo_root, other_source.resolve())
+        self.assertNotEqual(app.review_root, app.repo_root)
+        self.assertTrue((app.review_root / "design/studio/overrides/rb08-v001.json").is_file())
+
+    def test_exact_decision_replay_does_not_create_duplicate_event(self):
+        asset = self.assets[0]
+        body = {"asset_id": asset["id"], "artifact_revision": asset["version"],
+                "artifact_sha256": asset["sha256"], "decision": "approved", "scope": "art",
+                "justification": "Decisión aislada de prueba.", "evidence_reference": "test fixture",
+                "confirmed": True}
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 201)
+        status, raw, _, _ = self.call("/api/v1/decisions", method="POST", body=body)
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(raw)["duplicate"])
+        with self.app.connect() as conn:
+            count = conn.execute("SELECT count(*) FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision=? AND scope='art'",
+                                 (asset["id"], asset["sha256"], asset["version"])).fetchone()[0]
+        self.assertEqual(count, 1)
 
     def test_invalid_general_category_and_unconfirmed_assignment_are_rejected(self):
         self.assertEqual(self.call("/api/v1/corrections", method="POST", body={

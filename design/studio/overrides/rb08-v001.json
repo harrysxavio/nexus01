@@ -500,7 +500,7 @@
         "evidence": [
           {
             "kind": "pull_request",
-            "locator": "83"
+            "locator": "91"
           }
         ]
       },
@@ -659,7 +659,7 @@
       "references": [
         {
           "kind": "pull_request",
-          "locator": "83"
+          "locator": "91"
         },
         {
           "kind": "repo_manifest",
@@ -707,6 +707,16 @@
         "hardware": {
           "state": "not_verified",
           "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/meditate-calm-v017/meditate-visual-lock-v017.png"
+            }
+          ],
+          "scope": "La hoja comparativa está disponible; falta confirmación del especialista de identidad RB01."
         }
       },
       "production": {
@@ -719,6 +729,22 @@
         "Celda 96x112, pivote48,108, escala2, secuencia 0,1,2,1, tiempos1500,1000,1500,1200 ms. Fondo neutro 410x502, ancla lab205,335 no es ancla oficial Santuario; conservar original. Comparativa ejecuta original a 3950 ms y corregido a 5200 ms, reinicia la comparación al final de 5200 ms; cada clip mantiene sus tiempos propios.",
         "Ciclos correctivos: se descartaron recortes torácicos pequeños con cambios de textura poco coherentes; se seleccionó reutilizar bandas del torso de pose 1 sobre pose 0, bloqueo cabeza y asiento, sin nuevo dibujo ni interpolación. No promover pruebas rechazadas.",
         "#82 guardia local permanece candidata, no ataque. #84 añade clave baja candidata; solo pose estática, no implica clip de ataque. Otras solicitudes de Studio se consumen desde encargo consolidado RB11; no atribuir IDs ni contenido inferido."
+      ],
+      "correction_links": [
+        {
+          "correction_id": 8,
+          "source": {
+            "asset_id": "5ed8c54a7d32535a5465722453f51862af8a0335f5cde4775d2a5417dbe88159",
+            "revision": "v016",
+            "sha256": "8ec8ba3c136542ed05945e8feaad18390a39ca22448d998bcd0a18282a5b3bd0",
+            "path": "design/characters/ursak/bambu/tovan/previews/meditate-v016.gif"
+          },
+          "target_artifact_id": "corrected-gif",
+          "evidence_artifact_ids": [
+            "before-after"
+          ],
+          "status": "candidate"
+        }
       ]
     }
   ]

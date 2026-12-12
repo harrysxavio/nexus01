@@ -70,6 +70,10 @@ class StudioApplication:
         self.package_dir = self.data_dir / "package-ola5"
         self.catalog_path = (catalog_path or self.data_dir / "package-ola5/catalog.json").resolve()
         self.repo_root = (repo_root or REPO_ROOT).resolve()
+        # Keep the immutable source checkout used by catalog sync separate from
+        # the deployed build's review manifests. The sync job may advance the
+        # former to main while this build remains available for review/rollback.
+        self.review_root = REPO_ROOT
         self.drive_root = (drive_root or self.data_dir / "drive-mirror").resolve()
         self.thumbnail_dir = (thumbnail_dir or self.data_dir / "catalog-thumbnails").resolve()
         self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
@@ -98,7 +102,7 @@ class StudioApplication:
         self.catalog_cache: dict[str, Any] | None = None
         self.catalog_mtime_ns = -1
         build_hash = hashlib.sha256()
-        for source in (APP_DIR / "app.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
+        for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
@@ -351,6 +355,45 @@ class StudioApplication:
         if not HEX_RE.fullmatch(asset_id):
             return None
         return next((a for a in self.assets() if a.get("id") == asset_id), None)
+
+    def asset_detail(self, asset_id: str) -> dict[str, Any] | None:
+        """Return one exact asset with the same viewer URLs as a paginated list row."""
+        asset = self.asset(asset_id)
+        if not asset:
+            return None
+        item = dict(asset)
+        portal_status = self.portal_statuses().get(
+            (item["id"], item.get("sha256")), item.get("status", "Sin clasificación confirmada"))
+        item["source_status"] = item.get("status", "Sin clasificación confirmada")
+        item["status"] = portal_status
+        item["decision_required"] = owner_decision_required(item, portal_status)
+        item["url"] = f"{self.base_path}/api/v1/assets/{item['id']}/file"
+        item["thumbnail_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/thumbnail" if item.get("thumbnail") else item["url"]
+        if item.get("extension") == ".svg" and not item.get("thumbnail"):
+            item["thumbnail_url"] = None
+            item["preview_unavailable"] = True
+        item["content_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/content"
+        item["download_url"] = f"{self.base_path}/api/v1/assets/{item['id']}/download"
+        frame_count = int(item.get("frame_count") or 0)
+        if item.get("frame_dir"):
+            item["frame_urls"] = [f"{self.base_path}/api/v1/assets/{item['id']}/frames/frame-{n:03d}.png"
+                                   for n in range(1, len(item.get("frame_delays_ms") or []) + 1)]
+        elif (frame_count > 1 and frame_count <= 120
+              and max(int(item.get("width_px") or 0), int(item.get("height_px") or 0)) <= 2048):
+            item["frame_urls"] = [f"{self.base_path}/api/v1/assets/{item['id']}/frames/frame-{n:03d}.png"
+                                   for n in range(1, min(frame_count, 120) + 1)]
+        else:
+            item["frame_urls"] = []
+        item["frame_controls_available"] = bool(item["frame_urls"])
+        with self.connect() as conn:
+            decision = conn.execute("SELECT decision,created_at FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision=? AND scope='art' ORDER BY id DESC LIMIT 1",
+                                    (item["id"], item.get("sha256"), item.get("version"))).fetchone()
+            correction = conn.execute("SELECT created_at FROM correction_requests WHERE asset_id=? AND artifact_sha256=? AND revision=? ORDER BY id DESC LIMIT 1",
+                                      (item["id"], item.get("sha256"), item.get("version"))).fetchone()
+        item["owner_art_decision"] = decision["decision"] if decision else None
+        item["owner_art_decision_at"] = decision["created_at"] if decision else None
+        item["owner_correction_pending"] = bool(correction and (not decision or correction["created_at"] > decision["created_at"]))
+        return item
 
     def character_review_manifest(self) -> dict[str, Any]:
         manifest = json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
@@ -1194,6 +1237,17 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             result["catalog_summary"] = self.app.catalog_summary()
             self.send_json(HTTPStatus.OK, result)
             return
+        if path.startswith("/api/v1/assets/by-id/"):
+            asset_id = urllib.parse.unquote(path.removeprefix("/api/v1/assets/by-id/"))
+            if not asset_id or "/" in asset_id:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Identificador de recurso inválido."})
+                return
+            item = self.app.asset_detail(asset_id)
+            if not item:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+                return
+            self.send_json(HTTPStatus.OK, item)
+            return
         if path == "/api/v1/catalog/summary":
             self.send_json(HTTPStatus.OK, self.app.catalog_summary())
             return
@@ -1901,8 +1955,25 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             if not prior:
                 self.send_json(HTTPStatus.BAD_REQUEST, {"error": "La decisión anterior no coincide con este recurso y hash."})
                 return
+        if decision == "approved" and scope == "art":
+            from review_center import delivery_updates
+            delivery = next((row for row in delivery_updates(self.app)
+                             if (row.get("primary") or {}).get("asset_id") == asset_id
+                             and (row.get("primary") or {}).get("sha256") == asset.get("sha256")
+                             and (row.get("primary") or {}).get("version") == asset.get("version")), None)
+            if delivery and delivery.get("visual_lock") != "PASS":
+                self.send_json(HTTPStatus.CONFLICT, {"error": delivery.get("decision_blocked_reason") or
+                                   "Falta una validación Visual Lock de identidad aprobada por especialista."})
+                return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            duplicate = conn.execute("SELECT id FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND decision=? AND scope=? ORDER BY id DESC LIMIT 1",
+                (asset_id, asset["sha256"], asset.get("version"), decision, scope)).fetchone()
+            if duplicate:
+                self.send_json(HTTPStatus.OK, {"saved": True, "duplicate": True, "decision_id": duplicate["id"],
+                    "asset_id": asset_id, "decision": decision, "scope": scope,
+                    "artifact_sha256": asset["sha256"], "project_approval_changed": False})
+                return
             conn.execute("INSERT INTO review_decisions(asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,evidence_reference,prior_decision_id,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                          (asset_id, asset["sha256"], asset.get("source_path") or asset.get("file") or "legacy-package",
                           asset.get("source") or "package", asset.get("version"),
