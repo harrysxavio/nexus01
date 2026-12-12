@@ -746,6 +746,528 @@
           "status": "candidate"
         }
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:walk-clean-v015",
+      "resource_id": "RB08:Tovan:walk-correction",
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Tovan — caminar sin halos v015 · solicitud #6",
+      "revision": "v015",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-atlas.png",
+          "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
+          "bytes": 131455,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1152,
+            112
+          ],
+          "frames": 12
+        },
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-key.png",
+          "sha256": "e19cedfda9c8791c7e0975058586b8d8fa3b91306dd1ec1a9c68ee8622d5b736",
+          "bytes": 11321,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "corrected-gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-410x502.gif",
+          "sha256": "7dda4c0c53df1a3cd82ddc531ee9e636d9af0489b69314efe0ecec4606a3d22c",
+          "bytes": 2206980,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ]
+        },
+        {
+          "artifact_id": "before-after",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-before-after.gif",
+          "sha256": "752fe40d4c6af078b388644b2f34365443a5e1d331192982a9b32fcfeb57a60d",
+          "bytes": 7598337,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            820,
+            1036
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ]
+        },
+        {
+          "artifact_id": "visual-lock",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-review.png",
+          "sha256": "1c610db1d1e3438d76ddc7d1471290ce65ae88831d2140a5ca295cd4cea6584a",
+          "bytes": 329407,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1152,
+            1472
+          ]
+        },
+        {
+          "artifact_id": "native",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-native.png",
+          "sha256": "b11f139d8a58ab6c487dcb5da8770f1a2d03cd3e2e9b70e5c703d43563595194",
+          "bytes": 396682,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-manifest.json",
+          "sha256": "d0a3ad82ea6d593c4bbcab61e153d33a7a64809af2d2293d4166b52685b812a0",
+          "bytes": 5996,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/build_rb08_corrections.py",
+          "sha256": "217cf3103f337dc70ed971c7898344043b39aea6cc9a0bbe6f9d3e2788274c90",
+          "bytes": 8726,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "6e562fbb66708bff1f201c689813b16d0305e0f30209deed974036afd4946907",
+          "revision": "v014",
+          "relation": "Original exacto design/characters/ursak/bambu/tovan/previews/walk-v014.gif, SHA 0bb4d304060fea032a76b95b087c72155e35fc2a11a6f2bfc573ddd9d16920be; maestro turnaround fa8921c74fcec392597bea0afdad19e6f182aae59e185ec4c304b0186707e1e3; fuentes preservadas."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v014.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/environments/rb02-mvp-ambient-anchors-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Solicitud #6, Issue #100: se ve muy bien el movimiento pero tiene unos bordes blancos en varias partes del cuerpo que resalta mucho con fondos, no se ve limpio",
+        "391 píxeles RGB de borde corregidos con color de píxeles vecinos del mismo material. Alfa, cajas, tiempos, apoyos existentes y resto RGBA exactos 12/12. No se rediseña la marcha.",
+        "Validar continuidad temporal a velocidad nominal en Studio, escala 410x502, comparación día/noche; confirmar Visual Lock con RB01 y aprobación exacta por propietario."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "17/17 archivos conjuntos verificados por descarga SHA; perfil 96x112, alfa binaria, pivote (48,108), escala 2, atlas múltiplo. 391 píxeles RGB de borde corregidos con color de píxeles vecinos del mismo material. Alfa, cajas, tiempos, apoyos existentes y resto RGBA exactos 12/12. No se rediseña la marcha.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Inspección de todos los fotogramas y comparación estática a 1x/2x sobre claro/oscuro; GIF decodificado y duración exacta. No observación continua nominal ni prueba física.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-review.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Identidad estática favorable; falta confirmación independiente del custodio RB01, no promover.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "correction_links": [
+        {
+          "correction_id": 6,
+          "source": {
+            "asset_id": "6e562fbb66708bff1f201c689813b16d0305e0f30209deed974036afd4946907",
+            "revision": "v014",
+            "sha256": "0bb4d304060fea032a76b95b087c72155e35fc2a11a6f2bfc573ddd9d16920be",
+            "path": "design/characters/ursak/bambu/tovan/previews/walk-v014.gif"
+          },
+          "target_artifact_id": "corrected-gif",
+          "evidence_artifact_ids": [
+            "before-after",
+            "visual-lock"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "notes": [
+        "Issue #100; solicitud literal: se ve muy bien el movimiento pero tiene unos bordes blancos en varias partes del cuerpo que resalta mucho con fondos, no se ve limpio. Source exacto cotejado con studio-state blob 33d2751cfc66e0acc31a78dd4c1c34965750118a. No cerrar antes de aprobación.",
+        "Secuencia 0,1,2,3,4,5,6,7,8,9,10,11; 90,90,90,90,90,90,90,90,90,90,90,90ms; ancla de revisión Santuario (150,310), pivote (48,108), escala 2, celda 96x112, composición 410x502 día/noche de RB02; no cambiar ruta ni mundo.",
+        "391 píxeles RGB de borde corregidos con color de píxeles vecinos del mismo material. Alfa, cajas, tiempos, apoyos existentes y resto RGBA exactos 12/12. No se rediseña la marcha.",
+        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta."
+      ]
+    },
+    {
+      "record_id": "RB08:Tovan:rest-fixed-support-v017",
+      "resource_id": "RB08:Tovan:rest-correction",
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Tovan — descanso con soporte fijo v017 · solicitud #7",
+      "revision": "v017",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-atlas.png",
+          "sha256": "8d3056785e3c69c6174ddbb49a32874eff80c0807ea2b4465d01f95bd5826e8c",
+          "bytes": 35432,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            384,
+            112
+          ],
+          "frames": 4
+        },
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-key.png",
+          "sha256": "5dab3d4c68d6606d37b07da65a51f4912edeb96abced3054ea69064af294f86a",
+          "bytes": 12135,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "support",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-static-support.png",
+          "sha256": "4c2fc6d649964f16acdc8fedd3e3e49d6a6a7cd1aeaec9891247ebf4f937be39",
+          "bytes": 4650,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "upper-atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-upper-atlas.png",
+          "sha256": "f300fa2d97f6849c0d49f52471bacdaad1e41b212e0853ee2240660ebfb51eef",
+          "bytes": 30373,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            384,
+            112
+          ],
+          "frames": 4
+        },
+        {
+          "artifact_id": "corrected-gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-410x502.gif",
+          "sha256": "a9a2ff68772cb85c91060f4bf58f20262fe644bae80b15d85132964febb372e2",
+          "bytes": 735649,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 4,
+          "frame_delays_ms": [
+            1200,
+            220,
+            200,
+            1300
+          ]
+        },
+        {
+          "artifact_id": "before-after",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-before-after.gif",
+          "sha256": "0d2b762337218902b2bcd1128cc147a3c1837b2fa00e6b12f337d891c782e5b3",
+          "bytes": 2530625,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            820,
+            1036
+          ],
+          "frames": 4,
+          "frame_delays_ms": [
+            1200,
+            220,
+            200,
+            1300
+          ]
+        },
+        {
+          "artifact_id": "visual-lock",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-review.png",
+          "sha256": "e1e7ff4f46c6fffc12e15d2dd073e901bae639f82f94729295bbf209e3eb474a",
+          "bytes": 126718,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1152,
+            736
+          ]
+        },
+        {
+          "artifact_id": "native",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-native.png",
+          "sha256": "33df2dde92e2a1b531e69ef16932742dceab3cf2ed9adaa9a1dfad5f15a5a1cd",
+          "bytes": 395645,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-manifest.json",
+          "sha256": "67d2abd61874cff346bae782e739b74445ae9b4b0a833e5eb0250bc238952304",
+          "bytes": 4936,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "77746925034024e7651357ba2e22511d7a3da6fc172fae13d649d2cd82806969",
+          "revision": "v016",
+          "relation": "Original exacto design/characters/ursak/bambu/tovan/previews/rest-v016.gif, SHA 196c9160e301e6ddf4bc5bfd39f5deba575e573da1041d424872660e38912232; maestro turnaround fa8921c74fcec392597bea0afdad19e6f182aae59e185ec4c304b0186707e1e3; fuentes preservadas."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v016.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/environments/rb02-mvp-ambient-anchors-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Solicitud #7, Issue #101: la piedra no debería moverse porque es un objeto fijo donde se sienta tovan",
+        "Filas 83..111 de F0 bloqueadas: 1532 píxeles visibles de piedra/vegetación/contacto y botas inmóviles, recomposición exacta 4/4. Parte superior original de cada pose; no reconstruir piedra oculta ni afirmar separación anatómica completa.",
+        "Validar continuidad temporal a velocidad nominal en Studio, escala 410x502, comparación día/noche; confirmar Visual Lock con RB01 y aprobación exacta por propietario."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "17/17 archivos conjuntos verificados por descarga SHA; perfil 96x112, alfa binaria, pivote (48,108), escala 2, atlas múltiplo. Filas 83..111 de F0 bloqueadas: 1532 píxeles visibles de piedra/vegetación/contacto y botas inmóviles, recomposición exacta 4/4. Parte superior original de cada pose; no reconstruir piedra oculta ni afirmar separación anatómica completa.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Inspección de todos los fotogramas y comparación estática a 1x/2x sobre claro/oscuro; GIF decodificado y duración exacta. No observación continua nominal ni prueba física.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-review.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Identidad estática favorable; falta confirmación independiente del custodio RB01, no promover.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "correction_links": [
+        {
+          "correction_id": 7,
+          "source": {
+            "asset_id": "77746925034024e7651357ba2e22511d7a3da6fc172fae13d649d2cd82806969",
+            "revision": "v016",
+            "sha256": "196c9160e301e6ddf4bc5bfd39f5deba575e573da1041d424872660e38912232",
+            "path": "design/characters/ursak/bambu/tovan/previews/rest-v016.gif"
+          },
+          "target_artifact_id": "corrected-gif",
+          "evidence_artifact_ids": [
+            "before-after",
+            "visual-lock"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "notes": [
+        "Issue #101; solicitud literal: la piedra no debería moverse porque es un objeto fijo donde se sienta tovan. Source exacto cotejado con studio-state blob 33d2751cfc66e0acc31a78dd4c1c34965750118a. No cerrar antes de aprobación.",
+        "Secuencia 0,1,2,3; 1200,220,200,1300ms; ancla de revisión Santuario (150,310), pivote (48,108), escala 2, celda 96x112, composición 410x502 día/noche de RB02; no cambiar ruta ni mundo.",
+        "Filas 83..111 de F0 bloqueadas: 1532 píxeles visibles de piedra/vegetación/contacto y botas inmóviles, recomposición exacta 4/4. Parte superior original de cada pose; no reconstruir piedra oculta ni afirmar separación anatómica completa.",
+        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta."
+      ]
     }
   ]
 }
