@@ -100,14 +100,34 @@
         14
       ],
       "state": "in_progress",
-      "drive_transfer": "PASS_NAME_SIZE",
+      "drive_transfer": "PASS_SHA256_BYTES_DIMENSIONS_READBACK",
       "local_dimension_qa": "PASS",
-      "identity": "PASS_RB05_STATIC_IDENTITY; facial contour finish review RB01 pending",
-      "perceptual": "CANDIDATE_VISIBLE_AT_128_AND_112; semantic nuance and art finish independent NOT_VERIFIED",
+      "identity": "PASS_RB05_AND_RB01_STATIC_IDENTITY",
+      "perceptual": "FAVORABLE_RB01_128_RECOGNITION_CONTEXTUAL_CORDIAL_NOT_UNEQUIVOCAL_SURPRISE",
       "owner_approval": "pending",
       "studio_receipt": "NOT_VERIFIED",
       "functional": "NOT_APPLICABLE",
-      "hardware": "NOT_VERIFIED"
+      "hardware": "NOT_VERIFIED",
+      "independent_review": {
+        "discipline": "RB01",
+        "comment_url": "https://github.com/harrysxavio/nexus01/issues/104#issuecomment-7657412626"
+      },
+      "override_link": {
+        "manifest": "design/studio/overrides/rb05-a01-expressions-v001.json",
+        "record_id": "RB05-006:expression:reconocimiento:v002",
+        "target_artifact_id": "expression-source",
+        "evidence_artifact_ids": [
+          "context-review",
+          "portrait-128"
+        ],
+        "correction_ids": [
+          10,
+          11,
+          12,
+          14
+        ],
+        "status": "candidate"
+      }
     },
     {
       "issue": 105,
@@ -145,14 +165,31 @@
         13
       ],
       "state": "in_progress",
-      "drive_transfer": "PASS_NAME_SIZE",
+      "drive_transfer": "PASS_SHA256_BYTES_DIMENSIONS_READBACK",
       "local_dimension_qa": "PASS",
-      "identity": "PASS_RB05_STATIC_IDENTITY; facial contour finish review RB01 pending",
-      "perceptual": "CANDIDATE_VISIBLE_AT_128_AND_112; semantic nuance and art finish independent NOT_VERIFIED",
+      "identity": "PASS_RB05_AND_RB01_STATIC_IDENTITY",
+      "perceptual": "FAVORABLE_RB01_128_UNCERTAINTY_CONCERN_MOUTH_EYES_BROW",
       "owner_approval": "pending",
       "studio_receipt": "NOT_VERIFIED",
       "functional": "NOT_APPLICABLE",
-      "hardware": "NOT_VERIFIED"
+      "hardware": "NOT_VERIFIED",
+      "independent_review": {
+        "discipline": "RB01",
+        "comment_url": "https://github.com/harrysxavio/nexus01/issues/105#issuecomment-7657413073"
+      },
+      "override_link": {
+        "manifest": "design/studio/overrides/rb05-a01-expressions-v001.json",
+        "record_id": "RB05-006:expression:incertidumbre:v004",
+        "target_artifact_id": "expression-source",
+        "evidence_artifact_ids": [
+          "context-review",
+          "portrait-128"
+        ],
+        "correction_ids": [
+          13
+        ],
+        "status": "candidate"
+      }
     }
   ],
   "comparison_face": {
@@ -177,5 +214,15 @@
     "Generated whole portrait drafts from preceding turn not accepted as replacement masters; recognition uses only registered eye-area donor patch plus localized manual mouth art; uncertainty uses exact neutral and local redrawing. No separate donor full portrait promoted.",
     "Local source and candidate SHA recorded, seven Drive files verified by exact name and bytes, remote hashes not independently checked.",
     "New artwork contours at large scale require RB01 review; no owner approval, Studio receipt or hardware validation. No new enemies in this correction increment."
-  ]
+  ],
+  "latest_reconciliation": {
+    "date": "2026-12-12",
+    "report": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md",
+    "source_state_blob": "16a788e255ca293b947104394f3756a640a6779a",
+    "drive_readback_verified": 7,
+    "all_receipt_files": 17,
+    "studio_receipt": "NOT_VERIFIED",
+    "owner_approval": "pending",
+    "independent_review": "PASS_STATIC_IDENTITY_FAVORABLE_CONTEXTUAL_LEGIBILITY"
+  }
 }
