@@ -381,7 +381,11 @@ def correction_workboard(app: Any) -> dict[str, Any]:
         request["category"] = request.get("category") or ((asset or {}).get("category"))
         path = request.get("source_path") or ""
         discipline = (asset or {}).get("discipline")
-        if "ivar" in path.casefold():
+        if (request_type == "general" and request.get("id") == 9
+                and request.get("category") == "characters"):
+            request["responsibility"] = {"primary": "RB03", "supporting": [],
+                "reason": "La solicitud #9 es una propuesta narrativa sobre historia antigua; permanece en backlog, sin encargo ni ejecución."}
+        elif "ivar" in path.casefold():
             request["responsibility"] = {"primary": "RB05", "supporting": ["RB01"],
                 "reason": "RB05 custodia NPC y expresiones; RB01 apoya consistencia de personaje. Propuesta, pendiente de aceptación real del encargo."}
         elif "tovan" in path or "ursak" in path:
