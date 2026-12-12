@@ -100,6 +100,185 @@
         "Rutas y tamaños confirmados en listado Drive; SHA declarado por metadata, no byte-verificado en esta revisión.",
         "No transferir aprobación ni crear otro clip T01. RB11 debe reconciliar aliases provisionales existentes sin perder eventos; no borrar ni importar como vigente."
       ]
+    },
+    {
+      "record_id": "RB08:RB05-049:idle-light:v001",
+      "resource_id": "RB08:RB05-049:idle-light",
+      "discipline": "RB08",
+      "category": "animation",
+      "title": "Centinela de las Cenizas — reposo lumínico, candidato de laboratorio",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "71"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-idle-light-atlas-v001.png",
+          "sha256": "85ddf097958a66aef341bed99eb981afbbd8e41f26147de953af03e68f4c95fd",
+          "bytes": 44727,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            480,
+            256
+          ],
+          "frames": 3,
+          "derived_from": [
+            "RB05-049:sprite-first-base:v001"
+          ]
+        },
+        {
+          "artifact_id": "native-gif",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-idle-light-lab-410x502-v001.gif",
+          "sha256": "8cd0c9537cfd6a0898805d6ef5d6d9f358d083b6e9e68c1421e77f5719d622b5",
+          "bytes": 96642,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 5,
+          "frame_delays_ms": [
+            480,
+            260,
+            360,
+            260,
+            240
+          ],
+          "derived_from": [
+            "atlas"
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-idle-light-review-v001.png",
+          "sha256": "9598e51113215f0228f0df60026351e35fa39dc947fd8065f73f1a48f4e919fc",
+          "bytes": 45325,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            530
+          ],
+          "derived_from": [
+            "atlas"
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-idle-light-manifest-v001.json",
+          "sha256": "436fc3efd360d991d50727462c4ed8c4c034b81d26e885465db47e47a60f12ad",
+          "bytes": 2946,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/build_centinela_idle_light_v001.py",
+          "sha256": "e4447097c35f33f9cc0c7368bea1ad420142036050ff041d12a47767b615d11a",
+          "bytes": 4848,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-049",
+          "revision": "sprite-first-base-v001",
+          "relation": "K0 exacto, no sustituir; SHA c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de"
+        }
+      ],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "70"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "71"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/overrides/rb05-bestiario-sprite-first-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Candidato exclusivamente de reposo decorativo: no movimiento corporal ni ataque, reacción, daño, nueva luz externa o poder.",
+        "Visual Lock: alfa, apoyos, geometría y píxeles fuera de máscara idénticos a K0; colores seleccionados de la paleta original de la fisura.",
+        "Revisar reproducción real en Studio a 410x502 y escala física antes de aprobación; no incorporar a aventura A15/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "5/5 Drive verificados por lectura de retorno y SHA; atlas RGBA 3 celdas de 160x256; GIF 5 cuadros, 1600 ms decodificados; máscara 124 px, cambios 0/113/121; alfa y exterior de máscara exactos, sin traslación ni deformación. K0, fuente RGBA y preview RB05: 3/3 SHA coincidentes.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/centinela-cenizas-qa/centinela-idle-light-manifest-v001.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Comparación estática inspeccionada a 1x; cambio luminoso sutil, no acredita naturalidad temporal, legibilidad física ni aprobación del custodio.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/centinela-cenizas-qa/centinela-idle-light-review-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": [],
+          "scope": "Sin reproducción física en Waveshare."
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Secuencia 0,1,2,1,0; 480/260/360/260/240 ms; loop 1600 ms. Celda 160x256, escala 1x, pivote provisional (80,238), ancla de laboratorio (205,350), esquina (125,112); root_motion (0,0); sockets/contacto null. Fondo neutro 410x502, no escenario A15 ni A20.",
+        "No activar en runtime ni inferir ataque por esta entrega. RB11 indexar candidato por SHA y reproducir solo en Animation Lab; RB05 y propietario revisar.",
+        "Tovan A/B #64 conservan FAIL estático de legibilidad; H01 PASS técnico, percepción temporal no verificada. No se reabre H02. #71 no contiene poses ofensivas válidas. Nuevo intento Tovan falla Visual Lock y queda fuera de Drive/Studio. Guard/ataque/recuperación corporal e H03/Centinela ofensivo requieren poses completas de RB01/RB05; no contabilizar reposo como sustituto."
+      ]
     }
   ]
 }
