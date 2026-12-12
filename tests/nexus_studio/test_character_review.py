@@ -129,6 +129,40 @@ class CharacterReviewHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(review_status, 200)
         self.assertEqual(json.loads(review_payload)["events"][0]["value"], "Revisión persistida")
 
+    def test_character_review_projects_exact_owner_decision_and_correction(self):
+        asset = json.loads(self.character_manifest.read_text())["assets"]["master"]
+        with self.app.connect() as conn:
+            conn.execute("""INSERT INTO review_decisions
+                (asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,
+                 evidence_reference,prior_decision_id,principal,created_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (asset["id"],asset["sha256"],asset["path"],"drive","PR #1","approved","art",
+                 "Exact fixture approval","NEXUS Studio",None,OWNER,"2026-12-12T10:00:00+00:00"))
+        status, payload, _, _ = self.call("/api/v1/character-review/manifest")
+        projected = json.loads(payload)["assets"]["master"]["owner_review"]
+        self.assertEqual(status, 200)
+        self.assertEqual(projected["state"], "approved")
+        self.assertFalse(projected["correction_pending"])
+
+        with self.app.connect() as conn:
+            conn.execute("""INSERT INTO correction_requests
+                (asset_id,value,principal,created_at,artifact_sha256,source_path,source,revision,request_type,category)
+                VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (asset["id"],"Exact correction","owner","2026-12-12T11:00:00+00:00",asset["sha256"],
+                 asset["path"],"drive","PR #1","asset_correction","characters"))
+        _, payload, _, _ = self.call("/api/v1/character-review/manifest")
+        projected = json.loads(payload)["assets"]["master"]["owner_review"]
+        self.assertEqual(projected["state"], "correction_requested")
+        self.assertTrue(projected["correction_pending"])
+
+        manifest = json.loads(self.character_manifest.read_text())
+        manifest["assets"]["master"]["sha256"] = "1" * 64
+        self.character_manifest.write_text(json.dumps(manifest), encoding="utf-8")
+        _, payload, _, _ = self.call("/api/v1/character-review/manifest")
+        projected = json.loads(payload)["assets"]["master"]["owner_review"]
+        self.assertEqual(projected["state"], "pending")
+        self.assertFalse(projected["correction_pending"])
+
     def test_character_review_hash_or_dimension_mismatch_is_not_served(self):
         data = json.loads(self.character_manifest.read_text())
         data["assets"]["master"]["sha256"] = "0" * 64
