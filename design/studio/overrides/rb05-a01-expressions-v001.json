@@ -94,6 +94,10 @@
         {
           "kind": "pull_request",
           "locator": "72"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -114,9 +118,14 @@
           "scope": "Local source hash, RGB dimensions, bounded pixel edits and outside-mask equality; neutral export reproduced exactly; Drive unique name and size verified. Remote SHA not independently checked."
         },
         "perceptual": {
-          "state": "not_verified",
-          "evidence": [],
-          "scope": "RB01 independent static review of real enlarged and native 128 comparison sheets (both local SHA match manifest). Identity PASS in actual comparison; cordial expression is subtle at 128. Not a standalone semantic cue. No scene/hardware or owner approval implied."
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 direct static identity and contextual use PASS; subtle at 128 px, use with dialogue, not autonomous cue. #81 retained."
         },
         "functional": {
           "state": "not_applicable",
@@ -132,7 +141,7 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
@@ -140,7 +149,8 @@
         "Local pixel diff 10664 / 786769, bbox [424,253,625,456] half-open; local control tuples at 444 reference: [[253,211,25,13,0,-8],[276,219,24,11,0,2],[303,217,12,10,0,-2],[236,165,24,12,0,-2],[236,135,30,11,0,-2]]",
         "Exact local generated diff mask SHA 0ac1422282d7d445bb520cc34496fc835b4b7666f152d8b71966a96b2fd59b38 (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
-        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test."
+        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
+        "Source master and 128 export exact; no variant approval inherited."
       ]
     },
     {
@@ -236,6 +246,10 @@
         {
           "kind": "pull_request",
           "locator": "72"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -257,8 +271,13 @@
         },
         "perceptual": {
           "state": "pass",
-          "evidence": [],
-          "scope": "RB01 independent static review of real enlarged and native 128 comparison sheets (both local SHA match manifest). Identity PASS; serious cue recognizable in static 128 comparison. No scene/hardware or owner approval implied."
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 direct static identity PASS and legibility PASS corroborated by #81. No scene or hardware validation."
         },
         "functional": {
           "state": "not_applicable",
@@ -274,7 +293,7 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
@@ -282,7 +301,8 @@
         "Local pixel diff 10306 / 786769, bbox [433,251,628,454] half-open; local control tuples at 444 reference: [[253,211,25,13,0,9],[277,219,25,10,0,-2],[259,140,15,10,0,6],[229,134,18,10,0,-1],[302,136,14,12,0,4],[240,155,20,8,0,2]]",
         "Exact local generated diff mask SHA 69d483f3770a3837dbd2ba4e00a2edab5c24f73eb6e21362d558eacfc544fc9b (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
-        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test."
+        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
+        "Raw source/candidate PNGs compared, exact 128 export reproduced."
       ]
     },
     {
@@ -378,6 +398,10 @@
         {
           "kind": "pull_request",
           "locator": "72"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -399,8 +423,13 @@
         },
         "perceptual": {
           "state": "pass",
-          "evidence": [],
-          "scope": "RB01 independent static review of real enlarged and native 128 comparison sheets (both local SHA match manifest). Identity PASS; recognition cue recognizable in static 128 comparison. No scene/hardware or owner approval implied."
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "RB05 direct static identity PASS and legibility PASS corroborated by #81. No scene or hardware validation."
         },
         "functional": {
           "state": "not_applicable",
@@ -416,7 +445,7 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png; source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
@@ -424,7 +453,8 @@
         "Local pixel diff 11302 / 786769, bbox [497,177,746,366] half-open; local control tuples at 444 reference: [[272,103,26,16,0,-7],[273,128,20,10,0,4],[363,108,12,12,0,-3],[287,172,34,13,0,3]]",
         "Exact local generated diff mask SHA 668aad63f8fce5298a0f8ee9e57504b9fbbd24ba9374419cc9c76807ae1309f0 (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
-        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test."
+        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
+        "Raw source/candidate PNGs compared, exact 128 export reproduced."
       ]
     },
     {
@@ -435,7 +465,7 @@
       "title": "Ivar — Incertidumbre",
       "revision": "expression-incertidumbre-v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "superseded",
       "approval": {
         "state": "candidate",
         "scope": "art",
@@ -520,6 +550,10 @@
         {
           "kind": "pull_request",
           "locator": "72"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
         }
       ],
       "acceptance_criteria": [
@@ -541,8 +575,13 @@
         },
         "perceptual": {
           "state": "fail",
-          "evidence": [],
-          "scope": "RB01 independent static review of real enlarged and native 128 comparison sheets (both local SHA match manifest). Identity PASS; uncertainty too subtle to distinguish reliably at 128. Neutral fallback; local correction needed only if cue required. No scene/hardware or owner approval implied."
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            }
+          ],
+          "scope": "Identity PASS; uncertainty legibility FAIL at 128 (#81), historical; superseded by candidate v003."
         },
         "functional": {
           "state": "not_applicable",
@@ -558,7 +597,7 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "RB03 narrative identity confirmation and RB01/RB08 and owner review of contextual variant pending. No runtime activation."
+        "blocker": "Historical review; do not promote or animate. See corrected candidate and exact source hash."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png; source SHA 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
@@ -566,7 +605,8 @@
         "Local pixel diff 10853 / 786769, bbox [480,179,726,362] half-open; local control tuples at 444 reference: [[298,101,16,13,0,-6],[256,102,19,13,0,3],[269,114,25,10,0,2],[277,170,27,12,0,6],[348,164,19,11,0,-2]]",
         "Exact local generated diff mask SHA 2e7890ee5084e3bcc9a695cf7f61a238f2eaad10831a30742ca81b708e146bb7 (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
-        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test."
+        "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
+        "Identity is not the failed gate; contextual legibility failed. Retain historical evidence; no owner decision inferred."
       ]
     },
     {
