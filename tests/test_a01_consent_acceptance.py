@@ -181,13 +181,15 @@ class A01ConsentAcceptance(unittest.TestCase):
         _, state = resolve_a01_action(initial_a01_snapshot("a01"), "observe")
         return state
 
-    def negative(self, patch, allow_guard):
+    def negative(self, patch, allow_guard, missing=(), action="mediate"):
         state = self.direct_s02()
         # Only a trusted in-process test seam; never expose these values to API.
         state["consent_context"] = {**state["consent_context"], **patch}
+        for key in missing:
+            state["consent_context"].pop(key, None)
         before = copy.deepcopy(state)
         try:
-            event, after = resolve_a01_action(state, "mediate")
+            event, after = resolve_a01_action(state, action)
         except ConflictError:
             self.assertEqual(state, before)
             return
@@ -230,6 +232,29 @@ class A01ConsentAcceptance(unittest.TestCase):
                       {"maela_present":False}):
             with self.subTest(patch=patch):
                 self.negative({**patch,"maela_custody_decision":"rejected"}, allow_guard=False)
+
+        # P-F02: only authored, typed decisions may enter the positive rule.
+        # Missing/null and malformed values are not "pending". Do not expose
+        # these test inputs to the web API or mutate real player sessions.
+        for field in ("maela_mediation_decision", "maela_private_share_decision",
+                      "ivar_invitation_decision"):
+            for value in (None, True, False, 1, 0, "invalid", "", [], {},
+                          "rejected", "withdrawn"):
+                for custody in ("accepted", "rejected"):
+                    with self.subTest(field=field, value=value, custody=custody):
+                        self.negative({field: value, "maela_custody_decision": custody},
+                                      allow_guard=(custody == "accepted"))
+            for custody in ("accepted", "rejected"):
+                with self.subTest(field=field, missing=True, custody=custody):
+                    self.negative({"maela_custody_decision": custody},
+                                  allow_guard=(custody == "accepted"), missing=(field,))
+        # The custody path is also an independent decision of Maela.
+        for value in (None, True, 1, "pending", "rejected", "withdrawn", [], {}):
+            with self.subTest(custody=value):
+                self.negative({"maela_custody_decision": value}, allow_guard=False,
+                              action="guard_closed")
+        self.negative({}, allow_guard=False, missing=("maela_custody_decision",),
+                      action="guard_closed")
 
     def test_C06_acknowledgement_not_consent_and_forged_action(self):
         self.negative({"ivar_not_addressee_acknowledged":True,
