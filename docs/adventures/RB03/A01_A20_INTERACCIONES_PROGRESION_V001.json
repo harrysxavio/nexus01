@@ -3995,5 +3995,170 @@
       "original_24_interactions_reassessed": false,
       "original_40_vectors_rerun": false
     }
+  },
+  "avanza_129": {
+    "revision": "2026-12-13",
+    "source_build": "410344b67960441cbaef90b2406a23624236ce08",
+    "source_pr": 129,
+    "operational_blob": "b733a754ac7f8a282a6b803b08b2e565dcfd4d48",
+    "issues": [
+      118,
+      131
+    ],
+    "request_ids": [
+      20
+    ],
+    "status": "editorial delta for RB05/RB06/RB07/RB11; runtime and assets pending",
+    "hilandera": {
+      "status": "candidate presentation only; no new rule, scene, event or art approval",
+      "title": "La Hilandera",
+      "text_ref": {
+        "doc": "rm02",
+        "id": "reveal"
+      },
+      "exact_text": "Tovan vio primero las patas.",
+      "source": "A20.S03; existing forest/gallery/chamber/reveal/threat from #85 and RM02. Request #20, issue #131, owner build 5b08e560.",
+      "beat_order": [
+        "Commit/readback of existing route to C",
+        "C visible and enemy visible: existing chamber passage when column confirmed",
+        "Optional one short identity reveal, same C narrative beat; exact reveal text",
+        "Return to existing CONTEXTO v004, T01/H01 or compatible fallback",
+        "Authorized PRE_DECISION threat/HOLD and eligible choices",
+        "Existing confirmed result; no attack or recovery invented"
+      ],
+      "art_demand": "RB05 may provide one complete identity-preserving presentation illustration of existing Hilandera using exact accepted master. Full Watch 410×502 composition or measured crop by RB07, no redesign, extra species, pose based on rejected H02/K2, or invented attack. Use readable silhouette, dark silk/stone context, visible existing traits. Do not reuse frame/portrait as physical attack. RB04 may add restrained decorative lateral silk/dust-free lighting motion only with approved asset/occlusion; no magic aura, contact, debuff, damage, or new effect implied. Existing scene/neutral art or source text fallback; no artificial zoom or mandatory new VFX.",
+      "temporal": "One interruptible presentation beat before the first actual choice; may coexist with chamber reading. RB07 selects duration and fit from actual resource; no new fixed duration adopted. User can continue/skip immediately. No mandatory second confirmation or extra page when text and existing controls fit; static/reduced-motion keeps name and exact text. Replay of same encounter should not force intro again; allow a new equivalent session to show it once. No timer-based gameplay or replay writes.",
+      "authority": "Scene/encounter identity and verified existing route revision from RM09; no extra functional event; first presentation and seen cursor are local UI state only, never campaign facts. PRE_DECISION, current matching receipt, C visible and enemy visible required; on resume show current HOLD or result rather than replay cinematic. Direct combat skips E/G narration, not C reveal if fresh eligible. If route is only preview use source text marked preview and do not imply committed encounter. If visual asset rejected/missing, use exact text and authorized existing C composition, not an unsupported action. Never show title from source before encounter is identified.",
+      "output_contract": "UI-only: none | reveal_text | reveal_art; all three have world_effect=false, campaign_write=false, cost=0, no fact, no damage. Title and exact reveal sentence in either present state. No new skill, no portrait approval inherited, no H03/H04/H05 or T07 implied. H02 stays blocked.",
+      "mapping": "RB06 verifies normalization from existing route receipt and snapshot; RB05/RB04/RB07 own presentation media; RB11 integrates existing compositor. Fields in reference vectors are semantic proof placeholders, never client-authored authorization or new Store schema."
+    },
+    "a01": {
+      "evidence": "Direct visual inspection of GitHub PNGs from PR #129 (not a live browser run): ivar.png blob 51f7808d6c511252deb3aae6ca4bd3a290a2a60e shows page 10/15 with testimony card occupying Ivar dialogue. mediate.png df3880fbb5e009e307406cbcbe707f1b5d3ca913 and guard.png a8cfa479abafea2de0b54b4e301a0fcf96e561e8 show both correct closure labels, but memory in tiny text above buttons. hold.png fdde6d40374cc6be9a3fc0a788560a8f652764a7 shows two choices, existing C composition and threat status; no evidence of introductory cinematic.",
+      "keep": "RB11 reported 32/27 steps versus 41/34, both outcomes, neutral portraits, comparative A/B/O/G01 and 108 tests. Preserve gains, no rerun claimed.",
+      "change": [
+        {
+          "id": "NAR-04",
+          "defect": "P clue persists through unrelated Ivar page 10/15; text uses constrained space and the card repeats.",
+          "fix": "Show existing clue once at completion of its own s01_p/s01_e last displayed source line, only with #76 verified receipt; then release space. Subsequent reading and reload do not announce a new acquisition; use existing knowledge/chronicle view or final summary to retain clue access. O no card. Do not force a separate page."
+        },
+        {
+          "id": "NAR-05",
+          "defect": "Both DONE screenshots show correct memory as tiny secondary text; current END projection can announce before actual authored outcome beat.",
+          "fix": "At last page of s03a/s03b reveal verified memory, make it a prominent short label within existing result/reading or final crónica screen; no extra action. At DONE display same existing memory once, not a new reward; exact key and historical verified family per #85. Never expose content or give moral grading."
+        },
+        {
+          "id": "NAR-02",
+          "defect": "Current code measures 20/24 px Georgia in fixed 326px/6 or 4 lines, one source line per group; #73 specifies 30/38 baseline (28–32 explicit preference); may still split words. Actual physical size not verified.",
+          "fix": "RB07 reconcile measured font, available viewport and accessibility with #73; do not treat smaller font as proof of optimized pace. Group consecutive compatible source turns/paragraphs without source loss, preserve speaker labels and actual receipt boundaries. Use exact source text and measure before/after. Do not shrink for page counts; do not introduce new buttons."
+        }
+      ],
+      "gates": "Follow #85 for omitted S02 common passages, origin and P/F receipt conditions; currently #129 app.js still selects original branch and A20_INTRO embeds Edris/Fen. These existing defects are not new tickets; implement #85 first, then this focused reveal/copy placement. No new milestone, D06 hidden."
+    },
+    "qa": {
+      "reference": {
+        "base": {
+          "route_receipt_valid": true,
+          "route_snapshot_match": true,
+          "scene": "C",
+          "stage": "PRE_DECISION",
+          "enemy_visible": true,
+          "encounter_prepared": true,
+          "first_presentation": true,
+          "art_exact_eligible": true,
+          "motion_reduced": false
+        },
+        "vectors": [
+          {
+            "id": "H01",
+            "patch": {},
+            "expected": "reveal_art"
+          },
+          {
+            "id": "H02",
+            "patch": {
+              "art_exact_eligible": false
+            },
+            "expected": "reveal_text"
+          },
+          {
+            "id": "H03",
+            "patch": {
+              "art_exact_eligible": null
+            },
+            "expected": "reveal_text"
+          },
+          {
+            "id": "H04",
+            "patch": {
+              "enemy_visible": null
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H05",
+            "patch": {
+              "stage": "POST_COMMIT"
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H06",
+            "patch": {
+              "first_presentation": false
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H07",
+            "patch": {
+              "route_receipt_valid": false
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H08",
+            "patch": {
+              "route_snapshot_match": false
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H09",
+            "patch": {
+              "scene": "G"
+            },
+            "expected": "none"
+          },
+          {
+            "id": "H10",
+            "patch": {
+              "motion_reduced": true
+            },
+            "expected": "reveal_art"
+          },
+          {
+            "id": "H11",
+            "patch": {
+              "encounter_prepared": null
+            },
+            "expected": "none"
+          }
+        ],
+        "passed": 11,
+        "failed": 0
+      },
+      "source_refs_checked": 10,
+      "source_refs_missing": 0,
+      "actual_evidence_pngs_inspected": 4,
+      "live_browser": "NOT_VERIFIED",
+      "acceptance": [
+        "Fresh direct combat and ordinary E-U-G-C: confirm route C then reveal once, no excluded NPC; same authored text, no damage/cost/event from cinematic.",
+        "Missing/rejected art or reduced motion: exact reveal fallback and immediate continue; no false attack or forced waiting.",
+        "Reload at HOLD/result and retry same ID: no forced intro, unchanged reserve/HP/receipt; new equivalent instance may reveal once.",
+        "P/E: clue on its actual source beat, disappears from unrelated Ivar dialogue; O none; readback/reload retains fact without new acquisition.",
+        "Both endings: only verified family memory after actual narrative beat, clear at DONE, no new award. Preserve exact dialogue, private correspondence, and source coverage.",
+        "RB07 measures actual typography and controls at 410x502; record readability and press count on full eligible text, no claim hardware verification."
+      ]
+    }
   }
 }
