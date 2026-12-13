@@ -108,6 +108,93 @@ with sync_playwright() as w:
   assert p.locator('.pulse-recap tbody tr').count()==['A','B','O','G01'].index(c)+1
   snap('recap'+c)
 
+
+ # RB07 #19 / issue #130: exercise the normal route independently of quick combat.
+ # Keep the previous four equivalent encounter tests; only discard the browser's
+ # session pointer, never a persisted session or any production ledger entry.
+ p.evaluate("localStorage.removeItem('nexusStudio.mvp.session')")
+ nav('mvp')
+ p.emulate_media(reduced_motion="no-preference")
+ for _ in range(20):
+  if not p.locator('.sim-stage [data-action=mvp-read-next]').count():
+   break
+  click('.sim-stage [data-action=mvp-read-next]')
+ click('.sim-stage [data-action=start-mvp]')
+ p.wait_for_selector('.sim-stage [data-action=mvp-advance]')
+ route_cases=[
+  ("E","U","E",[176,442],[212,442]),
+  ("U","G","G",[216,438],[252,438]),
+  ("G","C","C",None,None),
+ ]
+ for revision,(before,after,scene,start,end) in enumerate(route_cases,1):
+  # Sample the actual painted actor, not merely a CSS class or a receipt.
+  # Stage-relative coordinates compensate for the mobile fit transform.
+  p.evaluate("""() => {
+   const samples=[]; window.rb07RouteSamples=samples;
+   const token={}; window.rb07RouteToken=token;
+   const begin=performance.now();
+   function tick(now){
+    if(window.rb07RouteToken!==token || now-begin>8000)return;
+    const stage=document.querySelector('.sim-stage');
+    const actor=stage?.querySelector('.mvp-walker.is-moving');
+    if(actor && stage.offsetWidth && stage.offsetHeight){
+     const r=actor.getBoundingClientRect(),s=stage.getBoundingClientRect();
+     const sx=s.width/stage.offsetWidth,sy=s.height/stage.offsetHeight;
+     if(sx>0&&sy>0){
+      const css=getComputedStyle(actor);
+      samples.push({t:now,x:(r.left-s.left)/sx+96,
+                    y:(r.top-s.top)/sy+216,
+                    frame:css.backgroundPositionX,
+                    animation:css.animationName});
+     }
+    }
+    requestAnimationFrame(tick);
+   }
+   requestAnimationFrame(tick);
+  }""")
+  with p.expect_response(lambda response: response.request.method=="POST"
+                         and response.url.split("?")[0].endswith("/advance")) as pending:
+   click('.sim-stage [data-action=mvp-advance]')
+  response=pending.value
+  assert response.ok, ("route HTTP",revision,response.status)
+  result=response.json()["result"]
+  event=result["event"]
+  state=result["snapshot"]
+  assert result["status"]=="ok" and "readback_ok" in result["trace"], (revision,result["status"])
+  assert event["persisted"] is True and event["storage_receipt_valid"] is True
+  assert event["campaign_write"] is False and state["revision"]==revision
+  assert event["node_before"]==before and state["node"]==after and state["scene"]==scene
+  assert event["damage_applied"]==0 and event["cost_applied"]==0
+  if start is not None:
+   motion=event["motion"]
+   assert motion["start"]==start and motion["end"]==end and motion["duration_ms"]==1080
+   p.wait_for_selector('.sim-stage .mvp-walker.is-moving',timeout=5000)
+   snap("route-"+before+"-"+after+"-moving")
+   # Observe a full native cycle. Capturing only the end pose cannot pass.
+   p.wait_for_timeout(1200)
+   samples=p.evaluate("window.rb07RouteSamples")
+   assert len(samples)>=8, ("no visible walk",before,len(samples))
+   xs=[sample["x"] for sample in samples]
+   ys=[sample["y"] for sample in samples]
+   frames={sample["frame"] for sample in samples}
+   assert abs(min(xs)-start[0])<=6 and abs(max(xs)-end[0])<=3, (before,min(xs),max(xs))
+   assert max(abs(y-start[1]) for y in ys)<=3, ("vertical drift",before,ys)
+   assert len(frames)>=6, ("atlas not advancing",before,frames)
+   assert any("mvp-walk-move" in sample["animation"] for sample in samples)
+   print("RB07 route",before,after,"samples",len(samples),"x span",round(max(xs)-min(xs),1),"atlas positions",len(frames))
+  else:
+   # G -> C is a committed scene transition, not a verified physical walk.
+   assert event["motion"] is None
+   p.wait_for_selector('.sim-stage .mvp-candidate-enemy')
+   assert not p.locator('.sim-stage .mvp-walker.is-moving').count()
+  p.evaluate("window.rb07RouteToken=null")
+  snap("route-"+before+"-"+after+"-after")
+ # Only reveal the threat after C is confirmed; no pulse before intervention.
+ click('.sim-stage [data-action=mvp-announce]')
+ p.wait_for_selector('.sim-stage [data-mvp-choice]')
+ assert not p.locator('.sim-stage .mvp-action-outcome').count()
+ snap("route-normal-hold")
+
  assert not errors and seen=={"maela","ivar","tovan"}, (errors,seen)
 server.shutdown()
 server.server_close()
