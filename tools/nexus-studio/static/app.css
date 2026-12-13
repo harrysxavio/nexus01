@@ -241,3 +241,15 @@
 }
 #lab-stage{position:relative}
 #lab-previous{position:absolute;inset:0;margin:auto;opacity:.38;pointer-events:none;filter:sepia(1) hue-rotate(132deg) saturate(3)}
+.owner-detail-viewer{display:flex;flex-direction:column}
+.owner-detail-viewer>.viewer-stage{order:-1;min-height:220px;max-height:42vh}
+.owner-detail-viewer>.eyebrow{display:none}
+.viewer-options summary,.correction-card summary{padding:9px 0;color:#e6c68c;cursor:pointer}
+#main .correction-card header{display:flex;flex-wrap:wrap;gap:8px}
+#main .correction-card h3{margin:5px 0}
+#main .request-art{max-width:100%;height:110px;object-fit:contain;background:#11191c;border-radius:10px}
+#main .request-comment blockquote{margin:5px 0}
+#main .home-play-card[data-nav=mvp] strong{font-size:clamp(18px,4vw,30px)}
+#main .owner-detail .resource-id{font-size:13px}
+#main .owner-detail-status .status{font-size:12px}
+#main .owner-detail .viewer-toolbar .button{min-height:42px}
