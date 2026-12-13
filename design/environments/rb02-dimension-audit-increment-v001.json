@@ -140,7 +140,7 @@
       "rule": "12 individual cells, match declared bounds and alpha containment; no actor cell/pivot inference"
     },
     "rb02_evidence_declared_dimensions": {
-      "rule": "evidence/preview keep own declared dimensions; never new approved scene or runtime atlas"
+      "rule": "evidence/preview keep own declared dimensions; never new approved scene or runtime atlas For GIF previews declare frames, frame_delays_ms, duration_ms and loop_count measured from exact bytes; no actor pivot required."
     }
   },
   "actual_checks": {
@@ -150,7 +150,13 @@
     "atlas_cells_unique": 48,
     "alpha_outside_mask_pixels": 0,
     "zip_crc": 3,
-    "notes": "RB02 static Visual Lock for unchanged masters and native scene geometry PASS. Effect containment PASS; live motion/perceptual and UI integration NOT_VERIFIED. Archive technical roles NOT_APPLICABLE to owner approval. No new art/owner decision. Evidence PR87 remains diagnostic."
+    "notes": "RB02 static Visual Lock for unchanged masters and native scene geometry PASS. Effect containment PASS; live motion/perceptual and UI integration NOT_VERIFIED. Archive technical roles NOT_APPLICABLE to owner approval. No new art/owner decision. Evidence PR87 remains diagnostic.",
+    "preview_gif_timing": {
+      "date": "2026-12-13",
+      "scope": "Two unchanged auxiliary GIFs decoded. Posada 12×100ms/1200ms; Santuario 2×1100ms/2200ms. Both 410×502, loop=0; Posada member byte-identical to PR79 ZIP with valid CRC. This adds missing temporal contract, not new art or perception.",
+      "state": "PASS",
+      "source": "RB11 #129, issue #106 comment 7671652353; ACK 7672604503"
+    }
   },
   "artifacts": [
     {
@@ -341,7 +347,25 @@
       "integrity": "PASS",
       "dimension_status": "PASS",
       "approval": "auxiliary_or_candidate_not_owner_approved",
-      "runtime_status": "NOT_VERIFIED"
+      "runtime_status": "NOT_VERIFIED",
+      "frame_delays_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "duration_ms": 1200,
+      "loop_count": 0,
+      "timing_validation": "PASS: real GIF decoded with Pillow; positive per-frame delays and SHA/bytes/canvas agree; loop_count 0 is infinite GIF convention; preview only",
+      "unique_decoded_frames": 12
     },
     {
       "path": "design/environments/posada/salon/ambient-v001/posada-ambient-preview.png",
@@ -687,7 +711,14 @@
       "integrity": "PASS",
       "dimension_status": "PASS",
       "approval": "auxiliary_or_candidate_not_owner_approved",
-      "runtime_status": "NOT_VERIFIED"
+      "runtime_status": "NOT_VERIFIED",
+      "frame_delays_ms": [
+        1100,
+        1100
+      ],
+      "duration_ms": 2200,
+      "loop_count": 0,
+      "timing_validation": "PASS: real GIF decoded with Pillow; positive per-frame delays and SHA/bytes/canvas agree; loop_count 0 is infinite GIF convention; preview only"
     },
     {
       "path": "design/environments/santuario/v002/comparacion-dia-noche.png",
@@ -781,5 +812,25 @@
     }
   ],
   "historical_retry_copies": "Two duplicate masks retained historical by PR79, excluded from counts and active selection.",
-  "no_global_certification": true
+  "no_global_certification": true,
+  "followup_2026_12_13": {
+    "base_prs": [
+      114,
+      129
+    ],
+    "build_commit": "410344b67960441cbaef90b2406a23624236ce08",
+    "build_id": "5b08e560568d84fd06f19e96a98ae03a01ce166b45fc341477a72be24d1cbf9d",
+    "state_blob": "b733a754ac7f8a282a6b803b08b2e565dcfd4d48",
+    "receipt_readback": "PR114 QA received on both records; primary still null for Santuario, shared dynamic Visual Lock not_verified; no new approval.",
+    "build_review": {
+      "evidence": [
+        "docs/evidence/avanza/maela.png",
+        "docs/evidence/avanza/guard.png",
+        "docs/evidence/avanza/santuario.png"
+      ],
+      "static": "Maela page 4/10 legible, both visible windows, lower hearth partially hidden; guard closing panel covers lower window/hearth; Santuario reading and text legible at sample, lower sprite/support near panel. Static images do not establish animation, all pages, support contact or device acceptance.",
+      "code": "app.js at exact deployed commit contains mask-clipped canvas and 100ms timer. Fire candidate defaults on unless reduced motion. Rain only END+letters_guarded; conflicts with A01 opening cue and PR79 gate, not a validated weather fact for common morning ending. RB03/RB11 reconcile S01 and S03B explicitly, S02 only if context confirms rain; END only if persisted context. Do not infer weather from decision. Steam off; no binding confirmed. No runtime writes.",
+      "status": "PARTIAL; deployed static evidence observed, dynamic NOT_VERIFIED"
+    }
+  }
 }
