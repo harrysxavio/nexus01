@@ -42,12 +42,13 @@ class VisualCollectionTests(unittest.TestCase):
         self.assertEqual(_section_for({"resource_type": "image", "source_path": "design/effects/G01.png"}), "skills")
         self.assertEqual(_section_for({"resource_type": "image", "source_path": "design/maps/posada.png"}), "scenes")
 
-    def test_correction_state_is_exact_to_path_and_hash_and_never_inherited(self):
-        row = {"source_path": "design/tovan/meditate-v017.gif", "sha256": "b" * 64,
+    def test_correction_state_is_exact_to_id_revision_and_hash_and_never_inherited(self):
+        row = {"id":"meditate", "version":"v017", "source_path": "design/tovan/meditate-v017.gif", "sha256": "b" * 64,
                "status": "Candidato"}
-        decisions = {(row["source_path"], row["sha256"]): {"decision": "approved", "created_at": "2026-12-01"}}
-        corrections = {(row["source_path"], row["sha256"]): {"id": 8, "created_at": "2026-12-02"}}
+        decisions = {(row["id"], row["version"], row["sha256"]): {"decision": "approved", "created_at": "2026-12-01"}}
+        corrections = {(row["id"], row["version"], row["sha256"]): {"id": 8, "created_at": "2026-12-02"}}
         self.assertEqual(_approval(row, decisions, corrections)[0], "Corrección solicitada")
+        self.assertEqual(_approval(dict(row,version="v018"), decisions, corrections)[0], "Candidato")
         other = {**row, "sha256": "c" * 64}
         self.assertEqual(_approval(other, decisions, corrections)[0], "Candidato")
         self.assertEqual(_approval(row, {}, {})[0], "Candidato")

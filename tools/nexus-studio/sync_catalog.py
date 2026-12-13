@@ -52,6 +52,10 @@ def run(args: argparse.Namespace) -> dict:
     except BlockingIOError:
         raise RuntimeError("A catalogue update is already in progress")
 
+    # Queue behind an active publisher without admitting another sync.
+    worker = (state_dir / "studio-worker.lock").open("a+")
+    fcntl.flock(worker, fcntl.LOCK_EX)
+    bounded_env = {**os.environ, "GOMAXPROCS": "1", "GIT_TERMINAL_PROMPT": "0"}
     result = {"started_at": now(), "finished_at": None, "state": "running",
               "drive_detected": None, "drive_copied": 0, "drive_verified": 0,
               "drive_divergent": 0, "github_commit": None, "catalog_records": None,
@@ -68,7 +72,7 @@ def run(args: argparse.Namespace) -> dict:
             raise RuntimeError("The canonical Git source snapshot has local changes; update stopped safely")
         subprocess.run(["git", "-C", str(source_repo), "fetch", "--quiet", "origin", "main"],
                        capture_output=True, text=True, timeout=120, check=True,
-                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                       env=bounded_env)
         subprocess.run(["git", "-C", str(source_repo), "checkout", "--quiet", "--detach", "FETCH_HEAD"],
                        capture_output=True, text=True, timeout=60, check=True)
         result["github_commit"] = subprocess.check_output(
@@ -76,7 +80,7 @@ def run(args: argparse.Namespace) -> dict:
 
         remote = subprocess.run(["rclone", "lsjson", args.drive_remote, "--recursive", "--hash", "--files-only",
                                  "--checkers", "1", "--transfers", "1"], capture_output=True,
-                                text=True, timeout=300, check=True)
+                                text=True, timeout=300, env=bounded_env, check=True)
         entries = json.loads(remote.stdout)
         by_path = {}
         for entry in entries:
@@ -106,7 +110,7 @@ def run(args: argparse.Namespace) -> dict:
             try:
                 subprocess.run(["rclone", "copyto", f"{args.drive_remote}/{rel}", str(temporary),
                                 "--transfers", "1", "--checkers", "1", "--retries", "1"],
-                               capture_output=True, text=True, timeout=180, check=True)
+                               capture_output=True, text=True, timeout=180, env=bounded_env, check=True)
             except BaseException:
                 temporary.unlink(missing_ok=True)
                 raise
@@ -128,6 +132,16 @@ def run(args: argparse.Namespace) -> dict:
                                            package_catalog=args.package_catalog,
                                            package_root=args.package_catalog.parent,
                                            generate_thumbnails=True))
+        # Only a complete sync can supply remote verification for this catalogue.
+        receipt_dir = state_dir / "state"
+        receipt_dir.mkdir(mode=0o700, exist_ok=True)
+        inventory = {"generated_at": summary["generated_at"], "github_commit": summary["github_commit"],
+                     "files": {rel: {"bytes": entry["Size"], "md5": (entry.get("Hashes") or {}).get("md5"),
+                                     "verified": rel not in result["drive_divergent_paths"]}
+                               for rel, entry in by_path.items()}}
+        with tempfile.NamedTemporaryFile("w", dir=receipt_dir, delete=False) as output:
+            json.dump(inventory, output)
+        Path(output.name).replace(receipt_dir / "drive-verification.json")
         result.update(state="complete", finished_at=now(), catalog_records=summary["total_records"],
                       catalog_summary=summary, message="Catálogo actualizado; discrepancias locales preservadas.")
     except subprocess.CalledProcessError as exc:
@@ -141,6 +155,7 @@ def run(args: argparse.Namespace) -> dict:
         temp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
         os.chmod(temp, 0o600)
         temp.replace(state_path)
+        worker.close()
         lock.close()
     return result
 

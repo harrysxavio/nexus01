@@ -7,6 +7,8 @@ ever serialized or uploaded.
 from __future__ import annotations
 
 import base64
+import fcntl
+from collections import Counter
 import hashlib
 import json
 import os
@@ -122,6 +124,7 @@ def initialize_outbox(conn: sqlite3.Connection) -> None:
 
 
 def _catalog_receipts(app: Any) -> list[dict[str, Any]]:
+    previous = {}
     receipt_path = app.state_dir / "resource-receipts.json"
     try:
         verified = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -133,26 +136,46 @@ def _catalog_receipts(app: Any) -> list[dict[str, Any]]:
                       "drive_remote_md5", "drive_remote_bytes", "drive_bytes_md5_match",
                       "thumbnail_available", "pr_references", "correction_ids", "owner_correction_ids",
                       "receipt_status")
-            return sorted([{key: row.get(key) for key in fields} for row in verified],
-                          key=lambda row: (str(row.get("source")), str(row.get("path"))))
+            previous = {(row.get("catalog_asset_id"), row.get("computed_sha256"), row.get("version")):
+                        {key: row.get(key) for key in fields} for row in verified if isinstance(row, dict)}
     except (OSError, ValueError, TypeError):
         pass
     catalog = app.catalog()
+    summary = catalog.get("summary", {})
+    remote = {}
+    try:
+        inventory = json.loads((app.state_dir / "drive-verification.json").read_text())
+        if (summary.get("generated_at") and inventory["generated_at"] == summary["generated_at"]
+                and inventory["github_commit"] == summary.get("github_commit")):
+            remote = inventory["files"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     receipts = []
     for item in catalog.get("assets", []):
-        receipts.append({
-            "resource_id": item.get("id"), "source": item.get("source"),
-            "path": item.get("source_path"), "discipline": item.get("discipline"),
-            "category": item.get("category"), "entity": item.get("entity"),
-            "revision": item.get("version"), "sha256": item.get("sha256"),
-            "bytes": item.get("bytes") or item.get("size_bytes"),
-            "dimensions": [item.get("width_px"), item.get("height_px")]
-                if item.get("width_px") and item.get("height_px") else None,
-            "frames": item.get("frame_count"), "status": item.get("status"),
-            "classification": item.get("classification_status"),
-            "preview_available": bool(item.get("thumbnail_url") or item.get("url")),
-            "pull_request": item.get("pr_reference"),
-        })
+        key = (item["id"], item.get("sha256"), item.get("version"))
+        row = previous.get(key, {})
+        source, path = item.get("source"), item.get("source_path")
+        size = item.get("bytes", item.get("size_bytes"))
+        row.update(catalog_asset_id=item["id"], source=source, path=path, discipline=item.get("discipline"),
+                   category=item.get("category"), logical_entity=item.get("entity"), version=item.get("version"),
+                   catalog_sha256=item.get("sha256"), catalog_bytes=size, catalog_status=item.get("status"),
+                   classification_status=item.get("classification_status"), frames=item.get("frame_count", item.get("frames")),
+                   dimensions=item.get("dimensions") or [item.get("width_px"), item.get("height_px")],
+                   thumbnail_available=bool(item.get("thumbnail")))
+        if catalog.get("schema") == "nexus-studio-catalog-v1":
+            # build_catalog hashes all local files regardless of thumbnail reuse.
+            row.update(computed_sha256=item["sha256"], actual_bytes=size, catalog_hash_match=True,
+                       receipt_status="RECEIVED_HASH_VERIFIED")
+        else:
+            row.setdefault("receipt_status", "NOT_VERIFIED")
+        if source == "drive":
+            file = remote.get(path)
+            matched = bool(file["verified"] and file["md5"] and file["bytes"] == size) if file else None
+            row.update(drive_remote_md5=file.get("md5") if file else None,
+                       drive_remote_bytes=file.get("bytes") if file else None, drive_bytes_md5_match=matched)
+            if not matched:
+                row["receipt_status"] = "DRIVE_MISMATCH" if file else "NOT_VERIFIED"
+        receipts.append(row)
     return sorted(receipts, key=lambda row: (str(row.get("source")), str(row.get("path"))))
 
 
@@ -217,7 +240,7 @@ def build_projection(app: Any) -> dict[str, Any]:
 
     sync = app.sync_status()
     sync = {key: sync.get(key) for key in ("state", "started_at", "finished_at", "message",
-             "drive_files", "drive_verified", "drive_copied", "drive_divergent", "catalog_records",
+             "drive_files", "drive_detected", "drive_verified", "drive_copied", "drive_divergent", "catalog_records",
              "github_commit") if key in sync}
     delivery_data = []
     for row in delivery_updates(app):
@@ -247,6 +270,15 @@ def build_projection(app: Any) -> dict[str, Any]:
         reconciliation = {key: raw[key] for key in allowed if key in raw}
     except (OSError, ValueError, TypeError):
         pass
+    receipts = _catalog_receipts(app)
+    summary = app.catalog().get("summary", {})
+    if (reconciliation.get("cut_main_commit") != summary.get("github_commit")
+            or reconciliation.get("catalog_records") != len(receipts)):
+        reconciliation = {"state": "NOT_VERIFIED", "reason": "El informe global no corresponde al catálogo vigente."}
+    reconciliation.update(catalog_records=len(receipts), sources=dict(Counter(r["source"] for r in receipts)),
+                          receipt_statuses=dict(Counter(r["receipt_status"] for r in receipts)),
+                          catalog_generated_at=summary.get("generated_at"), catalog_commit=summary.get("github_commit"),
+                          drive_remote_files=sync.get("drive_detected"), drive_local_files=summary.get("drive_files"))
     evidence_path = app.state_dir / "operational-test-results.json"
     try:
         test_results = json.loads(evidence_path.read_text(encoding="utf-8"))
@@ -261,7 +293,7 @@ def build_projection(app: Any) -> dict[str, Any]:
                       "source_commit": _git_commit(app.repo_root), "deployed_commit": _git_commit(app.review_root),
                       "outbox_cursor": max((row["id"] for row in outbox), default=0),
                       "last_error": operational_error_summary(exchange.get("last_error"))},
-        "catalog_receipts": _catalog_receipts(app),
+        "catalog_receipts": receipts,
         "deliveries": sorted(delivery_data, key=lambda row: (str(row.get("discipline")), str(row.get("delivery_id")))),
         "owner_decisions": decisions,
         "owner_observations": observations,
@@ -567,6 +599,16 @@ class OperationalExchange:
         main = self._gh([f"repos/{self.repo}/commits/main"])
         self._gh([f"repos/{self.repo}/git/refs"], {"ref": f"refs/heads/{STATE_BRANCH}", "sha": main["sha"]})
 
+    def _receipt_index(self) -> dict[str, str]:
+        """Compare Git blob identities in one listing. Missing entries still use Contents."""
+        try:
+            entries = self._gh([f"repos/{self.repo}/contents/operational/receipts?ref={STATE_BRANCH}"])
+        except RuntimeError as exc:
+            if "404" not in str(exc):
+                raise
+            return {}
+        return {row["path"]: row["sha"] for row in entries if row.get("type") == "file"}
+
     def _publish_file(self, body: bytes, digest: str) -> str:
         return self._publish_blob(STATE_PATH, body, digest)
 
@@ -604,9 +646,15 @@ class OperationalExchange:
         return commit
 
     def status(self) -> dict[str, Any]:
-        with self.app.connect() as conn:
-            state = dict(conn.execute("SELECT * FROM operational_exchange_state WHERE singleton=1").fetchone())
-            pending = conn.execute("SELECT COUNT(*) FROM operational_outbox WHERE published_at IS NULL").fetchone()[0]
+        try:
+            # A status probe must not spend the default five seconds waiting on a writer.
+            with sqlite3.connect(self.app.db_path.as_uri() + "?mode=ro", uri=True, timeout=0.15) as conn:
+                conn.row_factory = sqlite3.Row
+                state = dict(conn.execute("SELECT * FROM operational_exchange_state WHERE singleton=1").fetchone())
+                pending = conn.execute("SELECT COUNT(*) FROM operational_outbox WHERE published_at IS NULL").fetchone()[0]
+        except sqlite3.OperationalError:
+            return {"branch": STATE_BRANCH, "stale": True, "pending_events": None,
+                    "last_published_at": None, "last_error": "Estado temporalmente no disponible."}
         last = state["last_published_at"]
         stale = True
         if last:
@@ -619,12 +667,18 @@ class OperationalExchange:
                 "last_attempt_at": state["last_attempt_at"],
                 "last_error": operational_error_summary(state.get("last_error")),
                 "last_error_detail": "El detalle técnico queda en el registro privado del servidor.",
-                "next_attempt_at": state.get("next_attempt_at"), "stale": stale}
+                "next_attempt_at": state.get("next_attempt_at"), "stale": stale or bool(pending)}
 
     def run_once(self, *, force: bool = False) -> dict[str, Any]:
         if not self.guard.acquire(blocking=False):
             return {"state": "running"}
+        worker = None
         try:
+            worker = (self.app.data_dir / "studio-worker.lock").open("a+")
+            try:
+                fcntl.flock(worker, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return {"state": "running"}
             with self.app.connect() as conn:
                 state = dict(conn.execute("SELECT * FROM operational_exchange_state WHERE singleton=1").fetchone())
                 pending = [dict(row) for row in conn.execute(
@@ -655,13 +709,17 @@ class OperationalExchange:
                 receipts = projection.pop("catalog_receipts", [])
                 shard_size = 100
                 shards = []
+                remote_blobs = self._receipt_index() if receipts else {}
                 for start in range(0, len(receipts), shard_size):
                     records = receipts[start:start + shard_size]
                     shard_body = (json.dumps(records, ensure_ascii=False, sort_keys=True,
                                              separators=(",", ":")) + "\n").encode()
                     shard_digest = hashlib.sha256(shard_body).hexdigest()
                     shard_path = f"operational/receipts/{shard_digest}.json"
-                    self._publish_blob(shard_path, shard_body, shard_digest)
+                    git_header = f"blob {len(shard_body)}\0".encode()
+                    git_sha = hashlib.sha1(git_header + shard_body, usedforsecurity=False).hexdigest()
+                    if remote_blobs.get(shard_path) != git_sha:
+                        self._publish_blob(shard_path, shard_body, shard_digest)
                     shards.append({"path": shard_path, "sha256": shard_digest, "records": len(records)})
                 projection["catalog_receipt_manifest"] = {
                     "schema": "nexus-studio-receipt-shards-v001",
@@ -671,6 +729,9 @@ class OperationalExchange:
                 body = (json.dumps(projection, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
                 digest = hashlib.sha256(body).hexdigest()
                 commit = self._publish_file(body, digest)
+                stamp = now_utc()
+                if commit == "unchanged" and state.get("last_snapshot_sha256") == digest:
+                    commit = state.get("last_commit") or commit
                 with self.app.connect() as conn:
                     conn.execute("UPDATE operational_outbox SET published_at=?,last_error=NULL WHERE published_at IS NULL AND id<=?",
                                  (stamp, max((row["id"] for row in pending), default=0)))
@@ -690,6 +751,8 @@ class OperationalExchange:
                                  (stamp, retry, attempts, message))
                 return {"state": "failed", "last_error": message, "retry_at": retry}
         finally:
+            if worker:
+                worker.close()
             self.guard.release()
 
     def run_forever(self, interval_seconds: int = 60) -> None:
@@ -697,7 +760,12 @@ class OperationalExchange:
             conn.execute("INSERT OR IGNORE INTO operational_outbox(event_key,event_type,created_at) VALUES(?,?,?)",
                          (f"deployment:{self.app.build_id}", "deployment", now_utc()))
         while not self.stop_event.is_set():
-            self.run_once()
+            try:
+                self.run_once()
+            except (sqlite3.OperationalError, OSError):
+                # A transient lock or unavailable file must not kill the worker.
+                self.stop_event.wait(max(5, interval_seconds))
+                continue
             self.stop_event.wait(interval_seconds)
 
     def start(self, interval_seconds: int = 60) -> threading.Thread:

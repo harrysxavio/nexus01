@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import fcntl
+import hashlib
 import sqlite3
 import tempfile
 import unittest
@@ -10,7 +12,7 @@ from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import StudioApplication
-from operational_exchange import OperationalExchange, operational_error_summary, safe_text
+from operational_exchange import _catalog_receipts, OperationalExchange, operational_error_summary, safe_text
 
 
 class FakeGitHubExchange(OperationalExchange):
@@ -24,6 +26,10 @@ class FakeGitHubExchange(OperationalExchange):
 
     def _gh(self, args, payload=None):
         route = args[-1]
+        if route.endswith("/contents/operational/receipts?ref=studio-state"):
+            return [{"type": "file", "path": path, "sha": hashlib.sha1(
+                f"blob {len(body)}\0".encode() + body, usedforsecurity=False).hexdigest()}
+                for path, body in self.blobs.items()]
         if route.startswith(f"repos/{self.repo}/issues?"):
             return list(self.remote_issues)
         if route == f"repos/{self.repo}/issues":
@@ -77,6 +83,45 @@ class OperationalExchangeTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_sync_defers_publication_and_pending_event_marks_status_stale(self):
+        self.assertEqual(self.exchange.run_once()["state"], "published")
+        self.assertFalse(self.exchange.status()["stale"])
+        self.app.queue_operational_publication("test:pending", "catalog_sync")
+        with (self.data / "studio-worker.lock").open("a+") as worker:
+            fcntl.flock(worker, fcntl.LOCK_EX)
+            self.assertEqual(self.exchange.run_once()["state"], "running")
+            self.assertTrue(self.exchange.status()["stale"])
+            self.assertEqual(self.exchange.status()["pending_events"], 1)
+        self.assertEqual(self.exchange.run_once()["state"], "published")
+
+    def test_remote_shards_must_match_git_blob_identity(self):
+        self.exchange.run_once()
+        path, body = next(iter(self.exchange.blobs.items()))
+        self.exchange.blobs[path] = b"invalid"
+        self.exchange.run_once()
+        self.assertEqual(self.exchange.blobs[path], body)
+        self.exchange._publish_blob = lambda *args: self.fail("Re-uploaded an unchanged receipt")
+        self.assertEqual(self.exchange.run_once()["state"], "published")
+
+    def test_fresh_catalog_supersedes_old_receipt_and_remote_inventory(self):
+        catalog = self.app.catalog()
+        catalog.update(schema="nexus-studio-catalog-v1", summary={"github_commit": "a", "generated_at": "now"})
+        item = catalog["assets"][0]
+        item.update(source="drive", source_path="design/current.png", version="v002")
+        (self.app.state_dir / "resource-receipts.json").write_text(json.dumps([
+            {"catalog_asset_id": item["id"], "computed_sha256": "old", "version": "v001",
+             "manifest_hash_match": True, "receipt_status": "RECEIVED_HASH_VERIFIED"}]))
+        inventory = {**catalog["summary"], "files": {item["source_path"]: {
+            "bytes": item["bytes"], "md5": "a" * 32, "verified": True}}}
+        (self.app.state_dir / "drive-verification.json").write_text(json.dumps(inventory))
+        rows = _catalog_receipts(self.app)
+        self.assertEqual(len(rows), len(catalog["assets"]))
+        self.assertEqual(rows[0]["version"], "v002")
+        self.assertTrue(rows[0]["drive_bytes_md5_match"])
+        self.assertNotIn("manifest_hash_match", rows[0])
+        catalog["summary"]["generated_at"] = "later"
+        self.assertEqual(_catalog_receipts(self.app)[0]["receipt_status"], "NOT_VERIFIED")
 
     def test_owner_events_are_transactionally_queued(self):
         asset = self.app.assets()[0]

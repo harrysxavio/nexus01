@@ -83,21 +83,21 @@ def _is_auxiliary(asset: dict[str, Any]) -> bool:
     )
 
 
-def _decisions(app: Any) -> tuple[dict[tuple[str, str], dict[str, Any]], dict[tuple[str, str], dict[str, Any]]]:
-    by_artifact: dict[tuple[str, str], dict[str, Any]] = {}
-    corrections: dict[tuple[str, str], dict[str, Any]] = {}
+def _decisions(app: Any) -> tuple[dict[tuple[str, str, str], dict[str, Any]], dict[tuple[str, str, str], dict[str, Any]]]:
+    by_artifact: dict[tuple[str, str, str], dict[str, Any]] = {}
+    corrections: dict[tuple[str, str, str], dict[str, Any]] = {}
     with app.connect() as conn:
-        for row in conn.execute("SELECT source_path,artifact_sha256,revision,decision,scope,created_at FROM review_decisions ORDER BY id"):
+        for row in conn.execute("SELECT asset_id,source_path,artifact_sha256,revision,decision,scope,created_at FROM review_decisions ORDER BY id"):
             if row["source_path"] and row["artifact_sha256"] and row["scope"] == "art":
-                by_artifact[(row["source_path"], row["artifact_sha256"])] = dict(row)
-        for row in conn.execute("SELECT id,source_path,artifact_sha256,revision,created_at,value FROM correction_requests WHERE request_type!='general' ORDER BY id"):
+                by_artifact[(row["asset_id"], row["revision"], row["artifact_sha256"])] = dict(row)
+        for row in conn.execute("SELECT id,asset_id,source_path,artifact_sha256,revision,created_at,value FROM correction_requests WHERE request_type!='general' ORDER BY id"):
             if row["source_path"] and row["artifact_sha256"]:
-                corrections[(row["source_path"], row["artifact_sha256"])] = dict(row)
+                corrections[(row["asset_id"], row["revision"], row["artifact_sha256"])] = dict(row)
     return by_artifact, corrections
 
 
 def _approval(asset: dict[str, Any], decisions: dict, corrections: dict) -> tuple[str, dict[str, Any] | None, dict[str, Any] | None]:
-    key = (str(asset.get("source_path") or ""), str(asset.get("sha256") or ""))
+    key = (asset.get("id"), asset.get("version"), asset.get("sha256"))
     decision, correction = decisions.get(key), corrections.get(key)
     if correction and (not decision or correction.get("created_at", "") > decision.get("created_at", "")):
         return "Corrección solicitada", decision, correction
@@ -116,7 +116,7 @@ def _in_visual_view(record: dict[str, Any], view: str) -> bool:
     if view == "corrections":
         return state.startswith("Corrección solicitada")
     if view == "candidates":
-        return (state.startswith(("Candidato", "En revisión", "Bloqueado", "Corrección solicitada", "Revisar después", "Aprobado"))
+        return (state.startswith(("Candidato", "En revisión", "Bloqueado", "Revisar después", "Aprobado"))
                 and not _in_visual_view(record, "approved")
                 and not state.startswith("Corrección solicitada")
                 and record.get("source_status") not in {"Histórico", "Obsoleto", "Rechazado"})

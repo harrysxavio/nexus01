@@ -580,6 +580,7 @@ class EventStore:
             return snapshot
         if len(events) != revision:
             raise PersistenceError("lab event history is incomplete")
+        previous = initial_a01_snapshot(namespace) if namespace == "a01" else None
         for expected, event in enumerate(events, 1):
             request = self._json(event["request_json"], "lab event request")
             result = self._json(event["result_json"], "lab event result")
@@ -593,6 +594,15 @@ class EventStore:
                     or event_snapshot.get("last_event_id") != event["event_id"]
                     or not isinstance(result, dict)):
                 raise PersistenceError("lab event identity, payload, or revision chain is invalid")
+            if previous is not None:
+                try:
+                    outcome, following = resolve_a01_action(previous, request["action"])
+                except (ConflictError, KeyError, TypeError, ValueError) as exc:
+                    raise PersistenceError("invalid A01 history transition") from exc
+                following["last_event_id"] = event["event_id"]
+                if canonical(outcome) != canonical(result) or canonical(following) != canonical(event_snapshot):
+                    raise PersistenceError("A01 outcome or consent evidence differs from committed history")
+                previous = following
         latest = events[-1]
         if (latest["event_id"] != snapshot.get("last_event_id")
                 or self._json(latest["snapshot_json"], "latest lab event snapshot") != snapshot):
