@@ -16,13 +16,16 @@
     },
     "conversation_portrait_112": {
       "applies_when": "Explicit conversation portrait slot role from a manifest.",
-      "dimensions_px": [112, 112],
-      "gate": "Exact export canvas; preserve face framing and approved source."
+      "presentation_slot_px": [112, 112],
+      "gate": "Display slot only. Preserve source aspect ratio and face framing."
     },
     "runtime_portrait_128": {
       "applies_when": "Explicit 128px runtime portrait export role from a manifest.",
       "dimensions_px": [128, 128],
       "gate": "Exact export canvas; do not apply to high-resolution masters or QA sheets."
+    },
+    "manifest_canvas": {
+      "gate": "Exact store, path, hash and dimensions from the delivery. Canvas checks never validate anatomy, pivots or timing."
     },
     "atlas_or_sequence": {
       "applies_when": "Atlas, spritesheet, GIF, or frame sequence.",

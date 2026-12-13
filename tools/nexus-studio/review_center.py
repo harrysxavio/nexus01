@@ -70,6 +70,21 @@ GENERAL_OWNER_DISCIPLINE = {
 }
 
 
+@lru_cache(maxsize=512)
+def _verified_png(verify, target, digest, dims):
+    # Digest and dimensions are part of the cache key.
+    return verify(target, list(dims))
+
+
+@lru_cache(maxsize=512)
+def _artifact_signature(path, device, inode, size, mtime, ctime):
+    """Cache only digest and header of unchanged local files, never image bodies."""
+    with path.open("rb") as stream:
+        header = stream.read(10)
+        stream.seek(0)
+        return hashlib.file_digest(stream, "sha256").hexdigest(), header
+
+
 def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
     rel, expected_sha, expected_bytes = artifact.get("path"), artifact.get("sha256"), artifact.get("bytes")
     result = {key: artifact.get(key) for key in
@@ -82,15 +97,17 @@ def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
     try:
         if not target.is_relative_to(root) or not target.is_file():
             return result
-        actual_bytes = target.stat().st_size
+        stat = target.stat()
+        actual_bytes = stat.st_size
         if expected_bytes is not None and actual_bytes != expected_bytes:
             return result
-        data = target.read_bytes()
+        digest, data = _artifact_signature(target, stat.st_dev, stat.st_ino, actual_bytes,
+                                           stat.st_mtime_ns, stat.st_ctime_ns)
         result["bytes"] = actual_bytes
-        if hashlib.sha256(data).hexdigest() != expected_sha:
+        if digest != expected_sha:
             return result
         dims = artifact.get("dimensions")
-        if dims and target.suffix.lower() == ".png" and not app.verify_png(target, dims):
+        if dims and target.suffix.lower() == ".png" and not _verified_png(app.verify_png, target, expected_sha, tuple(dims)):
             return result
         if dims and target.suffix.lower() == ".gif":
             if not data.startswith((b"GIF87a", b"GIF89a")) or len(data) < 10:
@@ -117,7 +134,7 @@ def _visual_lock(record: dict[str, Any]) -> str:
         return "NOT_APPLICABLE"
     qa = record.get("qa", {})
     # Specialist identity lock and owner perceptual review are separate gates.
-    lock = record.get("visual_lock") or qa.get("visual_lock") or qa.get("identity") or {}
+    lock = record.get("visual_lock_evidence") or record.get("visual_lock") or qa.get("visual_lock") or qa.get("identity") or {}
     state = str(lock.get("state", "not_verified") if isinstance(lock, dict) else lock).casefold()
     return "FAIL" if state == "fail" else "PASS" if state == "pass" else "NOT_VERIFIED"
 
@@ -376,7 +393,16 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
         except (TypeError, ValueError):
             delivery["published_at"] = None
         delivery["published_date_source"] = "git_merge_commit" if delivery["published_at"] else "not_recorded"
-    return result
+    # Each exact revision has one owner decision surface even across aliases.
+    unique = {}
+    for row in result:
+        p = row["primary"] or {}
+        key = (p["asset_id"], p["version"], p["sha256"]) if p.get("asset_id") else row["record_id"]
+        if row.get("owner_decision") or not row.get("decision_required"):
+            row["eligible_for_owner_decision"] = False
+        if key not in unique:
+            unique[key] = row
+    return list(unique.values())
 
 
 def correction_workboard(app: Any) -> dict[str, Any]:
@@ -386,7 +412,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
     event_map: dict[int, list[dict[str, Any]]] = {}
     for event in events:
         event_map.setdefault(event["correction_id"], []).append(event)
-    assets = app.assets()
     explicit_links: dict[int, list[dict[str, Any]]] = {}
     overrides = app.review_root / "design/studio/overrides"
     for manifest_path in sorted(overrides.glob("*.json")) if overrides.exists() else []:
@@ -445,7 +470,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
         request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
         request["related_revisions"] = []
         request["comparison_artifacts"] = []
-        linked_exact = False
         for link in explicit_links.get(request["id"], []):
             source = link["source"]
             if (source.get("sha256") != request.get("artifact_sha256")
@@ -460,17 +484,23 @@ def correction_workboard(app: Any) -> dict[str, Any]:
             request["correction_link"] = {"record_id": link["record_id"], "status": link["status"],
                 "source_revision": source.get("revision"), "source_sha256": source.get("sha256"),
                 "target_revision": link["target"].get("version"), "target_sha256": link["target"].get("sha256")}
-            linked_exact = True
-        if path:
-            parent = Path(path).parent
-            stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(path).stem, flags=re.IGNORECASE)
-            for candidate in assets:
-                candidate_path = candidate.get("source_path", "")
-                candidate_stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(candidate_path).stem, flags=re.IGNORECASE)
-                if (not linked_exact and Path(candidate_path).parent == parent and candidate_stem == stem
-                        and candidate.get("sha256") != request.get("artifact_sha256")):
-                    request["related_revisions"].append({key: candidate.get(key) for key in
-                        ("id", "label", "version", "sha256", "source_path", "source", "resource_type", "url")})
+            # Project the outcome without rewriting the original request or ACK.
+            target = link["target"]
+            if not target.get("asset_id") or not target.get("version"):
+                continue
+            detail = app.asset_detail(target["asset_id"])
+            if not detail or (detail["version"], detail["sha256"]) != (target["version"], target["sha256"]):
+                continue
+            request["received"] = True
+            if detail.get("owner_correction_pending") or detail.get("owner_art_decision") == "rejected":
+                request["state_label"] = "Recibida · nuevo ajuste solicitado"
+            elif detail.get("visual_lock") == "PASS" and detail.get("owner_art_decision") == "approved":
+                request.update(state="closed_by_approval", state_label=STATES["closed_by_approval"])
+            elif detail.get("decision_required") and detail.get("visual_lock") == "PASS":
+                request.update(state="ready_for_review", state_label=STATES["ready_for_review"])
+            elif request["state"] != "closed_by_approval":
+                request["state_label"] = "Recibida · pendiente de validación"
+
     # Group duplicate comments by the exact reviewed asset/revision/SHA. Keep
     # every SQLite row and full verbatim comment; this is a presentation group.
     groups: dict[tuple[str, str | None, str | None], list[dict[str, Any]]] = {}
@@ -533,15 +563,23 @@ def review_center_data(app: Any) -> dict[str, Any]:
         for row in status_events]))
     history.sort(key=lambda row: (row.get("created_at", ""), row.get("id", 0)), reverse=True)
     requests = workboard["requests"]
+    groups = [r for r in requests if not r["test_record"] and not r.get("group_duplicate")]
+    def identity(item):
+        return tuple(item.get(k) for k in ("asset_id", "version", "sha256"))
+    ready = {identity(r["related_revisions"][0]) for r in groups
+             if r.get("correction_link") and r["state"] == "ready_for_review"}
+    for row in deliveries:
+        row["ready_correction"] = identity(row.get("primary") or {}) in ready
+    pending = sum(bool(row["eligible_for_owner_decision"] and not row["ready_correction"]) for row in deliveries)
     return {"sync": app.sync_status(), "corrections": requests, "deliveries": deliveries,
         "history": [row for row in history if not row.get("test_record")],
         "history_test_records_excluded": sum(bool(row.get("test_record")) for row in history),
         "counts": {"corrections_real": workboard["real_count"], "corrections_test_history": workboard["test_history_count"],
-                   "corrections_pending": sum(row["state"] == "pending_assignment" and not row["test_record"] for row in requests),
-                   "corrections_active": sum(row["state"] in {"assigned", "in_progress"} and not row["test_record"] for row in requests),
-                   "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in requests),
-                   "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in requests),
-                   "deliveries": len(deliveries), "approvals_pending": sum(row["decision_required"] for row in deliveries)}}
+                   "corrections_pending": sum(row["state"] == "pending_assignment" and not row["test_record"] for row in groups),
+                   "corrections_active": sum(row["state"] in {"assigned", "in_progress"} and not row["test_record"] for row in groups),
+                   "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in groups),
+                   "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in groups),
+                   "deliveries": len(deliveries), "approvals_pending": pending}}
 
 
 def record_status(app: Any, data: dict[str, Any], principal: str, *, verified_custodian_receipt: bool = False) -> dict[str, Any]:

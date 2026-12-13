@@ -311,6 +311,8 @@ class StudioApplication:
         mtime = self.catalog_path.stat().st_mtime_ns
         if self.catalog_cache is None or mtime != self.catalog_mtime_ns:
             self.catalog_cache = json.loads(self.catalog_path.read_text(encoding="utf-8"))
+            with self.visual_gate_cache_lock:
+                self.visual_gate_cache = None
             self.catalog_mtime_ns = mtime
         return self.catalog_cache
 
@@ -378,6 +380,9 @@ class StudioApplication:
         item["visual_lock"] = gate.get("visual_lock", "NOT_VERIFIED")
         item["visual_lock_available"] = bool(gate.get("available"))
         item["decision_blocker"] = None
+        item["decision_scope"] = gate.get("scope", "art")
+        if gate.get("primary"):
+            item["decision_required"] = True
         if item["decision_required"]:
             item["decision_required"] = bool(item["visual_lock"] == "PASS" and item["visual_lock_available"])
             if not item["decision_required"]:
@@ -401,13 +406,15 @@ class StudioApplication:
             item["frame_urls"] = []
         item["frame_controls_available"] = bool(item["frame_urls"])
         with self.connect() as conn:
-            decision = conn.execute("SELECT decision,created_at FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision=? AND scope='art' ORDER BY id DESC LIMIT 1",
-                                    (item["id"], item.get("sha256"), item.get("version"))).fetchone()
+            decision = conn.execute("SELECT decision,created_at FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision=? AND scope=? ORDER BY id DESC LIMIT 1",
+                                    (item["id"], item.get("sha256"), item.get("version"), item["decision_scope"])).fetchone()
             correction = conn.execute("SELECT created_at FROM correction_requests WHERE asset_id=? AND artifact_sha256=? AND revision=? ORDER BY id DESC LIMIT 1",
                                       (item["id"], item.get("sha256"), item.get("version"))).fetchone()
         item["owner_art_decision"] = decision["decision"] if decision else None
         item["owner_art_decision_at"] = decision["created_at"] if decision else None
         item["owner_correction_pending"] = bool(correction and (not decision or correction["created_at"] > decision["created_at"]))
+        if item["owner_correction_pending"] or item["owner_art_decision"] in ("approved","rejected","pending"):
+            item["decision_required"] = False
         return item
 
     def visual_decision_gate(self, asset: dict[str, Any]) -> dict[str, Any]:
@@ -423,7 +430,7 @@ class StudioApplication:
                         if not (primary.get("asset_id") and primary.get("sha256") and primary.get("version")):
                             continue
                         key = (str(primary["asset_id"]), str(primary["sha256"]), str(primary["version"]))
-                        gates[key] = {"visual_lock": delivery.get("visual_lock"),
+                        gates[key] = {"primary": delivery.get("lifecycle") == "candidate", "scope": delivery.get("decision_scope", "art"), "visual_lock": delivery.get("visual_lock"),
                                       "available": bool(primary.get("available")),
                                       "blocker": delivery.get("decision_blocked_reason")}
                 except (OSError, ValueError, RuntimeError, KeyError, TypeError):
