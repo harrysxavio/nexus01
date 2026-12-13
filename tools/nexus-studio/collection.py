@@ -315,7 +315,7 @@ def _safe_resource(app: Any, row: dict[str, Any]) -> dict[str, Any]:
                           "Estado por confirmar")
     return {"id": row.get("id"), "label": row.get("label") or row.get("name"),
             "version": row.get("version"), "role": _resource_role(row),
-            "state": row.get("collection_state"), "decision_revision": row.get("decision_revision"),
+            "state": row.get("collection_state"), "decision_revision": row.get("decision_revision"), "decision_scope": row.get("decision_scope") or "art",
             "correction_id": row.get("correction_id"), "url": item.get("url"),
             "thumbnail_url": item.get("thumbnail_url"), "frame_urls": item.get("frame_urls", []),
             "frame_count": row.get("frame_count"), "width_px": row.get("width_px"),

@@ -253,3 +253,4 @@
 #main .owner-detail .resource-id{font-size:13px}
 #main .owner-detail-status .status{font-size:12px}
 #main .owner-detail .viewer-toolbar .button{min-height:42px}
+.owner-detail-review .owner-approval-state{display:none}
