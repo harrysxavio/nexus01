@@ -12,6 +12,8 @@
       "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
       "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
       "dimensions": [384, 112], "cell": [96, 112], "frames": 4,
+      "sequence": [0, 1, 2, 3, 2, 1], "frame_durations_ms": [560, 240, 240, 480, 320, 320],
+      "cycle_ms": 2160, "timing_source": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
       "scale": 2, "pivot": [48, 108], "top_left": [8, 58], "role": "T01 candidate"
     },
     "tovanWalk": {
@@ -44,6 +46,8 @@
       "cycle_ms": 2000, "loop": true,
       "source_master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
       "mask_sha256_raw_0_255": "d3ce8ba69a87544bc254ee8d2d22b537df2fab02f740677d2304806c8003342b",
+      "pivot": [112, 166], "anchor": [294, 246], "scale": 1,
+      "placement_source": "docs/RB07_RM07_M01_OLA4.md", "placement_status": "candidate",
       "top_left": [182, 80], "role": "private H01 localized microaction candidate",
       "perceptual": "NOT_VERIFIED", "approval": "CANDIDATE_NOT_APPROVED"
     },
