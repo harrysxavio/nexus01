@@ -84,6 +84,21 @@ class OperationalExchangeTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_exact_projected_closure_must_cover_every_issue_member(self):
+        from unittest.mock import patch
+        exchange = OperationalExchange(self.app)
+        exchange._remember_issue("group", [{"id": 8}, {"id": 9}],
+                                 {"number": 102, "html_url": "https://github.com/harrysxavio/nexus01/issues/102",
+                                  "state": "closed", "title": "group"})
+        rows = [{"id": 8, "state": "closed_by_approval"}]
+        with patch("review_center.correction_workboard", return_value={"requests": rows}), patch.object(exchange, "_gh") as gh:
+            exchange._reopen_unapproved_issues([{"number": 102, "state": "closed"}])
+            gh.assert_called_once()
+            gh.reset_mock()
+            rows.append({"id": 9, "state": "closed_by_approval"})
+            exchange._reopen_unapproved_issues([{"number": 102, "state": "closed"}])
+            gh.assert_not_called()
+
     def test_sync_defers_publication_and_pending_event_marks_status_stale(self):
         self.assertEqual(self.exchange.run_once()["state"], "published")
         self.assertFalse(self.exchange.status()["stale"])

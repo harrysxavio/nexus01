@@ -573,6 +573,7 @@ class OperationalExchange:
         by_number = {int(row["number"]): row for row in issues if isinstance(row.get("number"), int)}
         with self.app.connect() as conn:
             links = [dict(row) for row in conn.execute("SELECT * FROM operational_issue_links")]
+        closed = None
         for link in links:
             issue = by_number.get(link["issue_number"])
             if issue and issue.get("state", "open") != link.get("remote_state"):
@@ -582,11 +583,11 @@ class OperationalExchange:
             if not issue or issue.get("state") != "closed":
                 continue
             correction_ids = json.loads(link["correction_ids"])
-            with self.app.connect() as conn:
-                placeholders = ",".join("?" for _ in correction_ids)
-                rows = conn.execute(f"SELECT id,state FROM correction_status_events WHERE correction_id IN ({placeholders}) ORDER BY id DESC",
-                                    correction_ids).fetchall()
-            if not rows or rows[0]["state"] != "closed_by_approval":
+            if closed is None:
+                from review_center import correction_workboard
+                closed = {row["id"] for row in correction_workboard(self.app)["requests"]
+                          if row["state"] == "closed_by_approval" and not row.get("test_record")}
+            if not correction_ids or not set(correction_ids).issubset(closed):
                 self._gh(["--method", "PATCH", f"repos/{self.repo}/issues/{link['issue_number']}"], {"state": "open"})
 
     def _ensure_state_branch(self) -> None:
