@@ -197,7 +197,24 @@
       ],
       "integrity": "local_sha256_computed; remote_size_verified",
       "availability": "available",
-      "role": "preview"
+      "role": "preview",
+      "frames": 12,
+      "frame_delays_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "duration_ms": 1200,
+      "loop_count": 0
     },
     {
       "artifact_id": "posada-ambient-preview.png",
@@ -766,6 +783,11 @@
     "receipt_reconciliation": {
       "state": "pass",
       "scope": "33/33 priority files including PR79/87 and existing masters, local SHA/bytes/dims match Studio receipts; see design/environments/rb02-dimension-audit-increment-v001.json"
+    },
+    "preview_timing": {
+      "state": "pass",
+      "scope": "2026-12-13 actual GIF decoded 12×100 ms, 410×502, infinite loop, 12 unique frames, exact SHA and ZIP member; preview only",
+      "evidence": "design/environments/rb02-dimension-audit-increment-v001.json"
     }
   },
   "production": {
