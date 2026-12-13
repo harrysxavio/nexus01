@@ -18,6 +18,99 @@ BROWSER = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
 EVIDENCE = Path(os.environ["NEXUS_STUDIO_EVIDENCE_DIR"])
 
 
+async def run_manual_route(browser):
+    """Issue #130 / request #19: prove animation, not merely route state.
+
+    Use the same isolated loopback server as the existing combat acceptance.
+    The authored lab route has two movement descriptors (E->U, U->G);
+    G->C is a logical transition with no authorized walk descriptor.
+    """
+    context = await browser.new_context(
+        viewport={"width": 390, "height": 844},
+        reduced_motion="no-preference",
+        extra_http_headers={"Tailscale-User-Login": IDENTITY},
+    )
+    page = await context.new_page()
+    reports = []
+    try:
+        await page.goto(BASE, wait_until="networkidle")
+        await page.locator('.home-play-card[data-nav="mvp"]').click()
+        while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
+            await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
+        await page.locator('.sim-stage [data-action="start-mvp"]').click()
+        await page.locator('.sim-stage [data-action="mvp-advance"]').wait_for()
+        session = await page.evaluate("localStorage.getItem('nexusStudio.mvp.session')")
+        assert session
+        for revision, before, after, expected_scene, motion_expected in (
+                (1, "E", "U", "E", True),
+                (2, "U", "G", "G", True),
+                (3, "G", "C", "C", False)):
+            async with page.expect_response(
+                    lambda r: r.request.method == "POST" and
+                    r.url.endswith(f"/mvp/sessions/{session}/advance")) as pending:
+                await page.locator('.sim-stage [data-action="mvp-advance"]').click()
+            response = await pending.value
+            assert response.ok
+            result = (await response.json())["result"]
+            event, state = result["event"], result["snapshot"]
+            assert result["status"] == "ok", result
+            assert {"commit_ok", "readback_ok"}.issubset(result["trace"]), result
+            assert event["persisted"] is True and event["storage_receipt_valid"] is True
+            assert event["campaign_write"] is False
+            assert (event["node_before"], event["node_after"]) == (before, after)
+            assert state["revision"] == revision and state["node"] == after
+            assert state["scene"] == expected_scene
+            assert event["cost_applied"] == 0 and event["damage_applied"] == 0
+            report = {"event_id": event["event_id"], "revision": revision,
+                      "from": before, "to": after, "motion_expected": motion_expected}
+            if motion_expected:
+                motion = event["motion"]
+                assert motion["duration_ms"] == 1080
+                assert motion["end"][0] - motion["start"][0] == 36
+                assert motion["physical_route_verified"] is False
+                walker = page.locator(".sim-stage .mvp-walker.is-moving")
+                await walker.wait_for(state="visible", timeout=3000)
+                # Sample actual pixels' presentation inputs over time, rather
+                # than asserting a class exists or a receipt has a motion field.
+                samples = await walker.evaluate("""async el => {
+                    const out=[];
+                    for(let i=0;i<7;i++){
+                      if(!el.isConnected)break;
+                      const cs=getComputedStyle(el), rect=el.getBoundingClientRect();
+                      out.push({x:rect.x, pos:cs.backgroundPosition,
+                                transform:cs.transform, image:cs.backgroundImage});
+                      await new Promise(r=>setTimeout(r,100));
+                    }
+                    return out;
+                }""")
+                assert len(samples) >= 3, samples
+                assert all(x["image"] != "none" for x in samples), samples
+                assert len({x["pos"] for x in samples}) > 1, ("no frame progression", samples)
+                assert max(x["x"] for x in samples) - min(x["x"] for x in samples) > 2, (
+                    "no screen translation", samples)
+                await page.locator(".sim-stage").screenshot(
+                    path=str(EVIDENCE / f"manual-move-{revision}.png"))
+                report["samples"] = samples
+                await page.wait_for_timeout(1200)
+            else:
+                assert event["motion"] is None, event
+                assert not await page.locator(".sim-stage .mvp-walker.is-moving").count()
+            # Reload each committed transition: no autoplay or new event.
+            await page.reload(wait_until="networkidle")
+            await page.locator('.home-play-card[data-nav="mvp"]').click()
+            action = "mvp-announce" if after == "C" else "mvp-advance"
+            await page.locator(f'.sim-stage [data-action="{action}"]').wait_for()
+            assert not await page.locator(".sim-stage .mvp-walker.is-moving").count()
+            resumed = await page.request.get(BASE + f"api/v1/mvp/sessions/{session}")
+            assert resumed.ok
+            resumed_state = (await resumed.json())["result"]["snapshot"]
+            assert resumed_state == state, (resumed_state, state)
+            reports.append(report)
+        return reports
+    finally:
+        await context.close()
+
+
 async def run_choice(browser, choice):
     context = await browser.new_context(
         viewport={"width": 390, "height": 844},
@@ -45,8 +138,7 @@ async def run_choice(browser, choice):
         await page.locator('[data-mvp-choice-page="1"]').click()
     await page.locator(f'[data-mvp-choice="{choice}"]').click()
     await page.locator('[data-action="mvp-confirm"]').click()
-    await page.get_by_role("status").filter(
-        has_text="Esquiva").or_(page.get_by_role("status").filter(has_text="Defensa")).wait_for(timeout=20000)
+    await page.locator(".mvp-action-outcome").wait_for(timeout=20000)
 
     session_id = await page.evaluate("localStorage.getItem('nexusStudio.mvp.session')")
     assert session_id, "RM09 session ID was not persisted in the browser"
@@ -102,8 +194,7 @@ async def run_choice(browser, choice):
 
     await page.reload(wait_until="networkidle")
     await page.locator('.home-play-card[data-nav="mvp"]').click()
-    await page.get_by_role("status").filter(
-        has_text="Esquiva").or_(page.get_by_role("status").filter(has_text="Defensa")).wait_for()
+    await page.locator(".mvp-action-outcome").wait_for()
     assert not errors, errors
     report = {
         "choice": choice,
@@ -130,6 +221,7 @@ async def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True, executable_path=BROWSER)
+        route = await run_manual_route(browser)
         reports = [await run_choice(browser, choice) for choice in ("A", "B", "O", "G01")]
         await browser.close()
     by_choice = {item["choice"]: item for item in reports}
@@ -140,7 +232,7 @@ async def main():
     assert by_choice["G01"]["damage_applied"] < by_choice["B"]["damage_applied"]
     assert all(item["visual"]["body_action"] for item in reports[:3])
     report = {"test": "MVP A20 quick-combat real-browser acceptance",
-              "isolated_database": True, "passed": True, "cases": reports}
+              "isolated_database": True, "passed": True, "manual_route": route, "cases": reports}
     target = EVIDENCE / "mvp-quick-combat-report.json"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
