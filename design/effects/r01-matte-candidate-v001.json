@@ -1,0 +1,84 @@
+{
+  "schema": "rb04-vfx-candidate-v001",
+  "resource_id": "R01",
+  "revision": "v009-matte-candidate-v001",
+  "custodian": "RB04",
+  "lifecycle": "candidate",
+  "approval": {
+    "status": "pending",
+    "scope": "art_export"
+  },
+  "base_revision": "v009",
+  "source_sha256": "bc511402dfe05cfd4ad072e6c1bddd393925161ad310fbde04f302b6589347e0",
+  "base_atlas_sha256": "c3b349eba076725c9a769a8808d251822ea3f97c3b00952af916c04ce688e0d3",
+  "artifacts": [
+    {
+      "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_atlas.png",
+      "bytes": 661932,
+      "sha256": "c11d6487706bd19398b97228a207d5bf16536249455813a8d3d31a4ba4d9268b",
+      "storage": "drive",
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_comparison.png",
+      "bytes": 392146,
+      "sha256": "be2255a117148bc4a6f2455fb75d1fa214b1998f06011780339e1a5906d91c81",
+      "storage": "drive",
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_preview.gif",
+      "bytes": 247304,
+      "sha256": "1c4162ec2cbe180653e0cf37bc85b84ff9ef99d00556abdaff409342e04cc0a2",
+      "storage": "drive",
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_manifest.json",
+      "bytes": 1581,
+      "sha256": "70ed28d7270f97b48f3d67ec0a559f74b9e39cf33bfb4e54193ee1f26855fec7",
+      "storage": "drive",
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/v009/R01/matte-candidate-v001/r01_candidate.py",
+      "bytes": 4545,
+      "sha256": "cdd914007bc58a2753d256dcbc3c3f7265aaf8e2d33d4c426ef24b60086402d0",
+      "storage": "drive",
+      "remote_metadata_sha_match": true
+    }
+  ],
+  "geometry": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      5,
+      4
+    ],
+    "pivot": [
+      30,
+      159
+    ],
+    "frames": 20,
+    "duration_ms": 1440
+  },
+  "qa": {
+    "structural": "PASS",
+    "peak_static": "improved matte appearance on four backgrounds; residual uncertainty",
+    "alpha_mass_ratio": 0.9719989009026768,
+    "high_chroma_high_alpha_mass_ratio": 0.9999803759754341,
+    "temporal_perceptual": "NOT_VERIFIED",
+    "official_scene": "NOT_VERIFIED",
+    "hardware": "NOT_VERIFIED"
+  },
+  "runtime_whitelist_approved": false,
+  "integrated": false,
+  "supersedes": null,
+  "notes": [
+    "Original RGB contains baked checkerboard; alpha reconstruction is approximate. Restrict morphological fill to warm emission neighborhood. Preserve approved v009 and do not promote candidate automatically.",
+    "Five uploaded files verified via Drive SHA-256 metadata readback; no byte readback claimed.",
+    "RB11 import as candidate only; RB10 review. Reproduce via script using source and atlas original plus manifest; script currently uses /mnt/data staging paths. No game rule changes."
+  ]
+}
