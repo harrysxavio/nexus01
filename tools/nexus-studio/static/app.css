@@ -150,3 +150,8 @@
 .sanctuary-copy-kicker{display:none}
 
 .home-delivery-list .home-delivery-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}.home-delivery-item img{object-fit:contain;border-radius:6px}.home-delivery-item strong{overflow-wrap:anywhere}
+.pulse-recap{position:absolute;z-index:12;inset:auto 14px 116px;padding:12px;color:#fff6db;background:#111a1bf5;border:1px solid #c69b51;border-radius:12px}
+.pulse-recap h3{font:600 22px Georgia;margin:0 0 10px}
+.pulse-recap table{width:100%;border-collapse:collapse;font:17px system-ui;font-variant-numeric:tabular-nums}
+.pulse-recap :is(th,td){padding:7px 2px;text-align:center;border-top:1px solid #ffffff35}
+.pulse-recap th{color:#ffdb91}

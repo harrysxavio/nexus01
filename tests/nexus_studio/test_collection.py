@@ -45,10 +45,12 @@ class VisualCollectionTests(unittest.TestCase):
     def test_correction_state_is_exact_to_id_revision_and_hash_and_never_inherited(self):
         row = {"id":"meditate", "version":"v017", "source_path": "design/tovan/meditate-v017.gif", "sha256": "b" * 64,
                "status": "Candidato"}
-        decisions = {(row["id"], row["version"], row["sha256"]): {"decision": "approved", "created_at": "2026-12-01"}}
+        decisions = {(row["id"], row["version"], row["sha256"], "art"): {"decision": "approved", "created_at": "2026-12-01"}}
         corrections = {(row["id"], row["version"], row["sha256"]): {"id": 8, "created_at": "2026-12-02"}}
         self.assertEqual(_approval(row, decisions, corrections)[0], "Corrección solicitada")
         self.assertEqual(_approval(dict(row,version="v018"), decisions, corrections)[0], "Candidato")
+        self.assertEqual(_approval(row, decisions, {}, "perceptual")[0], "Candidato")
+        self.assertEqual(_approval(row, decisions, {})[0], "Aprobado · propietario")
         other = {**row, "sha256": "c" * 64}
         self.assertEqual(_approval(other, decisions, corrections)[0], "Candidato")
         self.assertEqual(_approval(row, {}, {})[0], "Candidato")

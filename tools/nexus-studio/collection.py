@@ -83,22 +83,22 @@ def _is_auxiliary(asset: dict[str, Any]) -> bool:
     )
 
 
-def _decisions(app: Any) -> tuple[dict[tuple[str, str, str], dict[str, Any]], dict[tuple[str, str, str], dict[str, Any]]]:
-    by_artifact: dict[tuple[str, str, str], dict[str, Any]] = {}
+def _decisions(app: Any) -> tuple[dict[tuple[str, str, str, str], dict[str, Any]], dict[tuple[str, str, str], dict[str, Any]]]:
+    by_artifact: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     corrections: dict[tuple[str, str, str], dict[str, Any]] = {}
     with app.connect() as conn:
         for row in conn.execute("SELECT asset_id,source_path,artifact_sha256,revision,decision,scope,created_at FROM review_decisions ORDER BY id"):
-            if row["source_path"] and row["artifact_sha256"] and row["scope"] == "art":
-                by_artifact[(row["asset_id"], row["revision"], row["artifact_sha256"])] = dict(row)
+            if row["source_path"] and row["artifact_sha256"]:
+                by_artifact[(row["asset_id"], row["revision"], row["artifact_sha256"], row["scope"])] = dict(row)
         for row in conn.execute("SELECT id,asset_id,source_path,artifact_sha256,revision,created_at,value FROM correction_requests WHERE request_type!='general' ORDER BY id"):
             if row["source_path"] and row["artifact_sha256"]:
                 corrections[(row["asset_id"], row["revision"], row["artifact_sha256"])] = dict(row)
     return by_artifact, corrections
 
 
-def _approval(asset: dict[str, Any], decisions: dict, corrections: dict) -> tuple[str, dict[str, Any] | None, dict[str, Any] | None]:
+def _approval(asset: dict[str, Any], decisions: dict, corrections: dict, scope: str = "art") -> tuple[str, dict[str, Any] | None, dict[str, Any] | None]:
     key = (asset.get("id"), asset.get("version"), asset.get("sha256"))
-    decision, correction = decisions.get(key), corrections.get(key)
+    decision, correction = decisions.get((*key, scope)), corrections.get(key)
     if correction and (not decision or correction.get("created_at", "") > decision.get("created_at", "")):
         return "Corrección solicitada", decision, correction
     if decision:
@@ -183,20 +183,20 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
         if (suffix == ".gif" or int(asset.get("frame_count") or 0) > 1 or "/animations/" in str(asset.get("source_path") or "").casefold()) and "animations" not in categories:
             categories.append("animations")
         if categories:
-            state, decision, correction = _approval(asset, decisions, corrections)
             try:
                 gate = app.visual_decision_gate(asset)
             except (AttributeError, OSError, ValueError, RuntimeError, KeyError, TypeError):
                 gate = {}
+            state, decision, correction = _approval(asset, decisions, corrections, gate.get("scope", "art"))
             available = bool(app.resource_path(asset))
             for selected_category in categories:
                 classified[selected_category].append({**asset, "collection_state": state,
                                          "visual_lock": gate.get("visual_lock") or "NOT_VERIFIED",
-                                         "decision_eligible": bool(gate.get("visual_lock") == "PASS" and gate.get("available")),
+                                         "decision_eligible": bool(gate.get("primary") and gate.get("visual_lock") == "PASS" and gate.get("available") and not decision and not correction and state in {"Candidato","En revisión"}),
                                          "decision_blocker": gate.get("blocker"),
                                          "preview_available": available,
                                          "decision_revision": decision.get("revision") if decision else None,
-                                         "decision_scope": decision.get("scope") if decision else None,
+                                         "decision_scope": gate.get("scope", "art"),
                                          "decision_at": decision.get("created_at") if decision else None,
                                          "correction_id": correction.get("id") if correction else None,
                                          "correction_at": correction.get("created_at") if correction else None})
@@ -205,7 +205,7 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
     # preferring the exact row with an owner decision or an active correction.
     for category, rows in tuple(classified.items()):
         unique: dict[tuple[str, str, str, str], dict[str, Any]] = {}
-        rank = {"Aprobado · propietario": 4, "Aprobado": 3, "Corrección solicitada": 2,
+        rank = {"Aprobado · propietario": 4, "Aprobado": 3, "Corrección solicitada": 5,
                 "Candidato": 1, "En revisión": 1, "Bloqueado": 0}
         for row in rows:
             entity_key, _ = _human_entity(row, category)
