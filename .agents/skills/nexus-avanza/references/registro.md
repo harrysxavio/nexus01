@@ -28,3 +28,7 @@ RB11 local dispone de Git, Python 3 y lectura explícita de estas rutas. En la p
 Por actualización, revisar diff y licencias en versión fija, comprobar las cuatro cabeceras con quick_validate.py de skill-creator cuando esté disponible, ejecutar `python3 -B -m unittest discover -s .agents/skills/nexus-avanza/scripts` y repetir §12 en cada cliente. Anotar fallo en issue y ajustar la ficha afectada. Revertir por PR recuperando exclusivamente las rutas de skill de la última revisión buena y repetir comprobaciones.
 
 Validación local v1 · PASS de formato en las cuatro skills con quick_validate.py. PASS de dos pruebas de agrupación y discrepancias. La validación estructural no demuestra producción de arte ni funcionamiento de otros clientes.
+
+### Incremento 2026-12-13
+
+Quinta skill local [rune-boy-studio-playtest](../../rune-boy-studio-playtest/SKILL.md). Implementación propia RB11. Reutiliza las entradas Game Studio MIT del registro y conceptos de claves y superposición descritos en el manual Krita 5.3 sin redistribuir materiales ni instalar binarios externos. Ejecución con Python, Pillow, Chromium y Playwright existentes. Casos reales de Maela, Tovan, G01 y ambas ramas de A01. Los clientes sin terminal pueden seguir las recetas por GitHub. No confundir acceso al repositorio con acceso al espejo o a una sesión de Studio.

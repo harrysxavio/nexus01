@@ -167,6 +167,13 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
     page = max(1, int(page))
     catalog_assets = [asset for asset in app.assets() if asset.get("resource_type") == "image"]
     decisions, corrections = _decisions(app)
+    closed = set()
+    if corrections:
+        from review_center import correction_workboard
+        closed = {r["id"] for r in correction_workboard(app)["requests"]
+                  if r.get("state") == "closed_by_approval"}
+    originals = {(a.get("sha256"), a.get("version")) for a in catalog_assets
+                 if a.get("source")=="drive" and a.get("sha256")}
     # Warm the application's exact Visual Lock cache once. The same projection
     # is then reused by asset details and owner controls during this process.
     try:
@@ -188,6 +195,11 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
             except (AttributeError, OSError, ValueError, RuntimeError, KeyError, TypeError):
                 gate = {}
             state, decision, correction = _approval(asset, decisions, corrections, gate.get("scope", "art"))
+            if correction and correction["id"] in closed:
+                state = "Histórico"
+            if (asset.get("source")=="package" and (asset.get("sha256"),asset.get("version")) in originals
+                    and not correction and not decision):
+                continue
             available = bool(app.resource_path(asset))
             for selected_category in categories:
                 classified[selected_category].append({**asset, "collection_state": state,
@@ -243,7 +255,8 @@ def collection_data(app: Any, *, section: str | None = None, view: str = "approv
         counts["skills"].update({"resource_count": family_count, "approved_resources": 0,
                                  "candidate_resources": family_count, "correction_resources": 0,
                                  "approved_identities": 0, "candidate_identities": 0})
-        section_previews["skills"] = None
+        section_previews["skills"] = _safe_preview(app, next((a for a in catalog_assets
+            if a.get("source") == "drive" and a.get("name") == "G01.gif" and app.resource_path(a)),None))
         return {"schema": "nexus-studio-visual-collection-v001", "sections": SECTIONS,
                 "counts": counts, "previews": section_previews, "view": view,
                 "recent": recent_deliveries(app, limit=12) if include_recent else []}
@@ -319,7 +332,7 @@ def _safe_resource(app: Any, row: dict[str, Any]) -> dict[str, Any]:
 
 
 def _safe_preview(app: Any, row: dict[str, Any]) -> dict[str, Any] | None:
-    resource = _safe_resource(app, row)
+    resource = _safe_resource(app, row) if row else {}
     return resource if resource.get("preview_available") else None
 
 
@@ -409,6 +422,8 @@ def recent_deliveries(app: Any, *, limit: int = 12) -> list[dict[str, Any]]:
     result = []
     for row in delivery_updates(app):
         primary = row.get("primary") or {}
+        if row.get("owner_decision") in {"rejected","correction_requested"} or row.get("visual_lock") == "FAIL":
+            continue
         is_technical = row.get("category") in {"technical", "documentation", "code", "test"}
         if not is_technical and (not primary.get("available") or primary.get("role") not in VISUAL_ROLES):
             continue
@@ -416,7 +431,7 @@ def recent_deliveries(app: Any, *, limit: int = 12) -> list[dict[str, Any]]:
         meta = pr_dates.get(int(pr)) if pr and str(pr).isdigit() else None
         published = meta.get("mergedAt") if meta else None
         created = meta.get("createdAt") if meta else None
-        event_date = published or created
+        event_date = row.get("published_at") or published or created
         kind = "Corrección" if row.get("correction_links") else "Nueva creación"
         if is_technical:
             kind = "Cambio técnico"

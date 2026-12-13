@@ -40,6 +40,18 @@ class ManifestDimensions(unittest.TestCase):
         self.row["source"] = "github"
         self.assertEqual(self.report()["results"][0]["state"], "NOT_VERIFIED")
 
+    def test_gif_delays_require_exact_sequence(self):
+        path = self.root / "design/test.gif"
+        Image.new("RGB", (12, 4), "black").save(path, save_all=True,
+            append_images=[Image.new("RGB", (12, 4), "white")], duration=[100, 200])
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        self.row.update(source_path="design/test.gif", sha256=digest, bytes=len(raw))
+        self.spec.update(path="design/test.gif", sha256=digest, bytes=len(raw), frames=2)
+        self.assertEqual(self.report()["results"][0]["state"], "NOT_VERIFIED")
+        self.assertEqual(self.report(frame_delays_ms=[100, 200])["results"][0]["state"], "PASS")
+        self.assertEqual(self.report(frame_delays_ms=[200, 100])["results"][0]["state"], "FAIL")
+
     def test_atlas(self):
         self.spec.update(cell=[4, 4], frames=3, pivot=[2, 3])
         self.assertEqual(self.report()["results"][0]["state"], "NOT_VERIFIED")

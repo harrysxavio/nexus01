@@ -38,6 +38,8 @@ def profile(row: dict[str, Any]) -> tuple[str, tuple[int, int] | None]:
 def mvp_specs(repo: Path):
     """Only versioned Studio inputs. Never import receipt outcomes or approvals."""
     for name, field in (
+        ("prototype/animation-lab/manifest-sprite-first-v001.json", "clips"),
+        ("prototype/animation-lab/manifest-sprite-first-v001.json", "scenes"),
         ("design/environments/rb02-dimension-audit-increment-v001.json", "artifacts"),
         ("design/npcs/rb05-dimension-audit-increment-v001.json", "entries"),
         ("prototype/runemotion-m01/manifest-a01-v001.json", "scene_master"),
@@ -174,12 +176,29 @@ def audit(catalog: Path, repo_root: Path, drive_root: Path, package_root: Path) 
                         actual=(int(image.width),int(image.height))
                         if getattr(image,"n_frames",1)>1:
                             frames=[]
+                            delays=[]
                             for frame in ImageSequence.Iterator(image):
                                 frame.load()
+                                delays.append(frame.info.get("duration"))
                                 frames.append((int(frame.width),int(frame.height)))
                             actual_frames=frames
                 if actual_frames:
                     p = "atlas_or_sequence"
+                    if any(size != actual for size in actual_frames):
+                        raise ValueError("frame dimensions")
+                    for _, spec in bindings:
+                        count = spec.get("frames", len(delays))
+                        if count != len(delays):
+                            raise ValueError("frame count")
+                        declared = spec.get("frame_delays_ms")
+                        if not declared and "frame_ms" in spec:
+                            declared = [spec["frame_ms"]] * count
+                        if declared is None:
+                            continue
+                        if (delays != declared or any(type(d) is not int or d <= 0 for d in delays)
+                                or sum(delays) != spec.get("duration_ms", sum(delays))):
+                            raise ValueError("GIF timing")
+                        p = "manifest_gif"
                 elif sheets and actual:
                     expected = tuple(sheets[0]["dimensions"])
                     for sheet in sheets:
