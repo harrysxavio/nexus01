@@ -454,12 +454,17 @@
           ]
         },
         "perceptual": {
-          "state": "not_verified",
-          "scope": "Inspección estática de tres poses y composición nativa: identidad PASS limitado respecto base, guardia de antebrazos reconocible; oclusión parcial del borde del broche, postura fija, no prueba continuidad a velocidad real. No afirmar validación temporal, anatomía completa ni aprobación del custodio.",
+          "state": "fail",
+          "scope": "Owner correction #15: esa animación no parece de combate, cambiala. Identity lock remains independent; this exact revision is not accepted as a combat pose/sequence. Preserve prior bytes, no integration, do not reuse as attack source.",
           "evidence": [
             {
-              "kind": "test_report",
-              "locator": "design/characters/ursak/bambu/tovan/qa/guard-local-v001/tovan-guard-visual-lock-v001.png"
+              "kind": "private_review_event",
+              "locator": "studio-state correction #15"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB10_NEXUS_RECUPERACION_MAESTRA_ASTRA.md",
+              "section": "7"
             }
           ]
         },
@@ -483,9 +488,10 @@
         }
       },
       "production": {
-        "blocked": false,
+        "blocked": true,
         "exported": true,
-        "integrated": false
+        "integrated": false,
+        "blocker": "Owner correction #15 (Issue #123): combat intention insufficient; new full-body key required. No approval inferred."
       },
       "notes": [
         "Secuencia revisión 0,1,2,1,0; 200/180/500/180/240ms. Celda 96x112, pivote48,108, escala2, ancla C104,274, esquina8,58, sin root motion, sockets/contactos null. HOLD runtime solo según estado autorado; no reloj de ataque.",
@@ -969,8 +975,8 @@
           ]
         },
         "visual_lock": {
-          "state": "not_verified",
-          "scope": "Identidad estática favorable; falta confirmación independiente del custodio RB01, no promover.",
+          "state": "pass",
+          "scope": "RB01 independent static Visual Lock PASS, 2026-12-13: original walk-v014.png SHA 6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860 and corrected atlas, comparison, native PNG and 410x502 GIF read directly and matched exact hashes/bytes. Decoded RGBA: 391 changed pixels across 12 cells [17,30,24,41,30,33,29,27,44,47,31,38], alpha unchanged, original silhouette/posture preserved. All 12 before/after cells inspected: halo correction preserves clothing and identity. GIF 12x90ms decoded; real-time playback, owner decision and physical validation not verified.",
           "evidence": [
             {
               "kind": "test_report",
@@ -1013,7 +1019,8 @@
         "Issue #100; solicitud literal: se ve muy bien el movimiento pero tiene unos bordes blancos en varias partes del cuerpo que resalta mucho con fondos, no se ve limpio. Source exacto cotejado con studio-state blob 33d2751cfc66e0acc31a78dd4c1c34965750118a. No cerrar antes de aprobación.",
         "Secuencia 0,1,2,3,4,5,6,7,8,9,10,11; 90,90,90,90,90,90,90,90,90,90,90,90ms; ancla de revisión Santuario (150,310), pivote (48,108), escala 2, celda 96x112, composición 410x502 día/noche de RB02; no cambiar ruta ni mundo.",
         "391 píxeles RGB de borde corregidos con color de píxeles vecinos del mismo material. Alfa, cajas, tiempos, apoyos existentes y resto RGBA exactos 12/12. No se rediseña la marcha.",
-        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta."
+        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta.",
+        "RB01 independent review completed; Studio already reports exact correction candidate available (studio-state blob b733a754ac7f8a282a6b803b08b2e565dcfd4d48). RB11 reconcile new explicit Visual Lock, owner decision pending; RB08 retains temporal QA. No regeneration, no new binary."
       ]
     },
     {
@@ -1232,8 +1239,8 @@
           ]
         },
         "visual_lock": {
-          "state": "not_verified",
-          "scope": "Identidad estática favorable; falta confirmación independiente del custodio RB01, no promover.",
+          "state": "pass",
+          "scope": "RB01 independent static Visual Lock PASS, 2026-12-13: original rest-v016.png SHA b0714b50aa629c264b90b65b422729e46298d9f96e3ff853be763d2b46555ead; corrected atlas, static support, upper atlas, comparison, native PNG and 410x502 GIF read directly and matched exact hashes/bytes. Rows 0..82 are exactly original per frame, rows 83..111 exactly original frame 0 across all four cells. All four before/after cells inspected: identity and lower support preserved. GIF 4 frames delays 1200/220/200/1300ms decoded; no claim of complete independent rock geometry, real-time playback, owner decision or physical validation.",
           "evidence": [
             {
               "kind": "test_report",
@@ -1276,7 +1283,8 @@
         "Issue #101; solicitud literal: la piedra no debería moverse porque es un objeto fijo donde se sienta tovan. Source exacto cotejado con studio-state blob 33d2751cfc66e0acc31a78dd4c1c34965750118a. No cerrar antes de aprobación.",
         "Secuencia 0,1,2,3; 1200,220,200,1300ms; ancla de revisión Santuario (150,310), pivote (48,108), escala 2, celda 96x112, composición 410x502 día/noche de RB02; no cambiar ruta ni mundo.",
         "Filas 83..111 de F0 bloqueadas: 1532 píxeles visibles de piedra/vegetación/contacto y botas inmóviles, recomposición exacta 4/4. Parte superior original de cada pose; no reconstruir piedra oculta ni afirmar separación anatómica completa.",
-        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta."
+        "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta.",
+        "RB01 independent review completed; Studio already reports exact correction candidate available (studio-state blob b733a754ac7f8a282a6b803b08b2e565dcfd4d48). RB11 reconcile new explicit Visual Lock, owner decision pending; RB08 retains temporal QA. No regeneration, no new binary."
       ]
     }
   ]
