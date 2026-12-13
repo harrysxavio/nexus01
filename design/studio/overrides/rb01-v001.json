@@ -116,14 +116,19 @@
           "scope": "Local assertions: pixel-exact composite from two sources; head shifted +3,+8 exactly, rows >=100 from listen cell exactly, binary alpha, bbox (19,12,77,108), fixed 96x112 canvas, no scaling or interpolation. Both Drive SHA/bytes match generated local files."
         },
         "perceptual": {
-          "state": "not_verified",
+          "state": "fail",
+          "scope": "Owner correction #17: no parece pose de combate, cambia la animación. Identity lock remains independent; this exact revision is not accepted as a combat pose/sequence. Preserve prior bytes, no integration, do not reuse as attack source.",
           "evidence": [
             {
-              "kind": "test_report",
-              "locator": "design/characters/ursak/bambu/tovan/qa/guard-low-v001/tovan-guard-low-visual-lock-410x502-v001.png"
+              "kind": "private_review_event",
+              "locator": "studio-state correction #17"
+            },
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB10_NEXUS_RECUPERACION_MAESTRA_ASTRA.md",
+              "section": "7"
             }
-          ],
-          "scope": "RB01 static identity favorable and defensive crouch readable; subtle seam at garment/legs, no temporal or actual scene assessment, no owner approval. Compare real 1x/2x diagnostic, not runtime capture."
+          ]
         },
         "visual_lock": {
           "state": "pass",
@@ -146,9 +151,10 @@
         }
       },
       "production": {
-        "blocked": false,
+        "blocked": true,
         "exported": true,
-        "integrated": false
+        "integrated": false,
+        "blocker": "Owner correction #17 (Issue #125): combat intention insufficient; new full-body key required. No approval inferred."
       },
       "notes": [
         "New pose candidate, not replacement for PR82. No new clip or attack claimed.",
