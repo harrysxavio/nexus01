@@ -72,8 +72,17 @@ GENERAL_OWNER_DISCIPLINE = {
 
 @lru_cache(maxsize=512)
 def _verified_png(verify, target, digest, dims):
-    # The caller hashes fresh bytes before every lookup.
+    # Digest and dimensions are part of the cache key.
     return verify(target, list(dims))
+
+
+@lru_cache(maxsize=512)
+def _artifact_signature(path, device, inode, size, mtime, ctime):
+    """Cache only digest and header of unchanged local files, never image bodies."""
+    with path.open("rb") as stream:
+        header = stream.read(10)
+        stream.seek(0)
+        return hashlib.file_digest(stream, "sha256").hexdigest(), header
 
 
 def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
@@ -88,12 +97,14 @@ def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
     try:
         if not target.is_relative_to(root) or not target.is_file():
             return result
-        actual_bytes = target.stat().st_size
+        stat = target.stat()
+        actual_bytes = stat.st_size
         if expected_bytes is not None and actual_bytes != expected_bytes:
             return result
-        data = target.read_bytes()
+        digest, data = _artifact_signature(target, stat.st_dev, stat.st_ino, actual_bytes,
+                                           stat.st_mtime_ns, stat.st_ctime_ns)
         result["bytes"] = actual_bytes
-        if hashlib.sha256(data).hexdigest() != expected_sha:
+        if digest != expected_sha:
             return result
         dims = artifact.get("dimensions")
         if dims and target.suffix.lower() == ".png" and not _verified_png(app.verify_png, target, expected_sha, tuple(dims)):
@@ -401,7 +412,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
     event_map: dict[int, list[dict[str, Any]]] = {}
     for event in events:
         event_map.setdefault(event["correction_id"], []).append(event)
-    assets = app.assets()
     explicit_links: dict[int, list[dict[str, Any]]] = {}
     overrides = app.review_root / "design/studio/overrides"
     for manifest_path in sorted(overrides.glob("*.json")) if overrides.exists() else []:
@@ -460,7 +470,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
         request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
         request["related_revisions"] = []
         request["comparison_artifacts"] = []
-        linked_exact = False
         for link in explicit_links.get(request["id"], []):
             source = link["source"]
             if (source.get("sha256") != request.get("artifact_sha256")
@@ -475,7 +484,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
             request["correction_link"] = {"record_id": link["record_id"], "status": link["status"],
                 "source_revision": source.get("revision"), "source_sha256": source.get("sha256"),
                 "target_revision": link["target"].get("version"), "target_sha256": link["target"].get("sha256")}
-            linked_exact = True
             # Project the outcome without rewriting the original request or ACK.
             target = link["target"]
             if not target.get("asset_id") or not target.get("version"):
@@ -493,16 +501,6 @@ def correction_workboard(app: Any) -> dict[str, Any]:
             elif request["state"] != "closed_by_approval":
                 request["state_label"] = "Recibida · pendiente de validación"
 
-        if path:
-            parent = Path(path).parent
-            stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(path).stem, flags=re.IGNORECASE)
-            for candidate in assets:
-                candidate_path = candidate.get("source_path", "")
-                candidate_stem = re.sub(r"(?:[-_.])v\d+(?:\.\d+)*$", "", Path(candidate_path).stem, flags=re.IGNORECASE)
-                if (not linked_exact and Path(candidate_path).parent == parent and candidate_stem == stem
-                        and candidate.get("sha256") != request.get("artifact_sha256")):
-                    request["related_revisions"].append({key: candidate.get(key) for key in
-                        ("id", "label", "version", "sha256", "source_path", "source", "resource_type", "url")})
     # Group duplicate comments by the exact reviewed asset/revision/SHA. Keep
     # every SQLite row and full verbatim comment; this is a presentation group.
     groups: dict[tuple[str, str | None, str | None], list[dict[str, Any]]] = {}
