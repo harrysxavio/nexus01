@@ -1,0 +1,15 @@
+{
+  "test": "A01 fire layer presentation",
+  "passed": true,
+  "ambient_state": "candidate; visual test only",
+  "alpha_pixels": 1571,
+  "mask_bounds": [
+    31,
+    175,
+    76,
+    219
+  ],
+  "snapshot_revision": 0,
+  "no_game_state_change": true,
+  "errors": []
+}

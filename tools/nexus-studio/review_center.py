@@ -6,8 +6,10 @@ import json
 import re
 import sqlite3
 import struct
+import subprocess
 import uuid
 import zlib
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +21,34 @@ STATES = {
     "ready_for_review": "Lista para revisar",
     "closed_by_approval": "Cerrada por aprobación",
 }
+
+
+@lru_cache(maxsize=8)
+def _merged_pr_dates(repo_root: str, head: str) -> dict[int, str]:
+    """Return only dates backed by merge commits present in this source checkout."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", repo_root, "log", "--all", "--merges", "--format=%cI%x09%s"],
+            check=True, capture_output=True, text=True, timeout=4,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    dates: dict[int, str] = {}
+    for line in result.stdout.splitlines():
+        stamp, sep, subject = line.partition("\t")
+        match = re.match(r"Merge pull request #(\d+) from ", subject) if sep else None
+        if match:
+            dates.setdefault(int(match.group(1)), stamp)
+    return dates
+
+
+def _published_pr_dates(repo_root: Path) -> dict[int, str]:
+    try:
+        head = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+                              check=True, capture_output=True, text=True, timeout=2).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    return _merged_pr_dates(str(repo_root), head)
 TRANSITIONS = {
     "pending_assignment": {"assigned", "blocked"},
     "assigned": {"in_progress", "blocked", "pending_assignment"},
@@ -242,7 +272,7 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 pr=82 if is_guard else 78, lifecycle=record["lifecycle"], approval=record.get("approval", {}), qa=record.get("qa", {}),
                 production=record.get("production", {}), artifacts=record.get("artifacts", []),
                 source_manifest="design/studio/overrides/rb08-v001.json", decision_scope="perceptual" if is_guard else "art",
-                comparison=comparison))
+                comparison=comparison, correction_links=record.get("correction_links") or []))
     except (OSError, ValueError, TypeError):
         pass
     try:
@@ -267,7 +297,8 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 lifecycle=record["lifecycle"], approval=record.get("approval", {}), qa=record.get("qa", {}),
                 production=record.get("production", {}), artifacts=record.get("artifacts", []),
                 source_manifest="design/studio/overrides/rb05-a01-expressions-v001.json",
-                blocker=record.get("production", {}).get("blocker"), comparison=comparison, decision_scope="art"))
+                blocker=record.get("production", {}).get("blocker"), comparison=comparison, decision_scope="art",
+                correction_links=record.get("correction_links") or []))
     except (OSError, ValueError, TypeError):
         pass
     try:
@@ -337,6 +368,14 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 correction_links=record.get("correction_links") or [],
                 visual_lock=record.get("visual_lock") or (record.get("qa") or {}).get("visual_lock")))
             existing.add(record_id)
+    merged_dates = _published_pr_dates(repo)
+    for delivery in result:
+        pr = delivery.get("pr")
+        try:
+            delivery["published_at"] = merged_dates.get(int(pr)) if pr else None
+        except (TypeError, ValueError):
+            delivery["published_at"] = None
+        delivery["published_date_source"] = "git_merge_commit" if delivery["published_at"] else "not_recorded"
     return result
 
 

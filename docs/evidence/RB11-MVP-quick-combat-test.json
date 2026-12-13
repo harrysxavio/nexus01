@@ -1,0 +1,78 @@
+{
+  "test": "MVP A20 quick-combat real-browser acceptance",
+  "isolated_database": true,
+  "passed": true,
+  "cases": [
+    {
+      "choice": "A",
+      "resolved_action": "evade",
+      "damage_applied": 0,
+      "reserve_after": 1,
+      "persisted_before_presentation": true,
+      "storage_receipt_valid": true,
+      "campaign_write": false,
+      "same_payload_replay": "replay",
+      "changed_payload": "conflict",
+      "visual": {
+        "body_action": true,
+        "g01_canvas": false,
+        "g01_nontransparent_pixels": 0,
+        "active_frame": "1"
+      },
+      "console_or_http_errors": []
+    },
+    {
+      "choice": "B",
+      "resolved_action": "defend",
+      "damage_applied": 3,
+      "reserve_after": 1,
+      "persisted_before_presentation": true,
+      "storage_receipt_valid": true,
+      "campaign_write": false,
+      "same_payload_replay": "replay",
+      "changed_payload": "conflict",
+      "visual": {
+        "body_action": true,
+        "g01_canvas": false,
+        "g01_nontransparent_pixels": 0,
+        "active_frame": "2"
+      },
+      "console_or_http_errors": []
+    },
+    {
+      "choice": "O",
+      "resolved_action": "defend",
+      "damage_applied": 3,
+      "reserve_after": 1,
+      "persisted_before_presentation": true,
+      "storage_receipt_valid": true,
+      "campaign_write": false,
+      "same_payload_replay": "replay",
+      "changed_payload": "conflict",
+      "visual": {
+        "body_action": true,
+        "g01_canvas": false,
+        "g01_nontransparent_pixels": 0,
+        "active_frame": "2"
+      },
+      "console_or_http_errors": []
+    },
+    {
+      "choice": "G01",
+      "resolved_action": "defend",
+      "damage_applied": 1,
+      "reserve_after": 0,
+      "persisted_before_presentation": true,
+      "storage_receipt_valid": true,
+      "campaign_write": false,
+      "same_payload_replay": "replay",
+      "changed_payload": "conflict",
+      "visual": {
+        "body_action": false,
+        "g01_canvas": true,
+        "g01_nontransparent_pixels": 5128
+      },
+      "console_or_http_errors": []
+    }
+  ]
+}
