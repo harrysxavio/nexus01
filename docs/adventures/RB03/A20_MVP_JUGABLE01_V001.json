@@ -278,7 +278,13 @@
     "gate": "M0–M4 RB10: reparar F/W, probar A/B desde mismo estado, O, G01, movimiento real, persistencia, reload/error/skip, fin técnico. Gate web y propietario pendientes; transición de escena no cierra movimiento."
   },
   "jugable01": {
-    "status": "Selección de papel; B no se implementa antes de gate MVP o autorización expresa RB10.",
+    "status": "Producción web de Jugable-01 autorizada por RB10 en issue #118, comentario 7685142787; autorización de producción no implica aprobación de juego, arte ni hardware.",
+    "authorization": {
+      "scope": "A20 La reina de los hilos negros completa para Studio: inicio, desarrollo, encuentro multipulso según hechos elegibles, resolución, finales, persistencia y recuperación.",
+      "supersedes": "La condición anterior de esperar el gate MVP antes de iniciar Producción B.",
+      "preserves": "Canon, manuscrito RB-A20, RM09, contratos, agencia dual, revisión exacta de arte y puertas de geometría, elegibilidad, persistencia y resultados reales.",
+      "rule": "Construir e integrar cada tramo viable sin bloquear toda la aventura por dependencias independientes; no afirmar acciones, movimiento, daño, rescate, victoria, retorno ni finales sin resultado persistido y evidencia compatible."
+    },
     "objective": "Asegurar la salida",
     "sequence": [
       {
