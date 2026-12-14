@@ -332,6 +332,78 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
                                body={"action":"ATTACK","expected_revision":0})
         self.assertEqual(status,409)
 
+    def test_a20_full_quest_routes_keep_story_and_combat_in_one_session(self):
+        status,raw,_,_=self.call("/api/v1/a20/quest/text")
+        self.assertEqual(status,200)
+        story=json.loads(raw)["scenes"]
+        self.assertIn("A20.S01",story);self.assertIn("A20.S09D",story);self.assertIn("A20.END",story)
+        self.assertNotIn("Control", " ".join(story.values()))
+        self.assertNotRegex("\n".join(story.values()), r"(?m)^\s*[ABC]\. ")
+        self.assertNotIn("Si Fen está en cobertura", " ".join(story.values()))
+
+        status,raw,_,_=self.call("/api/v1/a20/quest/start",method="POST",body={})
+        self.assertEqual(status,201)
+        started=json.loads(raw);session=started["session_id"]
+        self.assertEqual(started["result"]["snapshot"]["experience"],"a20_full_quest")
+        self.assertEqual(started["result"]["snapshot"]["scene_id"],"A20.S01")
+        self.assertFalse(started["result"]["snapshot"]["campaign_write"])
+
+        status,raw,_,_=self.call(f"/api/v1/a20/quest/sessions/{session}/act",method="POST",
+                                 body={"action":"enter_gallery","expected_revision":0})
+        self.assertEqual(status,200)
+        committed=json.loads(raw)["result"]
+        self.assertEqual(committed["snapshot"]["scene_id"],"A20.S02")
+        self.assertTrue(committed["event"]["storage_receipt_valid"])
+
+        status,raw,_,_=self.call(f"/api/v1/a20/quest/sessions/{session}")
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(raw)["result"]["snapshot"],committed["snapshot"])
+
+        status,raw,_,_=self.call(f"/api/v1/a20/quest/sessions/{session}/act",method="POST",
+                                 body={"action":"enter_gallery","expected_revision":0})
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(raw)["result"]["status"],"replay")
+        status,_,_,_=self.call(f"/api/v1/a20/quest/sessions/{session}/act",method="POST",
+                               body={"action":"advance_camera","expected_revision":0})
+        self.assertEqual(status,409)
+
+        def act(action, revision):
+            code, body, _, _ = self.call(f"/api/v1/a20/quest/sessions/{session}/act",method="POST",
+                                         body={"action":action,"expected_revision":revision})
+            self.assertEqual(code,200,body.decode())
+            result=json.loads(body)["result"]
+            self.assertIn(result["status"],["ok","replay"])
+            self.assertTrue(result["event"]["storage_receipt_valid"])
+            self.assertFalse(result["event"]["campaign_write"])
+            return result
+
+        # Keep all authored beats in the same session and exercise the actual
+        # guide power before the optional, separately persisted Fen rescue.
+        act("examine_mark",1)
+        act("respond_fen",2)
+        act("advance_camera",3)
+        act("engage",4)
+        phases=[]
+        for revision, action in enumerate(("ATTACK","ATTACK","G01","HEAL","ATTACK"),5):
+            encounter=act(action,revision)
+            phases.append(encounter["event"]["battle_event"]["scene_id"])
+            if action == "G01":
+                self.assertTrue(encounter["event"]["battle_event"]["barrier_applied"])
+                self.assertIn("VFX_G01",encounter["event"]["effect_cues"])
+                self.assertEqual(encounter["snapshot"]["reserve"],2)
+            if action == "HEAL":
+                self.assertEqual(encounter["event"]["battle_event"]["healing_applied"],15)
+                self.assertIn("VFX_HEAL",encounter["event"]["effect_cues"])
+                self.assertEqual(encounter["snapshot"]["reserve"],0)
+        self.assertEqual(phases,["A20.S04","A20.S05","A20.S06","A20.S07","A20.S08"])
+        self.assertEqual(encounter["snapshot"]["stage"],"RESCUE")
+        rescued=act("rescue_fen",10)
+        self.assertEqual(rescued["snapshot"]["fen_status"],"safe")
+        epilogue=act("return_entry",11)
+        self.assertEqual(epilogue["snapshot"]["scene_id"],"A20.END")
+        finished=act("close_epilogue",12)
+        self.assertTrue(finished["snapshot"]["finished"])
+
     def test_mvp_common_state_persists_once_replays_and_rejects_changed_choice(self):
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
         self.assertEqual(status,201)

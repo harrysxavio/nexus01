@@ -355,6 +355,69 @@
       "anchor": "recipient.ground",
       "status": "direction_approved_export_not_certified_for_runtime",
       "role": "G02 Hilo de Vida candidate presentation for authorized prototype heal"
+    },
+    "sceneE": {
+      "path": "design/environments/bosque/grieta/revision-v001/grieta-dia-410x502.png",
+      "sha256": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "A20 S01 forest entrance candidate from scene manifest"
+    },
+    "sceneG": {
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "A20 S02 gallery candidate from scene manifest"
+    },
+    "scenePosada": {
+      "path": "design/environments/posada/salon/ambient-v001/posada-salon-410x502-v001.png",
+      "sha256": "8e5284d35753aa933794c806e760e5c25a6442c3ce1ffc672ca2842180bdfdca",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "A01 scene candidate; layer content from RB02 manifest"
+    },
+    "edrisTurnaround": {
+      "path": "design/npcs/edris-turnaround-360.png",
+      "sha256": "c1cc9ea765711a9ba3ad98341e93b9a60e680ace09fd428cc51cdeeb7aa63f52",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "role": "Edris existing turnaround; candidate scene display only"
+    },
+    "fenTurnaround": {
+      "path": "design/npcs/fen-turnaround-360.png",
+      "sha256": "2c1b2ead628025216bc8c398bf88cf0c39247cff56a6a84ea450d05c4c1cf664",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "role": "Fen existing turnaround; candidate scene display only"
+    },
+    "edrisStage": {
+      "path": "mvp-assets/a20-full-quest-v001/edris-stage-candidate-v001.png",
+      "sha256": "573a0f33e189755505a157af83573870fe4fdf663a17a7fed00d58fcd6dbe522",
+      "dimensions": [
+        256,
+        384
+      ],
+      "role": "full-body stage cutout derived from pinned turnaround; candidate perceptual review required"
+    },
+    "fenStage": {
+      "path": "mvp-assets/a20-full-quest-v001/fen-stage-candidate-v001.png",
+      "sha256": "5958bfd71ec29f40ecf423ec05ca4bac0319b706850e56a2f0ab8e3c58da3fd2",
+      "dimensions": [
+        256,
+        384
+      ],
+      "role": "full-body stage cutout derived from pinned turnaround; candidate perceptual review required"
     }
   },
   "composition": {

@@ -110,11 +110,12 @@ class StudioApplication:
         self.visual_gate_cache_lock = threading.RLock()
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
-                       STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
+                       STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", STATIC_DIR / "a20-quest.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
-                       self.g01_depth_binding_path, APP_DIR / "audit_dimensions.py",
+                       self.g01_depth_binding_path, REPO_ROOT / "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+                       APP_DIR / "audit_dimensions.py",
                        REPO_ROOT / "design/studio/resource-dimension-contract-v001.json"):
             try:
                 build_hash.update(source.relative_to(REPO_ROOT).as_posix().encode("utf-8"))
@@ -883,6 +884,22 @@ class StudioApplication:
                         "boundary": "TECH_CHECKPOINT", "fallback": True}}
         return session_id, response
 
+    def start_a20_quest_session(self) -> tuple[str, dict[str, Any]]:
+        """Start the full A20 story run in the existing RM09 lab Store."""
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO mvp_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        try:
+            response = self.bridge.quest_start(session_id)
+            self.update_mvp_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"mode": "a20_full_quest", "choices": [],
+                        "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return session_id, response
+
     def sanctuary_manifest(self) -> dict[str, Any]:
         manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
         if manifest.get("schema") != "rb11-sanctuary-mvp-sprite-lock-v001":
@@ -970,6 +987,49 @@ class StudioApplication:
                     result[key] = value.strip()
         return {"schema": "rb11-a20-playable-text-v001", "passages": result,
                 "source": "RB03 A20_MVP_JUGABLE01_V001 + RM02_A20_M01"}
+
+    def a20_full_quest_text(self) -> dict[str, Any]:
+        """Expose manuscript passages only, keeping controls and author notes private from play."""
+        import re
+        path = APP_DIR.parents[1] / "docs/adventures/RB03/RB-A20-reina-hilos-negros.md"
+        source = path.read_text(encoding="utf-8")
+        matches = list(re.finditer(r"^## (A20\.(?:S\d{2}[A-Z]?|END)) · .*?$", source, re.MULTILINE))
+        scenes: dict[str, str] = {}
+        for index, match in enumerate(matches):
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
+            section = source[match.end():end]
+            scene = match.group(1)
+            if scene == "A20.END":
+                with_clue = re.search(r"\*\*Manuscrito con pista:?\*\*\s*(.*?)(?=\n\*\*Manuscrito sin pista:?)", section, re.DOTALL)
+                without_clue = re.search(r"\*\*Manuscrito sin pista:?\*\*\s*(.*?)(?=\n\*\*Hechos:?\*\*|\Z)", section, re.DOTALL)
+                if with_clue:
+                    scenes["A20.END.withClue"] = with_clue.group(1).strip().replace("[R]", "Tovan")
+                if without_clue:
+                    scenes[scene] = without_clue.group(1).strip().replace("[R]", "Tovan")
+                continue
+            marker = re.search(r"\*\*Manuscrito(?: de entrada| con Fen)?:?\*\*:?", section)
+            if marker:
+                body = section[marker.end():]
+                body = re.split(r"\n\*\*(?:Control|Elecciones|Ramas|Sin Fen):?\*\*", body, maxsplit=1)[0]
+                text = body.strip().replace("[R]", "Tovan")
+                if scene == "A20.S07":
+                    text = re.split(r"\n(?:Si Fen está en cobertura:|A\. )", text, maxsplit=1)[0]
+                scenes[scene] = text
+                if scene == "A20.S06":
+                    without = re.search(r"\*\*Sin Fen:?\*\*\s*(.*?)(?=\n\*\*Control:?\*\*|\Z)", section, re.DOTALL)
+                    if without:
+                        no_fen = re.split(r"\nA\. ", without.group(1), maxsplit=1)[0]
+                        scenes["A20.S06.withoutFen"] = no_fen.strip().replace("[R]", "Tovan")
+            else:
+                body = re.split(r"\n\*\*(?:Control|Elecciones|Ramas):?\*\*", section, maxsplit=1)[0].strip()
+                if body:
+                    scenes[scene] = body.replace("[R]", "Tovan")
+        selected = json.loads(self.a20_playable_path.read_text(encoding="utf-8"))
+        beats = {key: item.get("text", "") for key, item in selected.get("passages", {}).items()
+                 if isinstance(item, dict) and isinstance(item.get("text"), str)}
+        beats["fen_contact"] = "—Estoy aquí. No te muevas hasta que vea dónde estás."
+        return {"experience": "a20_full_quest", "source": "RB-A20-reina-hilos-negros.md",
+                "scenes": scenes, "beats": beats, "campaign_write": False}
 
     def g01_depth_manifest(self) -> dict[str, Any]:
         """Resolve RB04's candidate depth package from the authorized mirror, pinned by SHA and bytes."""
@@ -1421,7 +1481,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             raw = raw.replace("__STUDIO_BASE__", self.app.base_path or "")
             self.send_bytes(HTTPStatus.OK, raw.encode("utf-8"), "text/html; charset=utf-8")
             return
-        if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js"}:
+        if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js", "/static/a20-quest.js"}:
             filename = path.rsplit("/", 1)[-1]
             asset = STATIC_DIR / filename
             content_type = "text/css; charset=utf-8" if filename.endswith(".css") else "text/javascript; charset=utf-8"
@@ -1506,6 +1566,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/mvp/story":
             try:
                 self.send_json(HTTPStatus.OK, self.app.a20_playable_text())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/a20/quest/text":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.a20_full_quest_text())
             except (OSError, ValueError, RuntimeError) as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return
@@ -1670,6 +1736,25 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     return
                 try:
                     response = self.app.bridge.battle_resume(session_id)
+                    self.app.update_mvp_response(session_id, response)
+                except (EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/a20/quest/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:5] != ["api", "v1", "a20", "quest", "sessions"]:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
+                return
+            session_id = parts[5]
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Aventura no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.quest_resume(session_id)
                     self.app.update_mvp_response(session_id, response)
                 except (EngineError, sqlite3.Error):
                     self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
@@ -2033,6 +2118,22 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                            {"session_id": session_id, "result": response,
                             **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
             return
+        if path == "/api/v1/a20/quest/start":
+            try:
+                session_id, response = self.app.start_a20_quest_session()
+            except sqlite3.Error:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"state": "unconfirmed"})
+                return
+            valid = (response.get("status") == "ok"
+                     and response.get("snapshot", {}).get("experience") == "a20_full_quest"
+                     and response.get("snapshot", {}).get("scene_id") == "A20.S01"
+                     and response.get("snapshot", {}).get("revision") == 0
+                     and response.get("snapshot", {}).get("campaign_write") is False
+                     and "readback_ok" in response.get("trace", []))
+            self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
+                           {"session_id": session_id, "result": response,
+                            **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
+            return
         if path.startswith("/api/v1/battle/sessions/"):
             parts = path.strip("/").split("/")
             if len(parts) != 6 or parts[:4] != ["api", "v1", "battle", "sessions"] or parts[5] != "act":
@@ -2055,6 +2156,31 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     response = self.app.bridge.battle_action(session_id, action, expected_revision)
                     self.app.update_mvp_response(session_id, response)
                 except (ValueError, EngineError):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
+            return
+        if path.startswith("/api/v1/a20/quest/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 7 or parts[:5] != ["api", "v1", "a20", "quest", "sessions"] or parts[6] != "act":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
+                return
+            session_id = parts[5]
+            action = data.get("action")
+            revision = data.get("expected_revision")
+            if not isinstance(action, str) or isinstance(revision, bool) or not isinstance(revision, int) or revision < 0:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción o revisión inválida."})
+                return
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Aventura no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.quest_action(session_id, action, revision)
+                    self.app.update_mvp_response(session_id, response)
+                except (ValueError, EngineError, sqlite3.Error):
                     self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
                                    {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
                     return
