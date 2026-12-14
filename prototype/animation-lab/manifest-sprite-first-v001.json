@@ -38,8 +38,8 @@
         90,
         90
       ],
-      "state": "candidate_pending_owner",
-      "state_source": "PR #135 · Visual Lock RB01 favorable; aceptación perceptual del propietario pendiente",
+      "state": "art_approved_temporal_qa_pending",
+      "state_source": "Decisión exacta del propietario para v015; revisión temporal/perceptual aún NOT_VERIFIED",
       "correction_id": 6,
       "issue": 100,
       "scene_preview": null
@@ -65,8 +65,8 @@
         200,
         1300
       ],
-      "state": "candidate_pending_owner",
-      "state_source": "PR #135 · Visual Lock RB01 favorable; aceptación perceptual del propietario pendiente",
+      "state": "art_approved_temporal_qa_pending",
+      "state_source": "Decisión exacta del propietario para v017; revisión temporal/perceptual aún NOT_VERIFIED",
       "correction_id": 7,
       "issue": 101,
       "scene_preview": null

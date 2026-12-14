@@ -81,6 +81,8 @@ class StudioApplication:
         self.animation_lab_manifest_path = APP_DIR.parents[1] / "prototype/animation-lab/manifest-sprite-first-v001.json"
         self.sanctuary_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-sanctuary-v001.json"
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        self.a20_playable_path = APP_DIR.parents[1] / "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        self.a20_rm02_path = APP_DIR.parents[1] / "docs/adventures/RB03/RM02_A20_M01.json"
         self.mvp_action_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
         self.g01_depth_binding_path = APP_DIR.parents[1] / "design/effects/g01-depth-binding-v003.json"
         self.a01_ambient_receipts_path = APP_DIR.parents[1] / "design/environments/rb02-dimension-audit-increment-v001.json"
@@ -110,7 +112,7 @@ class StudioApplication:
         for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
-                       self.mvp_manifest_path, self.a01_manifest_path, self.a01_contract_path,
+                       self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
                        self.g01_depth_binding_path, APP_DIR / "audit_dimensions.py",
                        REPO_ROOT / "design/studio/resource-dimension-contract-v001.json"):
@@ -924,6 +926,35 @@ class StudioApplication:
         manifest["g01_available"] = self.g01_binding_available()
         return manifest
 
+    def a20_playable_text(self) -> dict[str, Any]:
+        """Serve only authored A20 passages selected for the NPC-free playable route."""
+        selected = json.loads(self.a20_playable_path.read_text(encoding="utf-8"))
+        rm02 = json.loads(self.a20_rm02_path.read_text(encoding="utf-8"))
+        passages = selected.get("passages", {})
+        source_text = rm02.get("texts", {})
+        keys = ("forest", "entrance_sound", "gallery_light", "gallery_detail", "chalk",
+                "chalk_examined", "p2_intro", "p2_clear", "p2_blocked", "p2_flank",
+                "threat", "evade", "evade_short", "evade_failed",
+                "defense_failed", "barrier")
+        result: dict[str, str] = {}
+        for key in keys:
+            passage = passages.get(key)
+            value = passage.get("text") if isinstance(passage, dict) else None
+            if not isinstance(value, str):
+                item = source_text.get(key)
+                value = item.get("text") if isinstance(item, dict) else None
+            if isinstance(value, str) and value.strip():
+                result[key] = value.strip()
+        for key in ("gallery", "chamber", "reveal", "threat", "evade", "evade_short",
+                    "evade_failed", "defense_failed", "barrier"):
+            if key not in result:
+                item = source_text.get(key)
+                value = item.get("text") if isinstance(item, dict) else None
+                if isinstance(value, str) and value.strip():
+                    result[key] = value.strip()
+        return {"schema": "rb11-a20-playable-text-v001", "passages": result,
+                "source": "RB03 A20_MVP_JUGABLE01_V001 + RM02_A20_M01"}
+
     def g01_depth_manifest(self) -> dict[str, Any]:
         """Resolve RB04's candidate depth package from the authorized mirror, pinned by SHA and bytes."""
         binding = json.loads(self.g01_depth_binding_path.read_text(encoding="utf-8"))
@@ -1446,6 +1477,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/v1/mvp/manifest":
             try:
                 self.send_json(HTTPStatus.OK, self.app.mvp_manifest())
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
+        if path == "/api/v1/mvp/story":
+            try:
+                self.send_json(HTTPStatus.OK, self.app.a20_playable_text())
             except (OSError, ValueError, RuntimeError) as exc:
                 self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
             return

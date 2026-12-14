@@ -98,6 +98,19 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(self.call("/",identity="other@example.invalid")[0],403)
         self.assertIn(b"NEXUS Studio",self.call("/")[1])
 
+    def test_a20_playable_text_uses_authored_npc_free_passages(self):
+        status, raw, _, _ = self.call("/api/v1/mvp/story")
+        self.assertEqual(status, 200)
+        payload = json.loads(raw)
+        self.assertEqual(payload["schema"], "rb11-a20-playable-text-v001")
+        passages = payload["passages"]
+        self.assertIn("La Arboleda de las Costillas tenía sus propios sonidos.", passages["forest"])
+        self.assertIn("La luz de la entrada se hizo estrecha", passages["gallery_light"])
+        source = json.loads((ROOT / "docs/adventures/RB03/RM02_A20_M01.json").read_text(encoding="utf-8"))
+        self.assertEqual(passages["chamber"], source["texts"]["chamber"]["text"])
+        self.assertNotIn("Edris", json.dumps(passages, ensure_ascii=False))
+        self.assertNotIn("Fen", json.dumps(passages, ensure_ascii=False))
+
     def test_sprite_first_animation_lab_resolves_exact_reference_and_exposes_frames(self):
         manifest=json.loads((ROOT/"prototype/animation-lab/manifest-sprite-first-v001.json").read_text())
         entries=[*manifest["clips"],*manifest["scenes"]]
@@ -108,7 +121,7 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
             status,raw,_,_=self.call("/api/v1/animation-lab/manifest")
         self.assertEqual(status,200)
         result=json.loads(raw)
-        self.assertEqual(len(result["clips"]),8)
+        self.assertEqual(len(result["clips"]),10)
         self.assertEqual(len(result["scenes"]),7)
         self.assertEqual(result["clips"][0]["asset"]["frame_urls"][0],
                          "/studio/api/v1/assets/id-0/frames/frame-001.png")

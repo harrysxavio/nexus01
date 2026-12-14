@@ -17,12 +17,13 @@
       "scale": 2, "pivot": [48, 108], "top_left": [8, 58], "role": "T01 candidate"
     },
     "tovanWalk": {
-      "path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
-      "sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+      "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-atlas.png",
+      "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
       "dimensions": [1152, 112], "cell": [96, 112], "frames": 12,
       "frame_ms": 90, "scale": 2, "pivot": [48, 108],
-      "source_status": "technical_pilot_visual_review_pending",
-      "role": "movement atlas candidate; exact hash pinned for MVP route animation"
+      "anchor": [150, 310], "correction_id": 6, "revision": "v015",
+      "source_status": "candidate_temporal_perceptual_review_pending",
+      "role": "walk correction #6; exact atlas hash pinned for A20 route playtest; not approved as production gait"
     },
     "hilanderaK0": {
       "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
