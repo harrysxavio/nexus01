@@ -233,6 +233,171 @@ def initial_a01_snapshot(namespace: str) -> dict[str, Any]:
             "last_event_id": None}
 
 
+# Isolated A20 battle prototype. Values are balance candidates authorized for
+# this namespace only; they do not mutate the campaign or RM02 S04 fixtures.
+A20_BATTLE_PHASES = (
+    {"scene": "A20.S04", "enemy_attack": "embestida", "incoming": 22, "strike": 24},
+    {"scene": "A20.S05", "enemy_attack": "barrido de hilos", "incoming": 16, "strike": 18},
+    {"scene": "A20.S06", "enemy_attack": "zarpazo lateral", "incoming": 20, "strike": 22},
+    {"scene": "A20.S07", "enemy_attack": "golpe a la columna", "incoming": 24, "strike": 25},
+    {"scene": "A20.S08", "enemy_attack": "embestida final", "incoming": 28, "strike": 36},
+)
+A20_BATTLE_ACTIONS = {"ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL", "RETREAT"}
+
+
+def initial_a20_battle_snapshot(namespace: str) -> dict[str, Any]:
+    return {"namespace": namespace, "experience": "a20_battle_lab",
+            "ruleset": "A20_BATTLE_PROTOTYPE_001", "revision": 0,
+            "stage": "PRE_DECISION", "pulse": 1, "scene_id": "A20.S04",
+            "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
+            "flank_open": False, "boss_staggered": False, "last_event_id": None,
+            "finished": False, "outcome": None, "campaign_write": False}
+
+
+def project_a20_battle(snapshot: dict[str, Any]) -> dict[str, Any]:
+    pulse = snapshot.get("pulse")
+    if (snapshot.get("experience") != "a20_battle_lab"
+            or snapshot.get("ruleset") != "A20_BATTLE_PROTOTYPE_001"
+            or isinstance(pulse, bool) or not isinstance(pulse, int)
+            or not 1 <= pulse <= len(A20_BATTLE_PHASES)):
+        raise ConflictError("A20 battle snapshot is invalid")
+    if snapshot.get("finished") is True:
+        return {"mode": "a20_battle_lab", "choices": [], "phase": None,
+                "boundary": "TECH_CHECKPOINT", "campaign_write": False}
+    phase = A20_BATTLE_PHASES[pulse - 1]
+    choices = ["ATTACK", "EVADE", "DEFEND", "OBSERVE"]
+    if snapshot.get("reserve", 0) >= 1:
+        choices.append("G01")
+    if snapshot.get("reserve", 0) >= 2 and snapshot.get("tovan_condition", 100) < 100:
+        choices.append("HEAL")
+    choices.append("RETREAT")
+    return {"mode": "a20_battle_lab", "choices": choices, "phase": phase,
+            "boundary": None, "campaign_write": False}
+
+
+def resolve_a20_battle_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Deterministic multi-pulse combat sandbox; every result stays out of campaign state."""
+    projection = project_a20_battle(snapshot)
+    if snapshot.get("finished") is True or action not in projection["choices"]:
+        raise ConflictError("A20 battle action is not available")
+    pulse = snapshot["pulse"]
+    phase = A20_BATTLE_PHASES[pulse - 1]
+    after = dict(snapshot)
+    result: dict[str, Any] = {"ruleset": "A20_BATTLE_PROTOTYPE_001", "pulse": pulse,
+                              "scene_id": phase["scene"], "guide_intervention": action,
+                              "campaign_write": False, "cost_applied": 0,
+                              "healing_applied": 0, "barrier_applied": False,
+                              "tovan_attack": None, "enemy_attack": None,
+                              "damage_to_hilandera": 0, "damage_to_tovan": 0,
+                              "effect_cues": [], "body_cues": [], "outcome": None}
+    if action == "RETREAT":
+        after.update(revision=snapshot["revision"] + 1, stage="DONE", finished=True,
+                     outcome="retreat_checkpoint")
+        result.update(outcome="retreat_checkpoint", narrative="Tovan rompe contacto y se retira al checkpoint del laboratorio.",
+                      boundary="TECH_CHECKPOINT")
+        return result, after
+
+    # The Guide suggests one intervention. Tovan independently selects a viable
+    # physical action using the same fixed policy on every replay.
+    if action == "ATTACK":
+        raider_action = "strike" if snapshot["tovan_condition"] > 25 else "defend"
+    elif action == "EVADE":
+        raider_action = "evade"
+    elif action == "DEFEND":
+        raider_action = "defend"
+    elif action == "OBSERVE":
+        raider_action = ("strike" if pulse in {1, 3, 5}
+                         and snapshot["tovan_condition"] > 40 else "defend")
+    elif action == "G01":
+        if snapshot["reserve"] < 1:
+            raise ConflictError("G01 reserve is insufficient")
+        after["reserve"] -= 1
+        result.update(barrier_applied=True, cost_applied=1, effect_cues=["VFX_G01"])
+        raider_action = ("strike" if pulse in {3, 5}
+                         and snapshot["tovan_condition"] > 40 else "defend")
+    else:  # HEAL
+        if snapshot["reserve"] < 2 or snapshot["tovan_condition"] >= 100:
+            raise ConflictError("HEAL is not eligible")
+        after["reserve"] -= 2
+        healed = min(15, 100 - snapshot["tovan_condition"])
+        after["tovan_condition"] += healed
+        result.update(healing_applied=healed, cost_applied=2, effect_cues=["VFX_HEAL"])
+        raider_action = "defend" if after["tovan_condition"] <= 45 else "strike"
+
+    boss_damage = 0
+    if raider_action == "strike":
+        boss_damage = phase["strike"]
+        if pulse == 3 and snapshot.get("flank_open"):
+            boss_damage += 10
+        if pulse == 5 and snapshot.get("boss_staggered"):
+            boss_damage += 10
+        result["tovan_attack"] = "golpe_desarmado"
+        result["body_cues"].append("TOVAN_ATTACK")
+        result["effect_cues"].append("VFX_STRIKE")
+    elif raider_action == "defend":
+        result["tovan_attack"] = "defensa"
+        result["body_cues"].append("TOVAN_DEFEND")
+        if pulse == 1 or (pulse == 3 and snapshot.get("flank_open")):
+            boss_damage = 14 if pulse == 1 else 12
+            result["tovan_attack"] = "contraataque"
+            result["body_cues"].append("TOVAN_COUNTER")
+            result["effect_cues"].append("VFX_STRIKE")
+        if pulse == 2:
+            after["flank_open"] = True
+    else:
+        result["tovan_attack"] = "esquiva"
+        result["body_cues"].append("TOVAN_EVADE")
+    after["hilandera_condition"] = max(0, snapshot["hilandera_condition"] - boss_damage)
+    result["damage_to_hilandera"] = boss_damage
+
+    enemy_still_active = after["hilandera_condition"] > 0
+    enemy_damage = phase["incoming"] if enemy_still_active else 0
+    if snapshot.get("boss_staggered"):
+        enemy_damage = max(0, enemy_damage - 8)
+    if raider_action == "evade":
+        enemy_damage = 0
+    elif raider_action == "defend":
+        enemy_damage = (enemy_damage + 1) // 2
+    if result["barrier_applied"]:
+        enemy_damage = max(0, enemy_damage - 20)
+    after["tovan_condition"] = max(0, after["tovan_condition"] - enemy_damage)
+    result["damage_to_tovan"] = enemy_damage
+    if enemy_still_active:
+        result["enemy_attack"] = phase["enemy_attack"]
+        result["body_cues"].append("HILANDERA_ATTACK")
+    if enemy_damage:
+        result["effect_cues"].append("VFX_ENEMY_STRIKE")
+    if result["damage_to_hilandera"] >= 22 and after["hilandera_condition"] > 0:
+        after["boss_staggered"] = True
+    elif snapshot.get("boss_staggered"):
+        after["boss_staggered"] = False
+
+    result.update(raider_action=raider_action,
+                  tovan_condition_after=after["tovan_condition"],
+                  hilandera_condition_after=after["hilandera_condition"],
+                  reserve_after=after["reserve"],
+                  flank_open=after["flank_open"], boss_staggered=after["boss_staggered"])
+    if after["hilandera_condition"] == 0:
+        after.update(stage="DONE", finished=True, outcome="victory_test")
+        result.update(outcome="victory_test", narrative="La Hilandera cae. Victoria de prueba; sin escritura de campaña.",
+                      boundary="TECH_CHECKPOINT")
+    elif after["tovan_condition"] == 0:
+        after.update(stage="DONE", finished=True, outcome="withdrawn_checkpoint")
+        result.update(outcome="withdrawn_checkpoint", narrative="Tovan ya no puede sostener el combate y se retira al checkpoint del laboratorio.",
+                      boundary="TECH_CHECKPOINT")
+    elif pulse == len(A20_BATTLE_PHASES):
+        after.update(stage="DONE", finished=True, outcome="survived_checkpoint")
+        result.update(outcome="survived_checkpoint", narrative="Tovan supera los cinco pulsos. Encuentro de prueba cerrado en checkpoint.",
+                      boundary="TECH_CHECKPOINT")
+    else:
+        after.update(stage="PRE_DECISION", pulse=pulse + 1,
+                     scene_id=A20_BATTLE_PHASES[pulse]["scene"])
+        result.update(outcome="continue", narrative=f"Tovan {('ataca' if raider_action == 'strike' else 'se repliega' if raider_action == 'evade' else 'resiste')}; la Hilandera responde con {phase['enemy_attack']}" if enemy_damage else f"Tovan {('ataca' if raider_action == 'strike' else 'se repliega' if raider_action == 'evade' else 'resiste')}; la Hilandera pierde su oportunidad.",
+                      boundary=None, next_scene=after["scene_id"])
+    after["revision"] = snapshot["revision"] + 1
+    return result, after
+
+
 def _a01_default_consent_context() -> dict[str, Any]:
     # These are facts established by the authored S02 passage, not client input.
     # The resolver still validates every prerequisite before producing either outcome.
@@ -580,7 +745,12 @@ class EventStore:
             return snapshot
         if len(events) != revision:
             raise PersistenceError("lab event history is incomplete")
-        previous = initial_a01_snapshot(namespace) if namespace == "a01" else None
+        if namespace == "a01":
+            previous = initial_a01_snapshot(namespace)
+        elif namespace == "a20_battle":
+            previous = initial_a20_battle_snapshot(namespace)
+        else:
+            previous = None
         for expected, event in enumerate(events, 1):
             request = self._json(event["request_json"], "lab event request")
             result = self._json(event["result_json"], "lab event result")
@@ -596,12 +766,15 @@ class EventStore:
                 raise PersistenceError("lab event identity, payload, or revision chain is invalid")
             if previous is not None:
                 try:
-                    outcome, following = resolve_a01_action(previous, request["action"])
+                    if namespace == "a01":
+                        outcome, following = resolve_a01_action(previous, request["action"])
+                    else:
+                        outcome, following = resolve_a20_battle_action(previous, request["action"])
                 except (ConflictError, KeyError, TypeError, ValueError) as exc:
-                    raise PersistenceError("invalid A01 history transition") from exc
+                    raise PersistenceError(f"invalid {namespace} history transition") from exc
                 following["last_event_id"] = event["event_id"]
                 if canonical(outcome) != canonical(result) or canonical(following) != canonical(event_snapshot):
-                    raise PersistenceError("A01 outcome or consent evidence differs from committed history")
+                    raise PersistenceError(f"{namespace} reducer outcome differs from committed history")
                 previous = following
         latest = events[-1]
         if (latest["event_id"] != snapshot.get("last_event_id")

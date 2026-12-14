@@ -301,6 +301,37 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(b["presentation"]["result"],"DEFEND_OK_NO_COUNTER")
         self.assertEqual(status,200)
 
+    def test_a20_battle_routes_persist_resume_and_reject_changed_replay(self):
+        status,raw,_,_=self.call("/api/v1/battle/start",method="POST",body={})
+        self.assertEqual(status,201)
+        started=json.loads(raw);session=started["session_id"]
+        self.assertEqual(started["result"]["snapshot"]["experience"],"a20_battle_lab")
+        self.assertFalse(started["result"]["snapshot"]["campaign_write"])
+
+        status,raw,_,_=self.call(f"/api/v1/battle/sessions/{session}/act",method="POST",
+                                 body={"action":"G01","expected_revision":0})
+        self.assertEqual(status,200)
+        committed=json.loads(raw)["result"]
+        self.assertIn("commit_ok",committed["trace"])
+        self.assertTrue(committed["event"]["storage_receipt_valid"])
+        self.assertIn("VFX_G01",committed["event"]["effect_cues"])
+        self.assertEqual(committed["snapshot"]["reserve"],2)
+
+        status,raw,_,_=self.call(f"/api/v1/battle/sessions/{session}")
+        self.assertEqual(status,200)
+        resumed=json.loads(raw)["result"]
+        self.assertEqual(resumed["snapshot"],committed["snapshot"])
+        self.assertEqual(resumed["presentation"]["body_cues"],[])
+        self.assertEqual(resumed["presentation"]["effect_cues"],[])
+
+        status,raw,_,_=self.call(f"/api/v1/battle/sessions/{session}/act",method="POST",
+                                 body={"action":"G01","expected_revision":0})
+        self.assertEqual(status,200)
+        self.assertEqual(json.loads(raw)["result"]["status"],"replay")
+        status,_,_,_=self.call(f"/api/v1/battle/sessions/{session}/act",method="POST",
+                               body={"action":"ATTACK","expected_revision":0})
+        self.assertEqual(status,409)
+
     def test_mvp_common_state_persists_once_replays_and_rejects_changed_choice(self):
         status,raw,_,_=self.call("/api/v1/mvp/start",method="POST",body={})
         self.assertEqual(status,201)
