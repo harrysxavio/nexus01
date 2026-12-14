@@ -52,6 +52,17 @@
       "top_left": [182, 80], "role": "private H01 localized microaction candidate",
       "perceptual": "NOT_VERIFIED", "approval": "CANDIDATE_NOT_APPROVED"
     },
+    "ambientSilk": {
+      "resource_id": "A20_AMBIENT_SILK_V002",
+      "path": "mvp-assets/a20-silk-ambient-v002.png",
+      "sha256": "0c371a700dc9009c4c963d78b4bad7d7c53503207e4eae0b5e6e103f640b8ddf",
+      "dimensions": [1602, 981],
+      "role": "isolated hanging silk tendrils, transparent environmental VFX for Cámara C",
+      "source_method": "OpenAI ImageGen built-in, text-only prompt; no private master image uploaded or modified",
+      "status": "candidate_pending_visual_lock_context_review_and_owner_review",
+      "visual_lock": "environmental VFX only; no character/source master modified",
+      "placement": {"canvas": [410, 502], "display_width": 420, "offset": [-5, -30], "opacity_range": [0.72, 0.92], "order": "above Cámara C background, behind actors and combat effects", "motion": "ambient sway up to 4 px with a slow opacity shimmer; disabled by prefers-reduced-motion"}
+    },
     "tovanPortraitMaster": {
       "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
       "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
