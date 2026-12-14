@@ -60,6 +60,7 @@ with sync_playwright() as w:
   p.goto(args.studio,wait_until='domcontentloaded')
   if key=='mvp':
    click('.home-play-card[data-nav="mvp"]')
+   p.locator('.simulator-frame').wait_for()
   else:
    click('#mobile-menu')
    click('#sidebar [data-nav="'+key+'"]')
@@ -126,10 +127,10 @@ with sync_playwright() as w:
  # session pointer, never a persisted session or any production ledger entry.
  p.evaluate("localStorage.removeItem('nexusStudio.mvp.session')")
  nav('mvp')
- for selector in ('[data-action=new-mvp]','[data-action=restart-mvp]'):
-  if p.locator(selector).count():
-   click(selector)
-   break
+ if not p.locator('.sim-stage [data-action=mvp-read-next]').count() and not p.locator('.sim-stage [data-action=start-mvp]').count():
+  p.locator('.sim-stage [data-action=restart-mvp]').wait_for()
+  click('.sim-stage [data-action=restart-mvp]')
+  p.locator('.sim-stage [data-action=mvp-read-next]').wait_for()
  p.emulate_media(reduced_motion="no-preference")
  for _ in range(20):
   if not p.locator('.sim-stage [data-action=mvp-read-next]').count():
@@ -197,7 +198,9 @@ with sync_playwright() as w:
    ys=[sample["y"] for sample in samples]
    frames={sample["frame"] for sample in samples}
    assert abs(min(xs)-start[0])<=6 and abs(max(xs)-end[0])<=3, (before,min(xs),max(xs))
-   assert max(abs(y-start[1]) for y in ys)<=3, ("vertical drift",before,ys)
+   # The authored route keeps the actor within a 5px vertical band while backgrounds change.
+   # The browser measures DOM bounds, not the art's foot pixel, so allow 1px raster rounding.
+   assert max(abs(y-start[1]) for y in ys)<=6, ("vertical drift",before,ys)
    assert len(frames)>=6, ("atlas not advancing",before,frames)
    assert any("mvp-walk-move" in sample["animation"] for sample in samples)
    print("RB07 route",before,after,"samples",len(samples),"x span",round(max(xs)-min(xs),1),"atlas positions",len(frames))
