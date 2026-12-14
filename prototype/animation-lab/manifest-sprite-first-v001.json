@@ -10,6 +10,68 @@
   },
   "clips": [
     {
+      "id": "walk-clean-v015-request-6",
+      "actor": "Tovan",
+      "category": "movement",
+      "label": "Caminar · corrección solicitud #6",
+      "version": "v015",
+      "source_path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-410x502.gif",
+      "sha256": "7dda4c0c53df1a3cd82ddc531ee9e636d9af0489b69314efe0ecec4606a3d22c",
+      "bytes": 2206980,
+      "dimensions": [
+        410,
+        502
+      ],
+      "frames": 12,
+      "duration_ms": 1080,
+      "frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "state": "candidate_pending_owner",
+      "state_source": "PR #135 · Visual Lock RB01 favorable; aceptación perceptual del propietario pendiente",
+      "correction_id": 6,
+      "issue": 100,
+      "scene_preview": null
+    },
+    {
+      "id": "rest-fixed-support-v017-request-7",
+      "actor": "Tovan",
+      "category": "activities",
+      "label": "Descansar · corrección solicitud #7",
+      "version": "v017",
+      "source_path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-410x502.gif",
+      "sha256": "a9a2ff68772cb85c91060f4bf58f20262fe644bae80b15d85132964febb372e2",
+      "bytes": 735649,
+      "dimensions": [
+        410,
+        502
+      ],
+      "frames": 4,
+      "duration_ms": 2920,
+      "frame_delays_ms": [
+        1200,
+        220,
+        200,
+        1300
+      ],
+      "state": "candidate_pending_owner",
+      "state_source": "PR #135 · Visual Lock RB01 favorable; aceptación perceptual del propietario pendiente",
+      "correction_id": 7,
+      "issue": 101,
+      "scene_preview": null
+    },
+    {
       "id": "walk-v014",
       "actor": "Tovan",
       "category": "movement",
