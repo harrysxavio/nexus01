@@ -19,7 +19,7 @@ class AnimationLabCorrections(unittest.TestCase):
         self.assertEqual(clip["sha256"], "7dda4c0c53df1a3cd82ddc531ee9e636d9af0489b69314efe0ecec4606a3d22c")
         self.assertEqual(clip["dimensions"], [410, 502])
         self.assertEqual((clip["frames"], clip["duration_ms"]), (12, 1080))
-        self.assertEqual(clip["state"], "candidate_pending_owner")
+        self.assertEqual(clip["state"], "art_approved_temporal_qa_pending")
         self.assertEqual(clip["issue"], 100)
 
     def test_rest_correction_is_available_for_exact_request_review(self):
@@ -29,7 +29,7 @@ class AnimationLabCorrections(unittest.TestCase):
         self.assertEqual(clip["dimensions"], [410, 502])
         self.assertEqual((clip["frames"], clip["duration_ms"]), (4, 2920))
         self.assertEqual(clip["frame_delays_ms"], [1200, 220, 200, 1300])
-        self.assertEqual(clip["state"], "candidate_pending_owner")
+        self.assertEqual(clip["state"], "art_approved_temporal_qa_pending")
         self.assertEqual(clip["issue"], 101)
 
     def test_correction_ids_are_unique(self):

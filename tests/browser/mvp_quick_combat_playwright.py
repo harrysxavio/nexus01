@@ -5,9 +5,11 @@ MVP sessions and deliberately checks replay/conflict behavior; it must not run
 against the owner's production database.
 """
 import asyncio
+import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.parse import urljoin
 
 from playwright.async_api import async_playwright
 
@@ -16,6 +18,41 @@ BASE = os.environ["NEXUS_STUDIO_BASE_URL"].rstrip("/") + "/"
 IDENTITY = os.environ["NEXUS_STUDIO_TEST_IDENTITY"]
 BROWSER = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
 EVIDENCE = Path(os.environ["NEXUS_STUDIO_EVIDENCE_DIR"])
+
+
+async def start_story_combat(page):
+    await page.goto(BASE, wait_until="networkidle")
+    await page.locator('.home-play-card[data-nav="mvp"]').click()
+    await page.locator('.sim-stage [data-action]').first.wait_for(timeout=10000)
+    while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
+        await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
+    async with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/mvp/start")):
+        await page.locator('.sim-stage [data-action="start-mvp"]').click()
+    await page.wait_for_function("() => document.querySelector('.sim-stage')?.dataset.storyStage === 'routeE'")
+    for target in ("routeU", "routeG"):
+        async with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/advance")):
+            await page.locator('.sim-stage [data-action="mvp-advance"]:not([disabled])').click()
+        await page.wait_for_function(
+            f"() => document.querySelector('.sim-stage')?.dataset.storyStage === '{target}'",
+            timeout=10000)
+        await page.wait_for_function("""() => {
+          const advance=document.querySelector('.sim-stage [data-action="mvp-advance"]');
+          const page=document.querySelector('.sim-stage [data-action="mvp-read-next"]');
+          return (page && !page.disabled) || (advance && !advance.disabled);
+        }""", timeout=5000)
+        while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
+            await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
+    async with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/advance")):
+        await page.locator('.sim-stage [data-action="mvp-advance"]:not([disabled])').click()
+    await page.wait_for_function(
+        "() => document.querySelector('.sim-stage')?.dataset.storyStage === 'chamber'",
+        timeout=10000)
+    await page.locator('.sim-stage [data-action="mvp-read-next"], .sim-stage [data-action="mvp-announce"]').first.wait_for(timeout=10000)
+    while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
+        await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
+    await page.locator('.sim-stage [data-action="mvp-announce"]').wait_for(timeout=10000)
+    await page.locator('.sim-stage [data-action="mvp-announce"]').click()
+    await page.locator('[data-mvp-choice="A"]').wait_for(timeout=10000)
 
 
 async def run_manual_route(browser):
@@ -35,6 +72,22 @@ async def run_manual_route(browser):
     try:
         await page.goto(BASE, wait_until="networkidle")
         await page.locator('.home-play-card[data-nav="mvp"]').click()
+        await page.locator('.sim-stage [data-action]').first.wait_for()
+        story_response = await page.request.get(BASE + 'api/v1/mvp/story')
+        assert story_response.ok
+        passages = (await story_response.json())["passages"]
+        assert "Edris" not in json.dumps(passages, ensure_ascii=False)
+        assert "Fen" not in json.dumps(passages, ensure_ascii=False)
+        assert "La Arboleda de las Costillas" in await page.locator(".mvp-story").inner_text()
+        await page.locator(".sim-stage").screenshot(path=str(EVIDENCE / "story-opening-390x844.png"))
+        manifest_response = await page.request.get(BASE + 'api/v1/mvp/manifest')
+        assert manifest_response.ok
+        walk = (await manifest_response.json())["assets"]["tovanWalk"]
+        assert walk["available"] and walk["revision"] == "v015", walk
+        atlas_response = await page.request.get(urljoin(BASE, walk["url"]))
+        assert atlas_response.ok
+        walk_sha256 = hashlib.sha256(await atlas_response.body()).hexdigest()
+        assert walk_sha256 == walk["sha256"] == "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10"
         while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
             await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
         await page.locator('.sim-stage [data-action="start-mvp"]').click()
@@ -45,6 +98,8 @@ async def run_manual_route(browser):
                 (1, "E", "U", "E", True),
                 (2, "U", "G", "G", True),
                 (3, "G", "C", "C", False)):
+            while await page.locator('.sim-stage [data-action="mvp-read-next"]').count():
+                await page.locator('.sim-stage [data-action="mvp-read-next"]').click()
             async with page.expect_response(
                     lambda r: r.request.method == "POST" and
                     r.url.endswith(f"/mvp/sessions/{session}/advance")) as pending:
@@ -62,7 +117,8 @@ async def run_manual_route(browser):
             assert state["scene"] == expected_scene
             assert event["cost_applied"] == 0 and event["damage_applied"] == 0
             report = {"event_id": event["event_id"], "revision": revision,
-                      "from": before, "to": after, "motion_expected": motion_expected}
+                      "from": before, "to": after, "motion_expected": motion_expected,
+                      "walk_revision": walk["revision"], "walk_sha256": walk_sha256}
             if motion_expected:
                 motion = event["motion"]
                 assert motion["duration_ms"] == 1080
@@ -70,6 +126,8 @@ async def run_manual_route(browser):
                 assert motion["physical_route_verified"] is False
                 walker = page.locator(".sim-stage .mvp-walker.is-moving")
                 await walker.wait_for(state="visible", timeout=3000)
+                next_action = page.locator('.sim-stage [data-action="mvp-advance"]')
+                assert await next_action.is_disabled(), "route advanced before walk presentation ended"
                 # Sample actual pixels' presentation inputs over time, rather
                 # than asserting a class exists or a receipt has a motion field.
                 samples = await walker.evaluate("""async el => {
@@ -92,13 +150,21 @@ async def run_manual_route(browser):
                     path=str(EVIDENCE / f"manual-move-{revision}.png"))
                 report["samples"] = samples
                 await page.wait_for_timeout(1200)
+                unlocked = page.locator(
+                    '.sim-stage [data-action="mvp-read-next"]' if after == "G"
+                    else '.sim-stage [data-action="mvp-advance"]')
+                await unlocked.wait_for(state="visible", timeout=3000)
+                assert not await unlocked.is_disabled(), "story did not unlock after arrival"
+                if after == "G":
+                    await page.locator(".sim-stage").screenshot(
+                        path=str(EVIDENCE / "story-gallery-390x844.png"))
             else:
                 assert event["motion"] is None, event
                 assert not await page.locator(".sim-stage .mvp-walker.is-moving").count()
             # Reload each committed transition: no autoplay or new event.
             await page.reload(wait_until="networkidle")
             await page.locator('.home-play-card[data-nav="mvp"]').click()
-            action = "mvp-announce" if after == "C" else "mvp-advance"
+            action = "mvp-read-next" if after in {"G", "C"} else "mvp-advance"
             await page.locator(f'.sim-stage [data-action="{action}"]').wait_for()
             assert not await page.locator(".sim-stage .mvp-walker.is-moving").count()
             resumed = await page.request.get(BASE + f"api/v1/mvp/sessions/{session}")
@@ -127,10 +193,7 @@ async def run_choice(browser, choice):
     page.on("response", lambda response: submitted.append(response)
             if response.url.endswith("/submit") else None)
 
-    await page.goto(BASE, wait_until="networkidle")
-    await page.locator('.home-play-card[data-nav="mvp"]').click()
-    await page.get_by_role("button", name="Ir directo al combate").click()
-    await page.locator('[data-mvp-choice="A"]').wait_for(timeout=20000)
+    await start_story_combat(page)
     await page.locator(".simulator-frame").screenshot(
         path=str(EVIDENCE / "combat-threat-390x844.png"))
 
