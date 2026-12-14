@@ -14,6 +14,8 @@ from engine import (
     project_reference, resolve_mvp_effect, resolve_mvp_policy,
     SANCTUARY_ACTIONS, initial_sanctuary_snapshot, resolve_sanctuary_action,
     A01_ACTIONS, initial_a01_snapshot, resolve_a01_action,
+    A20_BATTLE_ACTIONS, initial_a20_battle_snapshot, project_a20_battle,
+    resolve_a20_battle_action,
 )
 
 
@@ -286,6 +288,12 @@ def build_parser() -> argparse.ArgumentParser:
     a01_action.add_argument("--event-id", required=True)
     a01_action.add_argument("--revision", type=int, required=True)
     a01_action.add_argument("--action", choices=sorted(A01_ACTIONS), required=True)
+    sub.add_parser("battle-init")
+    sub.add_parser("battle-resume")
+    battle_action = sub.add_parser("battle-act")
+    battle_action.add_argument("--event-id", required=True)
+    battle_action.add_argument("--revision", type=int, required=True)
+    battle_action.add_argument("--action", choices=sorted(A20_BATTLE_ACTIONS), required=True)
     sub.add_parser("project-reference")
     return parser
 
@@ -308,6 +316,66 @@ def main(argv: list[str] | None = None) -> int:
     except (PersistenceError, OSError, sqlite3.Error) as exc:
         print(f"RM09 store open failed: {type(exc).__name__}", file=sys.stderr)
         emit(response("save_error", None, None, [], boundary="TECH_CHECKPOINT", fallback=True))
+        return 0
+    if args.command.startswith("battle-"):
+        namespace = "a20_battle"
+        try:
+            if args.command == "battle-init":
+                snapshot, created = store.lab_create(namespace, initial_a20_battle_snapshot(namespace))
+                latest = store.lab_latest_event(namespace)
+                state = latest["snapshot"] if latest else snapshot
+                event = latest["result"] if latest else None
+                status = "ok" if created else "replay"
+                projection = project_a20_battle(state)
+                emit({"status": status, "snapshot": state, "event": event,
+                      "trace": ["readback_ok"], "presentation": {**projection,
+                      "body_cues": [], "effect_cues": [], "played_cues": [], "fallback": False}})
+                return 0
+            if args.command == "battle-resume":
+                snapshot = store.lab_state(namespace)
+                if snapshot is None:
+                    emit({"status": "rejected", "snapshot": None, "event": None,
+                          "trace": [], "presentation": {"mode": "a20_battle_lab", "choices": [],
+                          "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True}})
+                    return 0
+                latest = store.lab_latest_event(namespace)
+                projection = project_a20_battle(snapshot)
+                latest_result = ({**latest["result"], "event_id": latest["request"]["event_id"],
+                                  "revision": latest["request"]["revision"]} if latest else None)
+                emit({"status": "replay" if latest else "ok", "snapshot": snapshot,
+                      "event": latest_result, "trace": ["readback_ok"],
+                      "presentation": {**projection,
+                      "body_cues": latest["result"].get("body_cues", []) if latest else [],
+                      "effect_cues": latest["result"].get("effect_cues", []) if latest else [],
+                      "played_cues": [], "fallback": False}})
+                return 0
+            if store.lab_state(namespace) is None:
+                raise ConflictError("A20 battle session is not initialized")
+            request = {"namespace": namespace, "event_id": args.event_id,
+                       "revision": args.revision, "action": args.action}
+            event, status = store.lab_commit_once(
+                namespace, request,
+                lambda before, action: resolve_a20_battle_action(before, action))
+            snapshot, result = event["snapshot"], event["result"]
+            result = {**result, "event_id": event["request"]["event_id"],
+                      "revision": event["request"]["revision"]}
+            projection = project_a20_battle(snapshot)
+            trace = (["readback_ok"] if status == "replay" else
+                     ["transaction_begin", "resolve_start", "commit_ok", "readback_ok"])
+            emit({"status": status, "snapshot": snapshot, "event": result, "trace": trace,
+                  "presentation": {**projection, "body_cues": result.get("body_cues", []),
+                  "effect_cues": result.get("effect_cues", []), "played_cues": [], "fallback": False}})
+        except (ConflictError, PersistenceError, OSError, sqlite3.Error) as exc:
+            state = None
+            try:
+                state = store.lab_state(namespace)
+            except (PersistenceError, sqlite3.Error):
+                pass
+            emit({"status": "conflict" if isinstance(exc, ConflictError) else "save_error",
+                  "snapshot": state, "event": None, "trace": ["readback_ok"] if state else [],
+                  "presentation": {"mode": "a20_battle_lab", "choices": [],
+                  "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True,
+                  "error": str(exc)[:180]}})
         return 0
     if args.command.startswith("a01-"):
         namespace = "a01"

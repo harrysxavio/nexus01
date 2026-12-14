@@ -6,79 +6,374 @@
     "cameraC": {
       "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
       "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
-      "dimensions": [410, 502], "role": "approved camera background"
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "approved camera background"
     },
     "tovanT01": {
       "path": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-candidate-atlas.png",
       "sha256": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
-      "dimensions": [384, 112], "cell": [96, 112], "frames": 4,
-      "sequence": [0, 1, 2, 3, 2, 1], "frame_durations_ms": [560, 240, 240, 480, 320, 320],
-      "cycle_ms": 2160, "timing_source": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
-      "scale": 2, "pivot": [48, 108], "top_left": [8, 58], "role": "T01 candidate"
+      "dimensions": [
+        384,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "frames": 4,
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "frame_durations_ms": [
+        560,
+        240,
+        240,
+        480,
+        320,
+        320
+      ],
+      "cycle_ms": 2160,
+      "timing_source": "design/characters/ursak/bambu/tovan/qa/rm08-l1-t01-candidate-v001/t01-metadata.json",
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "top_left": [
+        8,
+        58
+      ],
+      "role": "T01 candidate"
     },
     "tovanWalk": {
       "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-atlas.png",
       "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
-      "dimensions": [1152, 112], "cell": [96, 112], "frames": 12,
-      "frame_ms": 90, "scale": 2, "pivot": [48, 108],
-      "anchor": [150, 310], "correction_id": 6, "revision": "v015",
+      "dimensions": [
+        1152,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "frames": 12,
+      "frame_ms": 90,
+      "scale": 2,
+      "pivot": [
+        48,
+        108
+      ],
+      "anchor": [
+        150,
+        310
+      ],
+      "correction_id": 6,
+      "revision": "v015",
       "source_status": "candidate_temporal_perceptual_review_pending",
       "role": "walk correction #6; exact atlas hash pinned for A20 route playtest; not approved as production gait"
     },
     "hilanderaK0": {
       "path": "design/enemies/rm05-qa/hilandera-k0-v003.png",
       "sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
-      "dimensions": [224, 192], "top_left": [182, 80], "role": "static K0 candidate"
+      "dimensions": [
+        224,
+        192
+      ],
+      "top_left": [
+        182,
+        80
+      ],
+      "role": "static K0 candidate"
     },
     "g01": {
       "path": "design/effects/v002/G01/G01_atlas.png",
       "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
-      "dimensions": [960, 480], "cell": [160, 160], "grid": [6, 3],
-      "frames": 18, "frame_durations_ms": [90, 90, 90, 90, 90, 90, 90, 100, 100, 100, 90, 90, 90, 100, 100, 110, 130, 150],
-      "duration_ms": 1790, "loop": false, "pivot": [80, 145],
-      "screen_cell": [200, 200], "top_left": [4, 93], "scale": 1.25,
-      "viewport": [24, 50, 386, 278], "role": "approved existing G01 atlas"
+      "dimensions": [
+        960,
+        480
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "frame_durations_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        130,
+        150
+      ],
+      "duration_ms": 1790,
+      "loop": false,
+      "pivot": [
+        80,
+        145
+      ],
+      "screen_cell": [
+        200,
+        200
+      ],
+      "top_left": [
+        4,
+        93
+      ],
+      "scale": 1.25,
+      "viewport": [
+        24,
+        50,
+        386,
+        278
+      ],
+      "role": "approved existing G01 atlas"
     },
     "hilanderaH01": {
       "path": "mvp-assets/h01-v001/hilandera-h01-candidate-atlas.png",
       "sha256": "dd20abbb9e7ed270047abddfe2606f1da519e11488e0573af444ca272e9c9d73",
-      "dimensions": [672, 192], "cell": [224, 192], "frames": 3,
-      "sequence": [0, 1, 2, 1], "frame_durations_ms": [720, 360, 560, 360],
-      "cycle_ms": 2000, "loop": true,
+      "dimensions": [
+        672,
+        192
+      ],
+      "cell": [
+        224,
+        192
+      ],
+      "frames": 3,
+      "sequence": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "frame_durations_ms": [
+        720,
+        360,
+        560,
+        360
+      ],
+      "cycle_ms": 2000,
+      "loop": true,
       "source_master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
       "mask_sha256_raw_0_255": "d3ce8ba69a87544bc254ee8d2d22b537df2fab02f740677d2304806c8003342b",
-      "pivot": [112, 166], "anchor": [294, 246], "scale": 1,
-      "placement_source": "docs/RB07_RM07_M01_OLA4.md", "placement_status": "candidate",
-      "top_left": [182, 80], "role": "private H01 localized microaction candidate",
-      "perceptual": "NOT_VERIFIED", "approval": "CANDIDATE_NOT_APPROVED"
+      "pivot": [
+        112,
+        166
+      ],
+      "anchor": [
+        294,
+        246
+      ],
+      "scale": 1,
+      "placement_source": "docs/RB07_RM07_M01_OLA4.md",
+      "placement_status": "candidate",
+      "top_left": [
+        182,
+        80
+      ],
+      "role": "private H01 localized microaction candidate",
+      "perceptual": "NOT_VERIFIED",
+      "approval": "CANDIDATE_NOT_APPROVED"
     },
     "ambientSilk": {
       "resource_id": "A20_AMBIENT_SILK_V002",
       "path": "mvp-assets/a20-silk-ambient-v002.png",
       "sha256": "0c371a700dc9009c4c963d78b4bad7d7c53503207e4eae0b5e6e103f640b8ddf",
-      "dimensions": [1602, 981],
+      "dimensions": [
+        1602,
+        981
+      ],
       "role": "isolated hanging silk tendrils, transparent environmental VFX for Cámara C",
       "source_method": "OpenAI ImageGen built-in, text-only prompt; no private master image uploaded or modified",
       "status": "candidate_pending_visual_lock_context_review_and_owner_review",
       "visual_lock": "environmental VFX only; no character/source master modified",
-      "placement": {"canvas": [410, 502], "display_width": 420, "offset": [-5, -30], "opacity_range": [0.72, 0.92], "order": "above Cámara C background, behind actors and combat effects", "motion": "ambient sway up to 4 px with a slow opacity shimmer; disabled by prefers-reduced-motion"}
+      "placement": {
+        "canvas": [
+          410,
+          502
+        ],
+        "display_width": 420,
+        "offset": [
+          -5,
+          -30
+        ],
+        "opacity_range": [
+          0.72,
+          0.92
+        ],
+        "order": "above Cámara C background, behind actors and combat effects",
+        "motion": "ambient sway up to 4 px with a slow opacity shimmer; disabled by prefers-reduced-motion"
+      }
     },
     "tovanPortraitMaster": {
       "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
       "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
-      "dimensions": [1254, 1254], "status": "approved_master"
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "status": "approved_master"
     },
     "tovanCuriosityCandidate": {
       "path": "mvp-assets/tovan-portrait-v001/tovan-portrait-curious-candidate-v001.png",
       "sha256": "5d63bfc8ecdd09c3f932ced09342d6e63fa90fa2585a6d2bdca84f15dd86899d",
-      "dimensions": [1254, 1254], "status": "candidate_pending_artistic_perceptual_and_owner_review"
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "status": "candidate_pending_artistic_perceptual_and_owner_review"
+    },
+    "tovanBattleAttack": {
+      "path": "mvp-assets/a20-battle-v001/tovan-unarmed-strike-atlas-v001.png",
+      "sha256": "668ce8ce442c7bfcb613864b9e517837d08bb8fc43fb5b8a3e1fe3557c2ee6b6",
+      "dimensions": [
+        576,
+        224
+      ],
+      "cell": [
+        192,
+        224
+      ],
+      "frames": 3,
+      "sequence": [
+        0,
+        1,
+        2
+      ],
+      "frame_durations_ms": [
+        260,
+        700,
+        500
+      ],
+      "pivot": [
+        96,
+        220
+      ],
+      "top_left": [
+        8,
+        58
+      ],
+      "status": "candidate_pending_perceptual_review",
+      "master_sha256": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+      "role": "complete unarmed attack sequence; isolated A20 prototype"
+    },
+    "hilanderaBattleLunge": {
+      "path": "mvp-assets/a20-battle-v001/hilandera-lunge-key-v001.png",
+      "sha256": "c957bb2d518c68c836126c1072e9cb1939ba0dc630101b96a9c72077fd9ec088",
+      "dimensions": [
+        224,
+        192
+      ],
+      "cell": [
+        224,
+        192
+      ],
+      "frames": 1,
+      "top_left": [
+        182,
+        80
+      ],
+      "status": "candidate_pending_perceptual_review",
+      "master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+      "role": "complete lunge key pose; isolated A20 prototype"
+    },
+    "a20BattleImpact": {
+      "path": "mvp-assets/a20-battle-v001/a20-impact-vfx-v001.png",
+      "sha256": "d1461014beec3337b3519761de915a91c7dc4c8512c144c3ef563023b0ad9958",
+      "dimensions": [
+        128,
+        128
+      ],
+      "status": "candidate_pending_perceptual_review",
+      "role": "impact VFX shown only when resolver confirms damage"
+    },
+    "g02Heal": {
+      "path": "design/effects/v003/G02/G02_atlas.png",
+      "sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+      "dimensions": [
+        1152,
+        576
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "frames": 18,
+      "frame_durations_ms": [
+        70,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110,
+        110,
+        120,
+        150,
+        150,
+        110,
+        110,
+        100,
+        100,
+        100,
+        130
+      ],
+      "duration_ms": 1900,
+      "pivot": [
+        96,
+        174
+      ],
+      "anchor": "recipient.ground",
+      "status": "direction_approved_export_not_certified_for_runtime",
+      "role": "G02 Hilo de Vida candidate presentation for authorized prototype heal"
     }
   },
   "composition": {
     "camera": "CONTEXTO v004",
-    "canvas": [410, 502],
-    "tovan_ground_anchor": [104, 274],
-    "layers": ["C background", "G01 rear clipped by T01 alpha", "Hilandera candidate", "T01 Tovan", "HUD"],
+    "canvas": [
+      410,
+      502
+    ],
+    "tovan_ground_anchor": [
+      104,
+      274
+    ],
+    "layers": [
+      "C background",
+      "G01 rear clipped by T01 alpha",
+      "Hilandera candidate",
+      "T01 Tovan",
+      "HUD"
+    ],
     "actor_placement": "candidate; T01 and K0/H01 are candidates, not perceptually approved",
     "physical_geometry": false
   }

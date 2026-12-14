@@ -110,7 +110,7 @@ class StudioApplication:
         self.visual_gate_cache_lock = threading.RLock()
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
-                       STATIC_DIR / "app.css", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
+                       STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
@@ -867,6 +867,22 @@ class StudioApplication:
                         "boundary": "TECH_CHECKPOINT", "fallback": True, "played_cues": []}}
         return session_id, response
 
+    def start_battle_session(self) -> tuple[str, dict[str, Any]]:
+        """Start an isolated A20 combat lab in the existing RM09 Store."""
+        session_id = uuid.uuid4().hex + uuid.uuid4().hex[:8]
+        now = utc_now()
+        with self.connect() as conn:
+            conn.execute("INSERT INTO mvp_sessions(session_id,created_at,updated_at) VALUES(?,?,?)",
+                         (session_id, now, now))
+        try:
+            response = self.bridge.battle_start(session_id)
+            self.update_mvp_response(session_id, response)
+        except (EngineError, sqlite3.Error, OSError):
+            response = {"status": "save_error", "snapshot": None, "event": None,
+                        "trace": [], "presentation": {"choices": [],
+                        "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return session_id, response
+
     def sanctuary_manifest(self) -> dict[str, Any]:
         manifest = json.loads(self.sanctuary_manifest_path.read_text(encoding="utf-8"))
         if manifest.get("schema") != "rb11-sanctuary-mvp-sprite-lock-v001":
@@ -971,6 +987,13 @@ class StudioApplication:
                 continue
             catalog_asset = by_path.get(("drive", rel))
             target = self.resource_path(catalog_asset) if catalog_asset else None
+            # Normalized delivery may precede catalog refresh. The checked-in
+            # binding itself is an exact SHA/size allowlist, so resolve that
+            # pinned path directly inside the read-only mirror as a fallback.
+            if target is None:
+                candidate = (self.drive_root / rel).resolve()
+                if candidate.is_relative_to(self.drive_root) and candidate.is_file():
+                    target = candidate
             try:
                 verified = bool(target and target.stat().st_size == artifact.get("bytes")
                                 and hashlib.sha256(target.read_bytes()).hexdigest() == artifact.get("sha256"))
@@ -1398,7 +1421,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             raw = raw.replace("__STUDIO_BASE__", self.app.base_path or "")
             self.send_bytes(HTTPStatus.OK, raw.encode("utf-8"), "text/html; charset=utf-8")
             return
-        if path in {"/static/app.css", "/static/app.js"}:
+        if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js"}:
             filename = path.rsplit("/", 1)[-1]
             asset = STATIC_DIR / filename
             content_type = "text/css; charset=utf-8" if filename.endswith(".css") else "text/javascript; charset=utf-8"
@@ -1634,6 +1657,25 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             with self.app.connect() as conn:
                 rows = conn.execute("SELECT session_id,fixture_id,created_at,updated_at,last_status FROM simulator_sessions ORDER BY updated_at DESC LIMIT 20").fetchall()
             self.send_json(HTTPStatus.OK, {"sessions": [dict(r) for r in rows]})
+            return
+        if path.startswith("/api/v1/battle/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 5 or parts[:4] != ["api", "v1", "battle", "sessions"]:
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
+                return
+            session_id = parts[4]
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Batalla no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.battle_resume(session_id)
+                    self.app.update_mvp_response(session_id, response)
+                except (EngineError, sqlite3.Error):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            self.send_json(HTTPStatus.OK, {"session_id": session_id, "result": response})
             return
         if path == "/api/v1/mvp/sessions":
             with self.app.connect() as conn:
@@ -1973,6 +2015,51 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
                            {"session_id": session_id, "result": response,
                             **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
+            return
+        if path == "/api/v1/battle/start":
+            try:
+                session_id, response = self.app.start_battle_session()
+            except sqlite3.Error:
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"state": "unconfirmed"})
+                return
+            valid = (response.get("status") == "ok"
+                     and response.get("snapshot", {}).get("experience") == "a20_battle_lab"
+                     and response.get("snapshot", {}).get("pulse") == 1
+                     and response.get("snapshot", {}).get("revision") == 0
+                     and response.get("snapshot", {}).get("campaign_write") is False
+                     and response.get("event") is None
+                     and "readback_ok" in response.get("trace", []))
+            self.send_json(HTTPStatus.CREATED if valid else HTTPStatus.SERVICE_UNAVAILABLE,
+                           {"session_id": session_id, "result": response,
+                            **({} if valid else {"state": "unconfirmed", "retry_reconcile": True})})
+            return
+        if path.startswith("/api/v1/battle/sessions/"):
+            parts = path.strip("/").split("/")
+            if len(parts) != 6 or parts[:4] != ["api", "v1", "battle", "sessions"] or parts[5] != "act":
+                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})
+                return
+            session_id = parts[4]
+            action = data.get("action")
+            expected_revision = data.get("expected_revision")
+            if action not in {"ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL", "RETREAT"}:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Acción de batalla inválida."})
+                return
+            if isinstance(expected_revision, bool) or not isinstance(expected_revision, int) or expected_revision < 0:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión esperada inválida."})
+                return
+            with self.app.session_lock(session_id):
+                if not self.app.mvp_session_row(session_id):
+                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Batalla no encontrada."})
+                    return
+                try:
+                    response = self.app.bridge.battle_action(session_id, action, expected_revision)
+                    self.app.update_mvp_response(session_id, response)
+                except (ValueError, EngineError):
+                    self.send_json(HTTPStatus.SERVICE_UNAVAILABLE,
+                                   {"session_id": session_id, "state": "unconfirmed", "retry_reconcile": True})
+                    return
+            status = HTTPStatus.OK if response.get("status") in {"ok", "replay"} else HTTPStatus.CONFLICT
+            self.send_json(status, {"session_id": session_id, "result": response})
             return
         if path == "/api/v1/mvp/start":
             try:
