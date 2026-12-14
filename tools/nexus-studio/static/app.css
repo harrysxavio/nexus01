@@ -260,3 +260,7 @@
 @media(max-width:560px){.mvp-story{font-size:19px;line-height:1.28;max-height:224px;bottom:112px;padding:12px 14px}}
 .sim-stage[data-story-stage="routeE"] .mvp-story,.sim-stage[data-story-stage="routeU"] .mvp-story,.sim-stage[data-story-stage="routeG"] .mvp-story,.sim-stage[data-story-stage="chamber"] .mvp-story{top:14px;bottom:auto;max-height:168px}
 .sim-stage[data-story-stage="chamber"] .mvp-story{top:38px;max-height:112px;font-size:18px;line-height:1.2}
+/* New A20 environmental layer: candidate only, behind actors and VFX. */
+.mvp-ambient-silk{position:absolute;z-index:0;left:-5px;top:-30px;width:420px;height:auto;opacity:.72;pointer-events:none;user-select:none;animation:a20-silk-drift 7s ease-in-out infinite alternate}
+@keyframes a20-silk-drift{from{transform:translateY(0);opacity:.72}to{transform:translateY(4px);opacity:.92}}
+@media(prefers-reduced-motion:reduce){.mvp-ambient-silk{animation:none!important;transform:none!important}}
