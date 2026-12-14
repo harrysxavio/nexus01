@@ -10,8 +10,10 @@ Desde la raíz del repositorio, usar Python del entorno NEXUS, Pillow y Playwrig
 ```bash
 P=.agents/skills/rune-boy-studio-playtest/scripts
 "$NEXUS/.venv/bin/python" "$P/material.py" "$NEXUS"
-"$NEXUS/.venv/bin/python" "$P/watch.py" "$NEXUS" "$CHROMIUM" "$NEXUS/out/watch-qa" --studio "$STUDIO"
+"$NEXUS/.venv/bin/python" "$P/watch.py" "$NEXUS" "$NEXUS/out/watch-qa" --studio "$STUDIO"
 ```
+
+`watch.py` toma primero el ejecutable que informa `playwright.chromium.executable_path`. En Ubuntu headless también reconoce el `chromium_headless_shell` del caché del usuario cuando Playwright instaló solo ese paquete. No requiere localizar `chrome` en `PATH` ni definir `CHROMIUM`. Una ruta excepcional puede pasarse con `--chromium /ruta/al/chrome`. Antes de lanzar valida que el archivo exista y falla con un mensaje accionable. El paquete Python Playwright y el navegador deben ser de la misma instalación del entorno del proyecto; no resolver una ausencia buscando ejecutables arbitrarios del sistema.
 
 El primer comando coteja bytes y geometría. El segundo lee la interfaz real, intercepta solicitudes de escritura y ejecuta las acciones en SQLite temporal mediante RM09 local. Usar el mismo commit de juego que el desplegado. Guardar las capturas en una carpeta privada nueva. Un error, un interlocutor ausente o una página recortada interrumpe la prueba. Nunca usar Python con optimización de aserciones. No escribir decisiones desde la prueba.
 

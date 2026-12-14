@@ -7,9 +7,9 @@ sys.path.insert(0,str(root/'tools/nexus-studio'))
 from app import LimitedThreadingHTTPServer, StudioApplication
 parser=argparse.ArgumentParser()
 parser.add_argument("nexus",type=Path)
-parser.add_argument("chromium",type=Path)
 parser.add_argument("out",type=Path)
 parser.add_argument("--studio",required=True)
+parser.add_argument("--chromium",type=Path,help="Optional Chromium executable override; defaults to Playwright's installed browser")
 args=parser.parse_args()
 if not args.studio.startswith("https://") or not args.studio.endswith("/studio/"):
     parser.error("Use the private Studio HTTPS URL with trailing slash")
@@ -28,7 +28,16 @@ server=LimitedThreadingHTTPServer(("127.0.0.1",0),app)
 isolated=f"http://127.0.0.1:{server.server_port}"
 threading.Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=str(args.chromium.resolve()))
+ browser_path=args.chromium
+ if browser_path is None:
+  installed=Path(w.chromium.executable_path)
+  browser_path=installed if installed.is_file() else None
+  if browser_path is None:
+   # Ubuntu server may have Playwright's headless-shell package without its full GUI browser.
+   browser_path=next(iter(sorted(Path.home().glob('.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell'))),None)
+ if browser_path is None or not browser_path.is_file():
+  parser.error("Chromium executable unavailable. Install the Playwright browser in the project environment or pass --chromium explicitly.")
+ b=w.chromium.launch(executable_path=str(browser_path.resolve()))
  p=b.new_page(viewport={'width':360,'height':800},is_mobile=True,has_touch=True,service_workers="block")
  import urllib.parse
  def isolate(route):
@@ -49,8 +58,11 @@ with sync_playwright() as w:
  def click(selector):p.locator(selector).first.click()
  def nav(key):
   p.goto(args.studio,wait_until='domcontentloaded')
-  click('#mobile-menu')
-  click('#sidebar [data-nav="'+key+'"]')
+  if key=='mvp':
+   click('.home-play-card[data-nav="mvp"]')
+  else:
+   click('#mobile-menu')
+   click('#sidebar [data-nav="'+key+'"]')
  def check():
   return p.evaluate("""()=>{let s=document.querySelector('.a01-story'), c=document.querySelector('.a01-controls');return [s.parentElement.getBoundingClientRect().top-s.getBoundingClientRect().top,s.scrollHeight-s.clientHeight,s.getBoundingClientRect().bottom-c.getBoundingClientRect().top,document.body.scrollWidth-innerWidth]}""")
  for branch,ending in [('ask_private','mediate'),('observe','guard')]:
@@ -114,12 +126,19 @@ with sync_playwright() as w:
  # session pointer, never a persisted session or any production ledger entry.
  p.evaluate("localStorage.removeItem('nexusStudio.mvp.session')")
  nav('mvp')
+ for selector in ('[data-action=new-mvp]','[data-action=restart-mvp]'):
+  if p.locator(selector).count():
+   click(selector)
+   break
  p.emulate_media(reduced_motion="no-preference")
  for _ in range(20):
   if not p.locator('.sim-stage [data-action=mvp-read-next]').count():
    break
   click('.sim-stage [data-action=mvp-read-next]')
- click('.sim-stage [data-action=start-mvp]')
+ if not p.locator('[data-action=start-mvp]').count():
+  snap('manual-route-ready-state-fail')
+  raise AssertionError('Start action missing on normal route; actions=' + str(p.locator('[data-action]').evaluate_all("xs=>xs.map(x=>x.dataset.action)")))
+ click('[data-action=start-mvp]')
  p.wait_for_selector('.sim-stage [data-action=mvp-advance]')
  route_cases=[
   ("E","U","E",[176,442],[212,442]),

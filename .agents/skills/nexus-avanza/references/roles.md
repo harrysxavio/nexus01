@@ -1,5 +1,7 @@
 # Fichas localizadas
 
+En el modelo operativo vigente, RB11 ejecuta internamente el trabajo compatible de cada ficha con sus skills, herramientas locales y gates. El titular de la fila sigue siendo custodio/validador donde así lo establecen las decisiones. Solicita intervención externa únicamente por una necesidad concreta que RB11 no puede cubrir.
+
 Rutas desde raíz. Cada fila concreta la ficha de AVANZA. Los ejemplos de aceptación describen criterios técnicos. Adjuntar además la referencia aprobada real y el rechazo pertinente del issue con su revisión. Si no existen, declarar situación y solicitar decisión cuando sea necesaria. Para JSON usar `python3 -m json.tool ARCHIVO > /dev/null` y contrastar semántica con consumidor. Para binarios usar `sha256sum`, `wc -c` y visor nativo del custodio.
 
 | Titular | Entradas y método → salida | Control y contraste |
