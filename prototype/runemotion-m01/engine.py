@@ -254,6 +254,186 @@ def initial_a20_battle_snapshot(namespace: str) -> dict[str, Any]:
             "finished": False, "outcome": None, "campaign_write": False}
 
 
+# Full A20 story run. The quest and its combat beats share one RM09 lab event
+# chain; battle state is embedded so entering/leaving a scene never resets it.
+A20_QUEST_ACTIONS = {
+    "inspect_thread", "ask_edris", "enter_gallery", "defer_entry",
+    "examine_mark", "respond_fen", "advance_camera", "return_entry",
+    "engage", "ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL",
+    "RETREAT", "continue_checkpoint", "recover_checkpoint", "rescue_fen",
+    "leave_fen", "return_entry", "close_epilogue",
+}
+
+
+def initial_a20_quest_snapshot(namespace: str) -> dict[str, Any]:
+    return {"namespace": namespace, "experience": "a20_full_quest",
+            "ruleset": "A20_QUEST_PROTOTYPE_001", "revision": 0,
+            "stage": "STORY", "scene_id": "A20.S01", "location": "E",
+            "text_id": "forest", "facts": [], "fen_status": "unknown",
+            "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
+            "battle": None, "ending": None, "finished": False,
+            "campaign_write": False, "last_event_id": None}
+
+
+def _quest_facts(snapshot: dict[str, Any], *facts: str) -> list[str]:
+    return list(dict.fromkeys([*snapshot.get("facts", []), *facts]))
+
+
+def project_a20_quest(snapshot: dict[str, Any]) -> dict[str, Any]:
+    if (snapshot.get("experience") != "a20_full_quest"
+            or snapshot.get("ruleset") != "A20_QUEST_PROTOTYPE_001"
+            or snapshot.get("campaign_write") is not False):
+        raise ConflictError("A20 quest snapshot is invalid")
+    stage = snapshot.get("stage")
+    choices: list[str]
+    if stage == "STORY" and snapshot["scene_id"] == "A20.S01":
+        choices = ["inspect_thread", "ask_edris", "enter_gallery", "defer_entry"]
+    elif stage == "STORY" and snapshot["scene_id"] == "A20.S02":
+        choices = ["examine_mark", "respond_fen", "advance_camera", "return_entry"]
+    elif stage == "REVEAL":
+        choices = ["engage", "RETREAT"]
+    elif stage == "COMBAT":
+        if snapshot.get("finished"):
+            choices = []
+        else:
+            battle = snapshot["battle"]
+            choices = project_a20_battle(battle)["choices"]
+    elif stage == "CHECKPOINT":
+        choices = ["recover_checkpoint"]
+    elif stage == "RESCUE":
+        choices = ["rescue_fen", "leave_fen"] if snapshot.get("fen_status") == "localized" else []
+    elif stage == "ENDING":
+        choices = ["return_entry"] if snapshot.get("scene_id") in {"A20.S09A", "A20.S09B"} else ["close_epilogue"]
+    elif stage == "END" and snapshot.get("finished") is not True:
+        choices = ["close_epilogue"]
+    else:
+        choices = []
+    return {"mode": "a20_full_quest", "scene_id": snapshot.get("scene_id"),
+            "location": snapshot.get("location"), "stage": stage, "choices": choices,
+            "ending": snapshot.get("ending"), "campaign_write": False,
+            "boundary": "TECH_CHECKPOINT" if stage == "CHECKPOINT" else None}
+
+
+def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """One persistent, replay-safe A20 run. Provisional combat rules stay in this lab namespace."""
+    projection = project_a20_quest(snapshot)
+    if snapshot.get("finished") or action not in projection["choices"]:
+        raise ConflictError("A20 quest action is not available")
+    after = dict(snapshot)
+    result: dict[str, Any] = {"experience": "a20_full_quest", "action": action,
+                              "scene_before": snapshot["scene_id"], "campaign_write": False,
+                              "facts_added": [], "body_cues": [], "effect_cues": [],
+                              "battle_event": None, "ending": None}
+    stage, scene = snapshot["stage"], snapshot["scene_id"]
+    if stage == "STORY" and scene == "A20.S01":
+        if action == "inspect_thread":
+            facts = _quest_facts(snapshot, "a20_thread_warning_seen")
+            after.update(facts=facts, text_id="thread_examined")
+            result.update(facts_added=["a20_thread_warning_seen"], text_id="thread_examined")
+        elif action == "ask_edris":
+            facts = _quest_facts(snapshot, "a20_exit_reference_known")
+            after.update(facts=facts, text_id="forest")
+            result.update(facts_added=["a20_exit_reference_known"], text_id="forest")
+        elif action == "enter_gallery":
+            after.update(scene_id="A20.S02", location="G", text_id="gallery_detail")
+        else:
+            after.update(stage="ENDING", scene_id="A20.S09D", text_id="end_defer",
+                         ending="defer", finished=False)
+    elif stage == "STORY" and scene == "A20.S02":
+        if action == "examine_mark":
+            facts = _quest_facts(snapshot, "a20_gallery_reference_seen")
+            after.update(facts=facts, text_id="chalk_examined")
+            result.update(facts_added=["a20_gallery_reference_seen"], text_id="chalk_examined")
+        elif action == "respond_fen":
+            facts = _quest_facts(snapshot, "a20_fen_contact")
+            after.update(facts=facts, fen_status="localized", text_id="fen_contact")
+            result.update(facts_added=["a20_fen_contact"], text_id="fen_contact")
+        elif action == "advance_camera":
+            after.update(stage="REVEAL", scene_id="A20.S03", location="C", text_id="reveal")
+        else:
+            after.update(stage="ENDING", scene_id="A20.S09D", location="E",
+                         text_id="end_defer", ending="defer")
+    elif stage == "REVEAL":
+        if action == "RETREAT":
+            after.update(stage="ENDING", scene_id="A20.S09D", location="E",
+                         text_id="end_retreat", ending="retreat")
+        else:
+            battle = initial_a20_battle_snapshot("a20_quest")
+            # Carry the actual adventure state into the encounter; no reset at
+            # the scene boundary. The boss has the existing five-beat condition.
+            battle.update(tovan_condition=snapshot["tovan_condition"],
+                          hilandera_condition=snapshot["hilandera_condition"],
+                          reserve=snapshot["reserve"])
+            after.update(stage="COMBAT", scene_id="A20.S04", location="C",
+                         text_id="threat", battle=battle)
+            result["text_id"] = "threat"
+    elif stage == "COMBAT":
+        battle_result, battle_after = resolve_a20_battle_action(snapshot["battle"], action)
+        after.update(battle=battle_after, scene_id=battle_after.get("scene_id", snapshot["scene_id"]),
+                     tovan_condition=battle_after["tovan_condition"],
+                     hilandera_condition=battle_after["hilandera_condition"],
+                     reserve=battle_after["reserve"])
+        result.update(battle_event=battle_result, body_cues=battle_result.get("body_cues", []),
+                      effect_cues=battle_result.get("effect_cues", []),
+                      raider_action=battle_result.get("raider_action"),
+                      damage_to_tovan=battle_result.get("damage_to_tovan", 0),
+                      damage_to_hilandera=battle_result.get("damage_to_hilandera", 0),
+                      cost_applied=battle_result.get("cost_applied", 0),
+                      text_id="battle_result")
+        outcome = battle_after.get("outcome")
+        if outcome == "victory_test":
+            after.update(stage="RESCUE" if snapshot.get("fen_status") == "localized" else "ENDING",
+                         scene_id="A20.S09A", text_id="end_victory",
+                         ending="boss_defeated", finished=False)
+        elif outcome in {"retreat_checkpoint", "withdrawn_checkpoint"}:
+            after.update(stage="CHECKPOINT", scene_id="A20.S10", text_id="checkpoint",
+                         ending="retreat", finished=False)
+        elif outcome == "survived_checkpoint":
+            # The five-beat prototype has a bounded escape/drive-off resolution.
+            # An actual final strike can defeat the boss; otherwise the Raider
+            # reaches the authored safe ending without claiming a kill.
+            if action == "EVADE":
+                after.update(stage="ENDING", scene_id="A20.S09C", location="E",
+                             text_id="end_escape", ending="escaped", finished=False)
+            elif battle_after["hilandera_condition"] <= 55:
+                after.update(stage="RESCUE" if snapshot.get("fen_status") == "localized" else "ENDING",
+                             scene_id="A20.S09B", text_id="end_repel",
+                             ending="driven_off", finished=False)
+            else:
+                after.update(stage="CHECKPOINT", scene_id="A20.S10", text_id="checkpoint",
+                             ending="retreat", finished=False)
+    elif stage == "CHECKPOINT":
+        after.update(stage="ENDING", scene_id="A20.S09D", location="E",
+                     text_id="end_retreat", ending="retreat")
+        result["text_id"] = "end_retreat"
+    elif stage == "RESCUE":
+        if action == "rescue_fen":
+            after.update(stage="ENDING", location="E", fen_status="safe", text_id="fen_safe")
+            result.update(text_id="fen_safe", facts_added=["a20_fen_safe"])
+            after["facts"] = _quest_facts(snapshot, "a20_fen_safe")
+        else:
+            after.update(stage="ENDING", location="C", fen_status="localized", text_id="fen_pending")
+            result["text_id"] = "fen_pending"
+    elif stage == "ENDING":
+        if action == "return_entry":
+            after.update(stage="END", scene_id="A20.END", location="E", text_id="epilogue", finished=False)
+            result["text_id"] = "epilogue"
+            result["facts_added"] = _quest_facts(snapshot, "a20_seen")
+            after["facts"] = result["facts_added"]
+        else:
+            after.update(stage="END", scene_id="A20.END", location="E", text_id="epilogue", finished=False)
+            result["text_id"] = "epilogue"
+            result["facts_added"] = _quest_facts(snapshot, "a20_seen")
+            after["facts"] = result["facts_added"]
+    elif stage == "END":
+        after.update(finished=True)
+        result.update(text_id="epilogue", finished=True)
+    after["revision"] = snapshot["revision"] + 1
+    result.update(scene_after=after["scene_id"], stage_after=after["stage"],
+                  revision=after["revision"], campaign_write=False)
+    return result, after
+
+
 def project_a20_battle(snapshot: dict[str, Any]) -> dict[str, Any]:
     pulse = snapshot.get("pulse")
     if (snapshot.get("experience") != "a20_battle_lab"
@@ -749,6 +929,8 @@ class EventStore:
             previous = initial_a01_snapshot(namespace)
         elif namespace == "a20_battle":
             previous = initial_a20_battle_snapshot(namespace)
+        elif namespace == "a20_quest":
+            previous = initial_a20_quest_snapshot(namespace)
         else:
             previous = None
         for expected, event in enumerate(events, 1):
@@ -768,8 +950,10 @@ class EventStore:
                 try:
                     if namespace == "a01":
                         outcome, following = resolve_a01_action(previous, request["action"])
-                    else:
+                    elif namespace == "a20_battle":
                         outcome, following = resolve_a20_battle_action(previous, request["action"])
+                    else:
+                        outcome, following = resolve_a20_quest_action(previous, request["action"])
                 except (ConflictError, KeyError, TypeError, ValueError) as exc:
                     raise PersistenceError(f"invalid {namespace} history transition") from exc
                 following["last_event_id"] = event["event_id"]

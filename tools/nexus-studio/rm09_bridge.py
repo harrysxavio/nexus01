@@ -55,7 +55,8 @@ class RM09Bridge:
         if command not in {"init", "advance", "announce", "submit", "resume", "skip",
                            "sanctuary-init", "sanctuary-resume", "sanctuary-act",
                            "a01-init", "a01-resume", "a01-act",
-                           "battle-init", "battle-resume", "battle-act"}:
+                           "battle-init", "battle-resume", "battle-act",
+                           "quest-init", "quest-resume", "quest-act"}:
             raise ValueError("unsupported RM09 command")
         db = self.database_for(session_id)
         env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(self.cli.parent),
@@ -279,6 +280,71 @@ class RM09Bridge:
             return {**response, "status": "rejected", "event": None,
                     "presentation": {**response.get("presentation", {}), "choices": [],
                                      "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return response
+
+    def quest_start(self, session_id: str) -> dict[str, Any]:
+        response = self.call(session_id, "quest-init")
+        snapshot = response.get("snapshot") or {}
+        if (response.get("status") not in {"ok", "replay"}
+                or snapshot.get("experience") != "a20_full_quest"
+                or snapshot.get("scene_id") not in {"A20.S01", "A20.S02", "A20.S03", "A20.S04", "A20.S05", "A20.S06", "A20.S07", "A20.S08", "A20.S09A", "A20.S09B", "A20.S09C", "A20.S09D", "A20.S10", "A20.END"}
+                or snapshot.get("campaign_write") is not False
+                or "readback_ok" not in response.get("trace", [])):
+            return {**response, "status": "rejected", "event": None,
+                    "presentation": {**response.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        return self.quest_resume(session_id) if response.get("status") == "replay" else response
+
+    def quest_resume(self, session_id: str) -> dict[str, Any]:
+        response = self.call(session_id, "quest-resume")
+        snapshot = response.get("snapshot") or {}
+        if (response.get("status") not in {"ok", "replay"}
+                or snapshot.get("experience") != "a20_full_quest"
+                or snapshot.get("campaign_write") is not False
+                or "readback_ok" not in response.get("trace", [])):
+            return {**response, "status": "rejected", "event": None,
+                    "presentation": {**response.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        if response.get("event") is not None:
+            response["presentation"].update(body_cues=[], effect_cues=[], replay=True)
+        return response
+
+    def quest_action(self, session_id: str, action: str, expected_revision: int) -> dict[str, Any]:
+        if (action not in {"inspect_thread", "ask_edris", "enter_gallery", "defer_entry",
+                           "examine_mark", "respond_fen", "advance_camera", "return_entry",
+                           "engage", "ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL",
+                           "RETREAT", "continue_checkpoint", "recover_checkpoint", "rescue_fen",
+                           "leave_fen", "close_epilogue"}
+                or isinstance(expected_revision, bool) or not isinstance(expected_revision, int)
+                or expected_revision < 0):
+            raise ValueError("invalid A20 quest action")
+        current = self.quest_resume(session_id)
+        snapshot = current.get("snapshot") or {}
+        revision = snapshot.get("revision")
+        if expected_revision == revision - 1:
+            event = current.get("event") or {}
+            if event.get("revision") == revision and event.get("action") == action:
+                return {**current, "status": "replay",
+                        "presentation": {**current.get("presentation", {}),
+                                         "body_cues": [], "effect_cues": [], "replay": True}}
+        if expected_revision != revision or action not in current.get("presentation", {}).get("choices", []):
+            return {**current, "status": "conflict", "event": None,
+                    "presentation": {**current.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT"}}
+        response = self.call(session_id, "quest-act", "--event-id", f"quest-{expected_revision + 1}",
+                             "--revision", str(expected_revision + 1), "--action", action)
+        event, after = response.get("event") or {}, response.get("snapshot") or {}
+        if (response.get("status") not in {"ok", "replay"}
+                or "readback_ok" not in response.get("trace", [])
+                or event.get("persisted") is not True
+                or event.get("storage_receipt_valid") is not True
+                or event.get("campaign_write") is not False
+                or after.get("revision") != expected_revision + 1):
+            return {**response, "status": "rejected", "event": None,
+                    "presentation": {**response.get("presentation", {}), "choices": [],
+                                     "boundary": "TECH_CHECKPOINT", "fallback": True}}
+        if response["status"] == "replay":
+            response["presentation"].update(body_cues=[], effect_cues=[], replay=True)
         return response
 
     def battle_resume(self, session_id: str) -> dict[str, Any]:

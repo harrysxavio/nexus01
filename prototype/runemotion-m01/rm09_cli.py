@@ -16,6 +16,8 @@ from engine import (
     A01_ACTIONS, initial_a01_snapshot, resolve_a01_action,
     A20_BATTLE_ACTIONS, initial_a20_battle_snapshot, project_a20_battle,
     resolve_a20_battle_action,
+    A20_QUEST_ACTIONS, initial_a20_quest_snapshot, project_a20_quest,
+    resolve_a20_quest_action,
 )
 
 
@@ -294,6 +296,12 @@ def build_parser() -> argparse.ArgumentParser:
     battle_action.add_argument("--event-id", required=True)
     battle_action.add_argument("--revision", type=int, required=True)
     battle_action.add_argument("--action", choices=sorted(A20_BATTLE_ACTIONS), required=True)
+    sub.add_parser("quest-init")
+    sub.add_parser("quest-resume")
+    quest_action = sub.add_parser("quest-act")
+    quest_action.add_argument("--event-id", required=True)
+    quest_action.add_argument("--revision", type=int, required=True)
+    quest_action.add_argument("--action", choices=sorted(A20_QUEST_ACTIONS), required=True)
     sub.add_parser("project-reference")
     return parser
 
@@ -376,6 +384,54 @@ def main(argv: list[str] | None = None) -> int:
                   "presentation": {"mode": "a20_battle_lab", "choices": [],
                   "played_cues": [], "boundary": "TECH_CHECKPOINT", "fallback": True,
                   "error": str(exc)[:180]}})
+        return 0
+    if args.command.startswith("quest-"):
+        namespace = "a20_quest"
+        try:
+            if args.command == "quest-init":
+                snapshot, created = store.lab_create(namespace, initial_a20_quest_snapshot(namespace))
+                latest = store.lab_latest_event(namespace)
+                state = latest["snapshot"] if latest else snapshot
+                emit({"status": "ok" if created else "replay", "snapshot": state,
+                      "event": latest["result"] if latest else None, "trace": ["readback_ok"],
+                      "presentation": {**project_a20_quest(state), "played_cues": [], "fallback": False}})
+                return 0
+            if args.command == "quest-resume":
+                snapshot = store.lab_state(namespace)
+                if snapshot is None:
+                    emit({"status": "rejected", "snapshot": None, "event": None, "trace": [],
+                          "presentation": {"mode": "a20_full_quest", "choices": [],
+                                           "boundary": "TECH_CHECKPOINT", "fallback": True}})
+                    return 0
+                latest = store.lab_latest_event(namespace)
+                emit({"status": "replay" if latest else "ok", "snapshot": snapshot,
+                      "event": latest["result"] if latest else None, "trace": ["readback_ok"],
+                      "presentation": {**project_a20_quest(snapshot), "played_cues": [], "fallback": False}})
+                return 0
+            if store.lab_state(namespace) is None:
+                raise ConflictError("A20 quest is not initialized")
+            request = {"namespace": namespace, "event_id": args.event_id,
+                       "revision": args.revision, "action": args.action}
+            event, status = store.lab_commit_once(
+                namespace, request, lambda before, action: resolve_a20_quest_action(before, action))
+            result = {**event["result"], "event_id": event["request"]["event_id"],
+                      "revision": event["request"]["revision"], "persisted": True,
+                      "storage_receipt_valid": True}
+            trace = ["readback_ok"] if status == "replay" else [
+                "transaction_begin", "resolve_start", "commit_ok", "readback_ok"]
+            emit({"status": status, "snapshot": event["snapshot"], "event": result,
+                  "trace": trace, "presentation": {**project_a20_quest(event["snapshot"]),
+                  "body_cues": result.get("body_cues", []),
+                  "effect_cues": result.get("effect_cues", []), "played_cues": [], "fallback": False}})
+        except (ConflictError, PersistenceError, OSError, sqlite3.Error) as exc:
+            try:
+                state = store.lab_state(namespace)
+            except (PersistenceError, sqlite3.Error):
+                state = None
+            emit({"status": "conflict" if isinstance(exc, ConflictError) else "save_error",
+                  "snapshot": state, "event": None, "trace": ["readback_ok"] if state else [],
+                  "presentation": {"mode": "a20_full_quest", "choices": [],
+                  "boundary": "TECH_CHECKPOINT", "fallback": True, "error": str(exc)[:180]}})
         return 0
     if args.command.startswith("a01-"):
         namespace = "a01"
