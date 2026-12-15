@@ -2187,6 +2187,173 @@
         "Reproducible eye edit: inverse nearest-neighbor displacement y'=round(y+(y-cy)*0.32*max(1-r²,0)^2), two elliptic supports (640,429,60,55),(777,429,40,50). Mouth locally painted on 3-px raster in region [644,500,788,568]; outer polygon [(648,511),(658,516),(675,524),(695,529),(721,528),(740,522),(753,518),(767,525),(782,510),(779,527),(768,541),(750,547),(728,550),(704,550),(682,545),(664,539),(652,525)]; dark contour RGB (39,26,24), inner (66,39,38), muted inner highlight (128,72,64)/(151,89,78). No new fangs. Exact source expression retained for future editing. Common alpha mask reused.",
         "Requests #61/#68 are general gameplay observations, not exact asset-correction targets; no fabricated correction_links. This candidate is not a replacement for rejected curiosity/determination or a new canonical master. No combat art claim."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:defend-key:v001",
+      "resource_id": "RB01:Tovan:defend-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — clave de defensa con ambos antebrazos elevados",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-native-v001.png",
+          "sha256": "49c7dfd7ef595e36b012b441cda1ef12ed2c4263bc1196df8a30d4cfe255f186",
+          "bytes": 11166,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-qa-410x502-v001.png",
+          "sha256": "9f0f633c70a7bf31365cfd539fe8c253ece59a40a841ecbc7ccb284e40d75861",
+          "bytes": 53912,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-context-410x502-v001.png",
+          "sha256": "6988ac899f7bdb039f9039c379a6b5a622d4cb8cddbf955c3fbc1860744a819f",
+          "bytes": 468322,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Identity and head reference, base-v014.png SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v017",
+          "relation": "listen-v017.png F3, existing full-body anatomy and stance source. Source unchanged; rows 63–111 retained exactly. No rejected guard used."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #78 / GitHub issue #237"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #56 / GitHub issue #202"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "260"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Key is a candidate for specialist review, not approved animation. Both raised arms should communicate active defense; inspect anatomical joints, hand shape, proportions, brooch occlusion, leather shading, original identity and stance at 1x/2x. Do not offer owner approval or activate until custodial visual lock and perceptual gate pass.",
+        "96×112 RGBA, pivot [48,108], scale 2; feet grounded y108, no per-pose scaling. RB08 evaluate anticipation, recovery and support continuity before deriving frames; do not simulate defense via a translation or remap of idle.",
+        "RB11 receive three exact files by path/SHA/bytes. Context image is a diagnostic composition over existing camera C, not a runtime screenshot. No new gameplay effects or rules. Evade remains pending."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Local assertions on 96x112 RGBA key: binary alpha, bbox (20,8,83,108), rows 63–111 pixel-identical to listen-v017 F3; 1654 pixels differ from that source cell. Native canvas and 2x integer preview. Three Drive files verified by metadata SHA256, byte length and parent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "RB01 preliminary static comparison: recognizable original head from base v014 (translated four rows, not rescaled), existing cloak/lower clothing/feet from F3 retained; both forearms and gloves manually repainted in source material palette. Some bracer detail and joint transitions differ from source, requiring independent perceptual/identity review. No approval inherited.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static defense intent is legible in comparison and contextual diagnostic; naturalness and silhouette/joint quality require specialist review. No temporal evidence, strike or evade, no owner review.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-key-v001/tovan-defend-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 owns runtime. No integration or animation claimed.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "RB08/RB01 independent anatomy, identity and perceptual review required before owner review or sequence; do not use as active defense yet."
+      },
+      "notes": [
+        "Manual native-raster hybrid: source listen F3 lower body, base-v014 head with four-row translation, local chest reconstruction from source textures, repaint raised arms and fists with source-color palette, two correction passes for seam, cuffs, leather bands, knuckles and shading. No new gear, no generated redraw, no rejected guard reuse. Retained rows and alpha verified.",
+        "Request #78 is a general gameplay observation, no specific revision/hash of source in request; retain original issue ID without inventing correction_links. This is one complete static key, not a complete sprite sequence."
+      ]
     }
   ]
 }
