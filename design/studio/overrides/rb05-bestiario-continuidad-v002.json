@@ -1910,6 +1910,27 @@
           "derived_from": [
             "suspension-pose"
           ]
+        },
+        {
+          "artifact_id": "rb07-context-qa",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/rb07-s01-context-qa-v001.png",
+          "sha256": "f05de49388fcae5dab4bac6a5ba5f5f96088c4bd32d82a46d81c4b3baf7dbecb",
+          "bytes": 501772,
+          "dimensions": [
+            1246,
+            554
+          ],
+          "mime": "image/png",
+          "integrity": "verified",
+          "availability": "available",
+          "derived_from": [
+            "suspension-pose",
+            "design/enemies/rm05-qa/hilandera-k0-v003.png",
+            "design/characters/ursak/bambu/tovan/sprites/base-v014.png",
+            "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png"
+          ]
         }
       ],
       "dependencies": [
@@ -1964,7 +1985,7 @@
               "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
             }
           ],
-          "scope": "RB05 static comparison at 1x/2x shows distinct folded-leg suspension silhouette. Visible joint edges require RB08/RB07 independent review. No owner-ready, ground-threat, landing or motion acceptance."
+          "scope": "RB05 static comparison at 1x/2x shows distinct folded-leg suspension silhouette. Visible joint edges require RB08/RB07 independent review. No owner-ready, ground-threat, landing or motion acceptance. RB07 independent native context inspection: folded silhouette is readable and identity recognizable, but anterior joint boundaries remain visually rough; no silk attachment or distinct supported threat pose. Static composition PASS (no opaque pixels outside scene or intersecting Tovan at three sampled registrations); release for sequencing NOT_VERIFIED/blocked. See RB07 evidence in same report."
         },
         "functional": {
           "state": "not_verified",
@@ -1984,7 +2005,8 @@
       "notes": [
         "Request #90 (issue #251) general gameplay feedback without exact source asset ID/revision/SHA; no fabricated correction_links.",
         "Method and exact polygons/angles in report. 4069 RGBA changed pixels, diff bbox [23,111,201,174), alpha bbox [26,20,200,158), 14484 opaque. K0 nominal placement is reference only; suspension anchor unverified.",
-        "Two generation trials discarded; no fake artwork board, no lunge atlas re-use or new attack. K0 and H01 unchanged; second key absent."
+        "Two generation trials discarded; no fake artwork board, no lunge atlas re-use or new attack. K0 and H01 unchanged; second key absent.",
+        "RB07: y=30 upper placement is only a geometric limit (visible y=50); nominal S01 y=80 bottom=238 versus K0 bottom=254. Maximum 50 px vertical travel between sampled registrations without top clipping at 1x, not a certified trajectory or contact. Do not use K0 as new threat key. Preserve 1x and C.threat (294,246) for verified final pose; confirm silk attachment, complete second key and joins before RB08 sequencing."
       ]
     }
   ]
