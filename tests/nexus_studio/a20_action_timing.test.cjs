@@ -171,3 +171,63 @@ test("G02 effect lifetime ends at 1900ms without dismissing the result",()=>{
   }));
   assert.deepEqual(actual,expected);
 });
+
+
+// RB07 #56: a persisted terminal result must present its last body action
+// before the ending. This isolates draw dispatch, not the engine or pixels.
+function probeTerminalAction(source, intervention, raider, key, cue, terminal, replay=false) {
+  const win={NexusA20Timing:{frameAt,presentsTransientBattle}};
+  let now=0,calls=[];
+  const ctx={clearRect(){},fillRect(){},fillText(){},
+    drawImage(im,...args){calls.push({key:im.key,args});},
+    save(){},restore(){},beginPath(){},rect(){},clip(){}};
+  const canvas={dataset:{},getContext:()=>ctx};
+  const instrumented=source.replace("window.NexusA20Quest={render,stop};",
+    "window.NexusA20Quest={render,stop};window.probe={state,draw};");
+  assert.notEqual(instrumented,source,"Adapter export changed; update the probe");
+  Function("window","document","performance","matchMedia",instrumented)(
+    win,{createElement:()=>({getContext:()=>ctx})},{now:()=>now},()=>({matches:false}));
+  const {state,draw}=win.probe;
+  state.manifest={...battleManifest,action_candidates:actionManifest};
+  state.images=Object.fromEntries(["cameraC","sceneE","tovanT01","hilanderaK0",
+    "tovanEvadeAction","tovanDefendAction","tovanBattleAttack"].map(key=>[key,{key}]));
+  const meta=raider==="strike"?battleManifest.assets[key]:actionManifest.actions[raider];
+  const duration=meta.frame_durations_ms.reduce((a,b)=>a+b,0);
+  const before={location:"C",scene_id:"A20.S08",stage:"COMBAT",revision:8,
+    tovan_condition:70,hilandera_condition:45};
+  const next=terminal?{...before,location:raider==="evade"?"E":"C",
+    scene_id:raider==="evade"?"A20.S09C":"A20.S09B",stage:"ENDING",revision:9}:
+    {...before,revision:9};
+  const battle={pulse:5,scene_id:"A20.S08",guide_intervention:intervention,
+    raider_action:raider,body_cues:[cue],enemy_attack:false,damage_to_tovan:0,damage_to_hilandera:0};
+  const result={status:replay?"replay":"ok",trace:replay?["readback_ok"]:["commit_ok","readback_ok"],
+    snapshot:next,event:{action:intervention,scene_before:before.scene_id,scene_after:next.scene_id,
+      stage_after:next.stage,revision:9,persisted:true,storage_receipt_valid:true,campaign_write:false,
+      battle_event:battle,effect_cues:[]}};
+  state.snapshot=next;state.result=result;state.showResult=presentsTransientBattle(result);
+  state.effectStartedAt=0;state.sceneTransition=null;state.motion=null;
+  const saved=JSON.stringify(next);
+  const samples=[0,meta.frame_durations_ms[0],meta.frame_durations_ms[0]+meta.frame_durations_ms[1],
+    duration-1,duration].map(ms=>{now=ms;calls=[];draw(canvas);return {
+      frame:calls.find(x=>x.key===key)?.args[0]??null,background:calls[0]?.key};});
+  state.showResult=false;now=duration+100;calls=[];draw(canvas);
+  assert.equal(JSON.stringify(state.snapshot),saved,"Presentation mutated the persisted result");
+  return {samples,after:{background:calls[0]?.key,actionDrawn:calls.some(x=>x.key===key)}};
+}
+for(const [intervention,raider,key,cue,frames] of [
+  ["EVADE","evade","tovanEvadeAction","TOVAN_EVADE",[0,96,192,0,null]],
+  ["DEFEND","defend","tovanDefendAction","TOVAN_DEFEND",[0,96,192,0,null]],
+  ["OBSERVE","strike","tovanBattleAttack","TOVAN_ATTACK",[0,192,384,384,null]]
+]){
+  test("final "+intervention+" presents the confirmed autonomous body cue before the ending",()=>{
+    const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
+    const normal=probeTerminalAction(source,intervention,raider,key,cue,false);
+    const terminal=probeTerminalAction(source,intervention,raider,key,cue,true);
+    assert.deepEqual(normal.samples.map(s=>s.frame),frames,"Ordinary combat fixture");
+    assert.deepEqual(terminal.samples.map(s=>s.frame),frames,"Last pulse lost the body action");
+    assert.ok(terminal.samples.every(s=>s.background==="cameraC"),"Combat scene must remain during result");
+    assert.deepEqual(terminal.after,{background:raider==="evade"?"sceneE":"cameraC",actionDrawn:false});
+    const replay=probeTerminalAction(source,intervention,raider,key,cue,true,true);
+    assert.ok(replay.samples.every(s=>s.frame===null),"Replay repeated transient action");
+  });
+}
