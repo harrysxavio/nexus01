@@ -640,6 +640,492 @@
         "Both records reference the same QA PNG intentionally; unique file count 5. No duplicated upload.",
         "Requests #46–48 are general gameplay observations without exact asset revision/SHA; no fabricated correction_links. Keep issues open pending actual Studio verification and owner review."
       ]
+    },
+    {
+      "record_id": "RB01:Maela:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Maela:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Maela — neutral, retrato transparente para diálogo A01",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "Studio decision #4: source only, d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "c3e863ee5b2db735972d27d2773899bbc144a6b245808627d79f4631dd55199c",
+          "bytes": 29591,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "c26fa7bdfd96b5c16dc30097f70e08c53528059438d5a0821d623be2b0878fcd",
+          "bytes": 888329,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png",
+          "sha256": "2df46758fb733819fe983d0ec79cf9edfe1848d7063d741507acc65e0498670f",
+          "bytes": 70129,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "v001",
+          "relation": "Existing approved Maela neutral source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png SHA256 d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1, decision #4. No source modifications."
+        }
+      ],
+      "references": [
+        {
+          "kind": "owner_decision",
+          "locator": "Studio decision #4: source only, d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #51 / GitHub issue #187"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio requests #43/#44/#46 / issues #168/#169/#176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Request #51: show Maela as transparent bust directly in scene above the dialogue text, centered or slightly left when speaking alone, no dark rectangle, circle or button. Use existing authorized expression cue; preserve text legibility and controls.",
+        "Use 887×887 source for larger scene display and 128×128 for existing export profile. Same framing and alpha across all three, no stretch or automatic flip; determine orientation in actual dialogue with RB07.",
+        "No new master, expression or canon; owner approval of source does not automatically approve new derivative or layout."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Three exact source hashes checked locally. 887×887 RGBA with common binary alpha, 427837 opaque pixels each, bbox [46,3,803,887), visible RGB identical to each corresponding source; 128×128 LANCZOS RGBA export. Seven unique output files matched Drive metadata SHA/bytes and parent. First mask seeded on bottom boundary removed dark garment; corrected with top/sides only.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Inspected actual common-mask outputs at equal scale against masters on light and dark mattes. Same face, hair, ears, wardrobe and framing, no redraw. Cordial 184 low-amplitude source differences (max 7 RGB units) in background near muzzle removed after direct comparison; facial silhouette preserved. Existing expressions not reevaluated as newly approved art.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static cutout favorable; actual scene placement, speaker cues, expression transitions and Watch readability not tested. QA sheet is diagnostic, not a game capture.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 runtime integration and acceptance #51 pending.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Common mask computed on neutral RGB: least-squares quadratic background features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]; fit x<30 or x>w−30 or y<3 with x<220 or x>750; Euclidean residual <9; four-connected background labels touching top or side borders only, then retain largest four-connected foreground component. No bottom seeding. Copy source RGB unchanged where opaque; zero RGB outside; same alpha applied to all three. LANCZOS resize.",
+        "Seven unique files; comparison shared. Request #51 general gameplay correction lacks exact source asset ID/revision/SHA, so references original IDs without fabricated correction_links. No owner approval inherited, no runtime writes, no duplicate RB05 expression revision."
+      ]
+    },
+    {
+      "record_id": "RB01:Maela:dialogue-cordial-alpha:v001",
+      "resource_id": "RB01:Maela:dialogue-cordial-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Maela — cordial, retrato transparente para diálogo A01",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "Studio decision #14: source only, 185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-cordial-alpha-128-v001.png",
+          "sha256": "7c2774c39219c40b111d11b47f7f799da9fd815c0240c1b572fc04991f14372b",
+          "bytes": 29595,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-cordial-alpha-source-v001.png",
+          "sha256": "27d03db2ab117be489d1d686a56e05ec167ee65d895b93354e42603b695aebea",
+          "bytes": 888073,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-master.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png",
+          "sha256": "2df46758fb733819fe983d0ec79cf9edfe1848d7063d741507acc65e0498670f",
+          "bytes": 70129,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "v001",
+          "relation": "Existing approved Maela cordial source design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-master.png SHA256 185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af, decision #14. No source modifications."
+        }
+      ],
+      "references": [
+        {
+          "kind": "owner_decision",
+          "locator": "Studio decision #14: source only, 185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #51 / GitHub issue #187"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio requests #43/#44/#46 / issues #168/#169/#176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Request #51: show Maela as transparent bust directly in scene above the dialogue text, centered or slightly left when speaking alone, no dark rectangle, circle or button. Use existing authorized expression cue; preserve text legibility and controls.",
+        "Use 887×887 source for larger scene display and 128×128 for existing export profile. Same framing and alpha across all three, no stretch or automatic flip; determine orientation in actual dialogue with RB07.",
+        "No new master, expression or canon; owner approval of source does not automatically approve new derivative or layout."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Three exact source hashes checked locally. 887×887 RGBA with common binary alpha, 427837 opaque pixels each, bbox [46,3,803,887), visible RGB identical to each corresponding source; 128×128 LANCZOS RGBA export. Seven unique output files matched Drive metadata SHA/bytes and parent. First mask seeded on bottom boundary removed dark garment; corrected with top/sides only.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Inspected actual common-mask outputs at equal scale against masters on light and dark mattes. Same face, hair, ears, wardrobe and framing, no redraw. Cordial 184 low-amplitude source differences (max 7 RGB units) in background near muzzle removed after direct comparison; facial silhouette preserved. Existing expressions not reevaluated as newly approved art.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static cutout favorable; actual scene placement, speaker cues, expression transitions and Watch readability not tested. QA sheet is diagnostic, not a game capture.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 runtime integration and acceptance #51 pending.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Common mask computed on neutral RGB: least-squares quadratic background features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]; fit x<30 or x>w−30 or y<3 with x<220 or x>750; Euclidean residual <9; four-connected background labels touching top or side borders only, then retain largest four-connected foreground component. No bottom seeding. Copy source RGB unchanged where opaque; zero RGB outside; same alpha applied to all three. LANCZOS resize.",
+        "Seven unique files; comparison shared. Request #51 general gameplay correction lacks exact source asset ID/revision/SHA, so references original IDs without fabricated correction_links. No owner approval inherited, no runtime writes, no duplicate RB05 expression revision."
+      ]
+    },
+    {
+      "record_id": "RB01:Maela:dialogue-seria-alpha:v001",
+      "resource_id": "RB01:Maela:dialogue-seria-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Maela — seria, retrato transparente para diálogo A01",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "Studio decision #13: source only, 40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-seria-alpha-128-v001.png",
+          "sha256": "249f84477dcbb26a95a41c3cd0b13159fd6d6a6e67ef24b68f7c0d58cbfdf1bf",
+          "bytes": 29589,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-seria-alpha-source-v001.png",
+          "sha256": "27f245f417a94087d1a3fdd2b9245df5330da59e0fd6bb50ad1a406f72ded160",
+          "bytes": 887702,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-master.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png",
+          "sha256": "2df46758fb733819fe983d0ec79cf9edfe1848d7063d741507acc65e0498670f",
+          "bytes": 70129,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "v001",
+          "relation": "Existing approved Maela seria source design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-master.png SHA256 40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42, decision #13. No source modifications."
+        }
+      ],
+      "references": [
+        {
+          "kind": "owner_decision",
+          "locator": "Studio decision #13: source only, 40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #51 / GitHub issue #187"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio requests #43/#44/#46 / issues #168/#169/#176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Request #51: show Maela as transparent bust directly in scene above the dialogue text, centered or slightly left when speaking alone, no dark rectangle, circle or button. Use existing authorized expression cue; preserve text legibility and controls.",
+        "Use 887×887 source for larger scene display and 128×128 for existing export profile. Same framing and alpha across all three, no stretch or automatic flip; determine orientation in actual dialogue with RB07.",
+        "No new master, expression or canon; owner approval of source does not automatically approve new derivative or layout."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Three exact source hashes checked locally. 887×887 RGBA with common binary alpha, 427837 opaque pixels each, bbox [46,3,803,887), visible RGB identical to each corresponding source; 128×128 LANCZOS RGBA export. Seven unique output files matched Drive metadata SHA/bytes and parent. First mask seeded on bottom boundary removed dark garment; corrected with top/sides only.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Inspected actual common-mask outputs at equal scale against masters on light and dark mattes. Same face, hair, ears, wardrobe and framing, no redraw. Cordial 184 low-amplitude source differences (max 7 RGB units) in background near muzzle removed after direct comparison; facial silhouette preserved. Existing expressions not reevaluated as newly approved art.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static cutout favorable; actual scene placement, speaker cues, expression transitions and Watch readability not tested. QA sheet is diagnostic, not a game capture.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 runtime integration and acceptance #51 pending.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Common mask computed on neutral RGB: least-squares quadratic background features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]; fit x<30 or x>w−30 or y<3 with x<220 or x>750; Euclidean residual <9; four-connected background labels touching top or side borders only, then retain largest four-connected foreground component. No bottom seeding. Copy source RGB unchanged where opaque; zero RGB outside; same alpha applied to all three. LANCZOS resize.",
+        "Seven unique files; comparison shared. Request #51 general gameplay correction lacks exact source asset ID/revision/SHA, so references original IDs without fabricated correction_links. No owner approval inherited, no runtime writes, no duplicate RB05 expression revision."
+      ]
     }
   ]
 }
