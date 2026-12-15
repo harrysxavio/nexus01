@@ -40,7 +40,7 @@ async def verify_quest_lost_receipt(browser, base):
         for _ in range(100):
             if await page.locator("[data-a20-choice=inspect_thread]").is_visible():
                 break
-            await page.locator("[data-a20-read-next]").click(timeout=5000)
+            await page.locator(".a20-canvas[data-a20-tap-advance='true']").click(position={"x": 8, "y": 140}, timeout=5000)
         await page.locator("[data-a20-choice=inspect_thread]").click()
         session = await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')")
         assert session

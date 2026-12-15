@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -14,7 +16,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = Path("/home/harrys/nexus/out/nexus-studio")
 DRIVE = Path("/home/harrys/nexus/drive-mirror")
-EVIDENCE = Path("/home/harrys/nexus/out/nexus-studio/conversation-watch-20261215")
+EVIDENCE = Path(os.environ.get("NEXUS_OWNER_EVIDENCE_DIR", "/home/harrys/nexus/out/nexus-studio/conversation-watch-20261215"))
 OWNER = "owner-observation-test@example.invalid"
 
 
@@ -166,17 +168,19 @@ async def main() -> None:
                 resized_counter = (await page.locator(".a20-story-panel > small").inner_text()).strip()
                 assert resized_counter.startswith("1 /"), f"Resize skipped unread narration: {resized_counter!r}."
                 assert first_anchor in resized_copy, "Resize did not preserve the currently read source beat."
-                assert await page.locator("[data-a20-read-next]").count(), "Reading control disappeared after resize."
-                layout = await page.locator(".a20-device").evaluate("d=>{const p=d.querySelector('.a20-story-panel'),r=p.getBoundingClientRect(),b=d.getBoundingClientRect();return {panelRatio:r.height/b.height,font:getComputedStyle(p.querySelector('p')).fontSize,topRatio:(r.top-b.top)/b.height}}")
-                assert layout["panelRatio"] <= .49 and layout["font"] == "26px", layout
+                assert await page.locator(".a20-canvas[data-a20-tap-advance='true']").count(), "Tap-to-advance reading surface disappeared after resize."
+                assert await page.locator("[data-a20-read-next]").count() == 0, "The obsolete full-width reading button is still visible."
+                layout = await page.locator(".a20-device").evaluate("d=>{const p=d.querySelector('.a20-story-panel'),r=p.getBoundingClientRect(),b=d.getBoundingClientRect(),t=p.querySelector('p');return {panelRatio:r.height/b.height,font:getComputedStyle(t).fontSize,topRatio:(r.top-b.top)/b.height,textOverflow:t.scrollHeight>t.clientHeight||t.scrollWidth>t.clientWidth,tapAdvance:!!d.querySelector('[data-a20-tap-advance=true]')}}")
+                assert .36 <= layout["panelRatio"] <= .40 and layout["font"] == "20px" and not layout["textOverflow"] and layout["tapAdvance"], layout
+                await page.locator(".a20-canvas[data-a20-tap-advance='true']").click(position={"x": 8, "y": 140})
+                assert (await page.locator(".a20-story-panel > small").inner_text()).strip().startswith("2 /"), "A tap on the scene did not advance exactly one narrative page."
                 await page.set_viewport_size({"width": 442, "height": 932})
                 await page.wait_for_timeout(120)
                 for _ in range(12):
                     if await page.locator('[data-focus-cue="edris_basket"]').count(): break
-                    advance = page.locator("[data-a20-read-next]")
-                    if not await advance.count(): advance = page.locator("[data-a20-dialogue-continue]")
+                    advance = page.locator(".a20-canvas[data-a20-tap-advance='true']")
                     if not await advance.count(): break
-                    await advance.click()
+                    await advance.click(position={"x": 8, "y": 140})
                 focused = page.locator('[data-focus-cue="edris_basket"]')
                 assert await focused.count(), "Authored narrative focus did not show Edris's contextual portrait."
                 assert not await page.locator(".a20-dialogue-speaker").count(), "Narration was incorrectly relabeled as character dialogue."
@@ -197,11 +201,10 @@ async def main() -> None:
                     for _ in range(20):
                         if await page.locator("[data-a20-choice]").count():
                             return
-                        button = page.locator("[data-a20-read-next]")
-                        if not await button.count(): button = page.locator("[data-a20-dialogue-continue]")
-                        if not await button.count():
+                        canvas = page.locator(".a20-canvas[data-a20-tap-advance='true']")
+                        if not await canvas.count():
                             break
-                        await button.click()
+                        await canvas.click(position={"x": 8, "y": 140})
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
 
                 async def read_until_speaker(name: str, text: str | None = None) -> None:
@@ -210,10 +213,10 @@ async def main() -> None:
                         if await active.count() and (await active.inner_text()).strip() == name:
                             passage = (await page.locator(".a20-story-panel > p").inner_text()).strip()
                             if text is None or text in passage: return
-                        button = page.locator("[data-a20-read-next]")
-                        if not await button.count():
+                        canvas = page.locator(".a20-canvas[data-a20-tap-advance='true']")
+                        if not await canvas.count():
                             break
-                        await button.click()
+                        await canvas.click(position={"x": 8, "y": 140})
                     raise AssertionError(f"No authored {name} speaker cue became visible.")
 
                 async def gallery_metrics(label: str) -> dict:
@@ -379,8 +382,12 @@ async def main() -> None:
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.transitionPhase") == "walk_on_E", "Tovan should enter on the forest background first."
                 assert await page.locator(".a20-device").get_attribute("data-transition-active") == "true", "Scene controls were not frozen during the committed entrance."
                 assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "hidden", "The new passage appeared before the transition completed."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_out_E' && Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= .73")
+                boundary_before = await page.locator(".a20-canvas").evaluate("c=>{const d=c.getContext('2d').getImageData(0,0,410,502).data;let n=0;for(let i=0;i<d.length;i+=4)n+=(d[i]+d[i+1]+d[i+2])/3;return n/(d.length/4)}")
                 await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_out_E'", timeout=1400)
                 await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_in_G'", timeout=900)
+                boundary_after = await page.locator(".a20-canvas").evaluate("c=>{const d=c.getContext('2d').getImageData(0,0,410,502).data;let n=0;for(let i=0;i<d.length;i+=4)n+=(d[i]+d[i+1]+d[i+2])/3;return n/(d.length/4)}")
+                assert abs(boundary_before - boundary_after) < 22, f"Gallery fade flashed across the E→G boundary: before={boundary_before:.1f}, after={boundary_after:.1f}."
                 await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=2500)
                 assert await page.locator(".a20-device").get_attribute("data-transition-active") is None
                 assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "visible"
@@ -435,6 +442,9 @@ async def main() -> None:
                 await choose("ATTACK")
                 await page.wait_for_timeout(180)
                 assert await page.locator(".a20-canvas").evaluate("c => (c.dataset.enemyAction || '').startsWith('candidate-lunge-')"), "Persisted Hilandera attack did not play its three-pose candidate sequence."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.raiderAction === 'strike:1'", timeout=1000)
+                quest_canvas = await page.locator(".a20-canvas").evaluate("c=>c.toDataURL('image/png')")
+                (EVIDENCE / "a20-quest-combat-native.png").write_bytes(base64.b64decode(quest_canvas.split(",", 1)[1]))
                 await page.screenshot(path=str(EVIDENCE / "hilandera-attack-mobile.png"), full_page=True)
 
                 # Second combat pulse: observing is not a strike command.
@@ -457,11 +467,13 @@ async def main() -> None:
                     "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px; target >=88px",
                     "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
                     "a20_narrative_focus": "RB03 focus cue displays Edris portrait while keeping Narración distinct; fixture injects the open PR #224 data shape into isolated Studio only",
-                    "watch_reflow": "442→390 px resize on unread opening preserves page 1 and current source text; read mode 26px, decision page only when decision controls are actually rendered",
+                    "watch_reflow": "442→390 px resize preserves unread text; 20px, fixed 38% reading panel, no clipped paragraph, no Leer siguiente button; tap advances one page; decisions appear only on their authored page",
                     "observe": "Guide observation is named separately from the persisted autonomous Raider action",
                     "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
                     "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
+                    "scene_transition_boundary_mean_rgb": {"fade_out_E": boundary_before, "fade_in_G": boundary_after, "absolute_delta": abs(boundary_before-boundary_after)},
                     "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event; full-screen accessible tap, compact caption leaves reveal art unobstructed", "attack_sequence": "three pose candidate",
+                    "quest_attack_native_capture": "a20-quest-combat-native.png; isolated full-quest runtime",
                     "g01": "persisted event; front and rear layers verified",
                     "new_deliveries": sorted(deliveries),
                     "production_ledger_modified": False, "browser_errors": errors
