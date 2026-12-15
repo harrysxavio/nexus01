@@ -441,6 +441,11 @@ async def main() -> None:
                 await choose("engage")
                 await page.locator('.a20-device[data-stage="COMBAT"]').wait_for()
                 assert await page.locator(".a20-canvas").evaluate("c=>c.dataset.portraitReplacesBody==='false'"), "Cave combat incorrectly retained the opening portrait crop."
+                await page.wait_for_function("() => {const c=document.querySelector('.a20-canvas'); return c?.dataset.raiderAction==='idle' && c.dataset.tovanIdleFrame !== undefined}", timeout=6000)
+                idle_frame_before = await page.locator(".a20-canvas").get_attribute("data-tovan-idle-frame")
+                await page.wait_for_function("before => document.querySelector('.a20-canvas')?.dataset.tovanIdleFrame !== before", arg=idle_frame_before, timeout=3000)
+                idle_frame_after = await page.locator(".a20-canvas").get_attribute("data-tovan-idle-frame")
+                assert idle_frame_before != idle_frame_after, f"T01 idle stayed pinned to one frame: {idle_frame_before}."
                 await read_until_choices()
                 skill_shortcut = page.locator("[data-a20-skills]")
                 assert await skill_shortcut.count() == 1, "Eligible Guide ability was hidden behind ordinary action paging."
@@ -490,6 +495,7 @@ async def main() -> None:
                     "posada_narrative_focus": "RB03 passage/line cues show the selected actor without relabeling narration; compact fixed-height panel, redundant kicker removed, dialogue and portrait share a zero-gap edge",
                     "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px body text; 54px Continue/Previous; decision hit areas remain 88px",
                     "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
+                    "a20_tovan_idle": f"T01 authored loop advanced from frame {idle_frame_before} to {idle_frame_after} in combat idle; no pose was generated or promoted",
                     "combat_lab": "Direct in-quest link opens existing isolated RM09 lab with actions; returning to A20 resumes the same story session",
                     "a20_narrative_focus": "RB03 focus cue displays Edris portrait while keeping Narración distinct; fixture injects the open PR #224 data shape into isolated Studio only",
                     "watch_reflow": "442→390 px resize preserves unread text; 20px, fixed 38% reading panel, no clipped paragraph, no Leer siguiente button; tap advances one page; decisions appear only on their authored page",
