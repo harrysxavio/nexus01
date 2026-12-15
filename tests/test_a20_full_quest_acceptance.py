@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import sys
+import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "prototype/runemotion-m01"))
-from engine import (ConflictError, EventStore, initial_a20_quest_snapshot,
+from engine import (ConflictError, PersistenceError, EventStore, initial_a20_quest_snapshot,
                     project_a20_quest, resolve_a20_quest_action)
 
 
@@ -119,6 +121,96 @@ class A20FullQuestAcceptance(unittest.TestCase):
         self.assertEqual(self.snapshot["scene_id"], "A20.END")
         self.act("close_epilogue")
         self.assertTrue(self.snapshot["finished"])
+
+    def test_discoveries_report_only_new_facts_and_epilogue_delta(self) -> None:
+        # Owner progression contract: a new event is not a new discovery if
+        # the same fact already exists. Replay the *verb* with a fresh ID.
+        for action, fact in (("inspect_thread", "a20_thread_warning_seen"),
+                             ("ask_edris", "a20_exit_reference_known")):
+            with self.subTest(action=action):
+                first = self.act(action)
+                self.assertEqual(first["facts_added"], [fact])
+                again = self.act(action)
+                self.assertEqual(self.snapshot["facts"].count(fact), 1)
+                self.assertEqual(again["facts_added"], [], "repeated discovery announced as new")
+        self.act("enter_gallery")
+        for action, fact in (("examine_mark", "a20_gallery_reference_seen"),
+                             ("respond_fen", "a20_fen_contact")):
+            with self.subTest(action=action):
+                self.assertEqual(self.act(action)["facts_added"], [fact])
+                again = self.act(action)
+                self.assertEqual(self.snapshot["facts"].count(fact), 1)
+                self.assertEqual(again["facts_added"], [])
+        self.act("return_entry")
+        self.assertEqual(self.snapshot["scene_id"], "A20.S09D")
+        event = self.act("close_epilogue")
+        self.assertEqual(event["facts_added"], ["a20_seen"])
+        self.assertEqual(self.snapshot["facts"].count("a20_seen"), 1)
+        self.assertEqual(self.act("close_epilogue")["facts_added"], [])
+        self.assertTrue(self.snapshot["finished"])
+
+    def test_quest_combat_receipt_rollback_and_reopen(self) -> None:
+        # A real SQLite fault after snapshot update, before event insert.
+        # No fixture reducer or production DB is used.
+        self.enter_camera(fen=True)
+        self.act("engage")
+        before = self.store.lab_state(self.namespace)
+        path = Path(self.temp.name) / "quest.sqlite3"
+        req = {"namespace": self.namespace, "event_id": "qa-g01",
+               "revision": before["revision"] + 1, "action": "G01"}
+        with sqlite3.connect(path) as db:
+            db.execute("CREATE TRIGGER qa_abort BEFORE INSERT ON lab_events "
+                       "WHEN NEW.event_id='qa-g01' BEGIN SELECT RAISE(ABORT,'qa'); END")
+            count = db.execute("SELECT count(*) FROM lab_events").fetchone()[0]
+        with self.assertRaises((sqlite3.Error, PersistenceError)):
+            self.store.lab_commit_once(self.namespace, req, resolve_a20_quest_action)
+        self.assertEqual(self.store.lab_state(self.namespace), before)
+        with sqlite3.connect(path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM lab_events").fetchone()[0], count)
+            db.execute("DROP TRIGGER qa_abort")
+        event, status = self.store.lab_commit_once(self.namespace, req, resolve_a20_quest_action)
+        self.assertEqual(status, "ok")
+        self.assertEqual(event["snapshot"]["reserve"], before["reserve"] - 1)
+        self.assertEqual(event["result"]["cost_applied"], 1)
+        reopened = EventStore(path)
+        self.assertEqual(reopened.lab_state(self.namespace), event["snapshot"])
+        replay, status = reopened.lab_commit_once(self.namespace, req, resolve_a20_quest_action)
+        self.assertEqual(status, "replay")
+        self.assertEqual(replay, event)
+        with sqlite3.connect(path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM lab_events").fetchone()[0], count + 1)
+            # A contradictory nested outcome is not valid just because the
+            # request SHA and snapshot still match.
+            raw = db.execute("SELECT result_json FROM lab_events WHERE event_id='qa-g01'").fetchone()[0]
+            broken = json.loads(raw)
+            broken["cost_applied"] = 0
+            broken["battle_event"]["cost_applied"] = 0
+            db.execute("UPDATE lab_events SET result_json=? WHERE event_id='qa-g01'", (json.dumps(broken),))
+        with self.assertRaises(PersistenceError):
+            reopened.lab_state(self.namespace)
+        with self.assertRaises(PersistenceError):
+            reopened.lab_commit_once(self.namespace, req, resolve_a20_quest_action)
+        with sqlite3.connect(path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM lab_events").fetchone()[0], count + 1)
+
+    def test_applied_combat_damage_matches_actual_condition_delta(self) -> None:
+        self.enter_camera(fen=False)
+        self.act("engage")
+        # Includes a lethal final strike: displayed applied damage must not
+        # exceed the remaining condition. A nominal strike is a separate value.
+        for action in ("ATTACK", "ATTACK", "ATTACK", "G01", "ATTACK"):
+            before = self.store.lab_state(self.namespace)
+            event = self.act(action)
+            after = self.snapshot
+            battle_event = event["battle_event"]
+            with self.subTest(action=action, pulse=battle_event["pulse"]):
+                self.assertEqual(event["damage_to_hilandera"],
+                                 before["hilandera_condition"] - after["hilandera_condition"])
+                healed = battle_event["healing_applied"]
+                self.assertEqual(event["damage_to_tovan"],
+                                 before["tovan_condition"] + healed - after["tovan_condition"])
+                self.assertEqual(event["cost_applied"], before["reserve"] - after["reserve"])
+        self.assertEqual(self.snapshot["hilandera_condition"], 0)
 
     def test_idempotent_replay_and_payload_conflict(self) -> None:
         request = {"namespace": self.namespace, "event_id": "fixed", "revision": 1,

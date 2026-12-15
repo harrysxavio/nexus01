@@ -21,6 +21,76 @@ EVIDENCE = Path(os.environ.get("NEXUS_BATTLE_EVIDENCE_DIR", "/home/harrys/nexus/
 OWNER = "battle-test@example.invalid"
 
 
+async def verify_quest_lost_receipt(browser, base):
+    """Exercise the actual full quest, not the separate battle lab.
+
+    The server commits once, but the browser receives a 503 instead of its
+    receipt. All requests target the existing isolated Studio process.
+    """
+    context = await browser.new_context(viewport={"width": 390, "height": 844},
+        extra_http_headers={"Tailscale-User-Login": OWNER})
+    page = await context.new_page()
+    committed = []
+    try:
+        await page.goto(base, wait_until="networkidle")
+        await page.locator('.home-play-card[data-nav="mvp"]').click()
+        await page.locator("[data-a20-new]").click()
+        await page.locator(".a20-device").wait_for()
+        # Read every initial page until the first real quest choice appears.
+        for _ in range(100):
+            if await page.locator("[data-a20-choice=inspect_thread]").is_visible():
+                break
+            await page.locator("[data-a20-read-next]").click(timeout=5000)
+        await page.locator("[data-a20-choice=inspect_thread]").click()
+        session = await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')")
+        assert session
+
+        async def lose_response(route):
+            if route.request.method != "POST":
+                await route.continue_()
+                return
+            response = await route.fetch()
+            assert response.ok
+            real = (await response.json())["result"]
+            assert real["status"] == "ok"
+            assert real["event"]["persisted"] and real["event"]["storage_receipt_valid"]
+            committed.append(real["snapshot"])
+            await route.fulfill(status=503, content_type="application/json",
+                                body=json.dumps({"error": "QA: receipt lost after commit"}))
+
+        pattern = "**/api/v1/a20/quest/sessions/*/act"
+        await page.route(pattern, lose_response)
+        await page.locator("[data-a20-confirm]").click()
+        await page.locator(".a20-error").wait_for()
+        await page.unroute(pattern, lose_response)
+        assert len(committed) == 1
+        assert committed[0]["revision"] == 1
+        assert committed[0]["facts"] == ["a20_thread_warning_seen"]
+        # No second action may advance uncertain state. Reconciliation must
+        # be directly accessible, not hidden inside developer diagnostics.
+        assert not await page.locator("[data-a20-confirm]:visible:not([disabled])").count()
+        assert not await page.locator("[data-a20-choice]:visible:not([disabled])").count()
+        resume = page.locator("[data-a20-resume]:visible").first
+        await resume.wait_for(timeout=5000)
+        await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "quest-unconfirmed.png"))
+        await resume.click()
+        await page.locator(".a20-error").wait_for(state="hidden")
+        restored = await page.request.get(base + f"api/v1/a20/quest/sessions/{session}")
+        assert restored.ok
+        restored_result = (await restored.json())["result"]
+        assert restored_result["snapshot"] == committed[0]
+        assert restored_result["snapshot"]["facts"].count("a20_thread_warning_seen") == 1
+        await page.reload(wait_until="networkidle")
+        await page.locator('.home-play-card[data-nav="mvp"]').click()
+        await page.locator(".a20-device").wait_for()
+        final = await page.request.get(base + f"api/v1/a20/quest/sessions/{session}")
+        assert (await final.json())["result"]["snapshot"] == committed[0]
+        return {"lost_response_after_commit": True, "reconciled_revision": 1,
+                "duplicate_discovery": False, "campaign_write": False}
+    finally:
+        await context.close()
+
+
 async def main() -> None:
     if not (PRIVATE / "package-ola5/catalog.json").is_file():
         raise SystemExit("Private Studio package is unavailable; refusing to use production data.")
@@ -139,6 +209,7 @@ async def main() -> None:
                 video_path = await video.path() if video else None
                 if video_path:
                     shutil.copy2(video_path, EVIDENCE / "a20-battle-real-browser.webm")
+                quest_recovery = await verify_quest_lost_receipt(browser, base)
                 await browser.close()
         finally:
             server.shutdown()
@@ -147,7 +218,8 @@ async def main() -> None:
 
     report = {"test": "A20 multipulse browser playthrough", "isolated_database": True,
         "viewport": [390, 844], "pulses": observed, "outcome": final["snapshot"]["outcome"], "resumed_after_reload": True, "restarted_new_session": True,
-        "campaign_write": final["snapshot"]["campaign_write"], "canvas_nonzero_sampled_pixels": pixels,
+        "campaign_write": final["snapshot"]["campaign_write"], "quest_recovery": quest_recovery,
+        "canvas_nonzero_sampled_pixels": pixels,
         "console_or_page_errors": errors, "screenshots": [
             "a20-g01-first-pulse-390px.png", "a20-tovan-attack-390px.png", "a20-g02-heal-victory-390px.png", "a20-battle-victory-390px.png"],
         "recording": "a20-battle-real-browser.webm" if (EVIDENCE / "a20-battle-real-browser.webm").is_file() else None}
