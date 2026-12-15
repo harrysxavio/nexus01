@@ -1126,6 +1126,168 @@
         "Common mask computed on neutral RGB: least-squares quadratic background features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]; fit x<30 or x>w−30 or y<3 with x<220 or x>750; Euclidean residual <9; four-connected background labels touching top or side borders only, then retain largest four-connected foreground component. No bottom seeding. Copy source RGB unchanged where opaque; zero RGB outside; same alpha applied to all three. LANCZOS resize.",
         "Seven unique files; comparison shared. Request #51 general gameplay correction lacks exact source asset ID/revision/SHA, so references original IDs without fabricated correction_links. No owner approval inherited, no runtime writes, no duplicate RB05 expression revision."
       ]
+    },
+    {
+      "record_id": "RB01:Ivar:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Ivar:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Ivar — neutral, retrato transparente para diálogo A01",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "Studio decision #6: source only, 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "8a534d3f4336e831c866d60e757020a2e0c74a4f01763a610ca154631bd8ca31",
+          "bytes": 29629,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "2ef4c8317476423955b13c8f7e21ec66bdf071bef8503b5f0ea715a90c66d0ad",
+          "bytes": 952066,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            887,
+            887
+          ],
+          "derived_from": [
+            "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-qa-410x502-v001.png",
+          "sha256": "7d9eeaecb8f76f45903d7b6d8a655cdc8066e8b52780c0f7e3f77756886aca61",
+          "bytes": 110869,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-006",
+          "revision": "PR #59",
+          "relation": "Exact source design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png SHA256 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc; owner decision #6, original unchanged."
+        }
+      ],
+      "references": [
+        {
+          "kind": "owner_decision",
+          "locator": "Studio decision #6: source only, 41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio requests #43/#44/#45/#46 / GitHub issues #168/#169/#170/#176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/npcs/rb05-a01-neutral-portraits-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "191"
+        }
+      ],
+      "acceptance_criteria": [
+        "Show neutral Ivar as a transparent bust on the scene above and outside dialogue panel, not an avatar, circle or button. Actual placement and speaker state by RB11/RB07; do not force all interlocutors on screen.",
+        "Use 887×887 source for enlarged scene composition or 128×128 export for existing portrait profile. Preserve aspect and framing. Original faces right; do not auto-mirror asymmetrical wardrobe or shell; actual facing remains pending.",
+        "Do not substitute rejected expressions or claim correction #16/#18; those remain assigned to RB11. Owner decision for original does not approve this new derivative or layout."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source SHA checked locally. 887×887 RGBA binary alpha, 481422 opaque and 305347 transparent pixels, bbox (0,133,885,887) exclusive. Visible RGB exact by array comparison, transparent RGB zero; 128×128 alpha-aware Pillow LANCZOS. All three uploaded Drive objects metadata SHA256/bytes/parent match local output.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 inspected actual neutral master and cutouts at equal scale, light/dark matte and native 128. Preserves head, scales, shell, cloak, brooch, scarf, lighting and framing. Tested three thresholds 6/9/12; selected 9 for edge balance. No redraw or new expression.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static cutout favorable; actual scene, facing, scale, dialogue cues and readability not tested. Diagnostic QA is not game capture.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 integrates speaker composition and validates #43–46; no runtime writes.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Method reproducible: fit quadratic RGB background model [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)] on y<115 or (x>835 and y<560) or (x<35 and y<400). Euclidean residual <9; four-connected labels touching top row are background, keep largest four-connected foreground. Preserve all retained RGB, zero outside and resize LANCZOS. Avoid bottom seeding to preserve dark clothing.",
+        "Requests #43–46 are general gameplay corrections without exact source asset ID/revision/hash; no fabricated correction_links. Neutral only; rejected Ivar expressions remain blocked, no new expression revision or duplicate execution."
+      ]
     }
   ]
 }
