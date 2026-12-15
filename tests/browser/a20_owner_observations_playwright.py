@@ -412,9 +412,11 @@ async def main() -> None:
                             if name == "ask_edris":
                                 await page.locator(".a20-confirm-particles[data-confirm-particles='true']").wait_for(state="attached", timeout=3000)
                                 await page.wait_for_timeout(240)
-                                nonlocal_particle_metrics.update(await page.locator(".a20-confirm-particles").evaluate("e=>({box:e.getBoundingClientRect().toJSON(),z:getComputedStyle(e).zIndex,before:{name:getComputedStyle(e,'::before').animationName,opacity:getComputedStyle(e,'::before').opacity,transform:getComputedStyle(e,'::before').transform},particle:{box:e.firstElementChild.getBoundingClientRect().toJSON(),name:getComputedStyle(e.firstElementChild).animationName,opacity:getComputedStyle(e.firstElementChild).opacity,transform:getComputedStyle(e.firstElementChild).transform},device:e.parentElement.getBoundingClientRect().toJSON()})"))
+                                nonlocal_particle_metrics.update(await page.locator(".a20-confirm-particles").evaluate("e=>{const box=e.getBoundingClientRect(),device=e.parentElement.getBoundingClientRect();return {box:box.toJSON(),z:getComputedStyle(e).zIndex,actorAnchorY:(box.y-device.y)/device.height,before:{name:getComputedStyle(e,'::before').animationName,opacity:getComputedStyle(e,'::before').opacity,transform:getComputedStyle(e,'::before').transform},particle:{box:e.firstElementChild.getBoundingClientRect().toJSON(),name:getComputedStyle(e.firstElementChild).animationName,opacity:getComputedStyle(e.firstElementChild).opacity,transform:getComputedStyle(e.firstElementChild).transform},device:device.toJSON()}}"))
                                 if nonlocal_particle_metrics.get("box", {}).get("width", 0) == 0:
                                     raise AssertionError("Confirmation particle effect has no visible layout: " + json.dumps(nonlocal_particle_metrics))
+                                if not 0.33 <= nonlocal_particle_metrics.get("actorAnchorY", 0) <= 0.40:
+                                    raise AssertionError("Confirmation effect is not anchored around the actor body: " + json.dumps(nonlocal_particle_metrics))
                                 await page.screenshot(path=str(EVIDENCE / "a20-confirmed-action-particles-native.png"))
                             else:
                                 await page.wait_for_timeout(550)

@@ -341,7 +341,7 @@
 .a20-device[data-mode=dialogue] .a20-dialogue-layer .watch-dialogue-actors{bottom:54%;left:0;right:0}
 .a20-device[data-mode=dialogue] .a20-story-panel{z-index:4;top:44%;bottom:2%;gap:4px;padding:10px 12px}
 .a20-device[data-mode=dialogue] .a20-story-panel>p,.a20-device[data-mode=read] .a20-story-panel>p{font:28px/1.15 Georgia,serif;letter-spacing:0}
-.a20-confirm-particles{position:absolute;z-index:3;left:50%;top:48%;width:1px;height:1px;pointer-events:none}
+.a20-confirm-particles{position:absolute;z-index:3;left:50%;top:36%;width:1px;height:1px;pointer-events:none}
 .a20-confirm-particles::before{content:"";position:absolute;left:-10px;top:-10px;width:20px;height:20px;border:2px solid #f4d98e;border-radius:50%;box-shadow:0 0 12px 3px #f4d98e99;opacity:0;animation:a20-confirm-ring 1800ms ease-out both}
 .a20-confirm-particles i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px;background:#f4d98e;box-shadow:0 0 8px 2px #f4d98eaa;opacity:0;transform:translate(0,0) scale(.25);animation:a20-confirm-particle 1800ms cubic-bezier(.12,.72,.2,1) var(--delay) both}
 .a20-confirm-particles i:nth-child(3n){width:4px;height:4px;background:#fff0c7;box-shadow:0 0 6px 2px #fff0c780}
