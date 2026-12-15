@@ -374,3 +374,12 @@
 .a20-device[data-mode=reveal] .a20-reveal-overlay{position:absolute;z-index:4;left:18px;right:18px;bottom:12px;display:grid;gap:8px;padding:12px 14px 14px;border:1px solid #d5bd8270;border-radius:10px;background:linear-gradient(180deg,#0b0e0ed9,#0b0e0ef5);color:#fff3d6}
 .a20-device[data-mode=reveal] .a20-reveal-overlay p{margin:0;font:28px/1.12 Georgia,serif;text-shadow:0 1px 3px #000}
 .a20-device[data-mode=reveal] .a20-reveal-overlay .a20-primary{min-height:88px;font-size:18px}
+
+/* On final narrative pages, keep reading and choices within one Watch panel. */
+.a20-device[data-mode=decision] .a20-control-stack{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.a20-device[data-mode=decision] .a20-options{display:contents}
+.a20-device[data-mode=decision] .a20-control-stack .a20-small-control{grid-column:auto;min-width:0}
+.a20-device[data-mode=decision] .a20-control-stack:has(>[data-a20-confirm]) .a20-small-control{grid-column:1}
+.a20-device[data-mode=decision] .a20-control-stack:has(>[data-a20-confirm]) >[data-a20-confirm]{grid-column:2}
+.a20-device[data-mode=decision] .a20-control-stack:not(:has(>[data-a20-confirm])) .a20-small-control{grid-column:1/-1}
+.a20-device[data-transition-active=true] .a20-story-panel,.a20-device[data-transition-active=true] .a20-topline,.a20-device[data-transition-active=true] .a20-reserve{visibility:hidden}

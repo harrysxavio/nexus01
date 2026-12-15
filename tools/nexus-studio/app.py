@@ -83,8 +83,10 @@ class StudioApplication:
         self.mvp_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
         self.a20_playable_path = APP_DIR.parents[1] / "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
         self.a20_rm02_path = APP_DIR.parents[1] / "docs/adventures/RB03/RM02_A20_M01.json"
+        self.a20_dialogue_cues_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_A20_INTERACCIONES_PROGRESION_V001.json"
         self.mvp_action_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
         self.g01_depth_binding_path = APP_DIR.parents[1] / "design/effects/g01-depth-binding-v003.json"
+        self.a20_entry_transition_path = APP_DIR.parents[1] / "design/environments/rb02-a20-entry-transition-v001.json"
         self.a01_ambient_receipts_path = APP_DIR.parents[1] / "design/environments/rb02-dimension-audit-increment-v001.json"
         self.a01_manifest_path = APP_DIR.parents[1] / "prototype/runemotion-m01/manifest-a01-v001.json"
         self.a01_contract_path = APP_DIR.parents[1] / "docs/adventures/RB03/A01_SANTUARIO_MVP_V001.json"
@@ -112,9 +114,9 @@ class StudioApplication:
         for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
                        STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", STATIC_DIR / "a20-timing.js", STATIC_DIR / "a20-quest.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
-                       self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a01_manifest_path, self.a01_contract_path,
+                       self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a20_dialogue_cues_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
-                       self.g01_depth_binding_path, REPO_ROOT / "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+                       self.g01_depth_binding_path, self.a20_entry_transition_path, REPO_ROOT / "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
                        APP_DIR / "audit_dimensions.py",
                        REPO_ROOT / "design/studio/resource-dimension-contract-v001.json"):
             try:
@@ -959,6 +961,17 @@ class StudioApplication:
                 asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         manifest["action_candidates"] = action_manifest
         manifest["g01_depth"] = self.g01_depth_manifest()
+        transition = json.loads(self.a20_entry_transition_path.read_text(encoding="utf-8"))
+        if transition.get("schema") != "rb02-a20-entry-transition-v001" or transition.get("lifecycle") != "diagnostic_reference_only":
+            raise RuntimeError("A20 entry transition reference is invalid or promoted beyond its recorded gate")
+        source_index = {item.get("id"): item for item in transition.get("sources", [])}
+        for key, source_id in (("sceneE", "E"), ("sceneG", "G"), ("tovanWalk", "walk")):
+            expected = source_index.get(source_id, {})
+            asset = manifest.get("assets", {}).get(key, {})
+            if (asset.get("path") != expected.get("path") or asset.get("sha256") != expected.get("sha256")
+                    or asset.get("dimensions") != expected.get("dimensions")):
+                raise RuntimeError(f"A20 transition source does not match pinned {source_id} revision")
+        manifest["entry_transition"] = transition
         manifest["g01_available"] = self.g01_binding_available()
         return manifest
 
@@ -1028,11 +1041,19 @@ class StudioApplication:
                 if body:
                     scenes[scene] = body.replace("[R]", "Tovan")
         selected = json.loads(self.a20_playable_path.read_text(encoding="utf-8"))
+        interaction_contract = json.loads(self.a20_dialogue_cues_path.read_text(encoding="utf-8"))
+        dialogue_cues = interaction_contract.get("avanza_197_dialogue_cues", {})
+        if dialogue_cues.get("status") != "author-side machine-readable cues ready for integration; not runtime or artwork approval":
+            raise RuntimeError("A20 dialogue cue map is not the reviewed RB03 deliverable")
         beats = {key: item.get("text", "") for key, item in selected.get("passages", {}).items()
                  if isinstance(item, dict) and isinstance(item.get("text"), str)}
         beats["fen_contact"] = "—Estoy aquí. No te muevas hasta que vea dónde estás."
+        edris_reply = next((item.get("source_substring") for item in dialogue_cues.get("a20_cues", {}).get("lines", [])
+                            if item.get("id") == "edris_route_reply"), None)
+        if isinstance(edris_reply, str) and edris_reply:
+            beats["ask_edris_reply"] = edris_reply
         return {"experience": "a20_full_quest", "source": "RB-A20-reina-hilos-negros.md",
-                "scenes": scenes, "beats": beats, "campaign_write": False}
+                "scenes": scenes, "beats": beats, "dialogue_cues": dialogue_cues, "campaign_write": False}
 
     def g01_depth_manifest(self) -> dict[str, Any]:
         """Resolve RB04's candidate depth package from the authorized mirror, pinned by SHA and bytes."""

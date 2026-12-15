@@ -31,9 +31,13 @@ test("evade and defend use their own complete return-to-support timing", () => {
 });
 
 test("idempotent readback does not replay transient combat animation", () => {
-  const event = { battle_event: { raider_action: "strike" } };
-  assert.equal(presentsTransientBattle({ status: "ok", event }), true);
-  assert.equal(presentsTransientBattle({ status: "replay", event }), false);
+  const event = { revision: 4, persisted:true, storage_receipt_valid:true, campaign_write:false,
+    battle_event: { raider_action: "strike" } };
+  const committed={status:"ok",trace:["commit_ok","readback_ok"],snapshot:{revision:4},event};
+  assert.equal(presentsTransientBattle(committed), true);
+  assert.equal(presentsTransientBattle({...committed,status:"replay"}), false);
+  assert.equal(presentsTransientBattle({...committed,event:{...event,storage_receipt_valid:false}}), false);
+  assert.equal(presentsTransientBattle({...committed,snapshot:{revision:3}}), false);
   assert.equal(presentsTransientBattle({ status: "ok", event: {} }), false);
 });
 
@@ -43,7 +47,7 @@ test("idempotent readback does not replay transient combat animation", () => {
 // No real endpoint, campaign, storage, network, or image is accessed.
 async function exerciseQuestLifecycle(source) {
   let seq=0, draws=0, canvas=null, markup="", handlers=new Map();
-  const timers=new Map(), storage=new Map(), window={};
+  const timers=new Map(), storage=new Map(), window={addEventListener(){}};
   const context={clearRect(){draws++},fillRect(){},drawImage(){},measureText(s){return {width:s.length*8}}};
   const element=selector=>({addEventListener:(event,fn)=>handlers.set(selector+":"+event,fn)});
   const main={
@@ -111,7 +115,7 @@ test("full A20 quest retains one live animation clock across start and reading, 
 // regression above. Stub images expose their source rectangles; no private
 // pixels, network, campaign state or production decisions are accessed.
 function probeEffectLifetime(source, effect, assetKey, times) {
-  const win={NexusA20Timing:{frameAt,presentsTransientBattle}};
+  const win={NexusA20Timing:{frameAt,presentsTransientBattle},addEventListener(){}};
   let now=0, calls=[];
   const ctx=()=>({
     clearRect(){}, fillRect(){}, drawImage(im,...args){calls.push({key:im.key,args});},
@@ -125,7 +129,7 @@ function probeEffectLifetime(source, effect, assetKey, times) {
   const instrumented=source.replace("window.NexusA20Quest={render,stop};",
     "window.NexusA20Quest={render,stop}; window.__probe={state,draw};");
   assert.notEqual(instrumented,source,"Quest adapter export changed; update probe");
-  Function("window","document","performance",instrumented)(win,document,{now:()=>now});
+  Function("window","document","performance","matchMedia",instrumented)(win,document,{now:()=>now},()=>({matches:false}));
   const {state,draw}=win.__probe;
   const depth=JSON.parse(fs.readFileSync(path.join(root,"design/effects/g01-depth-binding-v003.json"),"utf8"));
   state.manifest={...battleManifest,g01_depth:{state:"candidate_verified",binding:depth.binding}};
@@ -171,6 +175,7 @@ test("G02 effect lifetime ends at 1900ms without dismissing the result",()=>{
   }));
   assert.deepEqual(actual,expected);
 });
+
 
 
 // RB07 #56: a persisted terminal result must present its last body action
@@ -231,3 +236,4 @@ for(const [intervention,raider,key,cue,frames] of [
     assert.ok(replay.samples.every(s=>s.frame===null),"Replay repeated transient action");
   });
 }
+

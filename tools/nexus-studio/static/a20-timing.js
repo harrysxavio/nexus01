@@ -22,7 +22,10 @@
     return { frame: sequence[sequence.length - 1], index: sequence.length - 1, done: true, duration };
   }
   function presentsTransientBattle(result) {
-    return result?.status !== "replay" && !!result?.event?.battle_event;
+    const event=result?.event;
+    return result?.status === "ok" && result?.trace?.includes("commit_ok") && result?.trace?.includes("readback_ok") &&
+      event?.persisted === true && event?.storage_receipt_valid === true && event?.campaign_write === false &&
+      Number.isInteger(event?.revision) && event.revision === result?.snapshot?.revision && !!event?.battle_event || false;
   }
   // Presentation-only phase window: NOT an anatomical contact/collision event.
   // Require a fresh committed result and the exact authored pose actually available.

@@ -316,7 +316,7 @@
       "master": {
         "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
         "revision": "approved neutral portrait master",
-        "sha256": "06a5e7b35bf7b0847e8b1bcec23e2a97e549d1a2c0555cd4f7b9c210ff146ad2"
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
       },
       "requested_change": "Recorte transparente del maestro neutral para mostrar al hablante sobre el escenario sin avatar circular ni tarjeta.",
       "approval": "RB01 static Visual Lock PASS; owner perceptual review and integration approval pending; candidate only",
