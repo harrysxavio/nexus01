@@ -11,21 +11,18 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
-            "kind": "repo_document",
-            "locator": "docs/RB05_BESTIARIO_SPRITE_FIRST_AMPLIACION_V001.md"
+            "kind": "owner_decision",
+            "locator": "17",
+            "section": "v001; c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de"
           },
           {
             "kind": "repo_document",
-            "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
-          },
-          {
-            "kind": "repo_document",
-            "locator": "docs/adventures/RB03/RB-A15-fortaleza-sin-alba.md"
+            "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
           }
         ]
       },
@@ -112,6 +109,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "17",
+          "section": "v001; c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de"
         }
       ],
       "acceptance_criteria": [
@@ -173,13 +179,14 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner exact-hash art decision and subsequent animation/integration gates pending."
+        "blocker": "Arte estático aprobado; capacidades de movimiento/integración y validación física independientes."
       },
       "notes": [
         "A15.S02–S06 guardian; do not confuse A08 or add weapon, power, or autonomous gameplay.",
         "No private IDs in repo. Three files transferred to existing logical enemies hierarchy; local hashes declared until RB11 independently reads remote bytes.",
         "Candidate 3/4 screen left V08, no mirror. Cell 160x256; registration (80,238) provisional, visible bounds [31,19,129,238). See report for source crop, scale and support evidence.",
-        "Visual Lock identity PASS by custodian, not owner approval. Preserve exact K0 and independent RB08 idle #78; review evidence in docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+        "Visual Lock identity PASS by custodian, not owner approval. Preserve exact K0 and independent RB08 idle #78; review evidence in docs/RB05_VISUAL_LOCK_REVISION_V003.md",
+        "Aprobación artística registrada en Studio, decisión 17, exclusivamente design/enemies/centinela-cenizas-qa/centinela-k0-v001.png, revisión v001, SHA c9acb9d084b9b002bc1517b9960f6a9e0f9ca438d9c960db74516114cc2622de. No extiende aprobación a auxiliares, revisiones nuevas, movimiento, integración ni placa."
       ]
     }
   ]
