@@ -193,37 +193,18 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05/RB10/propietario",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
-            "kind": "repo_document",
-            "locator": "docs/RB05_BESTIARIO_CONTINUIDAD_V002.md"
+            "kind": "owner_decision",
+            "locator": "16",
+            "section": "v001; 74ac4b1807b87992840768e716adf5e268947c8624b5b1d9adc3941800a93d11"
           },
           {
             "kind": "repo_document",
-            "locator": "docs/RB05_BESTIARIO_INVENTARIO_V002.md"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "71"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "78"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "80"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "81"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "83"
+            "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
           }
         ]
       },
@@ -290,6 +271,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "16",
+          "section": "v001; 74ac4b1807b87992840768e716adf5e268947c8624b5b1d9adc3941800a93d11"
         }
       ],
       "acceptance_criteria": [
@@ -349,12 +339,13 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner art approval pending; armed grip and animation continuity not verified."
+        "blocker": "Arte K0 aprobado; pose armada, agarre y continuidad no verificados."
       },
       "notes": [
         "Source SHA256 b98deb7d39f77306005ce9a3455a78296a686927b42a395e6134537db9a5a5e0; 2172x724, 2307772 bytes. Direct V08 extraction, crop [1630,65,1882,645); alpha segmentation, fixed .40 nearest; bbox [34,22,126,238), 14584 opaque pixels, pivot candidate (80,238).",
         "Approved sheet includes separate shield and spiked mace; no weapon inserted into K0, no weapon canon or grip inferred. Ursak visual design, retain race canon status.",
-        "Identity closed by custodian. Exact candidate remains subject to owner decision."
+        "Identity closed by custodian. Exact candidate remains subject to owner decision.",
+        "Aprobación artística registrada en Studio, decisión 16, exclusivamente design/enemies/capitan-cordon-rojo-qa/capitan-k0-v001.png, revisión v001, SHA 74ac4b1807b87992840768e716adf5e268947c8624b5b1d9adc3941800a93d11. No extiende aprobación a auxiliares, revisiones nuevas, movimiento, integración ni placa."
       ]
     },
     {
@@ -846,13 +837,18 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05/RB10/propietario",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
+            "kind": "owner_decision",
+            "locator": "15",
+            "section": "v003; 178768ba766ca29428e7254b467974bad27dcda4b77bc691e8fa1600b7b8464f"
+          },
+          {
             "kind": "repo_document",
-            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
           }
         ]
       },
@@ -943,6 +939,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "15",
+          "section": "v003; 178768ba766ca29428e7254b467974bad27dcda4b77bc691e8fa1600b7b8464f"
         }
       ],
       "acceptance_criteria": [
@@ -1003,10 +1008,11 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner art decision; RB08 must reconcile pose-to-pose continuity and contacts before any clip."
+        "blocker": "Arte estático aprobado; continuidad corporal, apoyos y transición RB08 no verificados."
       },
       "notes": [
-        "Local source-patch repair only: 761 opaque source pixels exact, 932 changed pixels [80,28,107,75), y>=80 unchanged, bbox alpha [22,28,139,238), 13995 opaque pixels, single component. Preserve K0 and independent #78; no automatic animation. See report."
+        "Local source-patch repair only: 761 opaque source pixels exact, 932 changed pixels [80,28,107,75), y>=80 unchanged, bbox alpha [22,28,139,238), 13995 opaque pixels, single component. Preserve K0 and independent #78; no automatic animation. See report.",
+        "Aprobación artística registrada en Studio, decisión 15, exclusivamente design/enemies/centinela-cenizas-qa/centinela-anticipacion-v003.png, revisión v003, SHA 178768ba766ca29428e7254b467974bad27dcda4b77bc691e8fa1600b7b8464f. No extiende aprobación a auxiliares, revisiones nuevas, movimiento, integración ni placa."
       ],
       "supersedes": [
         {
@@ -1026,13 +1032,18 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05/RB10/propietario",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
+            "kind": "owner_decision",
+            "locator": "18",
+            "section": "v002; c461d698e95c6315b9f3cde13fff3f83c6cdcb2597779df275ff2c0ce1561b51"
+          },
+          {
             "kind": "repo_document",
-            "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
           }
         ]
       },
@@ -1135,6 +1146,15 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "18",
+          "section": "v002; c461d698e95c6315b9f3cde13fff3f83c6cdcb2597779df275ff2c0ce1561b51"
         }
       ],
       "acceptance_criteria": [
@@ -1195,10 +1215,11 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner exact-hash art decision; movement/physical foot contacts pending."
+        "blocker": "Arte estático aprobado; capacidades de movimiento/integración y validación física independientes."
       },
       "notes": [
-        "351 pixels removed under exact binary mask, all other RGBA bytes unchanged; bbox diff [119,126,163,146), alpha bbox [29,24,162,148), 11077 opaque pixels, one component. Same cell/scale/pivot. Hostile only situational A10."
+        "351 pixels removed under exact binary mask, all other RGBA bytes unchanged; bbox diff [119,126,163,146), alpha bbox [29,24,162,148), 11077 opaque pixels, one component. Same cell/scale/pivot. Hostile only situational A10.",
+        "Aprobación artística registrada en Studio, decisión 18, exclusivamente design/enemies/acechadores-ceniza-qa/acechador-k0-v002.png, revisión v002, SHA c461d698e95c6315b9f3cde13fff3f83c6cdcb2597779df275ff2c0ce1561b51. No extiende aprobación a auxiliares, revisiones nuevas, movimiento, integración ni placa."
       ],
       "supersedes": [
         {
@@ -1516,6 +1537,156 @@
       },
       "notes": [
         "Comparativas de QA estática, no decisiones de arte. No se asignan solicitudes Studio no verificadas."
+      ]
+    },
+    {
+      "record_id": "RB05-060:equipment-source:v001",
+      "resource_id": "RB05-060",
+      "discipline": "RB05",
+      "category": "equipment",
+      "title": "Capitán del Cordón Rojo — fuentes de escudo y maza",
+      "revision": "equipment-source-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "shield-source",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-escudo-fuente-v001.png",
+          "bytes": 114850,
+          "sha256": "ceca0a4f8ea5f705174be894f1d4395160c9f5f2cb3b24e4626c4d31a32cbb0b",
+          "dimensions": [
+            206,
+            344
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-060:approved-master"
+          ]
+        },
+        {
+          "artifact_id": "mace-source",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-maza-fuente-v001.png",
+          "bytes": 21460,
+          "sha256": "7e176161b0ced83c012daf24b3857531c304a86e0910158230e303f6f6bc5456",
+          "dimensions": [
+            91,
+            291
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-060:approved-master"
+          ]
+        },
+        {
+          "artifact_id": "equipment-review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-equipo-revision-v001.png",
+          "bytes": 206462,
+          "sha256": "bbc26a43933bdfccabc4e05ae68ecb91e9e7c4469d46e0a731d2e4874e3cf49a",
+          "dimensions": [
+            920,
+            540
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "shield-source",
+            "mace-source",
+            "RB05-060:sprite-first-base:v001"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-060",
+          "revision": "sprite-first-base-v001",
+          "relation": "Exact K0 owner art approved, maestro design/enemies/capitan-cordon-rojo-turnaround-360.png; derivative source only"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A21-campana-tejados.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve exact opaque RGB from approved master; alpha binary and transparent border; no new equip or grip.",
+        "Shield backed by A21; mace remains source reference until catalog compatibility confirmed.",
+        "References only; no owner decision required on QA sheet; no runtime or new combat authorization."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+            }
+          ],
+          "scope": "3/3 Drive readback SHA/bytes/dimensions exact, two RGBA masks alpha 0/255 with transparent border."
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+            }
+          ],
+          "scope": "47837/47837 shield and 7557/7557 mace opaque RGB match the original source crop exactly; no change to master."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_CAPITAN_EQUIPO_RECEPCION_V001.md"
+            }
+          ],
+          "scope": "Static source extraction inspected; no grasp, physical contact, equipped pose or motion QA."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Source reference only. RB07/RB03/RB11 validate weapon catalog and actual grip before armed pose; no A21 runtime expansion."
+      },
+      "notes": [
+        "Source master SHA b98deb7d39f77306005ce9a3455a78296a686927b42a395e6134537db9a5a5e0. Exact source crops shield [1879,256,2085,600), mace [2078,288,2169,579). Local alpha bbox [6,5,203,340) and [3,6,87,287).",
+        "No duplicate uploads; no new weapon design. Equipment extraction already present in Drive; new Studio manifest receipt not verified."
       ]
     }
   ]
