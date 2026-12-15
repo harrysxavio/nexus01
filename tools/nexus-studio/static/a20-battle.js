@@ -52,11 +52,11 @@
     else if(images.hilanderaH01){const m=a.hilanderaH01||{},seq=m.sequence||[0,1,2,1],delays=m.frame_durations_ms||[720,360,560,360];let t=now%delays.reduce((x,y)=>x+y,0),i=0;while(i<delays.length-1&&t>=delays[i])t-=delays[i++];enemySprite={im:images.hilanderaH01,frame:seq[i],cell:[224,192],x:182,y:80};blit(enemySprite.im,enemySprite.frame*224,0,224,192,182,80,224,192);}
     else{enemySprite={im:images.hilanderaK0,frame:0,cell:[224,192],x:182,y:80};blit(enemySprite.im,0,0,224,192,182,80,224,192);}
     let body=null;const action=event.raider_action,attackCue=cues.includes("TOVAN_ATTACK");
-    if(attackCue&&images.tovanBattleAttack){const delays=a.tovanBattleAttack?.frame_durations_ms||[260,700,500];let t=Math.max(0,elapsed),i=0;while(i<delays.length-1&&t>=delays[i])t-=delays[i++];body={im:images.tovanBattleAttack,frame:i,cell:[192,224]};}
-    else if(elapsed<1100&&(action==="evade"||action==="defend")){
-      const spec=state.manifest?.action_candidates?.actions?.[action],asset=spec&&state.manifest.action_candidates.assets?.[spec.asset],im=state.images.get(spec?.asset)?.value;
-      if(im&&spec){let t=elapsed,i=0;while(i<(spec.frame_durations_ms||[]).length-1&&t>=spec.frame_durations_ms[i])t-=spec.frame_durations_ms[i++];body={im,frame:spec.sequence?.[i]||0,cell:spec.cell||[96,112]};}
-    }
+    // Use the same manifest-driven authored timing as the full quest renderer.
+    const spec=action==="strike"&&attackCue?a.tovanBattleAttack:state.manifest?.action_candidates?.actions?.[action];
+    const key=action==="strike"?"tovanBattleAttack":spec?.asset,im=key?state.images.get(key)?.value:null;
+    const pose=window.NexusA20Timing?.frameAt(spec?.sequence,spec?.frame_durations_ms,elapsed);
+    if(im&&spec&&pose&&!pose.done)body={im,frame:pose.frame,cell:spec.cell||[192,224]};
     let actorSprite;
     if(body){actorSprite={im:body.im,frame:body.frame,cell:body.cell,x:8,y:58,w:192,h:224};canvas.dataset.tovanPose=`${attackCue?"strike":action}:${body.frame}`;blit(body.im,body.frame*body.cell[0],0,body.cell[0],body.cell[1],8,58,192,224);}
     else if(images.tovanT01){const m=a.tovanT01||{},seq=m.sequence||[0,1,2,3,2,1],delays=m.frame_durations_ms||[560,240,240,480,320,320];let t=now%delays.reduce((x,y)=>x+y,0),i=0;while(i<delays.length-1&&t>=delays[i])t-=delays[i++];actorSprite={im:images.tovanT01,frame:seq[i],cell:[96,112],x:8,y:58,w:192,h:224};canvas.dataset.tovanPose=`idle:${seq[i]}`;blit(images.tovanT01,seq[i]*96,0,96,112,8,58,192,224);}

@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import struct
 import tempfile
 import threading
 import sqlite3
 import unittest
 import urllib.error
 import urllib.request
+from unittest.mock import patch
 from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import LimitedThreadingHTTPServer, StudioApplication
-from review_center import _visual_lock
+from review_center import _review_artifact, _visual_lock
 
 
 class ReviewCenterTests(unittest.TestCase):
@@ -69,6 +72,26 @@ class ReviewCenterTests(unittest.TestCase):
                                                                           "perceptual": {"state": "not_verified"}}}), "PASS")
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "fail"},
                                                                           "perceptual": {"state": "pass"}}}), "FAIL")
+
+    def test_delivery_manifest_identity_is_authoritative_over_catalog_match(self):
+        rel = "design/candidates/same-file.gif"
+        target = self.app.drive_root / rel
+        target.parent.mkdir(parents=True)
+        raw = b"GIF89a" + struct.pack("<HH", 1, 1) + b"\x00\x00\x00"
+        target.write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        catalog_item = {"id": "catalog-id", "version": "catalog-v1", "label": "Catalog label",
+                        "source": "drive", "source_path": rel, "sha256": digest}
+        artifact = {"artifact_id": "preview", "asset_id": "delivery:exact-id", "version": "v017",
+                    "role": "preview", "path": rel, "sha256": digest, "bytes": len(raw),
+                    "dimensions": [1, 1], "mime": "image/gif"}
+        with patch.object(self.app, "assets", return_value=[catalog_item]):
+            exact = _review_artifact(self.app, artifact)
+            legacy = _review_artifact(self.app, {**artifact, "asset_id": None, "version": None})
+        self.assertTrue(exact["available"])
+        self.assertEqual((exact["asset_id"], exact["version"]), ("delivery:exact-id", "v017"))
+        self.assertEqual(exact["label"], "Catalog label")
+        self.assertEqual((legacy["asset_id"], legacy["version"]), ("catalog-id", "catalog-v1"))
 
     def test_historical_story_character_request_routes_to_rb03_backlog(self):
         with self.app.connect() as conn:

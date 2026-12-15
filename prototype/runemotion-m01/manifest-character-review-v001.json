@@ -24,7 +24,8 @@
         "tovan-pose-qa",
         "tovan-curiosity-v002",
         "tovan-determined-v003",
-        "tovan-dialogue-neutral-alpha-v001"
+        "tovan-dialogue-neutral-alpha-v001",
+        "tovan-warm-smile-v001"
       ]
     },
     {
@@ -460,6 +461,102 @@
       },
       "requested_change": "PR #193 transparent cutout from the exact owner-approved neutral master. Preserve framing, pixels, scale and right-facing orientation; do not mirror. No expression change.",
       "source_pr": 193
+    },
+    "tovan-warm-smile-v001": {
+      "id": "rb11:portrait:tovan-dialogue-warm-smile-v001",
+      "label": "Tovan · sonrisa cordial · candidato v001",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-warm-smile-alpha-128-v001.png",
+      "sha256": "ed1d173f39eff14a87f890f6173128bc6ac11e5247655da4152567339da0b7f6",
+      "bytes": 30513,
+      "dimensions": [
+        128,
+        128
+      ],
+      "format": "PNG",
+      "kind": "portrait_expression_candidate",
+      "status": "candidate_pending_owner_art_review",
+      "revision": "v001",
+      "source_pr": 258,
+      "visual_lock": "PASS",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Sonrisa cordial leve, solo para cues de cordialidad o alivio autorizado.",
+      "approval": "Visual Lock PASS; owner art decision pending; not integrated; neutral fallback remains active"
+    },
+    "tovan-warm-smile-source-v001": {
+      "id": "rb11:portrait:tovan-dialogue-warm-smile-source-v001",
+      "label": "Tovan · fuente alfa sonrisa · auxiliar",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-warm-smile-alpha-source-v001.png",
+      "sha256": "a7f393a307944209c8caf132ead8c88bc833f9938c62fb7b73d7a1a60cbfd539",
+      "bytes": 1519861,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "PNG",
+      "kind": "portrait_source_auxiliary",
+      "status": "supporting_source",
+      "revision": "v001",
+      "source_pr": 258,
+      "visual_lock": "PASS",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Fuente derivada del maestro neutral aprobado.",
+      "approval": "Visual Lock PASS; owner art decision pending; not integrated; neutral fallback remains active"
+    },
+    "tovan-warm-smile-master-v001": {
+      "id": "rb11:portrait:tovan-warm-smile-master-v001",
+      "label": "Tovan · expresión sonrisa cordial · fuente candidata",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-warm-smile-master-v001.png",
+      "sha256": "1a5df5b1bf4fe007057486cf9c50ceb47f1cc31c3bed9593f391ac7bcbe6c0bf",
+      "bytes": 1826851,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "PNG",
+      "kind": "portrait_expression_source",
+      "status": "supporting_source",
+      "revision": "v001",
+      "source_pr": 258,
+      "visual_lock": "PASS",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Edición localizada de expresión desde el maestro neutral aprobado.",
+      "approval": "Visual Lock PASS; owner art decision pending; not integrated; neutral fallback remains active"
+    },
+    "tovan-warm-smile-qa-v001": {
+      "id": "rb11:portrait:tovan-warm-smile-qa-v001",
+      "label": "Tovan · comparación QA sonrisa · evidencia",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png",
+      "sha256": "513e119ef15ce413cdc7ff150491b904c6784d33e3eef29f2975e4da7aa9dec9",
+      "bytes": 115535,
+      "dimensions": [
+        410,
+        502
+      ],
+      "format": "PNG",
+      "kind": "portrait_qa_evidence",
+      "status": "qa_evidence_only",
+      "revision": "v001",
+      "source_pr": 258,
+      "visual_lock": "PASS",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Comparación visual maestro/candidato; no es retrato de juego.",
+      "approval": "Visual Lock PASS; owner art decision pending; not integrated; neutral fallback remains active"
     }
   }
 }

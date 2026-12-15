@@ -343,6 +343,44 @@ class StudioApplication:
                 "duplicate_hash_groups": 0, "duplicate_extra_records": 0}
 
     def asset(self, asset_id: str) -> dict[str, Any] | None:
+        if asset_id.startswith("rb11:delivery:"):
+            overrides = self.review_root / "design/studio/overrides"
+            for manifest_path in sorted(overrides.glob("*.json")) if overrides.exists() else []:
+                try:
+                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if manifest.get("schema") != "nexus-studio-delivery-v001":
+                    continue
+                for record in manifest.get("records", []):
+                    for artifact in record.get("artifacts", []):
+                        if artifact.get("asset_id") != asset_id:
+                            continue
+                        rel = artifact.get("path")
+                        if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
+                            return None
+                        root = self.drive_root if artifact.get("store", "drive") == "drive" else self.repo_root
+                        target = (root / rel).resolve()
+                        try:
+                            if not target.is_relative_to(root) or not target.is_file():
+                                return None
+                            if artifact.get("bytes") is not None and target.stat().st_size != artifact["bytes"]:
+                                return None
+                            if hashlib.sha256(target.read_bytes()).hexdigest() != artifact.get("sha256"):
+                                return None
+                        except OSError:
+                            return None
+                        dims = artifact.get("dimensions") or []
+                        return {"id": asset_id, "label": record.get("title"), "name": target.name,
+                                "sha256": artifact.get("sha256"), "size_bytes": target.stat().st_size,
+                                "source_path": rel, "source": "drive" if root == self.drive_root else "github",
+                                "version": artifact.get("version") or record.get("revision"),
+                                "status": "Candidato · decisión del propietario pendiente",
+                                "resource_type": "image", "category": record.get("category"),
+                                "extension": target.suffix.lower(), "mime": artifact.get("mime") or mimetypes.guess_type(target.name)[0],
+                                "width_px": dims[0] if len(dims) > 0 else None,
+                                "height_px": dims[1] if len(dims) > 1 else None}
+            return None
         if asset_id.startswith("rb11:portrait:"):
             try:
                 manifest = json.loads(self.character_review_manifest_path.read_text(encoding="utf-8"))
@@ -454,7 +492,7 @@ class StudioApplication:
         for key, asset in manifest.get("assets", {}).items():
             target = self.character_review_asset_path(key, manifest=manifest)
             asset["available"] = target is not None
-            revision = f"PR #{asset.get('source_pr')}" if asset.get("source_pr") else asset.get("revision")
+            revision = asset.get("revision") or (f"PR #{asset.get('source_pr')}" if asset.get("source_pr") else None)
             exact_decisions = [item for item in self.decisions(asset.get("id"), limit=200)
                                if item.get("artifact_sha256") == asset.get("sha256")
                                and item.get("revision") == revision and item.get("scope") == "art"]
@@ -951,6 +989,22 @@ class StudioApplication:
             asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
             manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})
+        exact_asset = self.asset(pre_reveal.get("asset_id", "")) if pre_reveal.get("asset_id") else None
+        if exact_asset:
+            decisions = [item for item in self.decisions(asset_id=exact_asset["id"], limit=200)
+                         if item.get("artifact_sha256") == exact_asset.get("sha256")
+                         and item.get("revision") == exact_asset.get("version") and item.get("scope") == "art"]
+            corrections = [item for item in self.corrections(asset_id=exact_asset["id"], limit=200)
+                           if item.get("artifact_sha256") == exact_asset.get("sha256")
+                           and item.get("revision") == exact_asset.get("version")]
+            latest_decision = max(decisions, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            latest_correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            manifest["assets"]["hilanderaPreRevealV001"]["owner_art_approved"] = bool(
+                latest_decision and latest_decision.get("decision") == "approved"
+                and (not latest_correction or latest_decision.get("created_at", "") > latest_correction.get("created_at", "")))
+        else:
+            manifest["assets"]["hilanderaPreRevealV001"]["owner_art_approved"] = False
         action_manifest = json.loads(self.mvp_action_manifest_path.read_text(encoding="utf-8"))
         if action_manifest.get("schema") != "rb11-mvp-a20-action-candidates-v001":
             raise RuntimeError("MVP action candidate manifest schema is invalid")
@@ -1511,6 +1565,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/":
             raw = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
             raw = raw.replace("__STUDIO_BASE__", self.app.base_path or "")
+            raw = raw.replace("__BUILD_ID__", self.app.build_id)
             self.send_bytes(HTTPStatus.OK, raw.encode("utf-8"), "text/html; charset=utf-8")
             return
         if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js", "/static/a20-timing.js", "/static/a20-quest.js"}:

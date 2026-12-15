@@ -1823,7 +1823,7 @@
       "lifecycle": "candidate",
       "approval": {
         "state": "candidate",
-        "scope": "art",
+        "scope": "perceptual",
         "authority": "propietario",
         "evidence": []
       },
@@ -1855,7 +1855,9 @@
           ],
           "derived_from": [
             "source-atlas"
-          ]
+          ],
+          "asset_id": "rb11:delivery:RB01:Tovan:idle-sprite-v014-review:v001",
+          "version": "v001"
         },
         {
           "artifact_id": "source-atlas",
@@ -1998,7 +2000,7 @@
         "blocked": true,
         "exported": true,
         "integrated": false,
-        "blocker": "Alternative source preview ready for RB08/RB11 test, not production approval. Validate continuous motion, supports and loop in actual A20 before activation."
+        "blocker": "La secuencia está disponible para revisión perceptual; continuidad de loop y apoyo siguen NOT_VERIFIED. Mantener T01 hasta revisión y gate funcional."
       },
       "notes": [
         "Not a new authored animation: exact existing full-sprite sequence, new independent review GIF and QA. Only the GIF is a visible approval target; original atlas auxiliary and comparison evidence. No inheritance of source decisions.",
@@ -2038,7 +2040,9 @@
           ],
           "derived_from": [
             "alpha-source"
-          ]
+          ],
+          "asset_id": "rb11:portrait:tovan-dialogue-warm-smile-v001",
+          "version": "v001"
         },
         {
           "artifact_id": "alpha-source",

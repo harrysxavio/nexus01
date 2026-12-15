@@ -75,10 +75,39 @@ async def main() -> None:
                     for artifact in row["artifacts"]:
                         if artifact.get("role") == "preview":
                             assert artifact["available"], f"Preview from {record_id} failed SHA/size receipt: {artifact['artifact_id']}"
+                pre_reveal = deliveries["RB07:A20:HILANDERA:PRE-REVEAL:v001"]
+                assert pre_reveal["primary"]["asset_id"] == "rb11:delivery:RB07:A20:HILANDERA:PRE-REVEAL:v001"
+                assert pre_reveal["primary"]["available"] and pre_reveal["visual_lock"] == "PASS"
+                assert pre_reveal["eligible_for_owner_decision"] and pre_reveal["owner_decision"] is None
+                warm_smile = deliveries["RB01:Tovan:dialogue-warm-smile:v001"]
+                assert warm_smile["primary"]["asset_id"] == "rb11:portrait:tovan-dialogue-warm-smile-v001"
+                assert warm_smile["primary"]["available"] and warm_smile["visual_lock"] == "PASS"
+                assert warm_smile["owner_decision"] is None, "A merged candidate must not inherit an art approval."
+                idle_v014 = deliveries["RB01:Tovan:idle-sprite-v014-review:v001"]
+                assert idle_v014["primary"]["asset_id"] == "rb11:delivery:RB01:Tovan:idle-sprite-v014-review:v001"
+                assert idle_v014["primary"]["available"] and idle_v014["decision_scope"] == "perceptual"
+                assert idle_v014["owner_decision"] is None and idle_v014["integration_blocked"]
+                suspension = deliveries["RB05-055:entry-suspension-s01:v001"]
+                assert suspension["primary"]["asset_id"] == "rb11:delivery:RB05-055:entry-suspension-s01:v001"
+                assert suspension["primary"]["available"] and suspension["visual_lock"] == "NOT_VERIFIED"
+                assert not suspension["eligible_for_owner_decision"] and suspension["integration_blocked"]
 
                 async def navigate(key: str) -> None:
                     await page.locator(".mobile-menu").click()
                     await page.locator(f'#primary-nav [data-nav="{key}"]').click()
+
+                await navigate("review-center")
+                await page.locator('[data-review-jump="new"]').click()
+                idle_card = page.locator(".review-card").filter(has_text="respiración por sprites completos v014")
+                await idle_card.wait_for(state="visible")
+                idle_gif = idle_card.locator("img").first
+                await idle_gif.wait_for(state="visible")
+                assert await idle_gif.evaluate("img=>img.complete&&img.naturalWidth===410&&img.naturalHeight===502"), "Tovan v014 context animation did not play as the actual 410x502 GIF."
+                await page.screenshot(path=str(EVIDENCE / "tovan-idle-v014-review-center-mobile.png"))
+                suspension_card = page.locator(".review-card").filter(has_text="Hilandera Negra — S01 suspensión")
+                await suspension_card.wait_for(state="visible")
+                assert await suspension_card.get_by_role("button", name="Aprobar").count() == 0, "Hilandera S01 cannot be approved before RB08/RB07 join review."
+                await page.screenshot(path=str(EVIDENCE / "hilandera-suspension-review-center-mobile.png"))
 
                 # Posada: enter the persistent mission, then inspect a real NPC dialogue frame.
                 await navigate("a01")
@@ -138,11 +167,11 @@ async def main() -> None:
                     actor:document.querySelector('.watch-dialogue-portrait')?.getBoundingClientRect().toJSON(),
                     panel:document.querySelector('.a01-story')?.getBoundingClientRect().toJSON(),
                     bounds:document.querySelector('.a01-device')?.getBoundingClientRect().toJSON()})""")
-                assert speaker_metrics["font"] == "28px", f"Dialogue font is not the native Watch size: {speaker_metrics}"
+                assert speaker_metrics["font"] == "20px", f"Dialogue font did not use the compact native Watch layout: {speaker_metrics}"
                 assert speaker_metrics["button"] <= 58, f"Reading Continue control is still too large: {speaker_metrics}"
                 assert not speaker_metrics["paragraphOverflow"] and not speaker_metrics["panelOverflow"], f"A01 dialogue is clipped at native size: {speaker_metrics}"
                 panel_ratio = speaker_metrics["panel"]["height"] / speaker_metrics["bounds"]["height"]
-                expected_panel_range = (.35, .37) if await page.locator(".a01-progression").count() else (.29, .31)
+                expected_panel_range = (.35, .37)
                 assert expected_panel_range[0] <= panel_ratio <= expected_panel_range[1], f"A01 reading panel dimensions are inconsistent: {speaker_metrics}"
                 assert await page.locator(".a01-kicker").evaluate("e=>getComputedStyle(e).display") == "none", "Redundant title still consumes conversation space."
                 await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-speaker-native.png"))
@@ -174,10 +203,18 @@ async def main() -> None:
                 assert await page.locator(".a20-canvas").evaluate("c=>c.dataset.portraitReplacesBody==='true'&&!c.dataset.tovanPresentation"), "A20 opening still composites Tovan's full body under the portrait."
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-opening-tovan-portrait-native.png"))
                 await page.locator("[data-a20-open-battle-lab]").click()
+                await page.locator("[data-a20-battle-overlay]:not([hidden])").wait_for()
                 await page.locator("#a20-battle-canvas").wait_for()
                 assert await page.locator(".battle-action-grid [data-battle-choice]").count() >= 3, "The in-quest combat lab did not expose its existing RM09 actions."
                 await page.locator(".battle-screen").screenshot(path=str(EVIDENCE / "a20-combat-lab-native.png"))
-                await navigate("mvp")
+                a20_session_before_lab = await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')")
+                await page.locator(".battle-action-grid [data-battle-choice]").first.click()
+                await page.locator(".battle-confirm:visible").first.click()
+                await page.locator(".battle-result:not([hidden])").wait_for()
+                await page.locator("[data-a20-close-battle-lab]").click()
+                assert await page.locator("[data-a20-battle-overlay]").is_hidden()
+                assert await page.locator('.a20-device[data-stage="STORY"]').count() == 1, "Closing the lab must return to the same quest screen."
+                assert await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')") == a20_session_before_lab, "The isolated lab must not replace the A20 quest session."
                 await page.locator('.a20-device[data-stage="STORY"]').wait_for()
                 # #212 review: resizing while still reading must preserve the
                 # visible source beat, never jump to the decision page.
@@ -194,7 +231,7 @@ async def main() -> None:
                 assert await page.locator(".a20-canvas[data-a20-tap-advance='true']").count(), "Tap-to-advance reading surface disappeared after resize."
                 assert await page.locator("[data-a20-read-next]").count() == 0, "The obsolete full-width reading button is still visible."
                 layout = await page.locator(".a20-device").evaluate("d=>{const p=d.querySelector('.a20-story-panel'),r=p.getBoundingClientRect(),b=d.getBoundingClientRect(),t=p.querySelector('p');return {panelRatio:r.height/b.height,font:getComputedStyle(t).fontSize,topRatio:(r.top-b.top)/b.height,textOverflow:t.scrollHeight>t.clientHeight||t.scrollWidth>t.clientWidth,tapAdvance:!!d.querySelector('[data-a20-tap-advance=true]')}}")
-                assert .36 <= layout["panelRatio"] <= .40 and layout["font"] == "20px" and not layout["textOverflow"] and layout["tapAdvance"], layout
+                assert .42 <= layout["panelRatio"] <= .46 and layout["font"] == "20px" and not layout["textOverflow"] and layout["tapAdvance"], layout
                 await page.locator(".a20-canvas[data-a20-tap-advance='true']").click(position={"x": 8, "y": 140})
                 assert (await page.locator(".a20-story-panel > small").inner_text()).strip().startswith("2 /"), "A tap on the scene did not advance exactly one narrative page."
                 await page.set_viewport_size({"width": 442, "height": 932})
@@ -352,7 +389,9 @@ async def main() -> None:
                         if original:
                             await page.set_viewport_size(original)
 
+                particle_metrics: dict = {}
                 async def choose(name: str) -> None:
+                    nonlocal_particle_metrics = particle_metrics
                     if name == "enter_gallery":
                         # The preceding multi-viewport regression has selected
                         # this action without committing it. Confirm at the
@@ -370,7 +409,17 @@ async def main() -> None:
                         if await option.count():
                             await option.click()
                             await page.locator("[data-a20-confirm]").click()
-                            await page.wait_for_timeout(550)
+                            if name == "ask_edris":
+                                await page.locator(".a20-confirm-particles[data-confirm-particles='true']").wait_for(state="attached", timeout=3000)
+                                await page.wait_for_timeout(240)
+                                nonlocal_particle_metrics.update(await page.locator(".a20-confirm-particles").evaluate("e=>{const box=e.getBoundingClientRect(),device=e.parentElement.getBoundingClientRect();return {box:box.toJSON(),z:getComputedStyle(e).zIndex,actorAnchorY:(box.y-device.y)/device.height,before:{name:getComputedStyle(e,'::before').animationName,opacity:getComputedStyle(e,'::before').opacity,transform:getComputedStyle(e,'::before').transform},particle:{box:e.firstElementChild.getBoundingClientRect().toJSON(),name:getComputedStyle(e.firstElementChild).animationName,opacity:getComputedStyle(e.firstElementChild).opacity,transform:getComputedStyle(e.firstElementChild).transform},device:device.toJSON()}}"))
+                                if nonlocal_particle_metrics.get("box", {}).get("width", 0) == 0:
+                                    raise AssertionError("Confirmation particle effect has no visible layout: " + json.dumps(nonlocal_particle_metrics))
+                                if not 0.33 <= nonlocal_particle_metrics.get("actorAnchorY", 0) <= 0.40:
+                                    raise AssertionError("Confirmation effect is not anchored around the actor body: " + json.dumps(nonlocal_particle_metrics))
+                                await page.screenshot(path=str(EVIDENCE / "a20-confirmed-action-particles-native.png"))
+                            else:
+                                await page.wait_for_timeout(550)
                             return
                         nav = page.locator("[data-a20-page]")
                         if await nav.count():
@@ -493,12 +542,14 @@ async def main() -> None:
                     "viewport": [442, 932], "device_native": [410, 502], "isolated_database": True,
                     "posada": "persisted mission; approved Watch layout; Maela/Ivar exact candidate portraits with Ivar fallback-safe review state",
                     "posada_narrative_focus": "RB03 passage/line cues show the selected actor without relabeling narration; compact fixed-height panel, redundant kicker removed, dialogue and portrait share a zero-gap edge",
-                    "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px body text; 54px Continue/Previous; decision hit areas remain 88px",
+                    "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "20px body text, measured pagination; no text/panel clipping; Continue/Previous 54px; decision hit areas remain 88px",
                     "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
                     "a20_tovan_idle": f"T01 authored loop advanced from frame {idle_frame_before} to {idle_frame_after} in combat idle; no pose was generated or promoted",
                     "combat_lab": "Direct in-quest link opens existing isolated RM09 lab with actions; returning to A20 resumes the same story session",
                     "a20_narrative_focus": "RB03 focus cue displays Edris portrait while keeping Narración distinct; fixture injects the open PR #224 data shape into isolated Studio only",
-                    "watch_reflow": "442→390 px resize preserves unread text; 20px, fixed 38% reading panel, no clipped paragraph, no Leer siguiente button; tap advances one page; decisions appear only on their authored page",
+                    "watch_reflow": "442→390 px resize preserves unread text; 20px, fixed 44% A20 reading panel aligned to portrait edge, no clipped paragraph, no Leer siguiente button; tap advances one page; decisions appear only on their authored page",
+                    "confirmed_action_feedback": "brief presentation-only particle burst after RM09 persisted/readback-confirmed A20 action; no new event, cost or rule",
+                    "confirmation_particle_render": particle_metrics,
                     "observe": "Guide observation is named separately from the persisted autonomous Raider action",
                     "static_posada_cards": 0, "tovan_story_presentation": "neutral portrait in A20.S01 opening/dialogue; body sprite retained for cave exploration",
                     "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
