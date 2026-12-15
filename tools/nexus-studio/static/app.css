@@ -423,3 +423,13 @@
   .a20-device[data-stage=STORY] .a20-secondary{min-height:64px;font-size:15px}
   .a20-device[data-mode=result] .a20-story-panel{top:60%;bottom:2%}
 }
+
+/* RB11 owner fixes #80–82, #84–87: compact narration controls, align character portrait to text, and preserve cave body view. */
+.a01-device .a01-screen[data-mode=dialogue] .a01-story,.a01-device .a01-screen[data-mode=narrative] .a01-story{bottom:82px!important;height:30%!important;min-height:0!important;max-height:30%!important;padding:8px 10px!important;box-sizing:border-box}
+.a01-device .a01-screen[data-mode=dialogue] .a01-story:has(.a01-progression),.a01-device .a01-screen[data-mode=narrative] .a01-story:has(.a01-progression){height:36%!important;max-height:36%!important}
+.a01-device .a01-story .a01-speaker{margin-bottom:1px!important}
+.a01-device .a01-story .a01-progression{margin-top:4px;padding:4px 8px;font:600 12px/1.15 system-ui}
+.a01-device .a01-screen[data-mode=dialogue] .a01-page-count,.a01-device .a01-screen[data-mode=narrative] .a01-page-count{display:none!important}
+.a01-device .a01-screen[data-mode=dialogue] .a01-controls .a01-choice-actions button[data-a01-next],.a01-device .a01-screen[data-mode=narrative] .a01-controls .a01-choice-actions button[data-a01-next],.a01-device .a01-screen[data-mode=dialogue] .a01-controls .a01-choice-actions button[data-a01-prev],.a01-device .a01-screen[data-mode=narrative] .a01-controls .a01-choice-actions button[data-a01-prev]{height:54px!important;min-height:54px!important;max-height:54px!important;font-size:16px!important;line-height:1.1;padding:6px 10px!important}
+.a20-device[data-mode=dialogue] .a20-dialogue-layer .watch-dialogue-actors,.a20-device[data-mode=read] .a20-narrative-focus .watch-dialogue-actors{bottom:54%;left:0;right:0}
+.a20-head-actions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}

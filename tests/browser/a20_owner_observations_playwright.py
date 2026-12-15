@@ -105,6 +105,9 @@ async def main() -> None:
                 await page.locator("[data-a01-start]").click()
                 await page.locator('.a01-screen[data-stage="S01"]').wait_for()
                 await read_a01_pages(page)
+                decision_metrics = await page.locator('.a01-screen[data-mode="decision"] .a01-choice').evaluate_all("els=>els.map(e=>({height:e.getBoundingClientRect().height,minHeight:getComputedStyle(e).minHeight,mode:e.closest('.a01-screen')?.dataset.mode}))")
+                decision_scale = await page.locator(".a01-device").evaluate("e=>e.getBoundingClientRect().width/410")
+                assert decision_metrics and all(row["height"]>=88*decision_scale-1 for row in decision_metrics), f"A01 decision hit areas were reduced with the reading controls: {decision_metrics}; scale={decision_scale}"
                 assert await page.locator('[data-a01-choice="ask_private"]').count(), "Posada did not reach its authored decision."
                 await page.locator('[data-a01-choice="ask_private"]').click()
                 await page.locator("[data-a01-confirm]").click()
@@ -128,12 +131,19 @@ async def main() -> None:
                 await page.wait_for_timeout(50)
                 speaker_metrics = await page.evaluate("""() => ({font:getComputedStyle(document.querySelector('.a01-story p')).fontSize,
                     button:Math.max(0,...Array.from(document.querySelectorAll('.a01-controls button')).map(el=>el.getBoundingClientRect().height)),
+                    paragraphOverflow:document.querySelector('.a01-story p')?.scrollHeight>document.querySelector('.a01-story p')?.clientHeight+1,
+                    panelOverflow:document.querySelector('.a01-story')?.scrollHeight>document.querySelector('.a01-story')?.clientHeight+1,
+                    panelContent:document.querySelector('.a01-story')?.scrollHeight,panelClient:document.querySelector('.a01-story')?.clientHeight,
+                    children:Array.from(document.querySelector('.a01-story')?.children||[]).map(e=>({tag:e.tagName,class:e.className,display:getComputedStyle(e).display,top:e.getBoundingClientRect().top,height:e.getBoundingClientRect().height,scroll:e.scrollHeight,client:e.clientHeight})),
                     actor:document.querySelector('.watch-dialogue-portrait')?.getBoundingClientRect().toJSON(),
                     panel:document.querySelector('.a01-story')?.getBoundingClientRect().toJSON(),
                     bounds:document.querySelector('.a01-device')?.getBoundingClientRect().toJSON()})""")
                 assert speaker_metrics["font"] == "28px", f"Dialogue font is not the native Watch size: {speaker_metrics}"
-                assert speaker_metrics["button"] >= 88, f"Dialogue control is too small: {speaker_metrics}"
-                assert .33 <= speaker_metrics["panel"]["height"] / speaker_metrics["bounds"]["height"] <= .37, f"A01 reading panel dimensions are inconsistent: {speaker_metrics}"
+                assert speaker_metrics["button"] <= 58, f"Reading Continue control is still too large: {speaker_metrics}"
+                assert not speaker_metrics["paragraphOverflow"] and not speaker_metrics["panelOverflow"], f"A01 dialogue is clipped at native size: {speaker_metrics}"
+                panel_ratio = speaker_metrics["panel"]["height"] / speaker_metrics["bounds"]["height"]
+                expected_panel_range = (.35, .37) if await page.locator(".a01-progression").count() else (.29, .31)
+                assert expected_panel_range[0] <= panel_ratio <= expected_panel_range[1], f"A01 reading panel dimensions are inconsistent: {speaker_metrics}"
                 assert await page.locator(".a01-kicker").evaluate("e=>getComputedStyle(e).display") == "none", "Redundant title still consumes conversation space."
                 await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-speaker-native.png"))
                 await page.screenshot(path=str(EVIDENCE / "posada-speaker-mobile.png"), full_page=True)
@@ -147,6 +157,8 @@ async def main() -> None:
                     if active and active != "Narración":
                         speakers_seen.append(active)
                         if active.lower() == "ivar" and await page.locator(".watch-dialogue-portrait").count():
+                            assert await page.locator('.a01-screen .watch-dialogue-portrait[data-actor="Ivar"]').count() == 1, "Ivar's exact neutral candidate was not shown in his authored dialogue cue."
+                            assert await page.locator('.a01-screen .watch-dialogue-portrait[data-actor="Ivar"]').evaluate("e=>e.complete&&e.naturalWidth>0"), "Ivar's neutral portrait candidate failed to load."
                             await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-ivar-native.png"))
                             break
                 assert "Maela" in speakers_seen, f"Maela dialogue not captured: {speakers_seen}"
@@ -155,6 +167,17 @@ async def main() -> None:
                 # A20: clean session, no library preloading, real RM09 story and battle routes.
                 await navigate("mvp")
                 await page.locator("[data-a20-new]").click()
+                await page.locator('.a20-device[data-stage="STORY"]').wait_for()
+                opening_portrait = page.locator('.a20-dialogue-layer [data-actor="Tovan"]')
+                opening_metrics = await page.locator(".a20-device").evaluate("e=>({mode:e.dataset.mode,stage:e.dataset.stage,actors:[...e.querySelectorAll('.a20-dialogue-layer img')].map(x=>({actor:x.dataset.actor,src:x.currentSrc,complete:x.complete,width:x.naturalWidth})),html:e.querySelector('.a20-dialogue-layer')?.outerHTML})")
+                assert await opening_portrait.count() == 1 and await opening_portrait.evaluate("e=>e.complete&&e.naturalWidth>0"), "A20 opening did not show Tovan's portrait candidate: " + json.dumps(opening_metrics)
+                assert await page.locator(".a20-canvas").evaluate("c=>c.dataset.portraitReplacesBody==='true'&&!c.dataset.tovanPresentation"), "A20 opening still composites Tovan's full body under the portrait."
+                await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-opening-tovan-portrait-native.png"))
+                await page.locator("[data-a20-open-battle-lab]").click()
+                await page.locator("#a20-battle-canvas").wait_for()
+                assert await page.locator(".battle-action-grid [data-battle-choice]").count() >= 3, "The in-quest combat lab did not expose its existing RM09 actions."
+                await page.locator(".battle-screen").screenshot(path=str(EVIDENCE / "a20-combat-lab-native.png"))
+                await navigate("mvp")
                 await page.locator('.a20-device[data-stage="STORY"]').wait_for()
                 # #212 review: resizing while still reading must preserve the
                 # visible source beat, never jump to the decision page.
@@ -417,6 +440,12 @@ async def main() -> None:
                 assert await page.locator('.a20-device[data-stage="REVEAL"] [data-a20-choice="RETREAT"]').count() == 1, "Reveal removed the existing retreat choice."
                 await choose("engage")
                 await page.locator('.a20-device[data-stage="COMBAT"]').wait_for()
+                assert await page.locator(".a20-canvas").evaluate("c=>c.dataset.portraitReplacesBody==='false'"), "Cave combat incorrectly retained the opening portrait crop."
+                await page.wait_for_function("() => {const c=document.querySelector('.a20-canvas'); return c?.dataset.raiderAction==='idle' && c.dataset.tovanIdleFrame !== undefined}", timeout=6000)
+                idle_frame_before = await page.locator(".a20-canvas").get_attribute("data-tovan-idle-frame")
+                await page.wait_for_function("before => document.querySelector('.a20-canvas')?.dataset.tovanIdleFrame !== before", arg=idle_frame_before, timeout=3000)
+                idle_frame_after = await page.locator(".a20-canvas").get_attribute("data-tovan-idle-frame")
+                assert idle_frame_before != idle_frame_after, f"T01 idle stayed pinned to one frame: {idle_frame_before}."
                 await read_until_choices()
                 skill_shortcut = page.locator("[data-a20-skills]")
                 assert await skill_shortcut.count() == 1, "Eligible Guide ability was hidden behind ordinary action paging."
@@ -464,12 +493,14 @@ async def main() -> None:
                     "viewport": [442, 932], "device_native": [410, 502], "isolated_database": True,
                     "posada": "persisted mission; approved Watch layout; Maela/Ivar exact candidate portraits with Ivar fallback-safe review state",
                     "posada_narrative_focus": "RB03 passage/line cues show the selected actor without relabeling narration; compact fixed-height panel, redundant kicker removed, dialogue and portrait share a zero-gap edge",
-                    "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px; target >=88px",
+                    "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px body text; 54px Continue/Previous; decision hit areas remain 88px",
                     "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
+                    "a20_tovan_idle": f"T01 authored loop advanced from frame {idle_frame_before} to {idle_frame_after} in combat idle; no pose was generated or promoted",
+                    "combat_lab": "Direct in-quest link opens existing isolated RM09 lab with actions; returning to A20 resumes the same story session",
                     "a20_narrative_focus": "RB03 focus cue displays Edris portrait while keeping Narración distinct; fixture injects the open PR #224 data shape into isolated Studio only",
                     "watch_reflow": "442→390 px resize preserves unread text; 20px, fixed 38% reading panel, no clipped paragraph, no Leer siguiente button; tap advances one page; decisions appear only on their authored page",
                     "observe": "Guide observation is named separately from the persisted autonomous Raider action",
-                    "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
+                    "static_posada_cards": 0, "tovan_story_presentation": "neutral portrait in A20.S01 opening/dialogue; body sprite retained for cave exploration",
                     "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
                     "scene_transition_boundary_mean_rgb": {"fade_out_E": boundary_before, "fade_in_G": boundary_after, "absolute_delta": abs(boundary_before-boundary_after)},
                     "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event; full-screen accessible tap, compact caption leaves reveal art unobstructed", "attack_sequence": "three pose candidate",
