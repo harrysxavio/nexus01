@@ -1,0 +1,104 @@
+{
+  "base": "ff24b88947e8db14e9a0458a554d926b3c2494d4",
+  "js_blob": "42113718a6e4178f74ba37eaa412b44075a99fdb",
+  "css_blob": "32d233660aabdaf357a514d8e938624ca6920dc8",
+  "request": 55,
+  "issue": 198,
+  "method": "Local Chromium/Playwright isolated layout reconstruction of relevant CSS selectors and representative selected second-page gallery DOM. No private session, art, deployed server or live endpoint used. CSS subset, not byte-identical full app. Candidate tested as mode decision and grid nav+confirm together; exact proposed runtime patch and browser acceptance not executed together. Measurements pixels; viewport width 442 yields native 410x502.",
+  "rows": [
+    {
+      "viewport": 360,
+      "device": [
+        328,
+        401.59375
+      ],
+      "panel_height": 215.796875,
+      "base": {
+        "confirm_clipped": 134.796875,
+        "center_hit": false,
+        "text_clipped": 97
+      },
+      "decision_only": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 69
+      },
+      "candidate": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      }
+    },
+    {
+      "viewport": 390,
+      "device": [
+        358,
+        438.328125
+      ],
+      "panel_height": 235.625,
+      "base": {
+        "confirm_clipped": 114.96875,
+        "center_hit": false,
+        "text_clipped": 97
+      },
+      "decision_only": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 34
+      },
+      "candidate": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      }
+    },
+    {
+      "viewport": 442,
+      "device": [
+        410,
+        502
+      ],
+      "panel_height": 270,
+      "base": {
+        "confirm_clipped": 80.59375,
+        "center_hit": false,
+        "text_clipped": 97
+      },
+      "decision_only": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      },
+      "candidate": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      }
+    },
+    {
+      "viewport": 1366,
+      "device": [
+        410,
+        502
+      ],
+      "panel_height": 270,
+      "base": {
+        "confirm_clipped": 80.59375,
+        "center_hit": false,
+        "text_clipped": 97
+      },
+      "decision_only": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      },
+      "candidate": {
+        "confirm_clipped": 0,
+        "center_hit": true,
+        "text_clipped": 0
+      }
+    }
+  ],
+  "button_height": 88,
+  "conclusion": "Confirmed layout failure mechanism in representative dialogue selection; not proof of exact owner's saved session. Decision-only mode fixes confirm reachability but not narrow-screen text clipping. Candidate two-row layout passes measured case. Existing actual browser test expanded for selection hitboxes and GET unchanged before commit. RB11 must apply/check exact patch and run real browser; do not claim correction closed."
+}

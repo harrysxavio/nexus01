@@ -152,61 +152,137 @@ async def main() -> None:
                         await button.click()
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
 
-                async def assert_gallery_touch(selector: str) -> None:
-                    # #55: a normal touch must reach the button without Playwright
-                    # scrolling a clipped in-game panel into a state the player never sees.
+                async def gallery_metrics(label: str) -> dict:
+                    # Scroll only the outer device into view, never the in-game
+                    # controls. Measure before any click or screenshot.
+                    await page.locator(".a20-device").scroll_into_view_if_needed()
+                    metrics = await page.evaluate("""() => {
+                      const device = document.querySelector('.a20-device');
+                      const panel = device.querySelector('.a20-story-panel');
+                      const pr = panel.getBoundingClientRect();
+                      const dr = device.getBoundingClientRect();
+                      const clip = panel.querySelector(':scope > p');
+                      const buttons = Array.from(panel.querySelectorAll(
+                        '[data-a20-choice],[data-a20-page],[data-a20-confirm]'));
+                      return {
+                        mode: device.dataset.mode, device:[dr.width,dr.height],
+                        textClip: clip ? Math.max(0,clip.scrollHeight-clip.clientHeight) : 0,
+                        buttons:buttons.map(el=>{
+                          const r=el.getBoundingClientRect();
+                          let left=Math.max(r.left,pr.left,dr.left,0);
+                          let right=Math.min(r.right,pr.right,dr.right,innerWidth);
+                          let top=Math.max(r.top,pr.top,dr.top,0);
+                          let bottom=Math.min(r.bottom,pr.bottom,dr.bottom,innerHeight);
+                          let innerScroll=false;
+                          for(let p=el.parentElement;p;p=p.parentElement){
+                            const style=getComputedStyle(p), b=p.getBoundingClientRect();
+                            // Translate client-box geometry into viewport coordinates.
+                            const sx=p.offsetWidth ? b.width/p.offsetWidth : 1;
+                            const sy=p.offsetHeight ? b.height/p.offsetHeight : 1;
+                            if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
+                              left=Math.max(left,b.left+p.clientLeft*sx);
+                              right=Math.min(right,b.left+(p.clientLeft+p.clientWidth)*sx);
+                            }
+                            if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
+                              top=Math.max(top,b.top+p.clientTop*sy);
+                              bottom=Math.min(bottom,b.top+(p.clientTop+p.clientHeight)*sy);
+                            }
+                            if(p.scrollTop || p.scrollLeft) innerScroll=true;
+                            if(p===device) break;
+                          }
+                          const x=r.x+r.width/2, y=r.y+r.height/2;
+                          const target=document.elementFromPoint(x,y);
+                          return {label:el.textContent, choice:el.dataset.a20Choice ?? null,
+                            nav:el.hasAttribute('data-a20-page'),
+                            confirm:el.hasAttribute('data-a20-confirm'),
+                            disabled:el.disabled, selected:el.classList.contains('selected'),
+                            width:r.width,height:r.height,
+                            visibleWidth:Math.max(0,right-left),
+                            visibleHeight:Math.max(0,bottom-top),innerScroll,
+                            centerHit:!!target && el.contains(target),x,y};
+                        })
+                      };
+                    }""")
+                    metrics["viewport"] = page.viewport_size
+                    metrics["phase"] = label
+                    # Preserve failure evidence without giving Playwright a
+                    # chance to scroll a hidden in-game button into view.
+                    report = EVIDENCE / "a20-gallery-hitboxes.json"
+                    previous = json.loads(report.read_text(encoding="utf-8")) if report.exists() else []
+                    previous.append(metrics)
+                    report.write_text(json.dumps(previous, ensure_ascii=False, indent=2), encoding="utf-8")
+                    await page.locator(".a20-device").screenshot(
+                        path=str(EVIDENCE / f"gallery-touch-{page.viewport_size['width']}-{label}.png"))
+                    assert metrics["mode"] == "decision", metrics
+                    assert metrics["textClip"] <= 1, metrics
+                    assert metrics["buttons"], metrics
+                    for button in metrics["buttons"]:
+                        assert button["width"] >= 88 and button["height"] >= 88, metrics
+                        assert button["visibleWidth"] >= button["width"] - 1, metrics
+                        assert button["visibleHeight"] >= button["height"] - 1, metrics
+                        assert not button["innerScroll"] and button["centerHit"], metrics
+                    return metrics
+
+                async def verify_gallery_hitboxes() -> None:
+                    # #55 / #198: use actual pointer coordinates, not locator.click
+                    # (which can silently scroll a clipped panel).
+                    session = await page.evaluate(
+                        "localStorage.getItem('nexusStudio.a20quest.session')")
+                    assert session
+                    url = base + f"api/v1/a20/quest/sessions/{session}"
+                    before = (await (await page.request.get(url)).json())["result"]["snapshot"]
+                    assert before["scene_id"] == "A20.S01"
                     original = page.viewport_size
+                    (EVIDENCE / "a20-gallery-hitboxes.json").write_text("[]", encoding="utf-8")
                     try:
-                        for width in (360, 390, 442):
-                            await page.set_viewport_size({"width": width, "height": 932})
-                            await page.locator(".a20-device").scroll_into_view_if_needed()
-                            metrics = await page.locator(selector).evaluate("""el => {
-                                const r = el.getBoundingClientRect();
-                                let left=r.left, right=r.right, top=r.top, bottom=r.bottom;
-                                for (let p=el.parentElement; p; p=p.parentElement) {
-                                    const style=getComputedStyle(p), b=p.getBoundingClientRect();
-                                    if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
-                                        left=Math.max(left,b.left+p.clientLeft);
-                                        right=Math.min(right,b.left+p.clientLeft+p.clientWidth);
-                                    }
-                                    if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
-                                        top=Math.max(top,b.top+p.clientTop);
-                                        bottom=Math.min(bottom,b.top+p.clientTop+p.clientHeight);
-                                    }
-                                    if (p.classList.contains("a20-device")) break;
-                                }
-                                const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-                                return {height:r.height,width:r.width,visibleHeight:Math.max(0,bottom-top),
-                                    visibleWidth:Math.max(0,right-left),centerHit:el.contains(target),
-                                    mode:el.closest(".a20-device")?.dataset.mode};
-                            }""")
-                            await page.locator(".a20-device").screenshot(
-                                path=str(EVIDENCE / f"gallery-touch-{width}-{selector.split('=')[0].replace('[','').replace(']','')}.png"))
-                            assert metrics["height"] >= 88 and metrics["width"] >= 88, (selector,width,metrics)
-                            assert metrics["visibleHeight"] >= metrics["height"]-1, (selector,width,metrics)
-                            assert metrics["visibleWidth"] >= metrics["width"]-1, (selector,width,metrics)
-                            assert metrics["centerHit"], (selector,width,metrics)
+                        for width, height in ((360, 800), (390, 844), (442, 932)):
+                            await page.set_viewport_size({"width": width, "height": height})
+                            for index in range(3):
+                                metrics = await gallery_metrics(f"before-choice-{index}")
+                                target = next((b for b in metrics["buttons"] if b["choice"] == "enter_gallery"), None)
+                                if target:
+                                    assert not target["disabled"], metrics
+                                    await page.mouse.click(target["x"], target["y"])
+                                    break
+                                nav = next((b for b in metrics["buttons"] if b["nav"]), None)
+                                assert nav and not nav["disabled"], metrics
+                                await page.mouse.click(nav["x"], nav["y"])
+                            else:
+                                raise AssertionError("Gallery choice not reachable by paging.")
+                            selected = await gallery_metrics("selected")
+                            assert any(b["choice"] == "enter_gallery" and b["selected"]
+                                       for b in selected["buttons"]), selected
+                            assert any(b["confirm"] and not b["disabled"]
+                                       for b in selected["buttons"]), selected
+                            # Resize, pagination and selection are presentation only.
+                            readback = (await (await page.request.get(url)).json())["result"]["snapshot"]
+                            assert readback == before, (readback, before)
                     finally:
                         if original:
                             await page.set_viewport_size(original)
 
                 async def choose(name: str) -> None:
+                    if name == "enter_gallery":
+                        # The preceding multi-viewport regression has selected
+                        # this action without committing it. Confirm at the
+                        # restored viewport through a measured physical click.
+                        metrics = await gallery_metrics("confirm")
+                        assert any(b["choice"] == name and b["selected"]
+                                   for b in metrics["buttons"]), metrics
+                        confirm = next((b for b in metrics["buttons"] if b["confirm"]), None)
+                        assert confirm and not confirm["disabled"], metrics
+                        await page.mouse.click(confirm["x"], confirm["y"])
+                        await page.wait_for_timeout(550)
+                        return
                     for _ in range(3):
-                        selector = f'[data-a20-choice="{name}"]'
-                        option = page.locator(selector)
+                        option = page.locator(f'[data-a20-choice="{name}"]')
                         if await option.count():
-                            if name == "enter_gallery":
-                                await assert_gallery_touch(selector)
                             await option.click()
-                            if name == "enter_gallery":
-                                await assert_gallery_touch("[data-a20-confirm]")
                             await page.locator("[data-a20-confirm]").click()
                             await page.wait_for_timeout(550)
                             return
                         nav = page.locator("[data-a20-page]")
                         if await nav.count():
-                            if name == "enter_gallery":
-                                await assert_gallery_touch("[data-a20-page]")
                             await nav.click()
                     raise AssertionError(f"A20 action not available: {name}")
 
@@ -223,6 +299,7 @@ async def main() -> None:
                     assert (await page_counter.inner_text()).startswith("1 /"), "New dialogue beat did not reset to its first page."
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-edris-conversation-native.png"))
                 await read_until_choices()
+                await verify_gallery_hitboxes()
                 await choose("enter_gallery")
                 assert await page.locator('.a20-device[data-stage="STORY"]').count() == 1
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "body-sprite", "Gallery narrative should return to the real body sprite."
