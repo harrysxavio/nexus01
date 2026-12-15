@@ -98,6 +98,14 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(self.call("/",identity="other@example.invalid")[0],403)
         self.assertIn(b"NEXUS Studio",self.call("/")[1])
 
+    def test_a20_timing_script_is_served_and_included_in_build(self):
+        status, raw, content_type, _ = self.call("/static/a20-timing.js")
+        self.assertEqual(status, 200)
+        self.assertIn("javascript", content_type)
+        self.assertIn(b"function frameAt", raw)
+        self.assertIn(b"a20-timing.js", self.call("/")[1])
+        self.assertTrue(self.app.build_id)
+
     def test_a20_playable_text_uses_authored_npc_free_passages(self):
         status, raw, _, _ = self.call("/api/v1/mvp/story")
         self.assertEqual(status, 200)

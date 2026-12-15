@@ -81,6 +81,23 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertEqual(item["responsibility"]["primary"], "RB03")
         self.assertEqual(item["responsibility"]["supporting"], [])
 
+    def test_explicit_assignment_overrides_suggested_discipline(self):
+        with self.app.connect() as conn:
+            conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,request_type,category) VALUES(?,?,?,?,?,?)",
+                         ("general:test-assignee", "Revisar el ritmo de la escena.", OWNER,
+                          "2026-12-14T00:00:00Z", "general", "gameplay"))
+            correction_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+        status, _, _, _ = self.call("/api/v1/corrections/status", method="POST", body={
+            "correction_id": correction_id, "state": "assigned", "responsible": "RB11",
+            "note": "RB11 confirma recepción y asume el trabajo."})
+        self.assertEqual(status, 201)
+        status, raw, _, _ = self.call("/api/v1/review-center")
+        self.assertEqual(status, 200)
+        item = next(row for row in json.loads(raw)["corrections"] if row["id"] == correction_id)
+        self.assertEqual(item["state"], "assigned")
+        self.assertEqual(item["responsibility"]["primary"], "RB11")
+        self.assertIn("Asignación operativa registrada", item["responsibility"]["reason"])
+
     def test_detail_api_resolves_exact_id_without_catalog_prefetch(self):
         asset = self.assets[-1]
         status, raw, _, _ = self.call(f"/api/v1/assets/by-id/{asset['id']}")

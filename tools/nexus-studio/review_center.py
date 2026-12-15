@@ -467,6 +467,11 @@ def correction_workboard(app: Any) -> dict[str, Any]:
         latest = history[-1] if history else None
         request["state"] = latest["state"] if latest else "pending_assignment"
         request["state_label"] = STATES[request["state"]]
+        if (latest and latest.get("state") in {"assigned", "in_progress", "ready_for_review"}
+                and latest.get("responsible")):
+            request["responsibility"] = {
+                "primary": latest["responsible"], "supporting": [],
+                "reason": f"Asignación operativa registrada como {STATES[latest['state']]} el {latest['created_at']}."}
         request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
         request["related_revisions"] = []
         request["comparison_artifacts"] = []
