@@ -152,16 +152,61 @@ async def main() -> None:
                         await button.click()
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
 
+                async def assert_gallery_touch(selector: str) -> None:
+                    # #55: a normal touch must reach the button without Playwright
+                    # scrolling a clipped in-game panel into a state the player never sees.
+                    original = page.viewport_size
+                    try:
+                        for width in (360, 390, 442):
+                            await page.set_viewport_size({"width": width, "height": 932})
+                            await page.locator(".a20-device").scroll_into_view_if_needed()
+                            metrics = await page.locator(selector).evaluate("""el => {
+                                const r = el.getBoundingClientRect();
+                                let left=r.left, right=r.right, top=r.top, bottom=r.bottom;
+                                for (let p=el.parentElement; p; p=p.parentElement) {
+                                    const style=getComputedStyle(p), b=p.getBoundingClientRect();
+                                    if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
+                                        left=Math.max(left,b.left+p.clientLeft);
+                                        right=Math.min(right,b.left+p.clientLeft+p.clientWidth);
+                                    }
+                                    if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
+                                        top=Math.max(top,b.top+p.clientTop);
+                                        bottom=Math.min(bottom,b.top+p.clientTop+p.clientHeight);
+                                    }
+                                    if (p.classList.contains("a20-device")) break;
+                                }
+                                const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                                return {height:r.height,width:r.width,visibleHeight:Math.max(0,bottom-top),
+                                    visibleWidth:Math.max(0,right-left),centerHit:el.contains(target),
+                                    mode:el.closest(".a20-device")?.dataset.mode};
+                            }""")
+                            await page.locator(".a20-device").screenshot(
+                                path=str(EVIDENCE / f"gallery-touch-{width}-{selector.split('=')[0].replace('[','').replace(']','')}.png"))
+                            assert metrics["height"] >= 88 and metrics["width"] >= 88, (selector,width,metrics)
+                            assert metrics["visibleHeight"] >= metrics["height"]-1, (selector,width,metrics)
+                            assert metrics["visibleWidth"] >= metrics["width"]-1, (selector,width,metrics)
+                            assert metrics["centerHit"], (selector,width,metrics)
+                    finally:
+                        if original:
+                            await page.set_viewport_size(original)
+
                 async def choose(name: str) -> None:
                     for _ in range(3):
-                        option = page.locator(f'[data-a20-choice="{name}"]')
+                        selector = f'[data-a20-choice="{name}"]'
+                        option = page.locator(selector)
                         if await option.count():
+                            if name == "enter_gallery":
+                                await assert_gallery_touch(selector)
                             await option.click()
+                            if name == "enter_gallery":
+                                await assert_gallery_touch("[data-a20-confirm]")
                             await page.locator("[data-a20-confirm]").click()
                             await page.wait_for_timeout(550)
                             return
                         nav = page.locator("[data-a20-page]")
                         if await nav.count():
+                            if name == "enter_gallery":
+                                await assert_gallery_touch("[data-a20-page]")
                             await nav.click()
                     raise AssertionError(f"A20 action not available: {name}")
 
