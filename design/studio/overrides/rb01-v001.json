@@ -1460,6 +1460,332 @@
         "Request #56 general gameplay with no exact artifact revision/hash; no fabricated correction_links. #22 remains blocked, no new attack/defense/evasion art claimed.",
         "Addresses Codex review #204 discussion_r4923433970: review_center._make_delivery prefers available animation, then visible art. Source atlas role original is outside visible_roles; comparison role evidence is also outside visible_roles. Thus unavailable GIF must not fall back to the source atlas, nor inherit its art decisions. RB11 verify catalog asset ID/revision/SHA and actual animation playback; do not migrate or copy source approval. Existing record_id and revision unchanged because this is publication of the exact previously generated candidate, not a new cue."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-curiosity-alpha:v002",
+      "resource_id": "RB01:Tovan:dialogue-curiosity-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — curiosidad sin fondo (derivado de revisión)",
+      "revision": "v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-curiosity-alpha-128-v002.png",
+          "sha256": "1b11cfd655e8683309cd2605030a706654de834644c5400c976bbcc78d0317cf",
+          "bytes": 30493,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-curiosity-alpha-source-v002.png",
+          "sha256": "1f0d476f9b42d6113594edfc5de9442b16b36592397eac8a108a931989d6a6b4",
+          "bytes": 1524292,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-curiosity-local-v002.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png",
+          "sha256": "4be41393cceab27361ce9cc6ba80feecb888610d9fda373142e16a5e07572ecd",
+          "bytes": 77937,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:tovan:curiosity",
+          "revision": "v002",
+          "relation": "Exact existing unapproved expression source design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-curiosity-local-v002.png SHA256 5bbe7c08f900b58bd7f4f166298882001b6af36d70c4de7b6ce1e37626b4e3ee; no new facial art or approval inherited."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Exact alpha mask from SHA256 da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f; unchanged framing, 1254x1254."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #61 / GitHub issue #215"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "75"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "110"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "173"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Review derivative only; no automatic runtime activation, no new expression or source approval. Neutral fallback remains.",
+        "Visual identity preserved but emotional distinction is weak at 128; do not use as standalone emotional cue. Need natural full-expression key with clear semantic contrast before claiming #61 resolved.",
+        "RB11/RB03 preserve authored speaker/presence cues and verify in actual Watch composition; expression cannot invent a narrative state."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Read exact master, expression and neutral alpha source; reused binary alpha (890137 opaque pixels), visible RGB exact to expression, 8213 changed RGB pixels relative to neutral and zero outside mask. Same framing and silhouette, transparent RGB zero; 128x128 LANCZOS. All 5 unique Drive uploads checked by SHA256, byte length and parent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Existing expression pixels unchanged, common alpha exact. Identity preserved relative to existing source and approved master; no new facial art. This is a format derivative, not approval of emotion.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "fail",
+          "scope": "RB01 actual equal-scale comparison at 128 and matched facial crop: changes visible mainly in eyelids/eyebrows; expression too subtle as standalone emotional cue for Watch. Do not present as a new expressive correction or integrate automatically. Actual scene not tested.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime changes or new authored expression mapping.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Expression legibility inadequate as standalone cue; review only, neutral fallback; new natural expression required for #61.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Existing non-rejected candidates, not newly produced emotions. No redraw, deformation or facial overlay in this operation. Same mask for all three expressions. Source and historical rejections preserved.",
+        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-determination-alpha:v001",
+      "resource_id": "RB01:Tovan:dialogue-determination-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — determinación sin fondo (derivado de revisión)",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-determination-alpha-128-v001.png",
+          "sha256": "99d0f8d9f98d073792129d2009fa6a07be8faba16d2c83651055199625397293",
+          "bytes": 30459,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-determination-alpha-source-v001.png",
+          "sha256": "df647cae066c4c0509b1d92de4ee3ff605d9c35e0d4b72b4e10891fc9ec040e4",
+          "bytes": 1523393,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-determination-local-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png",
+          "sha256": "4be41393cceab27361ce9cc6ba80feecb888610d9fda373142e16a5e07572ecd",
+          "bytes": 77937,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:tovan:determination",
+          "revision": "v001",
+          "relation": "Exact existing unapproved expression source design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-determination-local-v001.png SHA256 2326f95b718de16bdb64f3985ba272c566723ce8c745d46b72e9ea1d33b8a75b; no new facial art or approval inherited."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Exact alpha mask from SHA256 da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f; unchanged framing, 1254x1254."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #61 / GitHub issue #215"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "81"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "110"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "173"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Review derivative only; no automatic runtime activation, no new expression or source approval. Neutral fallback remains.",
+        "Visual identity preserved but emotional distinction is weak at 128; do not use as standalone emotional cue. Need natural full-expression key with clear semantic contrast before claiming #61 resolved.",
+        "RB11/RB03 preserve authored speaker/presence cues and verify in actual Watch composition; expression cannot invent a narrative state."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Read exact master, expression and neutral alpha source; reused binary alpha (890137 opaque pixels), visible RGB exact to expression, 9306 changed RGB pixels relative to neutral and zero outside mask. Same framing and silhouette, transparent RGB zero; 128x128 LANCZOS. All 5 unique Drive uploads checked by SHA256, byte length and parent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Existing expression pixels unchanged, common alpha exact. Identity preserved relative to existing source and approved master; no new facial art. This is a format derivative, not approval of emotion.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "fail",
+          "scope": "RB01 actual equal-scale comparison at 128 and matched facial crop: changes visible mainly in eyelids/eyebrows; expression too subtle as standalone emotional cue for Watch. Do not present as a new expressive correction or integrate automatically. Actual scene not tested.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-expressions-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime changes or new authored expression mapping.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Expression legibility inadequate as standalone cue; review only, neutral fallback; new natural expression required for #61.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Existing non-rejected candidates, not newly produced emotions. No redraw, deformation or facial overlay in this operation. Same mask for all three expressions. Source and historical rejections preserved.",
+        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close."
+      ]
     }
   ]
 }
