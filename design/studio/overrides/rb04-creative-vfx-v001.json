@@ -1,0 +1,2485 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB04-FXP03-v001",
+      "resource_id": "RB04-FXP03",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Estela de esquiva",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXP03-v001-FXP03_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXP03_atlas.png",
+          "sha256": "07799a764724a8f50ced691b606e48ed1b2ade6fd5ca573d982dfd740cfc7201",
+          "bytes": 30602,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            560,
+            168
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP03-v001-FXP03_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXP03_context.gif",
+          "sha256": "ac2ba0a30bf9dd567d2324c1a94bba38ca7987167e442041c5f418a58be0e520",
+          "bytes": 2944876,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 15,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXP03-v001-FXP03_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXP03_context_peak.png",
+          "sha256": "9999ae7de180942c71991eb2195e13c3d873d2c209f204004839e070af559d33",
+          "bytes": 416435,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP03-v001-FXP03_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXP03_preview.gif",
+          "sha256": "63b8ae93945f1256348c3d777391d7dcb975a000969e5ea75edd1a938aed7216",
+          "bytes": 22749,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            112,
+            56
+          ],
+          "frames": 15,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXP03-v001-FXP03_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXP03_reduced.gif",
+          "sha256": "c376c6a4d77e54cca9110b031864bed0c0081d884d6c4b66fe7446a03a281d4b",
+          "bytes": 589193,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXP03-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP03-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXP03-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "RAIDER_EVADE confirmado con desplazamiento real, dirección y punto de suelo validados; invertir solamente estela si corresponde, nunca sprite. Sin teletransporte.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 112×56; grid 5×3; pivote 82,40; 15 cuadros; 1020 ms; una ejecución.",
+        "Grupo physical; capa rear_ground; ancla demo 195,263 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXS01-v001",
+      "resource_id": "RB04-FXS01",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Tensión de seda",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXS01-v001-FXS01_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS01_atlas.png",
+          "sha256": "eb92c5c7a47d98271bc9bcf84baa66f6bbca16b1aff2ac8b844647fa7f06a597",
+          "bytes": 45749,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            672,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS01-v001-FXS01_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS01_context.gif",
+          "sha256": "2eaef0b23e1e51e00e32ae5e295392569a9e2c123d417393c7d763fe3af40356",
+          "bytes": 3136794,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXS01-v001-FXS01_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS01_context_peak.png",
+          "sha256": "eaabc1d9480fcb86f17959301cd805e408aac683a004b27e81a5838473aca643",
+          "bytes": 416798,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS01-v001-FXS01_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS01_preview.gif",
+          "sha256": "f24def1d93434f33a7d519af6313233d51d04a531f8fcaf9195770e3af97988c",
+          "bytes": 30761,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            168,
+            56
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXS01-v001-FXS01_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS01_reduced.gif",
+          "sha256": "22f4c423834a87d9a8640bcceaea7eb2b34d1ce05a1e27b7c42df0d962a689cd",
+          "bytes": 588955,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS01-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS01-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXS01-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "A20.S05: hilo existente realmente tensado y extremos registrados; no crea bloqueo ni contacto; prop persistente gestionado aparte.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 168×56; grid 4×4; pivote 84,30; 16 cuadros; 1270 ms; una ejecución.",
+        "Grupo enemy; capa depth_sorted_prop; ancla demo 205,240 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXS02-v001",
+      "resource_id": "RB04-FXS02",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Ruptura y retroceso de seda",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXS02-v001-FXS02_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS02_atlas.png",
+          "sha256": "34b41472056829e60eca9669f77790f1d1f2bea646c06b99b12dc32eac4739e7",
+          "bytes": 64117,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            672,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS02-v001-FXS02_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS02_context.gif",
+          "sha256": "755f7da63144bc740b8e0d98a6e2bbbfa731403bfa9238edb92c26e8759d26de",
+          "bytes": 3140202,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXS02-v001-FXS02_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS02_context_peak.png",
+          "sha256": "e6ce86b0fc21f499d3b6e7d5dd17f6e504ba7c17897b12f35f43ec34a27f5bf1",
+          "bytes": 417473,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS02-v001-FXS02_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS02_preview.gif",
+          "sha256": "74bf0d5f4f6abdeaec4335c77449366a9c88f4e9b56594b56157cced3d2885d4",
+          "bytes": 32568,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            168,
+            64
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            100,
+            110
+          ]
+        },
+        {
+          "artifact_id": "FXS02-v001-FXS02_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS02_reduced.gif",
+          "sha256": "716989e659baf90a8e4a2b26cff0294308ea6cf71e77b3771cb4b842715d79b3",
+          "bytes": 589212,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS02-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS02-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXS02-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "A20.S05: solo si acción compatible y ruptura física confirmada; si solo se destensa, no mostrar ruptura. Corredor libre depende del resultado persistido, nunca del efecto.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 168×64; grid 4×4; pivote 84,33; 16 cuadros; 1150 ms; una ejecución.",
+        "Grupo enemy; capa depth_sorted_prop; ancla demo 205,240 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXS05-v001",
+      "resource_id": "RB04-FXS05",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Destensado de seda sin ruptura",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXS05-v001-FXS05_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS05_atlas.png",
+          "sha256": "a47b80c1a40511ecead633d301e5383c4189e5bde75b7074d749fda2513f3cd5",
+          "bytes": 49888,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            672,
+            288
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS05-v001-FXS05_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS05_context.gif",
+          "sha256": "00d51d9332cd63969460cdebd2dae48a91fbfea64b36e20ec3f688b9d32f3cbb",
+          "bytes": 3138934,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS05-v001-FXS05_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS05_context_peak.png",
+          "sha256": "fbe0a1e16d0e43a97256f6e98858558a8cf0746e54afe870b855a9334ed2ec14",
+          "bytes": 416841,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS05-v001-FXS05_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS05_preview.gif",
+          "sha256": "cca25be1967f7a9d9f453e0196a7dabd2366b627a2aa160ed0a93daa998a5b73",
+          "bytes": 32050,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            168,
+            72
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS05-v001-FXS05_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS05_reduced.gif",
+          "sha256": "f1c30fa6409236cc60ebeb65797ac3d990cdb9cbe2519452b522a6009dfce9d3",
+          "bytes": 589139,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS05-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS05-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXS05-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Hilo existente cede o pierde tensión según resultado confirmado, sin ruptura certificada; prop y corredor dependen de hechos persistidos y geometría.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 168×72; grid 4×4; pivote 84,32; 16 cuadros; 1310 ms; una ejecución.",
+        "Grupo enemy; capa depth_sorted_prop; ancla demo 205,240 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXS03-v001",
+      "resource_id": "RB04-FXS03",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Proyección de seda",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXS03-v001-FXS03_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS03_atlas.png",
+          "sha256": "4628b20d17afd261b21b21df662c3c11a8f8478b32ed7b7584fad811c27c817a",
+          "bytes": 45887,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            704,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS03-v001-FXS03_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS03_context.gif",
+          "sha256": "0a97eb32167166e7793f0f5a18bfdc876bdcdebc2f8c0d90729b2301bd6fd3dc",
+          "bytes": 3145491,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            50,
+            40,
+            40,
+            40,
+            40,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXS03-v001-FXS03_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS03_context_peak.png",
+          "sha256": "9e2cfb2be902d1f31de06acee658a7567c3dc2dbb34355caa56561acf5cd97f3",
+          "bytes": 417293,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS03-v001-FXS03_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS03_preview.gif",
+          "sha256": "a67a877161acef371c1ac795f5bf556cf363a4bb2c819e37443dd808d3a47111",
+          "bytes": 26742,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            176,
+            64
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            50,
+            40,
+            40,
+            40,
+            40,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXS03-v001-FXS03_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS03_reduced.gif",
+          "sha256": "87d6aedc202815ae9dac756b9600f9bc5fd76d1745c42a617c8943c693476e52",
+          "bytes": 589415,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS03-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS03-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXS03-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Biblioteca: requiere ataque de proyección explícitamente autorizado y ejecutado, emisor, dirección y trayectoria verificados. A20 no confirma ese ataque; no habilitar automáticamente. No captura ni daño inferidos.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "A20 no confirma ataque de proyección; requiere autorización explícita, emisor, trayectoria y binding real. Solo biblioteca candidata."
+      },
+      "notes": [
+        "Celda 176×64; grid 4×4; pivote 88,33; 16 cuadros; 910 ms; una ejecución.",
+        "Grupo enemy; capa depth_sorted_projectile; ancla demo 226,268 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXS04-v001",
+      "resource_id": "RB04-FXS04",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Advertencia de ataque",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXS04-v001-FXS04_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS04_atlas.png",
+          "sha256": "009a32f807d9306ab20de1637c543fb6325959b46eb22b9a041e45b009554084",
+          "bytes": 11504,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            320,
+            144
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS04-v001-FXS04_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS04_context.gif",
+          "sha256": "47bfa49b727c5c7cbaa395d5eb256c66f9ae6a0397619da636befdfd522d4896",
+          "bytes": 2359605,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXS04-v001-FXS04_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS04_context_peak.png",
+          "sha256": "a92a0fc46340a6c1477ee4c924603b9337f08ea0c7438f310c1b0aad9b1638c7",
+          "bytes": 416994,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS04-v001-FXS04_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS04_preview.gif",
+          "sha256": "e878d8e78a4a18e2a754b41c50121f76b660595ace9d9cff7e3ca53bb196b76b",
+          "bytes": 13736,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            80,
+            48
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXS04-v001-FXS04_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXS04_reduced.gif",
+          "sha256": "40134a014a011535af28eba2f9b2c0982d2762e5d48255546afe33abbcda1b69",
+          "bytes": 589591,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXS04-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXS04-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXS04-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "PRE_DECISION: amenaza realmente anunciada, enemigo activo e intención confirmada; acompañar con texto. No ejecuta ataque, daño, plazo ni revela área de impacto.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 80×48; grid 4×3; pivote 40,34; 12 cuadros; 1200 ms; una ejecución.",
+        "Grupo telegraph; capa presentation_marker; ancla demo 294,91 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXI01-v001",
+      "resource_id": "RB04-FXI01",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Enfoque de objeto o pista",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXI01-v001-FXI01_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI01_atlas.png",
+          "sha256": "2f56c3b5e8e6b902d51cc17da77742d275e24f2d43a6e18fd594cd0256348169",
+          "bytes": 14451,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI01-v001-FXI01_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI01_context.gif",
+          "sha256": "dcd5305470fe907cfc359f788b3741e4b75758511727163ea389fb8c0fcdfeb3",
+          "bytes": 3522107,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            110,
+            110,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXI01-v001-FXI01_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI01_context_peak.png",
+          "sha256": "03b20bd33d52d5f6d9c02ede18ae4cb6298339524e46b6d8d7910e69804c193b",
+          "bytes": 460955,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI01-v001-FXI01_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI01_preview.gif",
+          "sha256": "a583b5a41afa506481281d523d0f788219f35582f7c0fe3f5637808400043771",
+          "bytes": 14893,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            64,
+            64
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            110,
+            110,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXI01-v001-FXI01_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI01_reduced.gif",
+          "sha256": "42b6401fdde6774561bb493a05f2bb1950781d9b7ce15ecd4c786de8b7cdff24",
+          "bytes": 660409,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXI01-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI01-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXI01-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Objetivo existente visible y examinado/descubierto según hecho confirmado; nunca crea pista, conocimiento, objeto ni don D06. Para enfoque previo a la acción, solo señal de objeto ya visible.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 64×64; grid 4×4; pivote 32,32; 16 cuadros; 1430 ms; una ejecución.",
+        "Grupo interaction; capa target_marker; ancla demo 204,203 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXI02-v001",
+      "resource_id": "RB04-FXI02",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Destello de objeto hallado",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXI02-v001-FXI02_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI02_atlas.png",
+          "sha256": "f6ccd9917326fc71bcb995fc75fc1768290d237eab80116face60d406df2636d",
+          "bytes": 19832,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            224,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI02-v001-FXI02_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI02_context.gif",
+          "sha256": "6e3ae5a2fd4f27e3a357b3e14a67fcf2195c7985c88ce5f0198f846493c0edab",
+          "bytes": 3498724,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            110,
+            110,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXI02-v001-FXI02_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI02_context_peak.png",
+          "sha256": "83b106a84cefb0d754b61637e0dfd7773305c17872048b33c5caa85619a05140",
+          "bytes": 509848,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI02-v001-FXI02_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI02_preview.gif",
+          "sha256": "46bd934dc743b326cfc0e24d84d2ed69139ef7a698ebf7a9c7af93cd942d3736",
+          "bytes": 16266,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            56,
+            56
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            110,
+            110,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXI02-v001-FXI02_reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXI02_reduced.gif",
+          "sha256": "ac63547d3a351ee156365aadfe3b9f9d01243c103252fff3ec711976bf417638",
+          "bytes": 655902,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            90,
+            180,
+            120
+          ]
+        },
+        {
+          "artifact_id": "FXI02-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXI02-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXI02-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Objeto ya existente y hallazgo confirmado; material/luz compatibles. No genera objeto, recompensa, pista, poder ni conocimiento; no usar por selección sin resultado.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 56×56; grid 4×4; pivote 28,28; 16 cuadros; 1370 ms; una ejecución.",
+        "Grupo interaction; capa target_marker; ancla demo 204,246 no vinculante; binding null.",
+        "Movimiento reducido: single_stable_peak. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXA01-v001",
+      "resource_id": "RB04-FXA01",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Motas ambientales suspendidas",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXA01-v001-FXA01_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA01_atlas.png",
+          "sha256": "65f90465583cfff70cf0228d3378232144f7b4df3f5e0f019c68d4b33b221c2c",
+          "bytes": 25410,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            640,
+            448
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA01-v001-FXA01_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA01_context.gif",
+          "sha256": "c667dcb2e98c5245121db517a8e9d3c07bc5fd2097694d531a2e1e78d8d0a563",
+          "bytes": 3521110,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "artifact_id": "FXA01-v001-FXA01_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA01_context_peak.png",
+          "sha256": "e72c8051f4a8cd1dd3992898fb1ce36f8f59e73fc81648e216c424e7a0aaaa59",
+          "bytes": 460719,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA01-v001-FXA01_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA01_preview.gif",
+          "sha256": "a3ee67375574c3b6b5553e3795c9d08f4991d350fe2f577329fc58fe7aad9730",
+          "bytes": 15337,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            160,
+            112
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "artifact_id": "FXA01-v001-FXA01_reduced.png",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA01_reduced.png",
+          "sha256": "e409ebe6b54f9bc4530abcd3a8f21c20b23752604813db5bfaaa15b1c1f3ccf5",
+          "bytes": 460567,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA01-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA01-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXA01-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Capa ambiental opcional en escena con partículas compatibles; sin hecho narrativo ni mecánica, no tapa texto; pausa en suspensión y baja batería.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 160×112; grid 4×4; pivote 80,56; 16 cuadros; 2400 ms; bucle ambiente opcional.",
+        "Grupo ambient; capa rear_ambient; ancla demo 202,157 no vinculante; binding null.",
+        "Movimiento reducido: disabled_static_background. No añadir al libro de poderes."
+      ]
+    },
+    {
+      "record_id": "RB04-FXA02-v001",
+      "resource_id": "RB04-FXA02",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Goteo de caverna",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXA02-v001-FXA02_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA02_atlas.png",
+          "sha256": "ef9b9447101a25126b23efdf7e958b979017e6673ba704f9f15f2bbf922826ce",
+          "bytes": 8773,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            256,
+            448
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA02-v001-FXA02_context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA02_context.gif",
+          "sha256": "5ed087395ccc7fcec065f8c566d79cc62ec492e87a2d085e48516aa50a47a8b9",
+          "bytes": 3522071,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXA02-v001-FXA02_context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA02_context_peak.png",
+          "sha256": "5139d93e09d660212b1057febbd7637b94bc40eb2b08f8c24ec3b2b894f01e3e",
+          "bytes": 460657,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA02-v001-FXA02_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA02_preview.gif",
+          "sha256": "72830943f9856cb71298d09e988226302f0a7e0d9768e67131ce9a5543710b63",
+          "bytes": 9171,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            64,
+            112
+          ],
+          "frames": 16,
+          "frame_delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "artifact_id": "FXA02-v001-FXA02_reduced.png",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/FXA02_reduced.png",
+          "sha256": "e409ebe6b54f9bc4530abcd3a8f21c20b23752604813db5bfaaa15b1c1f3ccf5",
+          "bytes": 460567,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA02-v001-RB04_creative_contact.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/RB04_creative_contact.png",
+          "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+          "bytes": 1178526,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1000,
+            1590
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXA02-v001-generate_creative.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/generate_creative.py",
+          "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+          "bytes": 19762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "FXA02-v001-creative-vfx-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/creative-vfx-v001/creative-vfx-manifest.json",
+          "sha256": "5c643129820b66d3f7391d9085a575eea2af4e31d5914011ef1c04fd7b062803",
+          "bytes": 35119,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#174"
+        }
+      ],
+      "acceptance_criteria": [
+        "Solo ambiente húmedo con origen y superficie de llegada visualmente compatibles. No implica agua disponible, peligro, daño ni cambio de terreno.",
+        "La presentación no crea eventos, poderes, daño, colisiones, conocimiento ni objetos; respetar hechos y materiales confirmados, vista y capa autorizadas.",
+        "Conservar anclas y resultado oficiales, no deducir geometría del demo; omitir efecto si falta su condición o binding."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "RGBA por celda exacta, margen transparente, extremos o cierre periódico, tiempos GIF exactos, preservación del viewport y actor en raster previo a cuantización; lote 53/53 SHA-256 y tamaños cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_CREATIVE_VFX_V001.md"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/creative-vfx-v001/creative-vfx-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Picos estáticos inspeccionados, revisión temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Maestros de referencia SHA verificados y preservados; aprobación artística pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Aprobación artística, contexto/evento y binding real por custodios; no habilitación automática"
+      },
+      "notes": [
+        "Celda 64×112; grid 4×4; pivote 32,94; 16 cuadros; 1600 ms; bucle ambiente opcional.",
+        "Grupo ambient; capa rear_ambient; ancla demo 262,245 no vinculante; binding null.",
+        "Movimiento reducido: disabled_static_background. No añadir al libro de poderes."
+      ]
+    }
+  ]
+}
