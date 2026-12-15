@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "prototype/runemotion-m01"))
 from engine import (ConflictError, PersistenceError, EventStore, initial_a20_quest_snapshot,
-                    project_a20_quest, resolve_a20_quest_action)
+                    project_a20_quest, resolve_a20_quest_action,
+                    initial_a20_battle_snapshot, resolve_a20_battle_action)
 
 
 class A20FullQuestAcceptance(unittest.TestCase):
@@ -218,6 +219,70 @@ class A20FullQuestAcceptance(unittest.TestCase):
                                      before["tovan_condition"] + healed - after["tovan_condition"])
                     self.assertEqual(event["cost_applied"], before["reserve"] - after["reserve"])
             self.assertEqual(self.snapshot["hilandera_condition"], 0)
+
+    def test_a20_ruleset_upgrade_preserves_legacy_receipts(self) -> None:
+        # Fix result metadata only for new v002 sessions. A v001 receipt must
+        # remain reproducible, not be silently rewritten or rejected.
+        for namespace, constructor, reducer, prefix, initial_actions in (
+                ("a20_quest", initial_a20_quest_snapshot, resolve_a20_quest_action,
+                 "A20_QUEST_PROTOTYPE_", ("inspect_thread", "inspect_thread",
+                 "enter_gallery", "advance_camera", "engage")),
+                ("a20_battle", initial_a20_battle_snapshot, resolve_a20_battle_action,
+                 "A20_BATTLE_PROTOTYPE_", ())):
+            for version in ("001", "002"):
+                with self.subTest(namespace=namespace, version=version):
+                    path = Path(self.temp.name) / f"{namespace}-{version}.sqlite3"
+                    store = EventStore(path)
+                    seed = (constructor(namespace, ruleset=prefix + "001")
+                            if version == "001" else constructor(namespace))
+                    self.assertEqual(seed["ruleset"], prefix + version)
+                    store.lab_create(namespace, seed)
+                    for action in (*initial_actions, *("ATTACK",) * 5):
+                        before = store.lab_state(namespace)
+                        req = {"namespace": namespace, "event_id": f"qa-{before['revision']+1}",
+                               "revision": before["revision"]+1, "action": action}
+                        receipt, status = store.lab_commit_once(namespace, req, reducer)
+                        self.assertEqual(status, "ok")
+                        self.assertEqual(receipt["snapshot"]["ruleset"], prefix + version)
+                        if namespace == "a20_quest" and action == "inspect_thread":
+                            expected = (["a20_thread_warning_seen"] if version == "001" or
+                                        before["revision"] == 0 else [])
+                            self.assertEqual(receipt["result"]["facts_added"], expected)
+                    self.assertEqual(receipt["snapshot"]["hilandera_condition"], 0)
+                    self.assertEqual(receipt["result"]["damage_to_hilandera"],
+                                     46 if version == "001" else 11)
+                    if namespace == "a20_quest":
+                        self.assertEqual(receipt["snapshot"]["battle"]["ruleset"],
+                                         "A20_BATTLE_PROTOTYPE_" + version)
+                    def rows():
+                        with sqlite3.connect(path) as db:
+                            return (db.execute("SELECT * FROM lab_states").fetchall(),
+                                    db.execute("SELECT * FROM lab_events ORDER BY revision").fetchall())
+                    saved = rows()
+                    reopened = EventStore(path)
+                    self.assertEqual(reopened.lab_state(namespace), receipt["snapshot"])
+                    self.assertEqual(reopened.lab_commit_once(namespace, req, reducer),
+                                     (receipt, "replay"))
+                    self.assertEqual(rows(), saved)
+                    if namespace == "a20_quest":
+                        for action in ("return_entry", "close_epilogue"):
+                            before = reopened.lab_state(namespace)
+                            next_request = {"namespace": namespace,
+                                            "event_id": f"qa-{before['revision']+1}",
+                                            "revision": before["revision"]+1, "action": action}
+                            next_receipt, status = reopened.lab_commit_once(
+                                namespace, next_request, reducer)
+                            self.assertEqual(status, "ok")
+                            self.assertEqual(next_receipt["snapshot"]["ruleset"], prefix + version)
+                        self.assertTrue(next_receipt["snapshot"]["finished"])
+                    # An unknown version must not become a different valid replay.
+                    with sqlite3.connect(path) as db:
+                        raw = db.execute("SELECT snapshot_json FROM lab_states").fetchone()[0]
+                        forged = json.loads(raw)
+                        forged["ruleset"] = "invalid"
+                        db.execute("UPDATE lab_states SET snapshot_json=?", (json.dumps(forged),))
+                    with self.assertRaises(PersistenceError):
+                        reopened.lab_state(namespace)
 
     def test_idempotent_replay_and_payload_conflict(self) -> None:
         request = {"namespace": self.namespace, "event_id": "fixed", "revision": 1,
