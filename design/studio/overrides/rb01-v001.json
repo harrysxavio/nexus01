@@ -326,6 +326,320 @@
         "Method reproducible: fit quadratic background RGB (features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]) by least squares using x<35 or x>w−35 or y<35 with x<180 or x>w−180; classify Euclidean RGB residual <25, four-connected components touching boundary are background; retain principal foreground component. Remove enclosed background components at seed (x530,y20), (x380,y490), inspected against original. Preserve source RGB at alpha255; set RGB zero at alpha0; LANCZOS 128. No generative changes.",
         "Original portrait approval applies to source only. New derived transparent art candidate; not a replacement for previous approved portrait. RB05 may apply source-specific mask strategy for Maela and Ivar, without inheriting Tovan thresholds or changing facial geometry."
       ]
+    },
+    {
+      "record_id": "RB01:Edris:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Edris:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Edris — retrato neutral sin fondo para diálogo A20",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/edris-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "1c688adac202a205dbace5a05accbff634fb02080a99aed756e94fe33996ccf0",
+          "bytes": 22720,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/edris-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "0d55a9b8f2e80c38d3704d239e8f08dda59c964b5b26f020caefd5712782ab93",
+          "bytes": 82835,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            278,
+            278
+          ],
+          "derived_from": [
+            "design/npcs/edris-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png",
+          "sha256": "319bf4801fc38499db4a83bbc600fbdfcb12688760e10ab86a470bca0f1ed87d",
+          "bytes": 64541,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05:Edris:turnaround",
+          "revision": "existing",
+          "relation": "Exact source design/npcs/edris-turnaround-360.png SHA256 c1cc9ea765711a9ba3ad98341e93b9a60e680ace09fd428cc51cdeeb7aa63f52; verified locally, source unchanged."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #47 / GitHub Issue #177"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #48 / GitHub Issue #178"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #46 / GitHub Issue #176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Use transparent portrait facing left, right of Tovan, outside text panel, within scene. Tovan left, no full body/avatar substitution in dialogue. Only show authorized current interlocutor(s) for actual narrative state.",
+        "No flip, stretching, redraw or automatic promotion; use native source 278x278 for larger composition when appropriate; use 128x128 export for existing portrait slot. Check 410x502 actual layout, size, safe areas and text readability in A20.",
+        "RB11 must resolve character ID against actual story state: Edris at opening, Fen only when narrative state confirms appearance; do not substitute one for the other based on appearance. No runtime or canon change here."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source verified by SHA; original crop [1735,49,1978,327], existing left-facing 3/4 view, planar RGB background estimate, Euclidean threshold 13, border-connected background removal, isolated flecks under 3 pixels removed, binary alpha and transparent padding to 278×278, opaque pixels 29220. LANCZOS 128×128. Five unique Drive files verified by metadata SHA, bytes and parent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Static identity: retained opaque source RGB unmodified; no generated art, no changed pose or expression. Inspected both exports on dark/light backgrounds. This is a new cropped derivative of existing turnaround, not a new master or owner-approved portrait.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Actual dialogue size, layout and facing with Tovan at 410×502 not yet tested in Studio. Evidence is diagnostic, not a game screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 owns integration and exact speaker mapping.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Both records reference the same QA PNG intentionally; unique file count 5. No duplicated upload.",
+        "Requests #46–48 are general gameplay observations without exact asset revision/SHA; no fabricated correction_links. Keep issues open pending actual Studio verification and owner review."
+      ]
+    },
+    {
+      "record_id": "RB01:Fen:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Fen:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Fen — retrato neutral sin fondo para diálogo A20",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/fen-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "51845fefc406aa0a813c61dba0600421afa5c378e5b4d237960e6c5656ae2922",
+          "bytes": 19359,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/fen-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "86af11b84c5e328c941b4399e822a665aeadf620016929bd27c545311c4ef737",
+          "bytes": 67807,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            278,
+            278
+          ],
+          "derived_from": [
+            "design/npcs/fen-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png",
+          "sha256": "319bf4801fc38499db4a83bbc600fbdfcb12688760e10ab86a470bca0f1ed87d",
+          "bytes": 64541,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05:Fen:turnaround",
+          "revision": "existing",
+          "relation": "Exact source design/npcs/fen-turnaround-360.png SHA256 2c1b2ead628025216bc8c398bf88cf0c39247cff56a6a84ea450d05c4c1cf664; verified locally, source unchanged."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #47 / GitHub Issue #177"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #48 / GitHub Issue #178"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #46 / GitHub Issue #176"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/DELIVERY_PROTOCOL.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Use transparent portrait facing left, right of Tovan, outside text panel, within scene. Tovan left, no full body/avatar substitution in dialogue. Only show authorized current interlocutor(s) for actual narrative state.",
+        "No flip, stretching, redraw or automatic promotion; use native source 278x278 for larger composition when appropriate; use 128x128 export for existing portrait slot. Check 410x502 actual layout, size, safe areas and text readability in A20.",
+        "RB11 must resolve character ID against actual story state: Edris at opening, Fen only when narrative state confirms appearance; do not substitute one for the other based on appearance. No runtime or canon change here."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source verified by SHA; original crop [1815,95,2058,337], existing left-facing 3/4 view, planar RGB background estimate, Euclidean threshold 13, border-connected background removal, isolated flecks under 3 pixels removed, binary alpha and transparent padding to 278×278, opaque pixels 25673. LANCZOS 128×128. Five unique Drive files verified by metadata SHA, bytes and parent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Static identity: retained opaque source RGB unmodified; no generated art, no changed pose or expression. Inspected both exports on dark/light backgrounds. This is a new cropped derivative of existing turnaround, not a new master or owner-approved portrait.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Actual dialogue size, layout and facing with Tovan at 410×502 not yet tested in Studio. Evidence is diagnostic, not a game screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/npcs/a20-portrait-candidates-v001/a20-edris-fen-dialogue-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 owns integration and exact speaker mapping.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Both records reference the same QA PNG intentionally; unique file count 5. No duplicated upload.",
+        "Requests #46–48 are general gameplay observations without exact asset revision/SHA; no fabricated correction_links. Keep issues open pending actual Studio verification and owner review."
+      ]
     }
   ]
 }
