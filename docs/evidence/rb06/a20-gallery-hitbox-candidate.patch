@@ -1,0 +1,22 @@
+diff --git a/tools/nexus-studio/static/a20-quest.js b/tools/nexus-studio/static/a20-quest.js
+--- a/tools/nexus-studio/static/a20-quest.js
++++ b/tools/nexus-studio/static/a20-quest.js
+@@ -105,3 +105,3 @@
+     else{controls=`<div class="a20-options">${choices}</div>${state.choice?`<button class="a20-primary" data-a20-confirm ${state.busy?"disabled":""}>${state.busy?"Guardando…":`Confirmar · ${escape(names[state.choice])}`}</button>`:""}${stage==="CHECKPOINT"?`<p class="a20-end-note">Checkpoint persistido · condición ${s.tovan_condition}/100 · reserva ${s.reserve}</p>`:""}`;}
+-    const shownPulse=state.showResult?state.result?.event?.battle_event?.pulse:s?.battle?.pulse,scene=revealCard?"La Hilandera":sceneTitle(s),stageName=revealCard?"REVELACIÓN":s?.stage==="COMBAT"?`FASE ${Math.min(shownPulse||1,5)} / 5`:s?.stage==="ENDING"?"DESENLACE":s?.stage==="RESCUE"?"RESCATE OPCIONAL":s?.stage==="CHECKPOINT"?"PUNTO SEGURO":s?.stage==="END"?"EPÍLOGO":s?.stage==="REVEAL"?"REVELACIÓN":"EXPLORACIÓN",dialogue=dialogueFor(s),mode=revealCard?"reveal":state.showResult?"result":dialogue?"dialogue":choices?"decision":"read";
++    const shownPulse=state.showResult?state.result?.event?.battle_event?.pulse:s?.battle?.pulse,scene=revealCard?"La Hilandera":sceneTitle(s),stageName=revealCard?"REVELACIÓN":s?.stage==="COMBAT"?`FASE ${Math.min(shownPulse||1,5)} / 5`:s?.stage==="ENDING"?"DESENLACE":s?.stage==="RESCUE"?"RESCATE OPCIONAL":s?.stage==="CHECKPOINT"?"PUNTO SEGURO":s?.stage==="END"?"EPÍLOGO":s?.stage==="REVEAL"?"REVELACIÓN":"EXPLORACIÓN",decisionScreen=!!s&&!state.unconfirmed&&!revealCard&&!state.showResult&&lastPage&&stage!=="END"&&possible().length>0,dialogue=decisionScreen?null:dialogueFor(s),mode=revealCard?"reveal":state.showResult?"result":decisionScreen||state.unconfirmed?"decision":dialogue?"dialogue":"read";
+     const storyPanel=revealCard?`<div class="a20-reveal-overlay"><p>Tovan vio primero las patas.</p><button class="a20-primary" data-a20-reveal-continue>Continuar</button></div>`:`<div class="a20-story-panel"><h2>${escape(scene)}</h2>${dialogue?`<span class="a20-dialogue-speaker">${escape(dialogue.speaker)}</span>`:""}<p>${escape(state.showResult?resultCopy():story)}</p>${parts.length>1&&!state.showResult?`<small>${state.page+1} / ${parts.length}</small>`:""}${state.error?`<p class="a20-error" role="alert">${escape(state.error)}</p>`:""}<div class="a20-control-stack">${controls}</div></div>`;
+diff --git a/tools/nexus-studio/static/app.css b/tools/nexus-studio/static/app.css
+--- a/tools/nexus-studio/static/app.css
++++ b/tools/nexus-studio/static/app.css
+@@ -374,3 +374,10 @@
+ .a20-device[data-mode=reveal] .a20-reveal-overlay{position:absolute;z-index:4;left:18px;right:18px;bottom:12px;display:grid;gap:8px;padding:12px 14px 14px;border:1px solid #d5bd8270;border-radius:10px;background:linear-gradient(180deg,#0b0e0ed9,#0b0e0ef5);color:#fff3d6}
+ .a20-device[data-mode=reveal] .a20-reveal-overlay p{margin:0;font:28px/1.12 Georgia,serif;text-shadow:0 1px 3px #000}
+ .a20-device[data-mode=reveal] .a20-reveal-overlay .a20-primary{min-height:88px;font-size:18px}
++
++/* Decision controls are two rows at Watch size. Reading retains the transparent bust. */
++.a20-device[data-mode=decision] .a20-control-stack{grid-template-columns:1fr 1fr}
++.a20-device[data-mode=decision] .a20-options{display:contents}
++.a20-device[data-mode=decision] .a20-small-control{grid-column:auto}
++.a20-device[data-mode=decision] .a20-primary{grid-column:auto}
++.a20-device[data-mode=decision] .a20-control-stack:not(:has(>[data-a20-confirm])) .a20-small-control,.a20-device[data-mode=decision] .a20-control-stack:not(:has([data-a20-page])) > .a20-primary{grid-column:1/-1}
