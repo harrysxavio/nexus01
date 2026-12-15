@@ -1,0 +1,109 @@
+{
+  "schema": "rb04-support-depth-review-v001",
+  "revision": "v001",
+  "effect_id": "G02",
+  "scope": "presentation composition candidate, no new skill, no runtime authorization",
+  "source": {
+    "path": "design/effects/v003/G02/G02_atlas.png",
+    "sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92"
+  },
+  "reference_context": {
+    "camera": "CONTEXTO v004",
+    "canvas": [
+      410,
+      502
+    ],
+    "viewport": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "ground_anchor": [
+      104,
+      274
+    ],
+    "pivot": [
+      96,
+      174
+    ],
+    "origin": [
+      8,
+      100
+    ],
+    "actor_pose": "exact static base-v014 at scale 2",
+    "enemy_pose": "K0 v003",
+    "active_pose_verified": false
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/support-depth-v001/G02_before_after.gif",
+      "role": "preview",
+      "sha256": "0f3de3a2688ead8878e19ef5925a1f8ac224efdc9bc253c255bd1cd1f9d5b812",
+      "bytes": 6169210,
+      "dimensions": [
+        820,
+        534
+      ],
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/G02_candidate_410x502.gif",
+      "role": "preview",
+      "sha256": "33f569a4406f85770c8a1ffa24886e70e3d9ebfa4b9809d52c7a4c0de7fcbecf",
+      "bytes": 1874679,
+      "dimensions": [
+        410,
+        502
+      ],
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/G02_comparison_peak.png",
+      "role": "evidence",
+      "sha256": "534a583ffad014606eb327bda3bcdcd21070e04ef8fd4532d657bde08ffff3c1",
+      "bytes": 490400,
+      "dimensions": [
+        820,
+        534
+      ],
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/G02_depth_qa.json",
+      "role": "test",
+      "sha256": "40fbec2be14cbdb35ce763847accaa91210060ddf3feb6738e1c1cb5410f643f",
+      "bytes": 6864,
+      "remote_metadata_sha_match": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/compose_heal.py",
+      "role": "code",
+      "sha256": "18c2cf317ad73235132056820d24252cf2b1a63f583d6caaf72f6c5c92fe4544",
+      "bytes": 6743,
+      "remote_metadata_sha_match": true
+    }
+  ],
+  "qa": {
+    "source_sha_match": 4,
+    "frames": 18,
+    "duration_ms": 1900,
+    "baseline_frames_outside": 16,
+    "baseline_frames_head_changed": 13,
+    "candidate_outside_pixel_frames": 0,
+    "candidate_head_changed_pixel_frames": 0,
+    "timing_helper_checks": 104,
+    "scope": "offline exact RGBA compositing before GIF quantization, real source metadata with synthetic receipt fixtures",
+    "visual_lock": "NOT_VERIFIED",
+    "perceptual": "pending",
+    "runtime": "NOT_VERIFIED",
+    "hardware": "NOT_VERIFIED"
+  },
+  "approval": "pending candidate presentation",
+  "production": {
+    "exported": true,
+    "integrated": false,
+    "blocked": true,
+    "blocker": "RB11 review active pose and presentation integration; RB07 confirms sequence, RB06 confirms receipt; no automatic authorization"
+  }
+}
