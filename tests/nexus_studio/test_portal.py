@@ -198,6 +198,38 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         listing=json.loads(self.call("/api/v1/assets")[1])["assets"]
         self.assertEqual(len(listing),7)
 
+    def test_character_review_can_serve_a_hash_pinned_private_candidate(self):
+        source = ROOT / "docs/evidence/review-center-identity-pending-390x844.png"
+        raw = source.read_bytes()
+        relative = "mvp-assets/tovan-portrait-v002/test-candidate.png"
+        target = self.data / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        dimensions = [int.from_bytes(raw[16:20], "big"), int.from_bytes(raw[20:24], "big")]
+        manifest_path = self.data / "character-review.json"
+        manifest_path.write_text(json.dumps({
+            "schema": "rb11-character-review-sprite-first-v001",
+            "characters": [{"key": "tovan", "name": "Tovan", "assets": ["private-candidate"]}],
+            "assets": {"private-candidate": {
+                "id": "rb11:portrait:test-private-candidate", "label": "Test candidate",
+                "path": relative, "sha256": digest, "bytes": len(raw),
+                "dimensions": dimensions, "format": "PNG", "kind": "portrait_expression_candidate",
+                "status": "candidate_pending_owner_review", "revision": "v002",
+                "visual_lock": "NOT_VERIFIED", "approval": "not_integrated"
+            }}
+        }), encoding="utf-8")
+        self.app.character_review_manifest_path = manifest_path
+        manifest = self.app.character_review_manifest()
+        candidate = manifest["assets"]["private-candidate"]
+        self.assertTrue(candidate["available"])
+        self.assertEqual(candidate["sha256"], digest)
+        self.assertTrue(candidate["url"].endswith("/api/v1/game-assets/character-review-private-candidate"))
+        status, body, content_type, _ = self.call(candidate["url"].removeprefix("/studio"))
+        self.assertEqual(status, 200)
+        self.assertEqual(content_type, "image/png")
+        self.assertEqual(hashlib.sha256(body).hexdigest(), digest)
+
     def test_owner_can_record_comment_and_status_without_changing_asset(self):
         asset=self.assets[1]
         original=(self.package/asset["file"]).read_bytes()

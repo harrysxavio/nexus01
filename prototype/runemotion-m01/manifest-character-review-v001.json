@@ -5,7 +5,11 @@
     "tovan_manifest_commit": "8192a3eb6c10925ea36a2e62c80f504064181cb8",
     "a01_npc_manifest": "design/npcs/rb05-a01-neutral-portraits-v001.json",
     "a01_npc_manifest_commit": "6e4a9c9effdc01feadd538300598ddbb2e49d6e9",
-    "related_prs": [53, 59, 61],
+    "related_prs": [
+      53,
+      59,
+      61
+    ],
     "visual_review_pr": 63
   },
   "characters": [
@@ -14,21 +18,56 @@
       "name": "Tovan",
       "identity": "Ursak · Bambu · Raider",
       "identity_state": "confirmed_reference",
-      "assets": ["tovan-neutral-master", "tovan-neutral-export", "tovan-pose-qa"]
+      "assets": [
+        "tovan-neutral-master",
+        "tovan-neutral-export",
+        "tovan-pose-qa",
+        "tovan-curiosity-v002",
+        "tovan-determined-v003",
+        "tovan-dialogue-neutral-alpha-v001"
+      ]
     },
     {
       "key": "maela",
       "name": "Maela",
       "identity": "Ruvani · posadera · identidad candidata adulta",
       "identity_state": "pending_RB03_and_owner",
-      "assets": ["maela-neutral-candidate-master", "maela-neutral-128"]
+      "assets": [
+        "maela-neutral-candidate-master",
+        "maela-neutral-128",
+        "maela-dialogue-neutral-alpha-v001",
+        "maela-dialogue-cordial-alpha-v001",
+        "maela-dialogue-seria-alpha-v001"
+      ]
     },
     {
       "key": "ivar",
       "name": "Ivar",
       "identity": "Talmeri · viajero · identidad candidata adulta",
       "identity_state": "pending_RB03_and_owner",
-      "assets": ["ivar-neutral-candidate-master", "ivar-neutral-128"]
+      "assets": [
+        "ivar-neutral-candidate-master",
+        "ivar-neutral-128",
+        "ivar-dialogue-neutral-alpha-candidate-v001"
+      ]
+    },
+    {
+      "key": "edris",
+      "name": "Edris",
+      "identity": "Ruvani · interlocutor A20",
+      "identity_state": "PR #183 · Visual Lock PASS; percepción e integración pendientes",
+      "assets": [
+        "edris-dialogue-neutral-alpha-v001"
+      ]
+    },
+    {
+      "key": "fen",
+      "name": "Fen",
+      "identity": "nutria · voz encontrada A20",
+      "identity_state": "PR #183 · Visual Lock PASS; percepción e integración pendientes",
+      "assets": [
+        "fen-dialogue-neutral-alpha-v001"
+      ]
     }
   ],
   "assets": {
@@ -38,7 +77,10 @@
       "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
       "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2",
       "bytes": 1986105,
-      "dimensions": [1254, 1254],
+      "dimensions": [
+        1254,
+        1254
+      ],
       "format": "PNG",
       "kind": "portrait_master",
       "status": "approved_master",
@@ -51,7 +93,10 @@
       "path": "design/characters/ursak/bambu/tovan/portraits/candidates/sprite-first-v001/tovan-portrait-neutral-128-candidate.png",
       "sha256": "29e9fc4bb5f5481f36bf91a9f5e00abe24a52c3d7d889634e36e8265729c0826",
       "bytes": 30988,
-      "dimensions": [128, 128],
+      "dimensions": [
+        128,
+        128
+      ],
       "format": "PNG",
       "kind": "portrait_export_candidate",
       "status": "candidate_pending_technical_identity_QA",
@@ -64,12 +109,81 @@
       "path": "design/characters/ursak/bambu/tovan/qa/sprite-first-v001/tovan-existing-poses-review.png",
       "sha256": "fdc926ae28cdcee4f3ae5f866e12de6da8ea6ece9372969723eea1d0b3d83e26",
       "bytes": 341826,
-      "dimensions": [1100, 1995],
+      "dimensions": [
+        1100,
+        1995
+      ],
       "format": "PNG",
       "kind": "pose_qa_sheet",
       "status": "qa_evidence_static_not_approval",
       "source_pr": 53,
       "approval": "does_not_certify_motion"
+    },
+    "tovan-curiosity-v002": {
+      "id": "rb11:portrait:tovan-curiosity-v002",
+      "label": "Tovan · curiosidad contenida · candidato v002",
+      "path": "mvp-assets/tovan-portrait-v002/tovan-curious-v002.png",
+      "sha256": "c9644d71144f679ea8e7b1bbc761281bfe16e58dc28facb8271ab54f62618118",
+      "bytes": 1968965,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "PNG",
+      "kind": "portrait_expression_candidate",
+      "status": "candidate_pending_owner_review",
+      "revision": "v002",
+      "visual_lock": "NOT_VERIFIED",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Expresión de curiosidad contenida: ojos levemente más abiertos, cejas sutilmente elevadas y boca apenas entreabierta. Mantener encuadre, identidad, pelaje, vestuario y paleta.",
+      "approval": "pending_owner_art_review; not_runtime; not_integrated",
+      "source": "Codex ImageGen · edición desde el maestro neutral aprobado",
+      "comparison_artifact": {
+        "path": "mvp-assets/tovan-portrait-v002/tovan-curious-v002-comparison.png",
+        "sha256": "d394494478edfffab25f811cc57e87c658b4e4efd7d6f34d619925d9a5858682",
+        "dimensions": [
+          1040,
+          820
+        ],
+        "role": "side-by-side QA comparison; not a runtime portrait"
+      }
+    },
+    "tovan-determined-v003": {
+      "id": "rb11:portrait:tovan-determined-v003",
+      "label": "Tovan · determinación contenida · candidato v003",
+      "path": "mvp-assets/tovan-portrait-v002/tovan-determined-v003.png",
+      "sha256": "f713f057f1abc1847bc3ebc8e178c114065c9acfdc590f8c76e132abad05a6cf",
+      "bytes": 2005952,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "PNG",
+      "kind": "portrait_expression_candidate",
+      "status": "candidate_pending_owner_review",
+      "revision": "v003",
+      "visual_lock": "NOT_VERIFIED",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Expresión de determinación calmada antes de entrar a la cámara A20. Mantener encuadre, identidad, pelaje, vestuario y paleta.",
+      "approval": "pending_owner_art_review; not_runtime; not_integrated",
+      "source": "Codex ImageGen · edición desde el maestro neutral aprobado",
+      "comparison_artifact": {
+        "path": "mvp-assets/tovan-portrait-v002/tovan-determined-v003-comparison.png",
+        "sha256": "3c3941fa431f31fc974a5b37ea6aee982ab1464bed8070de0c27823e22283d2",
+        "dimensions": [
+          1040,
+          820
+        ],
+        "role": "side-by-side QA comparison; not a runtime portrait"
+      }
     },
     "tovan-curiosity-board": {
       "id": "rb11:portrait:tovan-curiosity-board",
@@ -77,7 +191,10 @@
       "path": "design/characters/ursak/bambu/tovan/portraits/candidates/visual-lock-v001/tovan-curiosity-review-v001.png",
       "sha256": "f3a2337a4f96b10a99a2190da52299a3d7e12e2f4a81ec32e79098b732389a6b",
       "bytes": 2419834,
-      "dimensions": [1448, 1086],
+      "dimensions": [
+        1448,
+        1086
+      ],
       "format": "PNG",
       "kind": "expression_review_board",
       "status": "review_evidence_not_validated_expression_asset",
@@ -90,7 +207,10 @@
       "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png",
       "sha256": "d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
       "bytes": 1011462,
-      "dimensions": [887, 887],
+      "dimensions": [
+        887,
+        887
+      ],
       "format": "PNG",
       "kind": "portrait_master_candidate",
       "status": "candidate_identity_and_owner_review_pending",
@@ -103,7 +223,10 @@
       "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-128-candidate-v001.png",
       "sha256": "8684fb9d454638d6ac861592c5cb5629d44ed3c087781ef2093af2fd04ba3984",
       "bytes": 29143,
-      "dimensions": [128, 128],
+      "dimensions": [
+        128,
+        128
+      ],
       "format": "PNG",
       "kind": "portrait_review_export",
       "status": "candidate_derived_from_unapproved_master",
@@ -116,7 +239,10 @@
       "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png",
       "sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc",
       "bytes": 1020817,
-      "dimensions": [887, 887],
+      "dimensions": [
+        887,
+        887
+      ],
       "format": "PNG",
       "kind": "portrait_master_candidate",
       "status": "candidate_identity_and_owner_review_pending",
@@ -129,7 +255,10 @@
       "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-128-candidate-v001.png",
       "sha256": "73689269b2c5e54447980d4b1acaacd5caeb6ee3ae93a70171e992f702d1473e",
       "bytes": 29662,
-      "dimensions": [128, 128],
+      "dimensions": [
+        128,
+        128
+      ],
       "format": "PNG",
       "kind": "portrait_review_export",
       "status": "candidate_derived_from_unapproved_master",
@@ -142,7 +271,10 @@
       "path": "design/npcs/a01-portrait-candidates-v001/a01-portrait-comparison-v001.png",
       "sha256": "c90141f3821fb6420dacfd25e9b7c187bdbe0f1880f6b62d9bb12a141c888c5d",
       "bytes": 121019,
-      "dimensions": [792, 294],
+      "dimensions": [
+        792,
+        294
+      ],
       "format": "PNG",
       "kind": "qa_comparison_sheet",
       "status": "review_evidence_not_art_approval",
@@ -155,12 +287,179 @@
       "path": "design/npcs/a01-portrait-candidates-v001/a01-posada-portraits-review-410x502-v001.png",
       "sha256": "9749f588b321bf28b1dc4b6c6193e7cd21acc29f414ac9e0be1ff2a9148efcb6",
       "bytes": 348713,
-      "dimensions": [410, 502],
+      "dimensions": [
+        410,
+        502
+      ],
       "format": "PNG",
       "kind": "scene_context_qa_preview",
       "status": "review_evidence_not_runtime_scene",
       "source_pr": 59,
       "approval": "diagnostic_overlay; not_final_UI_or_scene_integration"
+    },
+    "tovan-dialogue-neutral-alpha-v001": {
+      "id": "rb11:portrait:tovan-dialogue-neutral-alpha-v001",
+      "label": "Tovan · retrato neutral transparente para diálogo · candidato v001",
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-v001.png",
+      "sha256": "da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f",
+      "bytes": 1549013,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 173,
+      "visual_lock": "PASS",
+      "master": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png",
+        "revision": "approved neutral portrait master",
+        "sha256": "06a5e7b35bf7b0847e8b1bcec23e2a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      },
+      "requested_change": "Recorte transparente del maestro neutral para mostrar al hablante sobre el escenario sin avatar circular ni tarjeta.",
+      "approval": "RB01 static Visual Lock PASS; owner perceptual review and integration approval pending; candidate only",
+      "source": "PR #173 · método RGB preservado con alfa binario, recorte no generativo",
+      "comparison_artifact": {
+        "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-qa-410x502-v001.png",
+        "sha256": "4449e443151ce7a082749c221e9c109af16af8889b30841331406d73d17aa207",
+        "role": "QA comparison; not runtime art"
+      }
+    },
+    "maela-dialogue-neutral-alpha-v001": {
+      "id": "rb11:portrait:maela-dialogue-neutral-alpha-v001",
+      "label": "Maela · busto neutral transparente · candidato PR #191",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "c26fa7bdfd96b5c16dc30097f70e08c53528059438d5a0821d623be2b0878fcd",
+      "bytes": 888329,
+      "dimensions": [
+        887,
+        887
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 191,
+      "visual_lock": "PASS",
+      "approval": "candidate only; owner perceptual approval and runtime integration pending",
+      "master": {
+        "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png",
+        "sha256": "d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
+        "revision": "approved source exact SHA; derivative remains candidate"
+      },
+      "requested_change": "Preserve approved source pixels; derive transparent bust for dialogue placement only. No redraw, new expression, flip, or master replacement."
+    },
+    "maela-dialogue-cordial-alpha-v001": {
+      "id": "rb11:portrait:maela-dialogue-cordial-alpha-v001",
+      "label": "Maela · busto cordial transparente · candidato PR #191",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-cordial-alpha-source-v001.png",
+      "sha256": "27d03db2ab117be489d1d686a56e05ec167ee65d895b93354e42603b695aebea",
+      "bytes": 888073,
+      "dimensions": [
+        887,
+        887
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 191,
+      "visual_lock": "PASS",
+      "approval": "candidate only; owner perceptual approval and runtime integration pending",
+      "master": {
+        "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-neutral-alpha-source-v001.png",
+        "sha256": "c26fa7bdfd96b5c16dc30097f70e08c53528059438d5a0821d623be2b0878fcd",
+        "revision": "approved source exact SHA; derivative remains candidate"
+      },
+      "requested_change": "Preserve approved source pixels; derive transparent bust for dialogue placement only. No redraw, new expression, flip, or master replacement."
+    },
+    "maela-dialogue-seria-alpha-v001": {
+      "id": "rb11:portrait:maela-dialogue-seria-alpha-v001",
+      "label": "Maela · busto serio transparente · candidato PR #191",
+      "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-seria-alpha-source-v001.png",
+      "sha256": "27f245f417a94087d1a3fdd2b9245df5330da59e0fd6bb50ad1a406f72ded160",
+      "bytes": 887702,
+      "dimensions": [
+        887,
+        887
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 191,
+      "visual_lock": "PASS",
+      "approval": "candidate only; owner perceptual approval and runtime integration pending",
+      "master": {
+        "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-neutral-alpha-source-v001.png",
+        "sha256": "c26fa7bdfd96b5c16dc30097f70e08c53528059438d5a0821d623be2b0878fcd",
+        "revision": "approved source exact SHA; derivative remains candidate"
+      },
+      "requested_change": "Preserve approved source pixels; derive transparent bust for dialogue placement only. No redraw, new expression, flip, or master replacement."
+    },
+    "edris-dialogue-neutral-alpha-v001": {
+      "id": "rb11:portrait:edris-dialogue-neutral-alpha-v001",
+      "label": "Edris · busto neutral transparente · candidato PR #183",
+      "path": "design/npcs/a20-portrait-candidates-v001/edris-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "0d55a9b8f2e80c38d3704d239e8f08dda59c964b5b26f020caefd5712782ab93",
+      "bytes": 82835,
+      "dimensions": [
+        278,
+        278
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 183,
+      "visual_lock": "PASS",
+      "approval": "candidate only; owner perceptual approval and runtime integration pending",
+      "requested_change": "Preserve approved source pixels; derive transparent bust for dialogue placement only. No redraw, new expression, flip, or master replacement."
+    },
+    "fen-dialogue-neutral-alpha-v001": {
+      "id": "rb11:portrait:fen-dialogue-neutral-alpha-v001",
+      "label": "Fen · busto neutral transparente · candidato PR #183",
+      "path": "design/npcs/a20-portrait-candidates-v001/fen-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "86af11b84c5e328c941b4399e822a665aeadf620016929bd27c545311c4ef737",
+      "bytes": 67807,
+      "dimensions": [
+        278,
+        278
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_perceptual_and_integration_review",
+      "revision": "v001",
+      "source_pr": 183,
+      "visual_lock": "PASS",
+      "approval": "candidate only; owner perceptual approval and runtime integration pending",
+      "requested_change": "Preserve approved source pixels; derive transparent bust for dialogue placement only. No redraw, new expression, flip, or master replacement."
+    },
+    "ivar-dialogue-neutral-alpha-candidate-v001": {
+      "id": "rb11:portrait:ivar-dialogue-neutral-alpha-v001",
+      "label": "Ivar · busto neutral transparente · candidato PR #193",
+      "path": "design/npcs/a01-portrait-candidates-v001/ivar-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "2ef4c8317476423955b13c8f7e21ec66bdf071bef8503b5f0ea715a90c66d0ad",
+      "bytes": 952066,
+      "dimensions": [
+        887,
+        887
+      ],
+      "format": "PNG",
+      "kind": "dialogue_portrait_candidate",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "revision": "v001",
+      "visual_lock": "PASS",
+      "approval": "candidate only; no inherited approval; owner perceptual and runtime integration pending",
+      "master": {
+        "path": "design/npcs/a01-portrait-candidates-v001/ivar-portrait-neutral-master-candidate-v001.png",
+        "revision": "PR #59 exact owner-approved master",
+        "sha256": "41a1cc6df88c07f61c2ad1450a2d467eaa4ea4dad1d9dabf086b044d99069adc"
+      },
+      "requested_change": "PR #193 transparent cutout from the exact owner-approved neutral master. Preserve framing, pixels, scale and right-facing orientation; do not mirror. No expression change.",
+      "source_pr": 193
     }
   }
 }

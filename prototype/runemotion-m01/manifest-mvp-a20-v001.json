@@ -418,6 +418,96 @@
         384
       ],
       "role": "full-body stage cutout derived from pinned turnaround; candidate perceptual review required"
+    },
+    "tovanDialoguePortrait": {
+      "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-v001.png",
+      "sha256": "da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "role": "RB01 PR #173 transparent dialogue portrait; identity lock PASS; perception and integration candidate",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "source_master_sha256": "06a5e7b35bf7b0847e8b1bcec23e2a97e549d1a2c0555cd4f7b9c210ff146ad2"
+    },
+    "hilanderaBattleSequenceV002": {
+      "path": "mvp-assets/hilandera-attack-v001/hilandera-lunge-sequence-v002.png",
+      "sha256": "a62273b90ee33f54e02142cbfede4fb1ecd777f8e78b49b8b8034766e4022518",
+      "dimensions": [
+        672,
+        192
+      ],
+      "cell": [
+        224,
+        192
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "frames": 3,
+      "sequence": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "frame_durations_ms": [
+        180,
+        100,
+        140,
+        120,
+        220
+      ],
+      "cycle_ms": 760,
+      "pivot": [
+        112,
+        166
+      ],
+      "anchor": [
+        294,
+        246
+      ],
+      "scale": 1,
+      "role": "attack sequence candidate for isolated A20 prototype; Visual Lock NOT_VERIFIED",
+      "status": "candidate_pending_visual_lock_and_perceptual_review",
+      "source_master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1"
+    },
+    "edrisDialoguePortrait": {
+      "path": "design/npcs/a20-portrait-candidates-v001/edris-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "0d55a9b8f2e80c38d3704d239e8f08dda59c964b5b26f020caefd5712782ab93",
+      "dimensions": [
+        278,
+        278
+      ],
+      "role": "PR #183 transparent dialogue bust candidate; identity QA PASS; owner perception and runtime integration pending",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "source_master_sha256": "c1cc9ea765711a9ba3ad98341e93b9a60e680ace09fd428cc51cdeeb7aa63f52"
+    },
+    "fenDialoguePortrait": {
+      "path": "design/npcs/a20-portrait-candidates-v001/fen-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "86af11b84c5e328c941b4399e822a665aeadf620016929bd27c545311c4ef737",
+      "dimensions": [
+        278,
+        278
+      ],
+      "role": "PR #183 transparent dialogue bust candidate; identity QA PASS; owner perception and runtime integration pending",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "source_master_sha256": "2c1b2ead628025216bc8c398bf88cf0c39247cff56a6a84ea450d05c4c1cf664"
+    },
+    "hilanderaApprovedRevealV001": {
+      "path": "design/enemies/hilandera-reveal-v001-watch-410x502.png",
+      "sha256": "4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "Exact owner-approved PR #190/#192 S03 reveal illustration; one-time narrative presentation only, not combat pose or attack",
+      "status": "owner_art_approved_identity_review_and_runtime_integration_pending",
+      "source_pr": 192,
+      "master_path": "design/enemies/hilandera-reveal-v001-master.png",
+      "master_sha256": "b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6"
     }
   },
   "composition": {

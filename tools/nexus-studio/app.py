@@ -348,9 +348,11 @@ class StudioApplication:
                              if value.get("id") == asset_id), None)
                 if item is None:
                     return None
+                source_path = item["path"]
                 return {"id": asset_id, "label": item["label"], "name": Path(item["path"]).name,
-                        "sha256": item["sha256"], "source_path": item["path"], "source": "drive",
-                        "version": f"PR #{item['source_pr']}", "status": item["status"],
+                        "sha256": item["sha256"], "source_path": source_path,
+                        "source": "private_candidate" if source_path.startswith("mvp-assets/") else "drive",
+                        "version": item.get("revision") or f"PR #{item['source_pr']}", "status": item["status"],
                         "resource_type": "image", "category": item["kind"]}
             except (OSError, KeyError, ValueError, TypeError):
                 return None
@@ -487,8 +489,9 @@ class StudioApplication:
             source = asset.get("path")
             if not isinstance(source, str) or not source or source.startswith("/") or "\\" in source:
                 return None
-            target = (self.drive_root / source).resolve()
-            if not target.is_relative_to(self.drive_root) or not target.is_file():
+            root = self.data_dir if source.startswith("mvp-assets/") else self.drive_root
+            target = (root / source).resolve()
+            if not target.is_relative_to(root) or not target.is_file():
                 return None
             if target.stat().st_size != asset.get("bytes"):
                 return None

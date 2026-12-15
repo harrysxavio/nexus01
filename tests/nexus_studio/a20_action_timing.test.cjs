@@ -135,7 +135,7 @@ function probeEffectLifetime(source, effect, assetKey, times) {
   }]));
   // The frontal layer shares G01's clock. No pixel-approval inference from this stub.
   state.images.g01Front={key:"g01Front",width:960,height:480};
-  state.snapshot={location:"C",scene_id:"A20.S04",tovan_condition:70,hilandera_condition:100,facts:[]};
+  state.snapshot={location:"C",scene_id:"A20.S04",stage:"COMBAT",tovan_condition:70,hilandera_condition:100,facts:[]};
   state.showResult=true;
   state.effectStartedAt=0;
   state.result={event:{battle_event:{raider_action:"defend",body_cues:[]},effect_cues:[effect]}};
