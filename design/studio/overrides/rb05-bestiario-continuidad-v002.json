@@ -1834,6 +1834,156 @@
         "Nearest resize 244×142 nominal .58, registered offset (3,16), reference bbox [13,38,242,148). No per-view width normalization or new pivot.",
         "V08 K0 approved unchanged. No gait, attack or runtime integration. A10 situational behavior preserved."
       ]
+    },
+    {
+      "record_id": "RB05-055:entry-suspension-s01:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Hilandera Negra — S01 suspensión, clave parcial de entrada",
+      "revision": "entry-suspension-s01-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "suspension-pose",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-suspension-s01-v001.png",
+          "bytes": 39914,
+          "sha256": "c2fe7ada2ef38245c2646ce5e1cbb524f0da288db83738c3c5cd1b3df13dbfc4",
+          "dimensions": [
+            224,
+            192
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "review-2x",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-suspension-comparativa-v001.png",
+          "bytes": 75886,
+          "sha256": "01561b77d4ef6790af672f557379ecba5e856cf28239d12f499d471d51984c71",
+          "dimensions": [
+            960,
+            545
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "suspension-pose"
+          ]
+        },
+        {
+          "artifact_id": "review-native",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-suspension-qa-nativa-v001.png",
+          "bytes": 47138,
+          "sha256": "31cb3de7829d842cef16c1db3b7f7e2a9d7786dfb9c3dcc4295bcc5a12e2d040",
+          "dimensions": [
+            480,
+            246
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "suspension-pose"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "K0-v003",
+          "relation": "Exact K0 SHA 2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1; original turnaround immutable; no rejected K1/K2 reuse"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/251",
+          "section": "Request #90; RB11 commission 7739378345; RB05 ACK 7744380126"
+        }
+      ],
+      "acceptance_criteria": [
+        "Maintain original 224×192 cell and nominal scale 1; no stretching, no redraw of face/abdomen.",
+        "Review the six articulated visible distal segments and joins at native size; do not infer occluded roots or reuse as attack.",
+        "RB08 and RB07 review distinct suspension/grounded threat keys and verify actual silk anchor, camera clearance and contact before sequencing. Do not offer owner-ready or integrate premature atlas."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
+            }
+          ],
+          "scope": "3/3 unique Drive PNGs read back byte-exact; decoded dimensions, binary alpha, transparent borders, one 8-connected foreground component; source K0 exact."
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
+            }
+          ],
+          "scope": "Static identity only: region y<110 and 2745 original opaque face/fang pixels exact, six distal segments locally articulated without resizing, source anatomy/style retained in torso. Hidden roots and joint continuity are not certified."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
+            }
+          ],
+          "scope": "RB05 static comparison at 1x/2x shows distinct folded-leg suspension silhouette. Visible joint edges require RB08/RB07 independent review. No owner-ready, ground-threat, landing or motion acceptance."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Partial S01 pose only; joins review, second complete grounded-threat key, silk attachment and context geometry, sequencing and owner decision pending. Do not substitute K0, animate, or integrate until gates."
+      },
+      "notes": [
+        "Request #90 (issue #251) general gameplay feedback without exact source asset ID/revision/SHA; no fabricated correction_links.",
+        "Method and exact polygons/angles in report. 4069 RGBA changed pixels, diff bbox [23,111,201,174), alpha bbox [26,20,200,158), 14484 opaque. K0 nominal placement is reference only; suspension anchor unverified.",
+        "Two generation trials discarded; no fake artwork board, no lunge atlas re-use or new attack. K0 and H01 unchanged; second key absent."
+      ]
     }
   ]
 }
