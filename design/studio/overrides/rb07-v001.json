@@ -423,6 +423,10 @@
           "kind": "repo_document",
           "locator": ".agents/skills/rune-boy-runemotion-director/SKILL.md",
           "commit": "6042889b377eb9432bae81b82f2dc0bfb7d6412d"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_HILANDERA_PRERREVELACION_GATE_V001.md"
         }
       ],
       "acceptance_criteria": [
@@ -442,9 +446,14 @@
           ]
         },
         "visual_lock": {
-          "state": "not_verified",
-          "scope": "New ImageGen interpretation of approved full reveal; compare partial legs, material and environment independently with RB05, no inherited approval.",
-          "evidence": []
+          "state": "pass",
+          "scope": "RB05 custodian static partial-leg cinematic identity PASS: exact pre-reveal master/native PNG, original turnaround and owner-approved full reveal directly inspected. Segmented overlapping plates, narrow joints, dark material and pointed tips consistent; upper roots and body occluded; no full anatomy/contact, animation, attack or camera-geometry certification. No approval inheritance.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_PRERREVELACION_GATE_V001.md"
+            }
+          ]
         },
         "perceptual": {
           "state": "not_verified",
@@ -464,11 +473,12 @@
         "blocked": true,
         "exported": true,
         "integrated": false,
-        "blocker": "Custodial identity review and separate owner art decision; RB11 exact receipt and two-beat integration; RB03 authorizes second text."
+        "blocker": "Custodial static partial-leg cinematic identity PASS. New owner art decision pending; RB11 exact receipt, RB03 authorized text and two-beat runtime integration/acceptance remain separate."
       },
       "notes": [
         "Issue #250 / owner request #89. Original approved reveal master b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6; original watch 4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811. Both unchanged.",
-        "Cinematic pre-reveal new illustration, not a combat sprite, descent animation or full enemy replacement. Private Drive files published, receipt of new revision not yet recorded in studio-state."
+        "Cinematic pre-reveal new illustration, not a combat sprite, descent animation or full enemy replacement. Private Drive files published, receipt of new revision not yet recorded in studio-state.",
+        "RB05 exact cinematic identity gate complete; 4/4 Drive readback SHA/bytes/dimensions verified, native export reproduced pixel exactly. Owner art decision remains pending; RB11 receipt and integration, RB03 text authority remain separate."
       ]
     }
   ]
