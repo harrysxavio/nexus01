@@ -382,12 +382,25 @@ async def main() -> None:
                 assert await page.locator(".a20-canvas").evaluate("c => (c.dataset.enemyAction || '').startsWith('candidate-lunge-')"), "Persisted Hilandera attack did not play its three-pose candidate sequence."
                 await page.screenshot(path=str(EVIDENCE / "hilandera-attack-mobile.png"), full_page=True)
 
+                # Second combat pulse: observing is not a strike command.
+                await page.locator("[data-a20-result-next]").click()
+                await read_until_choices()
+                await choose("OBSERVE")
+                observed_copy = (await page.locator(".a20-story-panel > p").inner_text()).strip()
+                if not observed_copy.startswith("El Guía observó; la acción de Tovan fue autónoma."):
+                    debug = await page.locator(".a20-device").evaluate("e=>({html:e.outerHTML.slice(0,3000),mode:e.dataset.mode,stage:e.dataset.stage,transition:e.dataset.transitionActive})")
+                    session = await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')")
+                    persisted = await (await page.request.get(base + f"api/v1/a20/quest/sessions/{session}")).json()
+                    raise AssertionError(json.dumps({"copy":observed_copy,"device":debug,"result":persisted.get("result")},ensure_ascii=False))
+                await page.screenshot(path=str(EVIDENCE / "a20-observe-autonomous-action-native.png"))
+
                 assert not errors, "Browser errors: " + "; ".join(errors)
                 (EVIDENCE / "result.json").write_text(json.dumps({
                     "viewport": [442, 932], "device_native": [410, 502], "isolated_database": True,
                     "posada": "persisted mission; approved Watch layout; Maela/Ivar exact candidate portraits with Ivar fallback-safe review state",
                     "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px; target >=88px",
                     "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
+                    "observe": "Guide observation is named separately from the persisted autonomous Raider action",
                     "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
                     "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
                     "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event", "attack_sequence": "three pose candidate",
