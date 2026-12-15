@@ -1565,6 +1565,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/":
             raw = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
             raw = raw.replace("__STUDIO_BASE__", self.app.base_path or "")
+            raw = raw.replace("__BUILD_ID__", self.app.build_id)
             self.send_bytes(HTTPStatus.OK, raw.encode("utf-8"), "text/html; charset=utf-8")
             return
         if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js", "/static/a20-timing.js", "/static/a20-quest.js"}:
