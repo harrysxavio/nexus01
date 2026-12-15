@@ -2005,6 +2005,188 @@
         "Source frame bboxes [17,5,74,108],[14,5,74,108],[13,5,76,108],[10,4,76,108],[11,5,76,108],[13,5,74,108],[17,6,74,108],[18,7,73,108]. T01 all bbox [16,4,74,108] and rows 85+ unchanged. Do not substitute metrics for perception.",
         "Audit 2026-12-15: 28 unique pre-existing artifacts in RB01 override located in official Drive folders, names, sizes and metadata SHA checked; 7 transparent portraits and observe GIF exact SHA present in studio-state 42eb16aa; blocked/historical expression derivatives retained. This is not a new general inventory."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-warm-smile:v001",
+      "resource_id": "RB01:Tovan:dialogue-warm-smile",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — sonrisa cordial, retrato transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-warm-smile-alpha-128-v001.png",
+          "sha256": "ed1d173f39eff14a87f890f6173128bc6ac11e5247655da4152567339da0b7f6",
+          "bytes": 30513,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-warm-smile-alpha-source-v001.png",
+          "sha256": "a7f393a307944209c8caf132ead8c88bc833f9938c62fb7b73d7a1a60cbfd539",
+          "bytes": 1519861,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "expression-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-warm-smile-master-v001.png",
+          "sha256": "1a5df5b1bf4fe007057486cf9c50ceb47f1cc31c3bed9593f391ac7bcbe6c0bf",
+          "bytes": 1826851,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "Tovan:neutral-master:PR53"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png",
+          "sha256": "513e119ef15ce413cdc7ff150491b904c6784d33e3eef29f2975e4da7aa9dec9",
+          "bytes": 115535,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "rb11:portrait:tovan-neutral-master",
+          "revision": "PR #53",
+          "relation": "Exact source design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png SHA256 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2; unchanged."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Exact alpha mask from #173 high-resolution transparent portrait, SHA256 da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f; no silhouette variation."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #61 / GitHub issue #215"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #68 / GitHub issue #222"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "224"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "235"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Only use for explicitly cordial, pleased or lightly amused narrative contexts; not surprise, laughter, intense joy, fear, pain or combat determination. Neutral fallback until approved.",
+        "Single owner decision target: portrait-128 exact SHA; source and evidence are auxiliary only. No approval inherited from neutral or earlier expressions.",
+        "RB11 verify identity, import source and export by exact hash, preserve framing/mask/scale and test real cue in A01/A20 with speaker and text visible. No automatic activation or changes to authored narrative facts."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Local source SHA verified; 14188 of 1572516 RGB pixels differ, exclusive bounds [594,380,808,551], 99.09775% unchanged, zero changes outside existing alpha mask. Neutral alpha exact by array comparison; unchanged visible RGB outside edited region; RGBA 1254×1254 and alpha-aware LANCZOS 128×128. Four Drive metadata SHA/bytes/parent match local files.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 inspected whole portrait, equal-scale facial crop and native transparent 128. Hair, ears, fur outside local facial edit, nose, brooch, clothing, proportions, background and framing unchanged. No generative redraw. Identity conserved; specialist static judgement only.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "pass",
+          "scope": "RB01 static comparative review at 128 and 176: open smile is distinguishable from neutral; eye compression and mouth jointly convey a cordial/amused smile. Some stylized angularity of hand-painted mouth remains; not a broad laugh or unambiguous intense happiness. Owner interpretation, in-scene cues and temporal transition NOT_VERIFIED.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime or narrative change; RB11 must validate actual composition and cue.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Candidate pending exact owner art decision, cue mapping and scene validation; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "New localized raster expression after prior full-frame generative surprise failed Visual Lock; three intensities and two palette passes evaluated. Selected least eye compression (0.32), open mouth with darker outline and restrained interior shading. No equipment or silhouette change.",
+        "Reproducible eye edit: inverse nearest-neighbor displacement y'=round(y+(y-cy)*0.32*max(1-r²,0)^2), two elliptic supports (640,429,60,55),(777,429,40,50). Mouth locally painted on 3-px raster in region [644,500,788,568]; outer polygon [(648,511),(658,516),(675,524),(695,529),(721,528),(740,522),(753,518),(767,525),(782,510),(779,527),(768,541),(750,547),(728,550),(704,550),(682,545),(664,539),(652,525)]; dark contour RGB (39,26,24), inner (66,39,38), muted inner highlight (128,72,64)/(151,89,78). No new fangs. Exact source expression retained for future editing. Common alpha mask reused.",
+        "Requests #61/#68 are general gameplay observations, not exact asset-correction targets; no fabricated correction_links. This candidate is not a replacement for rejected curiosity/determination or a new canonical master. No combat art claim."
+      ]
     }
   ]
 }
