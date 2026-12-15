@@ -205,9 +205,16 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "pending",
+        "state": "approved",
         "scope": "art",
-        "evidence": []
+        "authority": "Propietario de Rune-Boy",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "https://github.com/harrysxavio/nexus01/issues/182#issuecomment-7720249537",
+            "section": "Explicit owner approval from RB07 chat; exact reveal v001"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -267,12 +274,17 @@
           "kind": "repo_document",
           "locator": "design/combat/rb07/runemotion-m01/README.md",
           "commit": "efb662ed0dc4571db1a9cdedd1eab95c3a326654"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/182#issuecomment-7720249537",
+          "section": "Explicit owner approval from RB07 chat; exact reveal v001"
         }
       ],
       "acceptance_criteria": [
-        "Use only as S03 one-time optional presentation after confirmed reveal, not as combat camera, enemy pose or action; keep exact source text 'Tovan vio primero las patas.' and title 'La Hilandera'. Return to CONTEXTO v004 and eligible choices. Do not replay on resume or add an event, damage, power, cost, or fact.",
-        "RB05/RB10 compare against exact turnaround master, especially leg topology, markings, eye arrangement and armor palette; generated illustration has greater realism and changed perspective/detail, no inherited approval. Reject or revise if identity fails.",
-        "RB11 import exact native file by SHA for review; no active promotion before applicable identity/owner approval. Single Continue/skip; reduced motion static, no mandatory animation time. If absent or rejected, use existing reveal fallback."
+        "Use exact approved native PNG only: design/enemies/hilandera-reveal-v001-watch-410x502.png SHA256 4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811. Source/master remains immutable. No new owner art approval required for these exact bytes.",
+        "RB11: intake using existing private Drive mirror and manifest, verify bytes/hash/dimensions, add dedicated reveal asset to existing quest resource manifest and load via existing authorized route (no new endpoint or motor). Trigger in confirmed A20.S03 / REVEAL only, before engage or first combat decision. Reuse existing narrative beat 'Tovan vio primero las patas.' and title 'La Hilandera'. Use a single full-screen illustration on the 410×502 viewport, no sprite or portrait duplicated on top, title and minimal overlay below face; art dominates. One Continue or existing next control, optional restrained lateral decorative effects only if eligible; no forced delay, no additional confirm. On continue reveal normal S03 choices then CONTEXTO v004 when confirmed engage. Never create attack, reward, new facts, cost, damage or persisted event by presenting this card.",
+        "Keep seen/reveal cursor in local presentation state keyed by exact session + scene encounter, not by page render. Show once per newly confirmed encounter, do not replay after reload from later combat or result, and do not write a new RM09 event. Reduced motion/static path and missing resource fallback must remain usable. Test fresh A20 full route, repeat page, resume, new equivalent session, and next actual encounter; native screenshots of reveal and first combat decision, no extra world writes. RB05/RB10 check creature identity independently; no approval inheritance to any other pose/revision. No automatic deployment or canon change."
       ],
       "qa": {
         "technical": {
@@ -287,13 +299,19 @@
         },
         "visual_lock": {
           "state": "not_verified",
-          "scope": "ImageGen interpretation, not pixel-exact derivative. Master source checked by SHA; direction/custodian approval pending.",
+          "scope": "Generated cinematic interpretation; exact reference source SHA verified, owner approves this illustration and art direction. Independent custodian anatomy/identity comparison remains NOT_VERIFIED; no approval inheritance to sprites or future art.",
           "evidence": []
         },
         "perceptual": {
           "state": "not_verified",
-          "scope": "Draft shown to owner, no decision or accepted scene evidence.",
-          "evidence": []
+          "scope": "Owner art approval explicitly recorded separately. Native in-game composition and perceptual playtest not yet verified.",
+          "evidence": [
+            {
+              "kind": "owner_decision",
+              "locator": "https://github.com/harrysxavio/nexus01/issues/182#issuecomment-7720249537",
+              "section": "Explicit owner approval from RB07 chat; exact reveal v001"
+            }
+          ]
         },
         "functional": {
           "state": "not_verified",
@@ -308,12 +326,13 @@
         "blocked": true,
         "exported": true,
         "integrated": false,
-        "blocker": "Visual Lock and owner art acceptance; RB11 exact receipt and integration pending"
+        "blocker": "Only integration gate remains: RB05/RB10 identity comparison and RB11 exact receipt/runtime validation; explicit owner art approval already recorded; do not request it again."
       },
       "notes": [
         "Owner requests #20/#42/#50; issues #131/#167/#182. General feedback without source asset hash: no fabricated correction_links.",
         "Sources verified locally: design/enemies/hilandera-negra-turnaround-360.png SHA256 3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568 (1916x821); design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd. ImageGen new illustration guided by visual inspection of those references; generation output preserved unmodified. Source masters not edited.",
-        "Static illustration, not a zoomed sprite. No new H02, H03, VFX or camera binding. Existing lateral effects may only be used under approved binding; don't delay player with a compulsory second screen."
+        "Static illustration, not a zoomed sprite. No new H02, H03, VFX or camera binding. Existing lateral effects may only be used under approved binding; don't delay player with a compulsory second screen.",
+        "Owner direct instruction: use this exact dramatic, scene-integrated cinematic artwork as the visual direction reference for beast revelations throughout the game. Scope is future already-authorized encounters, not mass generation or new bestiary/quests. No approval inheritance; new illustration must preserve species master and pass applicable review. Source of decision: issue #182 comment 7720249537. RB11 reconcile in SQLite using existing authorized owner-decision import, no fabricated local event."
       ]
     }
   ]
