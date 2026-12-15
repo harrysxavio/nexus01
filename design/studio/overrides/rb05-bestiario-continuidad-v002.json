@@ -2008,6 +2008,172 @@
         "Two generation trials discarded; no fake artwork board, no lunge atlas re-use or new attack. K0 and H01 unchanged; second key absent.",
         "RB07: y=30 upper placement is only a geometric limit (visible y=50); nominal S01 y=80 bottom=238 versus K0 bottom=254. Maximum 50 px vertical travel between sampled registrations without top clipping at 1x, not a certified trajectory or contact. Do not use K0 as new threat key. Preserve 1x and C.threat (294,246) for verified final pose; confirm silk attachment, complete second key and joins before RB08 sequencing."
       ]
+    },
+    {
+      "record_id": "RB05-055:landing-compression-qa:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "test",
+      "title": "Hilandera — ensayo de compresión y apoyo de aterrizaje (solo QA)",
+      "revision": "landing-compression-qa-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_HILANDERA_LANDING_COMPRESSION_QA_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "compression",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-compression-qa-v001.png",
+          "bytes": 39647,
+          "sha256": "971a62f46a0ce1be32a58c535c243118644d451147bf5603896a13e5f6c94708",
+          "dimensions": [
+            224,
+            192
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-compression-comparativa-v001.png",
+          "bytes": 59818,
+          "sha256": "6cbda1458bf02b484f5ddf421b88dd472b51c9df0273bcc7a6c834b10417c7f0",
+          "dimensions": [
+            480,
+            250
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "context-compression",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-compression-context-410x502-v001.png",
+          "bytes": 389593,
+          "sha256": "a21f10ed15912d0693faf2525b3c9cb2542de85b92cf879e317480f54bca0a25",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "context-k0",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-k0-context-410x502-v001.png",
+          "bytes": 389158,
+          "sha256": "9a2df13d88a5d05cb453f3a8bce0e06cbd2888e5eca9fb8e91600440fbc43a9b",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "K0-v003",
+          "relation": "Exact K0 source SHA; read-only; no K2 or rejected image generation"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_HILANDERA_LANDING_COMPRESSION_QA_V001.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/251",
+          "section": "Request #90"
+        }
+      ],
+      "acceptance_criteria": [
+        "Evidence only: do not present as owner approval target, runtime sprite, complete threat key, atlas or animation.",
+        "RB08/RB07 inspect native size and joint deformation, support and context; second complete threat pose remains pending."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_COMPRESSION_QA_V001.md"
+            }
+          ],
+          "scope": "4 local PNGs decoded and remote Drive metadata SHA-256, byte size and parent verified. Compression 224x192 RGBA, one connected foreground component; facial rectangle 76:132,80:140 exact after +8 px translation; six sampled columns retain source bottom contact."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_COMPRESSION_QA_V001.md"
+            }
+          ],
+          "scope": "Static facial region exact, body silhouette and leg geometry deliberately compressed; naturalness and anatomical continuity not certified. Not a complete pose or art decision."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_COMPRESSION_QA_V001.md"
+            }
+          ],
+          "scope": "RB05 inspected static 1:1 and 410x502 composition. RB08/RB07 independent review pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "QA geometry experiment only; no approved landing threat key, silk attachment, clip or runtime integration."
+      },
+      "notes": [
+        "Request #90 general feedback; no fabricated correction link. No original asset edited. No new creature or combat action.",
+        "Camera and T01 exact pinned sources in A20 manifest; preview is offline composition, not runtime capture."
+      ]
     }
   ]
 }
