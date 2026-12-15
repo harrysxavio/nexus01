@@ -163,6 +163,169 @@
         "RB08: test as static low guard only, verify transition from high guard and return with stable support before any animation; no functional contact or new move rules. Strike/attack anticipation, recovery, broad dodge and hit reaction still require independently validated key art.",
         "PR83 reports three real Studio requests for walk/rest/meditate, not this new guard. Original request IDs unavailable in PR; do not fabricate a correction link or close an unrelated request."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — retrato neutral sin fondo para diálogo",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "Studio decision #1, exact Tovan neutral master PR #53"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "7f71f56002bfe785a40611b6ad94eafc22f0b04acdbd9c94fbcad1ebd2c62a2b",
+          "bytes": 30523,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-v001.png",
+          "sha256": "da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f",
+          "bytes": 1549013,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "Tovan:neutral-master:PR53"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-qa-410x502-v001.png",
+          "sha256": "4449e443151ce7a082749c221e9c109af16af8889b30841331406d73d17aa207",
+          "bytes": 111334,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "rb11:portrait:tovan-neutral-master",
+          "revision": "PR #53",
+          "relation": "design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png SHA256 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2. Exact approved source; original unchanged."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #43 / GitHub Issue #168"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #44 / GitHub Issue #169"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "Studio decision #1, exact Tovan neutral master PR #53"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Request #43: transparent portrait placed over scene above dialogue, not an avatar/button/circular frame. #44: dynamic speaker display is separate runtime behavior.",
+        "Use 128×128 export in existing portrait profile, or high-res alpha source for compositor if needed. Maintain original aspect, framing, and native slot; no crop, stretch, flip or new expression.",
+        "Review in real A01/A20 at 410×502 before integration. No change to canonical neutral master or previous portraits."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source SHA verified; 1254x1254 RGBA binary alpha. 890137 opaque pixels, 682379 transparent; retained RGB exact, transparent RGB zero. 128x128 alpha-aware Pillow LANCZOS export. All three uploaded Drive objects metadata SHA, bytes and parent match local output.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Static identity: all retained source pixels exact, framing unchanged. Inspected light/dark composites and native 128 export; no redraw, face, costume or expression change. First segmentation left a fringe and enclosed hair gaps; adjusted threshold and removed two verified enclosed background components. Owner acceptance independent.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static review favorable; A01/A20 actual dialogue placement, scale, facing and speaker selection not tested. QA image is diagnostic, not a screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-neutral-alpha-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 owns speaker-dependent composition and integration; no runtime changes in RB01.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Request #43 is a general gameplay correction without exact source asset/revision/SHA; therefore no fabricated correction_links. Reference original IDs #43/#44; RB11 links exact consumer and validates actual dialogue behavior.",
+        "Method reproducible: fit quadratic background RGB (features [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)]) by least squares using x<35 or x>w−35 or y<35 with x<180 or x>w−180; classify Euclidean RGB residual <25, four-connected components touching boundary are background; retain principal foreground component. Remove enclosed background components at seed (x530,y20), (x380,y490), inspected against original. Preserve source RGB at alpha255; set RGB zero at alpha0; LANCZOS 128. No generative changes.",
+        "Original portrait approval applies to source only. New derived transparent art candidate; not a replacement for previous approved portrait. RB05 may apply source-specific mask strategy for Maela and Ivar, without inheriting Tovan thresholds or changing facial geometry."
+      ]
     }
   ]
 }
