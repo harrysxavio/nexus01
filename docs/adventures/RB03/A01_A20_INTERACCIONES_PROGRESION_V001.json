@@ -5187,13 +5187,23 @@
         59,
         60,
         61,
-        63
+        63,
+        65,
+        66,
+        67,
+        68,
+        69
       ],
       "issues": [
         213,
         214,
         215,
-        217
+        217,
+        219,
+        220,
+        221,
+        222,
+        223
       ],
       "status": "author-side delta only; no new art, canon, motor event or approval",
       "supersedes": "Only the previous default 'narration scene only' for the specific focus cues below, per owner #61. Speaker/actor gates and #207 remain authoritative. Environmental narration stays scene-only; visual focus is not a speaker label.",
@@ -5625,6 +5635,235 @@
           "Reveal approved art fully visible, no oversized opaque control; original sentence still present, continue/skip no gameplay effect.",
           "Missing/rejected expression falls back to eligible neutral, then scene; no false approval, no extra facts."
         ]
+      },
+      "owner_followup_65_69": {
+        "request_ids": [
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "issues": [
+          219,
+          220,
+          221,
+          222,
+          223
+        ],
+        "source_build": "bb7526322f283229afd03f36160579e98dcb0d69",
+        "rule": "Owner #69 clarifies visual focus may be an object or environment instead of a character. Explicit object span supersedes portrait focus only for the corresponding span. Preserve voice, wording and timeline. Do not create images by default. Use exact approved/candidate-authorized scene, validated anchor and prop layers; no invented objects, no false clue, no zoom into unrelated decoration. On mixed spans paginate at authored sentence boundary or focus transition; do not insert mandatory screens for all props.",
+        "a01_object_cues": [
+          {
+            "passage": "s01_open",
+            "line_index_zero_based": 0,
+            "source_span": "siete ventanas, seis mesas",
+            "subject": "salón",
+            "mode": "scene",
+            "anchor_ref": null,
+            "anchor_xy": null,
+            "availability": "existing_scene",
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s01_open",
+            "line_index_zero_based": 1,
+            "source_span": "un cuenco de leche caliente",
+            "subject": "cuenco de leche",
+            "mode": "prop",
+            "anchor_ref": "quest_milk_bowl",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s01_open",
+            "line_index_zero_based": 5,
+            "source_span": "En la silla vacía había una carta",
+            "subject": "carta y silla",
+            "mode": "prop",
+            "anchor_ref": "quest_chair",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s01_p",
+            "line_index_zero_based": 2,
+            "source_span": "Maela miró el fuego",
+            "subject": "hogar",
+            "mode": "scene_anchor",
+            "anchor_ref": "fire",
+            "anchor_xy": [
+              54,
+              211
+            ],
+            "availability": "candidate_existing_anchor",
+            "requires": [
+              "existing_passage_eligible",
+              "ambient_context_confirmed",
+              "exact_scene_geometry"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s01_e",
+            "line_index_zero_based": 0,
+            "source_span": "Tovan acercó la lámpara sin tocar el sello",
+            "subject": "sello de carta",
+            "mode": "prop",
+            "anchor_ref": "quest_chair",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s01_e",
+            "line_index_zero_based": 0,
+            "source_span": "Levantó la mirada hacia el dintel",
+            "subject": "dintel y marca",
+            "mode": "prop",
+            "anchor_ref": "lintel_story_line",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s02_drawer",
+            "line_index_zero_based": 0,
+            "source_span": "Maela abrió un cajón de la recepción",
+            "subject": "cajón y cartas",
+            "mode": "prop",
+            "anchor_ref": null,
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s02_lintel",
+            "line_index_zero_based": 0,
+            "source_span": "La madera del dintel emitió tres golpes suaves",
+            "subject": "línea de metal del dintel",
+            "mode": "prop",
+            "anchor_ref": "lintel_story_line",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s03a",
+            "line_index_zero_based": 0,
+            "source_span": "Maela giró la carta sin romper el sello",
+            "subject": "carta cerrada",
+            "mode": "prop",
+            "anchor_ref": "quest_chair",
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s03b",
+            "line_index_zero_based": 0,
+            "source_span": "Maela guardó la carta en una caja nueva",
+            "subject": "caja de custodia",
+            "mode": "prop",
+            "anchor_ref": null,
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s03b",
+            "line_index_zero_based": 3,
+            "source_span": "Ivar miró la lluvia",
+            "subject": "lluvia en ventana",
+            "mode": "scene_anchor",
+            "anchor_ref": "upper_window",
+            "anchor_xy": [
+              289,
+              48
+            ],
+            "availability": "candidate_existing_anchor",
+            "requires": [
+              "existing_passage_eligible",
+              "ambient_context_confirmed",
+              "exact_scene_geometry"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          },
+          {
+            "passage": "s03b",
+            "line_index_zero_based": 4,
+            "source_span": "Tovan encontró una hoja en blanco debajo del plato",
+            "subject": "hoja en blanco",
+            "mode": "prop",
+            "anchor_ref": null,
+            "anchor_xy": null,
+            "availability": "unbound_do_not_draw",
+            "requires": [
+              "existing_passage_eligible",
+              "exact_prop_binding",
+              "prop_present_confirmed"
+            ],
+            "fallback": "existing salon scene, no invented close-up or highlighted wrong object"
+          }
+        ],
+        "layout": {
+          "request65": "Portrait lower edge must meet dialogue box upper edge; no visible gap, no face/text overlap; keep transparent independent layer.",
+          "request66": "One stable reading/dialogue band geometry per native 410x502 scene layout; use consistent height and baseline across short/long pages within same mode; adjust content by wrapping/pagination, not panel jumping. Decision/reveal modes may have distinct geometry, not random size changes.",
+          "request67": "Remove repeated scene title inside text panel; retain speaker label only if speaking, optional scene title outside reading band when useful.",
+          "request68": "Use narrative focus_212 and existing speaker cues; portrait expressions only exact eligible transparent assets. Neutral fallback; narrator name not replaced by visual actor.",
+          "request69": "Prefer environment when object/setting is the focus. For letter, milk bowl, marked lintel, drawer, box and sheet exact binding remains absent; RB02/RB11 supply compatible verified scene detail/prop only if needed. Existing fire/window anchors may be used for those actual environmental cues; no new fact or reward."
+        },
+        "verification": {
+          "source_spans": 12,
+          "existing_anchor_candidates": 2,
+          "unbound_props": 9,
+          "scope": "source/manifest check only; real scene QA pending"
+        }
       }
     }
   }
