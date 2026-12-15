@@ -1688,6 +1688,152 @@
         "Source master SHA b98deb7d39f77306005ce9a3455a78296a686927b42a395e6134537db9a5a5e0. Exact source crops shield [1879,256,2085,600), mace [2078,288,2169,579). Local alpha bbox [6,5,203,340) and [3,6,87,287).",
         "No duplicate uploads; no new weapon design. Equipment extraction already present in Drive; new Studio manifest receipt not verified."
       ]
+    },
+    {
+      "record_id": "RB05-032:orientation-v07-source:v001",
+      "resource_id": "RB05-032",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Acechador de Ceniza — referencia lateral V07",
+      "revision": "orientation-v07-source-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_ACECHADOR_V07_FUENTE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "v07-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-v07-fuente-v001.png",
+          "bytes": 116076,
+          "sha256": "9e80217b9b7a85af160eb016f040cec616ead15dd1c6ab436f64d03e679ee561",
+          "dimensions": [
+            420,
+            245
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-032:approved-master"
+          ]
+        },
+        {
+          "artifact_id": "v07-scale-reference",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-v07-referencia-v001.png",
+          "bytes": 43695,
+          "sha256": "c5be40822d77e45d40a6f68893adbd2a66c38bcc0d5423ee149a8baea7f58e1b",
+          "dimensions": [
+            256,
+            160
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "v07-source"
+          ]
+        },
+        {
+          "artifact_id": "v07-review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-v07-comparativa-v001.png",
+          "bytes": 104042,
+          "sha256": "3007c074ddd4309567e990cc80e5f12203ad9e3517a485821950730677d0e880",
+          "dimensions": [
+            960,
+            440
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "v07-scale-reference",
+            "RB05-032:sprite-first-base:v002"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-032",
+          "revision": "sprite-first-base-v002",
+          "relation": "Approved V08 K0 preserved; V07 direct extraction from the same official master, not a replacement."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_ACECHADOR_V07_FUENTE_V001.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve source RGB in opaque pixels; binary alpha, no truncation of tail or paws.",
+        "Use a separate reference cell without changing nominal source scale; no new runtime contract or physical contact claims.",
+        "Do not interpret V07/V08 comparison as gait or activate hostility; complete motion keys require RB08/RB07 review."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_ACECHADOR_V07_FUENTE_V001.md"
+            }
+          ],
+          "scope": "3/3 Drive readbacks byte-exact; local SHA256, dimensions, modes, alpha and transparent borders verified."
+        },
+        "visual_lock": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_ACECHADOR_V07_FUENTE_V001.md"
+            }
+          ],
+          "scope": "44609 opaque pixels in source crop identical RGB to approved master; direct static reference, no new design."
+        },
+        "perceptual": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_ACECHADOR_V07_FUENTE_V001.md"
+            }
+          ],
+          "scope": "Inspected static reference and equal nominal scale comparison; main matte removed, ambiguous contact pixels not eroded. No motion or physical contact review."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Reference only; 256×160 not approved runtime cell. Complete locomotion keys, contact/scale and motion gates pending."
+      },
+      "notes": [
+        "Source master SHA 465530328c471cb7e992c14c1b5e068dfde3eb5e229800a8480c43b8b6ca3ea7; crop [1505,220,1925,465), bbox [17,38,412,227).",
+        "Nearest resize 244×142 nominal .58, registered offset (3,16), reference bbox [13,38,242,148). No per-view width normalization or new pivot.",
+        "V08 K0 approved unchanged. No gait, attack or runtime integration. A10 situational behavior preserved."
+      ]
     }
   ]
 }
