@@ -1288,6 +1288,138 @@
         "Method reproducible: fit quadratic RGB background model [1,x/w,y/h,(x/w)^2,(y/h)^2,(x/w)*(y/h)] on y<115 or (x>835 and y<560) or (x<35 and y<400). Euclidean residual <9; four-connected labels touching top row are background, keep largest four-connected foreground. Preserve all retained RGB, zero outside and resize LANCZOS. Avoid bottom seeding to preserve dark clothing.",
         "Requests #43–46 are general gameplay corrections without exact source asset ID/revision/hash; no fabricated correction_links. Neutral only; rejected Ivar expressions remain blocked, no new expression revision or duplicate execution."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:observe-listen:v001",
+      "resource_id": "RB01:Tovan:observe-listen",
+      "discipline": "RB01",
+      "category": "animation",
+      "title": "Tovan — observación, escucha e inspección · candidato visual",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source-atlas",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/sprites/listen-v017.png",
+          "sha256": "4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e",
+          "bytes": 46796,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            384,
+            112
+          ],
+          "frames": 4
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-qa-410x502-v001.png",
+          "sha256": "878febf6fc7170a0134a5c5f792cb46dd69a5da55fb8b0dcffa710e3507e081a",
+          "bytes": 57994,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "source-atlas"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v017",
+          "relation": "Exact existing listen-v017 atlas; no regenerated or modified pixels. GitHub design/characters/ursak/bambu/tovan/clip-manifest-v017.json is authoritative for source geometry, source clip timings unchanged."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #56; A20.S08, build 105d44bfb1beca5cc1ce6f07ecb3f0acbc00fb25fd3d063b0d0110b73e2d5ba1"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "197"
+        }
+      ],
+      "acceptance_criteria": [
+        "Candidate one-shot presentation using existing atlas: cell [96,112], pivot [48,108], scale 2, sequence [0,1,2,3,0], durations_ms [220,380,480,560,220], total 1860ms, loop false; return to attention. No new atlas needed.",
+        "Observe is a Guide choice, not a new raider_action. Current engine resolves autonomous strike/defend after OBSERVE; do not suppress actual outcome or substitute a passive clip for a confirmed attack. RB06/RB07/RB11 determine whether to show this cue once before the real response with no duplicate persisted effects, respecting timing and reduced motion.",
+        "No claim of defense/evasion/attack correction. Do not reuse rejected guard keys. Review motion at 410x502 in actual A20 and avoid excess delay."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source bytes read locally match Drive SHA and 46796 bytes; 384x112 atlas, four 96x112 cells with binary alpha, bounds [19,10,78,108], [16,10,80,108], [13,15,83,108], [20,11,76,108]. All lower bounds y108. Diagnostic GIF local decoded five delays 220/380/480/560/220 ms and 410x502; not published. QA PNG Drive SHA/bytes match local. Source atlas unchanged.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "All four actual source frames inspected; existing body poses reused unchanged, face, hair, outfit, palette and scale coherent with source v017/v014. This is a presentation derivative, not new artwork or validation of a new pose.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static observation/inspection/reflective gestures recognizable; scene timing, foot contact over terrain, continuity and autonomous combat response pending RB08/RB07 review. QA diagnostic, not actual screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-qa-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "Runtime integration by RB11 only; current quest draw actionKey lacks an observe-specific cue. Engine explicitly resolves OBSERVE to strike/defend. Must preserve all confirmed facts.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": false,
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Reuse exact source atlas from Drive rather than uploading duplicate pixels. New PNG comparison only. Local GIF review 98452 bytes SHA256 750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65; not transferred to Drive in this session, reconstruct using exact sequence and timings with 2x nearest neighbor; GIF loops for review only, runtime candidate does not loop.",
+        "Request #56 general gameplay with no exact artifact revision/hash; no fabricated correction_links. #22 remains blocked, no new attack/defense/evasion art claimed."
+      ]
     }
   ]
 }
