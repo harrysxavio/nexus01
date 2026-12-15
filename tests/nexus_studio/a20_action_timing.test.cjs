@@ -252,4 +252,66 @@ for(const [intervention,raider,key,cue,frames] of [
   });
 }
 
+// RB06 #59: options known by RM09 are not visible choices while reading.
+// Exercise the actual adapter with fixture endpoints and a deterministic DOM;
+// no private art, server, browser pixels or saved player session are used.
+function probeStoryReadMode(source, width) {
+  let html="", handlers=new Map(), seq=0;
+  const context={clearRect(){},fillRect(){},drawImage(){},fillText(){},
+    measureText(s){return {width:s.length*8}},save(){},restore(){},beginPath(){},rect(){},clip(){}};
+  let canvas={dataset:{},isConnected:true,getContext:()=>context};
+  const win={innerWidth:width,addEventListener(){}};
+  const doc={createElement:()=>({getContext:()=>context})};
+  const main={
+    set innerHTML(v){html=v;handlers=new Map();canvas={dataset:{},isConnected:true,getContext:()=>context};},
+    get innerHTML(){return html;},
+    querySelector(sel){
+      if(sel===".a20-canvas")return canvas;
+      if(/^\[data-a20-[a-z-]+\]$/.test(sel)&&html.includes(sel.slice(1,-1)))
+        return {addEventListener:(_event,fn)=>handlers.set(sel,fn)};
+      return null;
+    },
+    querySelectorAll(){return [];}
+  };
+  const instrumented=source.replace("window.NexusA20Quest={render,stop};",
+    "window.NexusA20Quest={render,stop};window.__qa={state,renderGame,paragraphs};");
+  assert.notEqual(instrumented,source,"Adapter export changed; update the probe.");
+  Function("window","document","localStorage","performance","matchMedia",
+    "setInterval","clearInterval","setTimeout","clearTimeout",instrumented)(
+    win,doc,{getItem:()=>null,setItem(){}},{now:()=>0},()=>({matches:false}),
+    ()=>++seq,()=>{},()=>++seq,()=>{});
+  const {state,renderGame,paragraphs}=win.__qa;
+  state.ctx={main,pageHead:()=>"",isCurrent:()=>true};
+  state.manifest={assets:{}};
+  state.story={scenes:{"A20.S01":"Una entrada del bosque.\n\nUna segunda página del sendero.\n\nUna última página antes de elegir."},
+    dialogue_cues:{a20_cues:{lines:[]}}};
+  state.snapshot={experience:"a20_full_quest",revision:1,scene_id:"A20.S01",
+    location:"E",stage:"STORY",facts:[],campaign_write:false};
+  state.result={status:"replay",snapshot:state.snapshot,
+    presentation:{choices:["inspect_thread","ask_edris","enter_gallery","defer_entry"]}};
+  state.session="qa";
+  const before=JSON.stringify(state.snapshot), seen=[];
+  for(let i=0;i<paragraphs().length;i++){
+    renderGame();
+    seen.push({mode:html.match(/data-mode="([^"]+)"/)?.[1],
+      read:html.includes("data-a20-read-next"),choice:html.includes("data-a20-choice="),
+      sameSnapshot:before===JSON.stringify(state.snapshot)});
+    if(i<paragraphs().length-1){
+      const next=handlers.get("[data-a20-read-next]");
+      assert.ok(next,"Reading control missing.");next();
+    }
+  }
+  win.NexusA20Quest.stop();
+  return seen;
+}
 
+test("A20 reading pages retain scene composition until actual choices are displayed (#59)",()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
+  for(const width of [360,390,442,1366]){
+    assert.deepEqual(probeStoryReadMode(source,width),[
+      {mode:"read",read:true,choice:false,sameSnapshot:true},
+      {mode:"read",read:true,choice:false,sameSnapshot:true},
+      {mode:"decision",read:false,choice:true,sameSnapshot:true}
+    ],"viewport "+width);
+  }
+});
