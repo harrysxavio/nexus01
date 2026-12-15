@@ -1,0 +1,212 @@
+{
+  "schema": "rb04-rb11-handoff-receipt-v001",
+  "receipt_blob": "42eb16aa647695f7bcb67b435053c125e43f7c48",
+  "receipt_sync": {
+    "catalog_records": 1470,
+    "drive_copied": 65,
+    "drive_detected": 900,
+    "drive_divergent": 0,
+    "drive_verified": 900,
+    "finished_at": "2026-12-15T03:21:06+00:00",
+    "github_commit": "95ebc7f20498e576ab685853c4aca218612f5d37",
+    "message": "Catálogo actualizado; discrepancias locales preservadas.",
+    "started_at": "2026-12-15T03:12:40+00:00",
+    "state": "complete"
+  },
+  "build": "310ae5d42507a80fbc25aac90513f7450302ace00973a1e5caa54dd8e615c10c",
+  "results": {
+    "magic": {
+      "expected": 63,
+      "verified": 63,
+      "exceptions": []
+    },
+    "physical": {
+      "expected": 12,
+      "verified": 12,
+      "exceptions": []
+    },
+    "creative": {
+      "expected": 53,
+      "verified": 53,
+      "exceptions": []
+    },
+    "r01": {
+      "expected": 5,
+      "verified": 5,
+      "exceptions": []
+    },
+    "g02": {
+      "expected": 5,
+      "verified": 5,
+      "exceptions": []
+    },
+    "g01": {
+      "expected": 7,
+      "verified": 7,
+      "exceptions": []
+    },
+    "watchpack": {
+      "expected": 1,
+      "verified": 1,
+      "exceptions": []
+    }
+  },
+  "auxiliary_received": [
+    {
+      "path": "design/effects/playback-review-v001/RB04_prueba_efectos.html",
+      "sha256": "4cd10f30be11d6a6673be98ea53b012fc141f5caa7f89b1ebb3554a962d3426c",
+      "bytes": 2606453,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/build_review.py",
+      "sha256": "39c3e365f5456d4842c53a9211334cce18a35b0c82e50a94690f01a4205ba1f9",
+      "bytes": 3725,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/qa-report.json",
+      "sha256": "f775e0297472a545b399c96717c20ad922822146b477ae7bf32e5cec475bcdca",
+      "bytes": 711,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/rb04-player.js",
+      "sha256": "65fb350dbad1bbc856f59744c1791b76fe214127d99985fd4f5a92cf3744a07f",
+      "bytes": 1957,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/review-mobile.png",
+      "sha256": "cb380a835c82ed63d7ff9e243e9397ba641ca908959d59cb085f8f510e590994",
+      "bytes": 421519,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/review-template.html",
+      "sha256": "08c667608d2a61f787ad47808522e6c2d460974acdb3afa31d6e60168fe07cbe",
+      "bytes": 6061,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/playback-review-v001/test_review.py",
+      "sha256": "1cef473fbaa7f763831ff209216c4536a6fc935a6e9641a25937d39840f99251",
+      "bytes": 4350,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/build_watchpack.py",
+      "sha256": "1b324745033bc9fb9d58b83cce2f776fabe840f54a3e4e7acd4669cbb5a064cc",
+      "bytes": 5774,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/native-qa.json",
+      "sha256": "c69e7c62af5fa8eacb907b76a31b2ff9ccf7cc4b9105a5b525038943e4b74c34",
+      "bytes": 337,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/test_watchpack.py",
+      "sha256": "563752b38e2e8cbb904825484ce257074e808e1324df66e120fd2805c2ba8dcf",
+      "bytes": 3547,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/watchpack-index.json",
+      "sha256": "ee942cdffbbe6d8cffc6c04614f845839f3b2e212d95f9c76dd48cea5b0337f9",
+      "bytes": 46951,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/watchpack-qa.json",
+      "sha256": "9384cd1b9b3f140aa9e904ac90462e66e3fcad940fe2c3804e5fedca5ebe72fb",
+      "bytes": 2734,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/watchpack.bin",
+      "sha256": "0fca9523c05f151a2b82475f76c536d8e1d2c9e94f3794118932c4fa88f35d13",
+      "bytes": 539202,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/watchpack_decode.c",
+      "sha256": "d1087daffde5f8675c9189bc1242a51b76bc4e6077700e26ed714d3a501b3d9d",
+      "bytes": 1230,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    },
+    {
+      "path": "design/effects/watchpack-v001/watchpack_decode.h",
+      "sha256": "15b3f0eb083fbebe32a511e0088ca48c9d247421adb7a1a101fd94c2f0f644e3",
+      "bytes": 584,
+      "receipt_status": "RECEIVED_HASH_VERIFIED"
+    }
+  ],
+  "registered_deliveries": [
+    {
+      "id": "RB04-FXA01-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXA02-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXI01-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXI02-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXP01-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXP02-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXP03-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXS01-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXS02-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXS03-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXS04-v001",
+      "preview": true,
+      "integrated": false
+    },
+    {
+      "id": "RB04-FXS05-v001",
+      "preview": true,
+      "integrated": false
+    }
+  ],
+  "notes": [
+    "Receipt shards are published evidence from RB11, not fresh live filesystem read. Expected hashes/bytes for listed groups compared exactly.",
+    "No runtime authorization or new mechanic inferred."
+  ]
+}

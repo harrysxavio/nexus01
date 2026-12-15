@@ -1,0 +1,306 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB04-G02-depth-v001",
+      "resource_id": "G02",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Hilo de Vida · composición por profundidad",
+      "revision": "depth-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "G02-depth-v001-G02_front_selective_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/g02-front-v001/G02_front_selective_atlas.png",
+          "sha256": "c377ef0a9c37f12f9583d8cb71231b247f42338971f20914aff3f05c43c45b3e",
+          "bytes": 538566,
+          "integrity": "verified",
+          "availability": "available",
+          "dimensions": [
+            1152,
+            576
+          ],
+          "frames": 1,
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "G02-depth-v001-G02_before_after.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/G02_before_after.gif",
+          "sha256": "0f3de3a2688ead8878e19ef5925a1f8ac224efdc9bc253c255bd1cd1f9d5b812",
+          "bytes": 6169210,
+          "integrity": "verified",
+          "availability": "available",
+          "dimensions": [
+            820,
+            534
+          ]
+        },
+        {
+          "artifact_id": "G02-depth-v001-G02_candidate_410x502.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/G02_candidate_410x502.gif",
+          "sha256": "33f569a4406f85770c8a1ffa24886e70e3d9ebfa4b9809d52c7a4c0de7fcbecf",
+          "bytes": 1874679,
+          "integrity": "verified",
+          "availability": "available",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "G02-depth-v001-G02_comparison_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/G02_comparison_peak.png",
+          "sha256": "534a583ffad014606eb327bda3bcdcd21070e04ef8fd4532d657bde08ffff3c1",
+          "bytes": 490400,
+          "integrity": "verified",
+          "availability": "available",
+          "dimensions": [
+            820,
+            534
+          ]
+        },
+        {
+          "artifact_id": "G02-depth-v001-G02_depth_qa.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/G02_depth_qa.json",
+          "sha256": "40fbec2be14cbdb35ce763847accaa91210060ddf3feb6738e1c1cb5410f643f",
+          "bytes": 6864,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "G02-depth-v001-compose_heal.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/compose_heal.py",
+          "sha256": "18c2cf317ad73235132056820d24252cf2b1a63f583d6caaf72f6c5c92fe4544",
+          "bytes": 6743,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "G02-depth-v001-G02_front_qa.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/g02-front-v001/G02_front_qa.json",
+          "sha256": "c187df285be6318fef760beb6325d0ed4109d8b5ad7797bd113457d606325f73",
+          "bytes": 4215,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "G02-depth-v001-build_g02_front.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/support-depth-v001/g02-front-v001/build_g02_front.py",
+          "sha256": "0c90c534f2d9bc44f1db9ecb79d991a548ca5e1c98bb6380397fbe2f43a26a04",
+          "bytes": 4462,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/rb04-support-depth-review-v001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/rb04-rb11-handoff-receipt-v001.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#211"
+        }
+      ],
+      "acceptance_criteria": [
+        "Reutilizar atlas original G02 v003 como fondo una sola vez; atlas frontal derivado en mismo grid/timing, alpha ya ponderado; usar máscara opaca del cuerpo activo, excluir cabeza y enemigo, respetar viewport.",
+        "No aplicar máscara de base v014 a otra pose sin landmarks; si falta máscara válida, no usar frontal; mantener evento confirmado y fallback.",
+        "No activar poder fuera de elegibilidad; comprobar lab y quest, un solo reloj y sin repetición tras reanudar."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "18/18 alpha exacta frente fórmula #211 con base estática, SHA 4 fuentes; tres archivos nuevos Drive cotejados",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/rb04-support-depth-review-v001.json"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/rb04-rb11-handoff-receipt-v001.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "RB11 receipt/binding and perceptual review; no authorization to promote new power"
+      },
+      "notes": [
+        "Candidato de presentación del mismo G02, no nuevo skill ni sustitución de v003.",
+        "Capa frontal nueva: 18 cuadros, 1900 ms, celda 192×192, grid 6×3, pivot 96,174. No multiplicar por .95 otra vez.",
+        "Recepción de los cinco artefactos #211 verificada por Studio. Tres nuevos artefactos subidos y cotejados en Drive; recepción Studio pendiente."
+      ]
+    },
+    {
+      "record_id": "RB04-R01-matte-candidate-v001",
+      "resource_id": "R01",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Garra de Brasa · limpieza de mate candidata",
+      "revision": "v009-matte-candidate-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "R01-matte-v001-R01_candidate_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_atlas.png",
+          "sha256": "c11d6487706bd19398b97228a207d5bf16536249455813a8d3d31a4ba4d9268b",
+          "bytes": 661932,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "R01-matte-v001-R01_candidate_comparison.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_comparison.png",
+          "sha256": "be2255a117148bc4a6f2455fb75d1fa214b1998f06011780339e1a5906d91c81",
+          "bytes": 392146,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "R01-matte-v001-R01_candidate_preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_preview.gif",
+          "sha256": "1c4162ec2cbe180653e0cf37bc85b84ff9ef99d00556abdaff409342e04cc0a2",
+          "bytes": 247304,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "R01-matte-v001-R01_candidate_manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_manifest.json",
+          "sha256": "70ed28d7270f97b48f3d67ec0a559f74b9e39cf33bfb4e54193ee1f26855fec7",
+          "bytes": 1581,
+          "integrity": "verified",
+          "availability": "available"
+        },
+        {
+          "artifact_id": "R01-matte-v001-r01_candidate.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/v009/R01/matte-candidate-v001/r01_candidate.py",
+          "sha256": "cdd914007bc58a2753d256dcbc3c3f7265aaf8e2d33d4c426ef24b60086402d0",
+          "bytes": 4545,
+          "integrity": "verified",
+          "availability": "available"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/r01-matte-candidate-v001.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#138"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preservar el atlas original v009; no promover candidato por recepción.",
+        "Revisión perceptual temporal, contexto, exportación y autorización de técnica antes de uso."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Integridad técnica y recepción 5/5, no aprobación perceptual",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/r01-matte-candidate-v001.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "RB11 receipt/binding and perceptual review; no authorization to promote new power"
+      },
+      "notes": [
+        "Derivado aproximado; preserva identidad, no reemplaza original; 5/5 receipts cotejados."
+      ]
+    }
+  ]
+}
