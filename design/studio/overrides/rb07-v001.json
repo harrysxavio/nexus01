@@ -279,6 +279,10 @@
           "kind": "owner_decision",
           "locator": "https://github.com/harrysxavio/nexus01/issues/182#issuecomment-7720249537",
           "section": "Explicit owner approval from RB07 chat; exact reveal v001"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_A20_REVEAL_A01_DIALOGUE_GATE_V001.md"
         }
       ],
       "acceptance_criteria": [
@@ -298,9 +302,14 @@
           ]
         },
         "visual_lock": {
-          "state": "not_verified",
-          "scope": "Generated cinematic interpretation; exact reference source SHA verified, owner approves this illustration and art direction. Independent custodian anatomy/identity comparison remains NOT_VERIFIED; no approval inheritance to sprites or future art.",
-          "evidence": []
+          "state": "pass",
+          "scope": "RB05 custodian directly compared exact Drive reveal master/native 410×502 and official RB05-055 turnaround. Cinematic identity PASS: dark globular abdomen, bone branching pattern, amber eyes, segmented limbs and fangs; warm illumination and low frontal view appropriate. Occluded/cropped limb roots and contacts not measured. Static illustration only; not anatomical combat/animation source; no inheritance to other art.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_A20_REVEAL_A01_DIALOGUE_GATE_V001.md"
+            }
+          ]
         },
         "perceptual": {
           "state": "not_verified",
@@ -326,13 +335,14 @@
         "blocked": true,
         "exported": true,
         "integrated": false,
-        "blocker": "Only integration gate remains: RB05/RB10 identity comparison and RB11 exact receipt/runtime validation; explicit owner art approval already recorded; do not request it again."
+        "blocker": "RB05 static cinematic identity gate PASS; owner exact art already approved. RB11 verifies exact build receipt, presentation runtime and acceptance; no approval inheritance or physical validation."
       },
       "notes": [
         "Owner requests #20/#42/#50; issues #131/#167/#182. General feedback without source asset hash: no fabricated correction_links.",
         "Sources verified locally: design/enemies/hilandera-negra-turnaround-360.png SHA256 3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568 (1916x821); design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd. ImageGen new illustration guided by visual inspection of those references; generation output preserved unmodified. Source masters not edited.",
         "Static illustration, not a zoomed sprite. No new H02, H03, VFX or camera binding. Existing lateral effects may only be used under approved binding; don't delay player with a compulsory second screen.",
-        "Owner direct instruction: use this exact dramatic, scene-integrated cinematic artwork as the visual direction reference for beast revelations throughout the game. Scope is future already-authorized encounters, not mass generation or new bestiary/quests. No approval inheritance; new illustration must preserve species master and pass applicable review. Source of decision: issue #182 comment 7720249537. RB11 reconcile in SQLite using existing authorized owner-decision import, no fabricated local event."
+        "Owner direct instruction: use this exact dramatic, scene-integrated cinematic artwork as the visual direction reference for beast revelations throughout the game. Scope is future already-authorized encounters, not mass generation or new bestiary/quests. No approval inheritance; new illustration must preserve species master and pass applicable review. Source of decision: issue #182 comment 7720249537. RB11 reconcile in SQLite using existing authorized owner-decision import, no fabricated local event.",
+        "RB05 independent identity gate completed on exact hashes; native export pixel-exact from approved master. Owner approval preserved. No runtime, physical or animation certification. See docs/RB05_A20_REVEAL_A01_DIALOGUE_GATE_V001.md"
       ]
     }
   ]
