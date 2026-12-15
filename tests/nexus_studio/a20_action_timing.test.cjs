@@ -105,3 +105,69 @@ test("full A20 quest retains one live animation clock across start and reading, 
   assert.equal(seen.afterPage.length,1,JSON.stringify(seen));
   assert.equal(seen.afterStop.length,0,JSON.stringify(seen));
 });
+
+
+// RB07 #27/#33: test actual canvas dispatch, independent of the DOM clock
+// regression above. Stub images expose their source rectangles; no private
+// pixels, network, campaign state or production decisions are accessed.
+function probeEffectLifetime(source, effect, assetKey, times) {
+  const win={NexusA20Timing:{frameAt,presentsTransientBattle}};
+  let now=0, calls=[];
+  const ctx=()=>({
+    clearRect(){}, fillRect(){}, drawImage(im,...args){calls.push({key:im.key,args});},
+    save(){}, restore(){}, beginPath(){}, rect(){}, clip(){}, fillText(){},
+    createLinearGradient(){return {addColorStop(){}}}
+  });
+  const document={createElement(){return {key:"buffer",getContext:ctx};}};
+  const canvas={dataset:{},getContext:ctx};
+  // Expose the private adapter's existing draw/state only in this isolated test.
+  // Fail explicitly if the adapter changes its export rather than testing a copy.
+  const instrumented=source.replace("window.NexusA20Quest={render,stop};",
+    "window.NexusA20Quest={render,stop}; window.__probe={state,draw};");
+  assert.notEqual(instrumented,source,"Quest adapter export changed; update probe");
+  Function("window","document","performance",instrumented)(win,document,{now:()=>now});
+  const {state,draw}=win.__probe;
+  const depth=JSON.parse(fs.readFileSync(path.join(root,"design/effects/g01-depth-binding-v003.json"),"utf8"));
+  state.manifest={...battleManifest,g01_depth:{state:"candidate_verified",binding:depth.binding}};
+  const keys=["cameraC","g01","g02Heal","tovanT01","hilanderaK0"];
+  state.images=Object.fromEntries(keys.map(key=>[key,{
+    key,width:battleManifest.assets[key].dimensions[0],height:battleManifest.assets[key].dimensions[1]
+  }]));
+  // The frontal layer shares G01's clock. No pixel-approval inference from this stub.
+  state.images.g01Front={key:"g01Front",width:960,height:480};
+  state.snapshot={location:"C",scene_id:"A20.S04",tovan_condition:70,hilandera_condition:100,facts:[]};
+  state.showResult=true;
+  state.effectStartedAt=0;
+  state.result={event:{battle_event:{raider_action:"defend",body_cues:[]},effect_cues:[effect]}};
+  return times.map(t=>{
+    now=t;calls=[];draw(canvas);
+    return {
+      painted:calls.some(x=>x.key===assetKey),
+      frontal:calls.some(x=>x.key==="g01Front"),
+      flag:canvas.dataset[effect==="VFX_G01"?"g01Active":"g02HealActive"],
+      resultVisible:state.showResult
+    };
+  });
+}
+
+test("G01 effect lifetime ends both layers at 1790ms without dismissing the result",()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
+  const {duration_ms:duration}=battleManifest.assets.g01;
+  assert.equal(duration,1790);
+  const actual=probeEffectLifetime(source,"VFX_G01","g01",[0,630,duration-1,duration,5000]);
+  const expected=[true,true,true,false,false].map(active=>({
+    painted:active,frontal:active,flag:String(active),resultVisible:true
+  }));
+  assert.deepEqual(actual,expected);
+});
+
+test("G02 effect lifetime ends at 1900ms without dismissing the result",()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
+  const {duration_ms:duration}=battleManifest.assets.g02Heal;
+  assert.equal(duration,1900);
+  const actual=probeEffectLifetime(source,"VFX_HEAL","g02Heal",[0,1000,duration-1,duration,5000]);
+  const expected=[true,true,true,false,false].map(active=>({
+    painted:active,frontal:false,flag:String(active),resultVisible:true
+  }));
+  assert.deepEqual(actual,expected);
+});
