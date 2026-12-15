@@ -1306,8 +1306,34 @@
       },
       "artifacts": [
         {
+          "artifact_id": "observe-review-animation",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-review-410x502-v001.gif",
+          "sha256": "750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65",
+          "bytes": 98452,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 5,
+          "frame_delays_ms": [
+            220,
+            380,
+            480,
+            560,
+            220
+          ],
+          "derived_from": [
+            "source-atlas"
+          ]
+        },
+        {
           "artifact_id": "source-atlas",
-          "role": "spritesheet",
+          "role": "original",
           "store": "drive",
           "path": "design/characters/ursak/bambu/tovan/sprites/listen-v017.png",
           "sha256": "4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e",
@@ -1363,21 +1389,34 @@
         {
           "kind": "pull_request",
           "locator": "197"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "204"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #56 / GitHub Issue #202"
         }
       ],
       "acceptance_criteria": [
         "Candidate one-shot presentation using existing atlas: cell [96,112], pivot [48,108], scale 2, sequence [0,1,2,3,0], durations_ms [220,380,480,560,220], total 1860ms, loop false; return to attention. No new atlas needed.",
         "Observe is a Guide choice, not a new raider_action. Current engine resolves autonomous strike/defend after OBSERVE; do not suppress actual outcome or substitute a passive clip for a confirmed attack. RB06/RB07/RB11 determine whether to show this cue once before the real response with no duplicate persisted effects, respecting timing and reduced motion.",
-        "No claim of defense/evasion/attack correction. Do not reuse rejected guard keys. Review motion at 410x502 in actual A20 and avoid excess delay."
+        "No claim of defense/evasion/attack correction. Do not reuse rejected guard keys. Review motion at 410x502 in actual A20 and avoid excess delay.",
+        "Primary approval target must be the independently versioned GIF SHA256 750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65; if unavailable, do not offer decision against atlas or evidence. Test readback and independent decisions in isolated Studio."
       ],
       "qa": {
         "technical": {
           "state": "pass",
-          "scope": "Source bytes read locally match Drive SHA and 46796 bytes; 384x112 atlas, four 96x112 cells with binary alpha, bounds [19,10,78,108], [16,10,80,108], [13,15,83,108], [20,11,76,108]. All lower bounds y108. Diagnostic GIF local decoded five delays 220/380/480/560/220 ms and 410x502; not published. QA PNG Drive SHA/bytes match local. Source atlas unchanged.",
+          "scope": "Source bytes read locally match Drive SHA and 46796 bytes; 384x112 atlas, four 96x112 cells with binary alpha, bounds [19,10,78,108], [16,10,80,108], [13,15,83,108], [20,11,76,108]. All lower bounds y108. Diagnostic GIF local decoded five delays 220/380/480/560/220 ms and 410x502; published and downloaded again from Drive; local SHA256 and 98452 bytes match, decoded 5 frames and exact delays. QA PNG Drive SHA/bytes match local. Source atlas unchanged.",
           "evidence": [
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-review-410x502-v001.gif"
             }
           ]
         },
@@ -1417,8 +1456,9 @@
         "integrated": false
       },
       "notes": [
-        "Reuse exact source atlas from Drive rather than uploading duplicate pixels. New PNG comparison only. Local GIF review 98452 bytes SHA256 750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65; not transferred to Drive in this session, reconstruct using exact sequence and timings with 2x nearest neighbor; GIF loops for review only, runtime candidate does not loop.",
-        "Request #56 general gameplay with no exact artifact revision/hash; no fabricated correction_links. #22 remains blocked, no new attack/defense/evasion art claimed."
+        "Reuse exact source atlas from Drive rather than uploading duplicate pixels. Existing source atlas is an auxiliary original, not an approval target. Independently versioned GIF from #204 now published as the only visible primary animation; exact unchanged SHA256 750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65. GIF loops for review only, runtime candidate does not loop.",
+        "Request #56 general gameplay with no exact artifact revision/hash; no fabricated correction_links. #22 remains blocked, no new attack/defense/evasion art claimed.",
+        "Addresses Codex review #204 discussion_r4923433970: review_center._make_delivery prefers available animation, then visible art. Source atlas role original is outside visible_roles; comparison role evidence is also outside visible_roles. Thus unavailable GIF must not fall back to the source atlas, nor inherit its art decisions. RB11 verify catalog asset ID/revision/SHA and actual animation playback; do not migrate or copy source approval. Existing record_id and revision unchanged because this is publication of the exact previously generated candidate, not a new cue."
       ]
     }
   ]
