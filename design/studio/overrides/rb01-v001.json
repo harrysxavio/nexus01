@@ -9,19 +9,15 @@
       "title": "Tovan — guardia baja, pose clave local",
       "revision": "v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "not_applicable",
         "scope": "art",
-        "authority": "RB01/RB10/propietario",
+        "authority": "RB01: withdrawn from ordinary review after owner correction #17, not a new owner decision",
         "evidence": [
           {
-            "kind": "pull_request",
-            "locator": "82"
-          },
-          {
-            "kind": "pull_request",
-            "locator": "83"
+            "kind": "private_review_event",
+            "locator": "Studio correction #17 / GitHub Issue #125"
           }
         ]
       },
@@ -161,7 +157,8 @@
         "Reproducible method: Pillow RGBA canvas 96x112, paste guard key at (3,8) with no resampling. Composite this translated canvas over listen cell 2 using binary polygon mask [(0,0),(95,0),(95,82),(66,82),(62,84),(53,82),(47,86),(40,82),(34,82),(29,90),(24,96),(0,96)], fill 255. Preserve all other pixels from listen cell; do not normalize per pose.",
         "Corrective cycles: horizontal cut left visible cape discontinuity; polygon extending too low clipped left boot; revised mask terminates y96 and preserves feet from y100; selected after equal-scale inspection. Discarded local iterations not transferred.",
         "RB08: test as static low guard only, verify transition from high guard and return with stable support before any animation; no functional contact or new move rules. Strike/attack anticipation, recovery, broad dodge and hit reaction still require independently validated key art.",
-        "PR83 reports three real Studio requests for walk/rest/meditate, not this new guard. Original request IDs unavailable in PR; do not fabricate a correction link or close an unrelated request."
+        "PR83 reports three real Studio requests for walk/rest/meditate, not this new guard. Original request IDs unavailable in PR; do not fabricate a correction link or close an unrelated request.",
+        "2026-12-15: retire from ordinary candidate queue following explicit correction #17 and existing perceptual FAIL (#135). Preserve bytes, source and identity PASS; not an art rejection ledger write. No reuse as attack/guard replacement."
       ]
     },
     {
@@ -1813,6 +1810,200 @@
         "Existing non-rejected candidates, not newly produced emotions. No redraw, deformation or facial overlay in this operation. Same mask for all three expressions. Source and historical rejections preserved.",
         "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close.",
         "Codex P1 review of #225: historical lifecycle prevents _make_delivery from requesting a new owner art decision for this exact unapproved derivative. Preserve all files and hashes. No owner rejection is inferred. No approved source or decision changed."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:idle-sprite-v014-review:v001",
+      "resource_id": "RB01:Tovan:idle-sprite-v014-review",
+      "discipline": "RB01",
+      "category": "animation",
+      "title": "Tovan — respiración por sprites completos v014, alternativa para #79",
+      "revision": "v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "animation-review",
+          "role": "animation",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif",
+          "sha256": "3e63164c945ee2f1bcbb056aa762cfd99ca17818b1540856129e4da15e3b390c",
+          "bytes": 1604762,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 8,
+          "frame_delays_ms": [
+            240,
+            240,
+            240,
+            240,
+            240,
+            240,
+            240,
+            240
+          ],
+          "derived_from": [
+            "source-atlas"
+          ]
+        },
+        {
+          "artifact_id": "source-atlas",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/sprites/idle-v014.png",
+          "sha256": "c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043",
+          "bytes": 93069,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            768,
+            112
+          ],
+          "frames": 8
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-qa-410x502-v001.png",
+          "sha256": "445778ac1d0029736cf9f778bc871ecb539d93736aa33bdd02038fccac12c735",
+          "bytes": 109097,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "source-atlas"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "Existing exact idle-v014.png; technical pilot, not newly drawn frames. Source geometry 96x112 pivot [48,108], scale 2, ms_per_frame 240 per clip-manifest-v014.json; source unchanged."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "base-v014.png SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; identity reference."
+        },
+        {
+          "resource_id": "Tovan:T01",
+          "revision": "v001",
+          "relation": "Existing t01-candidate-atlas.png SHA256 fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426; comparison only, not replaced."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Exact design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd; used solely for diagnostic composition."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #79 / GitHub issue #238"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #78 / GitHub issue #237"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v014.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "240"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB11/RB08: compare actual existing T01 playback with eight exact full sprite frames v014. In isolated test use sequence [0,1,2,3,4,5,6,7], frame_durations_ms [240,240,240,240,240,240,240,240], cycle_ms 1920, loop true only while idle, 96x112 cells, pivot [48,108], scale 2, top_left [8,58] for combat anchor [104,274]. No rig, independent per-frame repositioning, shear or smoothing. Preserve event-driven combat action priority and reduced-motion fallback.",
+        "Correct observed quest draw idle fallback: current source a20-quest.js selects frame 0 for tovanT01 outside action/walking; a20-battle.js already uses sequence/timing. RB11 unify clock selection and preserve confirmed actions; test both actual contexts. No runtime changes in this PR.",
+        "Review support and naturalness before runtime promotion: foot silhouette changes by up to 2 px horizontally while all y-bottom bounds are 108; earlier v014 pilot is not approved for this combat use. Do not label idle as attack, defense or evade; #78/#76 remain open."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact local SHA checked against 4 source references (base, idle, T01 and camera). 768x112 original atlas, 8 distinct RGBA cells 96x112 binary alpha, all lower bounds y108; no resampling except integer 2x nearest neighbor in preview. GIF decoded 8 frames, 410x502, exact 240ms each; 2 new Drive metadata SHA/size/parent match local bytes. Source not duplicated.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 static inspection of all eight complete existing v014 source cells against v014 base and T01 at equal scale: recognizable same character, hair, cloak, brooch, palette and equipment; body pose and cape vary naturally. This validates identity of reused art only, not a new master or temporal acceptance.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Diagnostic full-body preview on real camera C and comparison to T01. All feet meet y108, but silhouette moves horizontally by 1–2 px; F7→F0 alpha XOR 284 vs adjacent 220–479, RGB(A) delta 3682 vs adjacent 3625–4123. These metrics do not prove contact or loop naturalness. Actual live runtime and independent temporal QA pending; existing v014 pilot may need refinement.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "RB11 owns actual quest/lab clock and action priority. No gameplay or Studio write.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Alternative source preview ready for RB08/RB11 test, not production approval. Validate continuous motion, supports and loop in actual A20 before activation."
+      },
+      "notes": [
+        "Not a new authored animation: exact existing full-sprite sequence, new independent review GIF and QA. Only the GIF is a visible approval target; original atlas auxiliary and comparison evidence. No inheritance of source decisions.",
+        "Source frame bboxes [17,5,74,108],[14,5,74,108],[13,5,76,108],[10,4,76,108],[11,5,76,108],[13,5,74,108],[17,6,74,108],[18,7,73,108]. T01 all bbox [16,4,74,108] and rows 85+ unchanged. Do not substitute metrics for perception.",
+        "Audit 2026-12-15: 28 unique pre-existing artifacts in RB01 override located in official Drive folders, names, sizes and metadata SHA checked; 7 transparent portraits and observe GIF exact SHA present in studio-state 42eb16aa; blocked/historical expression derivatives retained. This is not a new general inventory."
       ]
     }
   ]
