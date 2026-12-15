@@ -826,11 +826,11 @@
       "title": "Ivar — Reconocimiento v002",
       "revision": "expression-reconocimiento-v002",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "rejected",
         "scope": "art",
-        "authority": "RB05/RB10/propietario",
+        "authority": "Propietario — solicitud de corrección explícita",
         "evidence": [
           {
             "kind": "repo_document",
@@ -840,6 +840,11 @@
             "kind": "repo_document",
             "locator": "design/npcs/rb05-ivar-corrections-v001.json",
             "section": "Issue #104 / requests 10,11,12,14"
+          },
+          {
+            "kind": "private_review_event",
+            "locator": "https://github.com/harrysxavio/nexus01/issues/124",
+            "section": "Solicitud 16, rechazo explícito del propietario, SHA b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6"
           }
         ]
       },
@@ -924,6 +929,11 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/124",
+          "section": "Solicitud 16, rechazo explícito del propietario, SHA b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6"
         }
       ],
       "acceptance_criteria": [
@@ -943,14 +953,19 @@
           "scope": "3/3 PNG de este record descargados nuevamente desde Drive, SHA/bytes/dimensiones coincidentes; export 128 LANCZOS exacto. Recepción Studio pendiente."
         },
         "perceptual": {
-          "state": "pass",
+          "state": "fail",
+          "scope": "El dictamen estático anterior favorable no prevalece sobre el rechazo explícito del propietario. No apta para uso artístico: expresión natural insuficiente; no reutilizar como fuente. Conservar revisión previa en evidencia.",
           "evidence": [
             {
               "kind": "repo_document",
               "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            },
+            {
+              "kind": "private_review_event",
+              "locator": "https://github.com/harrysxavio/nexus01/issues/124",
+              "section": "Solicitud 16, rechazo explícito del propietario, SHA b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6"
             }
-          ],
-          "scope": "RB05/RB01: boca y ojos claramente diferentes a 128, reconocimiento cordial/sonrisa contextual en A01.S02; no sorpresa inequívoca ni aprobación del propietario. Maqueta 112/410×502 inspeccionada, no runtime."
+          ]
         },
         "functional": {
           "state": "not_applicable",
@@ -976,12 +991,13 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Recepción e identificación exacta de los nuevos SHA en Studio, decisión artística del propietario y binding narrativo pendientes. Revisión estática independiente RB01 favorable; no integración ni placa."
+        "blocker": "Rechazo explícito #16, issue #124; reemplazo asignado a RB11. Solo neutral aprobado como fallback, sin cerrar solicitudes."
       },
       "notes": [
         "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #104 requests 10,11,12,14.",
         "Changed pixels 23195; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export.",
-        "RB01 revisión independiente real: Issue #104 comentario 7657412626. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard."
+        "RB01 revisión independiente real: Issue #104 comentario 7657412626. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard.",
+        "Rechazo literal #16: terrible, realizalo nuevamente. Revisión histórica, no promover. Visual Lock estático previo describe identidad únicamente, no aceptación de expresión. No modificar bytes."
       ],
       "supersedes": [
         {
@@ -1004,7 +1020,7 @@
             "context-review",
             "portrait-128"
           ],
-          "status": "candidate"
+          "status": "rejected"
         },
         {
           "correction_id": 11,
@@ -1019,7 +1035,7 @@
             "context-review",
             "portrait-128"
           ],
-          "status": "candidate"
+          "status": "rejected"
         },
         {
           "correction_id": 12,
@@ -1034,7 +1050,7 @@
             "context-review",
             "portrait-128"
           ],
-          "status": "candidate"
+          "status": "rejected"
         },
         {
           "correction_id": 14,
@@ -1049,7 +1065,7 @@
             "context-review",
             "portrait-128"
           ],
-          "status": "candidate"
+          "status": "rejected"
         }
       ]
     },
@@ -1061,11 +1077,11 @@
       "title": "Ivar — Incertidumbre v004",
       "revision": "expression-incertidumbre-v004",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "rejected",
         "scope": "art",
-        "authority": "RB05/RB10/propietario",
+        "authority": "Propietario — solicitud de corrección explícita",
         "evidence": [
           {
             "kind": "repo_document",
@@ -1075,6 +1091,11 @@
             "kind": "repo_document",
             "locator": "design/npcs/rb05-ivar-corrections-v001.json",
             "section": "Issue #105 / requests 13"
+          },
+          {
+            "kind": "private_review_event",
+            "locator": "https://github.com/harrysxavio/nexus01/issues/126",
+            "section": "Solicitud 18, rechazo explícito del propietario, SHA d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c"
           }
         ]
       },
@@ -1159,6 +1180,11 @@
         {
           "kind": "repo_document",
           "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/126",
+          "section": "Solicitud 18, rechazo explícito del propietario, SHA d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c"
         }
       ],
       "acceptance_criteria": [
@@ -1178,14 +1204,19 @@
           "scope": "3/3 PNG de este record descargados nuevamente desde Drive, SHA/bytes/dimensiones coincidentes; export 128 LANCZOS exacto. Recepción Studio pendiente."
         },
         "perceptual": {
-          "state": "pass",
+          "state": "fail",
+          "scope": "El dictamen estático anterior favorable no prevalece sobre el rechazo explícito del propietario. No apta para uso artístico: expresión natural insuficiente; no reutilizar como fuente. Conservar revisión previa en evidencia.",
           "evidence": [
             {
               "kind": "repo_document",
               "locator": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md"
+            },
+            {
+              "kind": "private_review_event",
+              "locator": "https://github.com/harrysxavio/nexus01/issues/126",
+              "section": "Solicitud 18, rechazo explícito del propietario, SHA d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c"
             }
-          ],
-          "scope": "RB05/RB01: preocupación diferenciada por boca, cejas y ojos a 128; favorable para revisión del propietario en contexto. Maqueta 112/410×502 inspeccionada, no runtime."
+          ]
         },
         "functional": {
           "state": "not_applicable",
@@ -1211,12 +1242,13 @@
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Recepción e identificación exacta de los nuevos SHA en Studio, decisión artística del propietario y binding narrativo pendientes. Revisión estática independiente RB01 favorable; no integración ni placa."
+        "blocker": "Rechazo explícito #18, issue #126; reemplazo asignado a RB11. Solo neutral aprobado como fallback, sin cerrar solicitudes."
       },
       "notes": [
         "Structured correction link design/npcs/rb05-ivar-corrections-v001.json; issue #105 requests 13.",
         "Changed pixels 18960; visual check rather than percentage alone. No new neutral master, no changed outfit/background. 112px slot not separate export.",
-        "RB01 revisión independiente real: Issue #105 comentario 7657413073. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard."
+        "RB01 revisión independiente real: Issue #105 comentario 7657413073. Conservar variante sin nueva regeneración; no heredar decisión. correction_links exactos para workboard.",
+        "Rechazo literal #18: rechazado, quiero que eñ personaje se vea con expresión, no que monten una expresión sobre su cara solo para parecer que cambia, a esa cara manteniendo la consistencia dale una expresión, igual con todos, es crear la imagen cuidando al.personaje y su consistencia y coherencia. Revisión histórica, no promover. Visual Lock estático previo describe identidad únicamente, no aceptación de expresión. No modificar bytes."
       ],
       "supersedes": [
         {
@@ -1239,7 +1271,7 @@
             "context-review",
             "portrait-128"
           ],
-          "status": "candidate"
+          "status": "rejected"
         }
       ]
     },
