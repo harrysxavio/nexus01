@@ -265,9 +265,11 @@ A20_QUEST_ACTIONS = {
 }
 
 
-def initial_a20_quest_snapshot(namespace: str) -> dict[str, Any]:
+def initial_a20_quest_snapshot(namespace: str, *, ruleset: str = "A20_QUEST_PROTOTYPE_002") -> dict[str, Any]:
+    if ruleset not in {"A20_QUEST_PROTOTYPE_001", "A20_QUEST_PROTOTYPE_002"}:
+        raise ValueError("unsupported A20 quest ruleset")
     return {"namespace": namespace, "experience": "a20_full_quest",
-            "ruleset": "A20_QUEST_PROTOTYPE_001", "revision": 0,
+            "ruleset": ruleset, "revision": 0,
             "stage": "STORY", "scene_id": "A20.S01", "location": "E",
             "text_id": "forest", "facts": [], "fen_status": "unknown",
             "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
@@ -279,9 +281,21 @@ def _quest_facts(snapshot: dict[str, Any], *facts: str) -> list[str]:
     return list(dict.fromkeys([*snapshot.get("facts", []), *facts]))
 
 
+def _new_quest_facts(snapshot: dict[str, Any], *facts: str) -> list[str]:
+    existing = set(snapshot.get("facts", []))
+    return [fact for fact in dict.fromkeys(facts) if fact not in existing]
+
+
+def _reported_quest_facts(snapshot: dict[str, Any], *facts: str) -> list[str]:
+    # v1 events are immutable history: replay their original cumulative result.
+    if snapshot.get("ruleset") == "A20_QUEST_PROTOTYPE_001":
+        return _quest_facts(snapshot, *facts)
+    return _new_quest_facts(snapshot, *facts)
+
+
 def project_a20_quest(snapshot: dict[str, Any]) -> dict[str, Any]:
     if (snapshot.get("experience") != "a20_full_quest"
-            or snapshot.get("ruleset") != "A20_QUEST_PROTOTYPE_001"
+            or snapshot.get("ruleset") not in {"A20_QUEST_PROTOTYPE_001", "A20_QUEST_PROTOTYPE_002"}
             or snapshot.get("campaign_write") is not False):
         raise ConflictError("A20 quest snapshot is invalid")
     stage = snapshot.get("stage")
@@ -329,11 +343,13 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
         if action == "inspect_thread":
             facts = _quest_facts(snapshot, "a20_thread_warning_seen")
             after.update(facts=facts, text_id="thread_examined")
-            result.update(facts_added=["a20_thread_warning_seen"], text_id="thread_examined")
+            result.update(facts_added=_reported_quest_facts(snapshot, "a20_thread_warning_seen"),
+                          text_id="thread_examined")
         elif action == "ask_edris":
             facts = _quest_facts(snapshot, "a20_exit_reference_known")
             after.update(facts=facts, text_id="forest")
-            result.update(facts_added=["a20_exit_reference_known"], text_id="forest")
+            result.update(facts_added=_reported_quest_facts(snapshot, "a20_exit_reference_known"),
+                          text_id="forest")
         elif action == "enter_gallery":
             after.update(scene_id="A20.S02", location="G", text_id="gallery_detail")
         else:
@@ -343,11 +359,13 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
         if action == "examine_mark":
             facts = _quest_facts(snapshot, "a20_gallery_reference_seen")
             after.update(facts=facts, text_id="chalk_examined")
-            result.update(facts_added=["a20_gallery_reference_seen"], text_id="chalk_examined")
+            result.update(facts_added=_reported_quest_facts(snapshot, "a20_gallery_reference_seen"),
+                          text_id="chalk_examined")
         elif action == "respond_fen":
             facts = _quest_facts(snapshot, "a20_fen_contact")
             after.update(facts=facts, fen_status="localized", text_id="fen_contact")
-            result.update(facts_added=["a20_fen_contact"], text_id="fen_contact")
+            result.update(facts_added=_reported_quest_facts(snapshot, "a20_fen_contact"),
+                          text_id="fen_contact")
         elif action == "advance_camera":
             after.update(stage="REVEAL", scene_id="A20.S03", location="C", text_id="reveal")
         else:
@@ -409,7 +427,7 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
     elif stage == "RESCUE":
         if action == "rescue_fen":
             after.update(stage="ENDING", location="E", fen_status="safe", text_id="fen_safe")
-            result.update(text_id="fen_safe", facts_added=["a20_fen_safe"])
+            result.update(text_id="fen_safe", facts_added=_reported_quest_facts(snapshot, "a20_fen_safe"))
             after["facts"] = _quest_facts(snapshot, "a20_fen_safe")
         else:
             after.update(stage="ENDING", location="C", fen_status="localized", text_id="fen_pending")
@@ -418,17 +436,28 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
         if action == "return_entry":
             after.update(stage="END", scene_id="A20.END", location="E", text_id="epilogue", finished=False)
             result["text_id"] = "epilogue"
-            result["facts_added"] = _quest_facts(snapshot, "a20_seen")
-            after["facts"] = result["facts_added"]
+            result["facts_added"] = _reported_quest_facts(snapshot, "a20_seen")
+            after["facts"] = _quest_facts(snapshot, "a20_seen")
         else:
             after.update(stage="END", scene_id="A20.END", location="E", text_id="epilogue", finished=False)
             result["text_id"] = "epilogue"
-            result["facts_added"] = _quest_facts(snapshot, "a20_seen")
-            after["facts"] = result["facts_added"]
+            result["facts_added"] = _reported_quest_facts(snapshot, "a20_seen")
+            after["facts"] = _quest_facts(snapshot, "a20_seen")
     elif stage == "END":
         after.update(finished=True)
         result.update(text_id="epilogue", finished=True)
     after["revision"] = snapshot["revision"] + 1
+    if snapshot.get("ruleset") == "A20_QUEST_PROTOTYPE_002" and result.get("battle_event"):
+        # Record applied condition deltas. Battle pulses may overkill; nominal
+        # strike power remains in the nested battle result for animation/QA.
+        applied_to_hilandera = max(0, snapshot["hilandera_condition"] - after["hilandera_condition"])
+        healing = result["battle_event"].get("healing_applied", 0)
+        applied_to_tovan = max(0, snapshot["tovan_condition"] + healing - after["tovan_condition"])
+        result["damage_to_hilandera"] = applied_to_hilandera
+        result["damage_to_tovan"] = applied_to_tovan
+        result["battle_event"] = {**result["battle_event"],
+                                  "damage_to_hilandera": applied_to_hilandera,
+                                  "damage_to_tovan": applied_to_tovan}
     result.update(scene_after=after["scene_id"], stage_after=after["stage"],
                   revision=after["revision"], campaign_write=False)
     return result, after

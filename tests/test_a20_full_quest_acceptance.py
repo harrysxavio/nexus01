@@ -283,6 +283,35 @@ class A20FullQuestAcceptance(unittest.TestCase):
                         db.execute("UPDATE lab_states SET snapshot_json=?", (json.dumps(forged),))
                     with self.assertRaises(PersistenceError):
                         reopened.lab_state(namespace)
+    def test_v1_history_replays_without_rewriting_legacy_results(self) -> None:
+        path = Path(self.temp.name) / "legacy-v1.sqlite3"
+        legacy = EventStore(path)
+        namespace = "legacy_a20"
+        snapshot, created = legacy.lab_create(
+            namespace, initial_a20_quest_snapshot(namespace, ruleset="A20_QUEST_PROTOTYPE_001"))
+        self.assertTrue(created)
+
+        def act(action: str) -> dict:
+            before = legacy.lab_state(namespace)
+            request = {"namespace": namespace, "event_id": f"legacy-{before['revision'] + 1}",
+                       "revision": before["revision"] + 1, "action": action}
+            event, status = legacy.lab_commit_once(
+                namespace, request,
+                lambda state, value: resolve_a20_quest_action(state, value))
+            self.assertEqual(status, "ok")
+            return event["result"]
+
+        self.assertEqual(act("inspect_thread")["facts_added"], ["a20_thread_warning_seen"])
+        self.assertEqual(act("inspect_thread")["facts_added"], ["a20_thread_warning_seen"])
+        for action in ("enter_gallery", "advance_camera", "engage", *("ATTACK",) * 5):
+            last = act(action)
+        self.assertEqual(last["damage_to_hilandera"], 46)
+        reopened = EventStore(path)
+        restored = reopened.lab_state(namespace)
+        persisted = reopened.lab_latest_event(namespace)
+        self.assertEqual(restored["ruleset"], "A20_QUEST_PROTOTYPE_001")
+        self.assertEqual(restored["hilandera_condition"], 0)
+        self.assertEqual(persisted["result"]["damage_to_hilandera"], 46)
 
     def test_idempotent_replay_and_payload_conflict(self) -> None:
         request = {"namespace": self.namespace, "event_id": "fixed", "revision": 1,

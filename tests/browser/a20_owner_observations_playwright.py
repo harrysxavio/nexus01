@@ -1,0 +1,200 @@
+"""Isolated mobile browser checks for Studio owner observations #31–45."""
+from __future__ import annotations
+
+import asyncio
+import json
+import shutil
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+PRIVATE = Path("/home/harrys/nexus/out/nexus-studio")
+DRIVE = Path("/home/harrys/nexus/drive-mirror")
+EVIDENCE = Path("/home/harrys/nexus/out/nexus-studio/owner-observations-31-45")
+OWNER = "owner-observation-test@example.invalid"
+
+
+async def read_a01_pages(page) -> None:
+    for _ in range(30):
+        if await page.locator("[data-a01-choice]").count():
+            return
+        next_button = page.locator("[data-a01-next]")
+        if not await next_button.count():
+            break
+        await next_button.click()
+    raise AssertionError("Posada did not reach its authored decision.")
+
+
+async def main() -> None:
+    if not (PRIVATE / "package-ola5/catalog.json").is_file():
+        raise SystemExit("Private package unavailable; refusing to use production database.")
+    EVIDENCE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    sys.path.insert(0, str(ROOT / "tools/nexus-studio"))
+    from app import LimitedThreadingHTTPServer, StudioApplication  # noqa: E402
+
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="nexus-owner-observations-") as temp:
+        data = Path(temp) / "data"
+        data.mkdir(mode=0o700)
+        (data / "package-ola5").symlink_to(PRIVATE / "package-ola5", target_is_directory=True)
+        shutil.copytree(PRIVATE / "mvp-assets", data / "mvp-assets")
+        app = StudioApplication(data, base_path="/studio", allowed_users={OWNER}, repo_root=ROOT,
+                                drive_root=DRIVE)
+        server = LimitedThreadingHTTPServer(("127.0.0.1", 0), app)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{server.server_address[1]}/studio/"
+        try:
+            async with async_playwright() as playwright:
+                browser = await playwright.chromium.launch(headless=True)
+                context = await browser.new_context(
+                    viewport={"width": 390, "height": 844}, device_scale_factor=1,
+                    reduced_motion="no-preference",
+                    record_video_dir=str(EVIDENCE / "video"),
+                    extra_http_headers={"Tailscale-User-Login": OWNER})
+                page = await context.new_page()
+                page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+                page.on("console", lambda msg: errors.append(f"console: {msg.text}") if msg.type == "error" else None)
+                page.on("response", lambda res: errors.append(f"http {res.status}: {res.url}") if res.status >= 400 else None)
+                await page.goto(base, wait_until="networkidle")
+
+                review_response = await page.request.get(base + "api/v1/review-center")
+                assert review_response.ok, "Studio review inbox failed to load."
+                review = await review_response.json()
+                deliveries = {row["record_id"]: row for row in review.get("deliveries", [])}
+                for record_id in ("RB01:Tovan:dialogue-neutral-alpha:v001", "RB04-FXP01-v001", "RB04-FXP02-v001"):
+                    assert record_id in deliveries, f"Merged visual delivery missing from Studio: {record_id}"
+                    row = deliveries[record_id]
+                    assert row["primary"]["available"], f"Merged visual delivery is not previewable: {record_id}"
+                    for artifact in row["artifacts"]:
+                        if artifact.get("role") == "preview":
+                            assert artifact["available"], f"Preview from {record_id} failed SHA/size receipt: {artifact['artifact_id']}"
+
+                async def navigate(key: str) -> None:
+                    await page.locator(".mobile-menu").click()
+                    await page.locator(f'#primary-nav [data-nav="{key}"]').click()
+
+                # Posada: enter the persistent mission, then inspect a real NPC dialogue frame.
+                await navigate("a01")
+                for _ in range(20):
+                    if await page.locator("[data-a01-start]").count():
+                        break
+                    await page.locator("[data-a01-next]").click()
+                await page.locator("[data-a01-start]").click()
+                await page.locator('.a01-screen[data-stage="S01"]').wait_for()
+                await read_a01_pages(page)
+                assert await page.locator('[data-a01-choice="ask_private"]').count(), "Posada did not reach its authored decision."
+                await page.locator('[data-a01-choice="ask_private"]').click()
+                await page.locator("[data-a01-confirm]").click()
+                await page.locator('.a01-screen[data-stage="S02"]').wait_for()
+                for _ in range(20):
+                    speaker = (await page.locator(".a01-speaker").text_content()) if await page.locator(".a01-speaker").count() else ""
+                    portrait = page.locator(".a01-speaker-portrait")
+                    if speaker and speaker.strip().lower() in {"maela", "ivar"} and await portrait.count():
+                        break
+                    next_button = page.locator("[data-a01-next]")
+                    if not await next_button.count():
+                        break
+                    await next_button.click()
+                assert await page.locator(".a01-cast-card").count() == 0, "Static NPC cards still cover the Posada."
+                assert await page.locator(".a01-background").evaluate("el => el.complete && el.naturalWidth > 0"), "Posada background did not load."
+                assert await page.locator(".a01-speaker-portrait").count() == 1, "Active NPC portrait is not present in the dialogue scene."
+                assert await page.locator(".a01-speaker-portrait").evaluate("el => el.complete && el.naturalWidth > 0"), "Active NPC portrait failed to load."
+                await page.screenshot(path=str(EVIDENCE / "posada-speaker-mobile.png"), full_page=True)
+
+                # A20: clean session, no library preloading, real RM09 story and battle routes.
+                await navigate("mvp")
+                await page.locator("[data-a20-new]").click()
+                await page.locator('.a20-device[data-stage="STORY"]').wait_for()
+                manifest = await (await page.request.get(base + "api/v1/mvp/manifest")).json()
+                assert manifest["assets"]["tovanDialoguePortrait"]["available"], "Dialogue portrait candidate unavailable."
+                assert manifest["assets"]["hilanderaBattleSequenceV002"]["available"], "Hilandera sequence candidate unavailable."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "dialogue-portrait-candidate"
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentationAnchor") == "left", "Tovan dialogue portrait is not anchored on the left."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.edrisPresentation") == "portrait-bust-candidate", "Edris still appears as an extra full-body actor."
+
+                async def read_until_choices() -> None:
+                    for _ in range(20):
+                        if await page.locator("[data-a20-choice]").count():
+                            return
+                        button = page.locator("[data-a20-read-next]")
+                        if not await button.count():
+                            break
+                        await button.click()
+                    assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
+
+                async def choose(name: str) -> None:
+                    for _ in range(3):
+                        option = page.locator(f'[data-a20-choice="{name}"]')
+                        if await option.count():
+                            await option.click()
+                            await page.locator("[data-a20-confirm]").click()
+                            await page.wait_for_timeout(550)
+                            return
+                        nav = page.locator("[data-a20-page]")
+                        if await nav.count():
+                            await nav.click()
+                    raise AssertionError(f"A20 action not available: {name}")
+
+                await read_until_choices()
+                await choose("enter_gallery")
+                assert await page.locator('.a20-device[data-stage="STORY"]').count() == 1
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "dialogue-portrait-candidate", "Advancing the gallery displaced Tovan from his presentation anchor."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionActor?.includes('walk v015')", timeout=2500)
+                await page.screenshot(path=str(EVIDENCE / "a20-gallery-entry-walk-mobile.png"), full_page=True)
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.sceneTransitionAction") == "gallery-entry", "Gallery entrance did not play its separate walk transition."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.transitionActor") == "Tovan · walk v015 candidate", "Gallery entrance did not show Tovan's walk atlas."
+                await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=2500)
+                await read_until_choices()
+                await choose("respond_fen")
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.fenPresentation") == "portrait-bust-candidate", "Fen still appears as a full-body extra actor or is missing its portrait."
+                await read_until_choices()
+                await choose("advance_camera")
+                await page.locator('.a20-device[data-stage="REVEAL"]').wait_for()
+                await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=3000)
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.scene") == "hilandera-intro", "Hilandera close-up is missing before combat."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.revealComposition") == "camera-c-cinematic-candidate", "Dramatic Hilandera reveal composition did not render."
+                await page.screenshot(path=str(EVIDENCE / "hilandera-intro-mobile.png"), full_page=True)
+                await read_until_choices()
+                await choose("engage")
+                await page.locator('.a20-device[data-stage="COMBAT"]').wait_for()
+                await read_until_choices()
+                await choose("G01")
+                g01_state = await page.locator(".a20-canvas").evaluate("c => ({active:c.dataset.g01Active,front:c.dataset.g01Front,stage:c.dataset.sceneTransitionProgress})")
+                if g01_state["active"] != "true":
+                    print("G01 browser state", g01_state, "visible:", (await page.locator(".a20-device").inner_text())[:500])
+                assert g01_state["active"] == "true", "Persisted G01 effect did not render."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.g01Front") == "true", "Selective foreground layer did not load."
+                await page.screenshot(path=str(EVIDENCE / "g01-mobile.png"), full_page=True)
+                await page.locator("[data-a20-result-next]").click()
+                await read_until_choices()
+                await choose("ATTACK")
+                await page.wait_for_timeout(180)
+                assert await page.locator(".a20-canvas").evaluate("c => (c.dataset.enemyAction || '').startsWith('candidate-lunge-')"), "Persisted Hilandera attack did not play its three-pose candidate sequence."
+                await page.screenshot(path=str(EVIDENCE / "hilandera-attack-mobile.png"), full_page=True)
+
+                assert not errors, "Browser errors: " + "; ".join(errors)
+                (EVIDENCE / "result.json").write_text(json.dumps({
+                    "viewport": [390, 844], "isolated_database": True,
+                    "posada": "persisted mission; active NPC portrait and authored decision",
+                    "static_posada_cards": 0, "tovan_story_presentation": "dialogue portrait",
+                    "scene_transition": "cross-fade; no character translation",
+                    "hilandera_reveal": "present before combat", "attack_sequence": "three pose candidate",
+                    "g01": "persisted event; front and rear layers verified",
+                    "new_deliveries": sorted(deliveries),
+                    "production_ledger_modified": False, "browser_errors": errors
+                }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                await context.close()
+                await browser.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

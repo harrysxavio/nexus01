@@ -90,6 +90,7 @@
 .a01-screen[data-mode="narrative"] .a01-page-count{margin-top:5px}
 .a01-screen[data-mode="narrative"] .a01-controls{bottom:0;left:6%;right:6%}
 .a01-screen[data-mode="narrative"] .a01-controls>.button{min-height:52px;font-size:17px;padding:7px 12px}
+.a01-scene-portrait{position:absolute;z-index:1;top:10%;width:35%;max-width:150px;aspect-ratio:1;display:grid;grid-template-rows:1fr auto;justify-items:center;overflow:hidden;border:1px solid #d8bd7f;border-radius:48% 48% 15% 15%;background:linear-gradient(145deg,#302c24e8,#171b19e8);box-shadow:0 8px 22px #000b}.a01-scene-portrait.left{left:7%}.a01-scene-portrait.right{right:7%}.a01-speaker-portrait{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 36%;border:0;border-radius:0;background:transparent}.a01-scene-portrait>span{position:absolute;bottom:0;left:0;right:0;padding:4px 6px;text-align:center;background:#10140fdc;color:#f0d88f;font:700 10px/1.15 system-ui;letter-spacing:.06em}.a01-screen[data-mode="dialogue"] .a01-story{top:45%;max-height:39%;overflow:hidden;padding:12px 14px 10px}.a01-screen[data-mode="dialogue"] .a01-story p{font-size:22px;line-height:1.22}.a01-screen[data-mode="dialogue"] .a01-controls{bottom:2%}
 .a01-ambient-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 .a01-ambient-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#141b1e}
 .a01-ambient-controls>span{flex:1 0 100%;color:var(--muted);font-size:11px}
@@ -275,3 +276,42 @@
 .a20-error{color:#ffd0c4!important;border-left:3px solid #d66e58;padding:6px 8px;background:#461c1b88;font:12px/1.25 system-ui!important}
 .a01-device .a01-story{top:9%!important;max-height:34%!important;overflow:auto;padding:9px 11px!important}.a01-device .a01-story p{font-size:15px!important;line-height:1.32!important}.a01-device .a01-cast{top:47%;height:25%}.a01-device .a01-cast-card{width:31%}
 @media(max-width:780px){.a01-device .a01-story{top:8%!important;max-height:34%!important}.a01-device .a01-story p{font-size:14px!important;line-height:1.3!important}.a01-device .a01-cast{top:47%;height:24%}.a01-device .a01-cast-card{width:31%}}
+
+/* Play presentation fixes from owner review 31–45. */
+.a01-cast{display:none!important}
+.a01-screen-shade{background:linear-gradient(180deg,#090d0b58 0%,#11100a08 36%,#100e0832 63%,#100f0d82 100%)}
+.a01-device .a01-screen[data-mode] .a01-story{z-index:3;top:auto!important;bottom:124px!important;left:6%;right:6%;height:auto;max-height:none!important;overflow:hidden!important;padding:10px 13px!important;background:linear-gradient(165deg,#101713e8,#101412f2);}
+.a01-device .a01-screen[data-mode=decision] .a01-story{bottom:224px!important}
+.a01-device .a01-screen[data-mode] .a01-story p{font:19px/1.27 Georgia,serif!important;letter-spacing:0;overflow:hidden!important}
+.a01-device .a01-screen[data-mode=decision] .a01-story p{font-size:18px!important;line-height:1.25!important}
+.a01-device .a01-speaker-line{align-items:center;gap:8px;min-height:48px;margin-bottom:5px}
+.a01-device .a01-speaker-portrait{width:52px;height:52px;object-fit:contain;object-position:center;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 3px 5px #0009)}
+.a01-device .a01-speaker{font-size:14px;margin:0}
+.a01-device .a01-screen-shade{pointer-events:none}
+.a01-device .a01-screen[data-mode] .a01-controls{z-index:4;bottom:24px!important;left:24px!important;right:24px!important;gap:8px}
+.a01-device .a01-screen[data-mode] .a01-controls>.button,.a01-device .a01-screen[data-mode] .a01-choice{min-height:64px;max-height:88px;font-size:16px;line-height:1.15;padding:8px 10px}
+.a01-device .a01-screen[data-mode] .a01-choice-actions .button{min-height:56px;font-size:15px}
+.a01-device .a01-screen[data-mode=decision] .a01-controls{bottom:24px!important}
+.a01-device .a01-screen[data-mode=decision] .a01-choice-list{grid-template-columns:1fr 1fr}
+.a01-device .a01-screen[data-mode=decision] .a01-choice{min-height:76px}
+.a20-device[data-stage=STORY] .a20-story-panel{top:38%;bottom:2%;}
+.a20-device[data-stage=REVEAL] .a20-story-panel{top:46%;bottom:2%;}
+.a20-device[data-stage=COMBAT] .a20-story-panel{top:50%;bottom:2%;}
+.a20-device .a20-control-stack{max-height:none;overflow:visible;gap:6px}
+.a20-device .a20-story-panel>p{font-size:15px;line-height:1.28}
+.a01-device .a01-scene-portrait .a01-speaker-portrait{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 37%;border:0;border-radius:0;background:transparent;filter:none;transform:scale(1.04)}
+.a20-device .a20-choice,.a20-device .a20-primary,.a20-device .a20-secondary{min-height:44px;font-size:13px}
+.a20-device .a20-small-control{min-height:34px}
+@media(max-width:780px){
+  .a01-device .a01-screen[data-mode] .a01-story{bottom:112px!important;padding:9px 11px!important}
+  .a01-device .a01-screen[data-mode=decision] .a01-story{bottom:198px!important}
+  .a01-device .a01-screen[data-mode] .a01-story p{font-size:17px!important;line-height:1.25!important}
+  .a01-device .a01-screen[data-mode=decision] .a01-story p{font-size:16px!important}
+  .a01-device .a01-screen[data-mode] .a01-controls{bottom:18px!important;left:18px!important;right:18px!important}
+  .a01-device .a01-screen[data-mode] .a01-controls>.button,.a01-device .a01-screen[data-mode] .a01-choice{min-height:58px;font-size:14px;padding:7px}
+  .a01-device .a01-screen[data-mode] .a01-choice-actions .button{min-height:48px;font-size:13px}
+  .a01-device .a01-screen[data-mode=decision] .a01-choice{min-height:68px}
+  .a20-device[data-stage=STORY] .a20-story-panel{top:36%;}
+  .a20-device[data-stage=REVEAL] .a20-story-panel{top:44%;}
+  .a20-device[data-stage=COMBAT] .a20-story-panel{top:49%;}
+}
