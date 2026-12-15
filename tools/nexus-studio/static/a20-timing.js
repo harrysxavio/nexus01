@@ -22,7 +22,39 @@
     return { frame: sequence[sequence.length - 1], index: sequence.length - 1, done: true, duration };
   }
   function presentsTransientBattle(result) {
-    return result?.status !== "replay" && !!result?.event?.battle_event;
+    const event=result?.event;
+    return result?.status === "ok" && result?.trace?.includes("commit_ok") && result?.trace?.includes("readback_ok") &&
+      event?.persisted === true && event?.storage_receipt_valid === true && event?.campaign_write === false &&
+      Number.isInteger(event?.revision) && event.revision === result?.snapshot?.revision && !!event?.battle_event || false;
+  }
+  function battlePresentationDuration(result, manifest) {
+    if (!presentsTransientBattle(result)) return 0;
+    const event=result.event, battle=event.battle_event, cues=battle.body_cues||[], effects=event.effect_cues||[];
+    const durations=[];
+    const action=battle.raider_action;
+    const actionMeta=action==="strike"?manifest?.assets?.tovanBattleAttack:manifest?.action_candidates?.actions?.[action];
+    if (actionMeta?.frame_durations_ms?.length) durations.push(actionMeta.frame_durations_ms.reduce((a,b)=>a+(Number(b)||0),0));
+    if (cues.includes("HILANDERA_ATTACK")) {
+      const enemy=manifest?.assets?.hilanderaBattleSequenceV002;
+      if(enemy?.frame_durations_ms?.length) durations.push(enemy.frame_durations_ms.reduce((a,b)=>a+(Number(b)||0),0));
+    }
+    if (effects.includes("VFX_G01")) {
+      const binding=manifest?.g01_depth?.binding?.timing?.effect_frame_delays_ms;
+      const g01=binding||manifest?.assets?.g01?.frame_durations_ms;
+      if(g01?.length) durations.push(g01.reduce((a,b)=>a+(Number(b)||0),0));
+    }
+    if (effects.includes("VFX_HEAL")) {
+      const heal=manifest?.assets?.g02Heal;
+      const duration=Number(heal?.duration_ms)||heal?.frame_durations_ms?.reduce((a,b)=>a+(Number(b)||0),0);
+      if(duration)durations.push(duration);
+    }
+    if (effects.includes("VFX_STRIKE")||effects.includes("VFX_ENEMY_STRIKE")) durations.push(420);
+    return Math.max(0,...durations);
+  }
+  function representativeActionFrame(action, sequence) {
+    if (!Array.isArray(sequence)||!sequence.length) return null;
+    const index=action==="strike"?Math.min(1,sequence.length-1):["evade","defend"].includes(action)?Math.min(2,sequence.length-1):Math.floor(sequence.length/2);
+    return {frame:sequence[index],index};
   }
   // Presentation-only phase window: NOT an anatomical contact/collision event.
   // Require a fresh committed result and the exact authored pose actually available.
@@ -49,7 +81,7 @@
     const timing=frameAt(clip.sequence,clip.frame_durations_ms,elapsed);
     return !!timing && !timing.done && timing.index===peak;
   }
-  const api = { frameAt, presentsTransientBattle, impactPhase };
+  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();

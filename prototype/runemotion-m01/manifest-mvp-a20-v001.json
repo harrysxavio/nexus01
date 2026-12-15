@@ -428,7 +428,7 @@
       ],
       "role": "RB01 PR #173 transparent dialogue portrait; identity lock PASS; perception and integration candidate",
       "status": "candidate_pending_owner_perceptual_and_integration_review",
-      "source_master_sha256": "06a5e7b35bf7b0847e8b1bcec23e2a97e549d1a2c0555cd4f7b9c210ff146ad2"
+      "source_master_sha256": "06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2"
     },
     "hilanderaBattleSequenceV002": {
       "path": "mvp-assets/hilandera-attack-v001/hilandera-lunge-sequence-v002.png",

@@ -80,6 +80,22 @@ async def main() -> None:
 
                 # Posada: enter the persistent mission, then inspect a real NPC dialogue frame.
                 await navigate("a01")
+                focus_payload = await (await page.request.get(base + "api/v1/a20/quest/text")).json()
+                assert focus_payload["dialogue_cues"]["narrative_focus_212"]["a01_cues"], "Isolated PR #224 cue fixture was not returned by A20 API."
+                await page.locator("[data-a01-next]").wait_for(state="visible")
+                assert not await page.locator(".a01-speaker").count(), "Ambient narration should not get a character/speaker label."
+                focus_trace = []
+                for _ in range(20):
+                    if await page.locator('.a01-screen[data-focus-actor="Tovan"]').count(): break
+                    if not await page.locator("[data-a01-next]").count(): break
+                    previous_page = await page.locator(".a01-page-count").inner_text()
+                    await page.locator("[data-a01-next]").click()
+                    await page.wait_for_function("previous => document.querySelector('.a01-page-count')?.textContent !== previous", arg=previous_page)
+                    focus_trace.append(await page.locator(".a01-screen").evaluate("e=>({page:e.querySelector('.a01-page-count')?.textContent,source:e.dataset.sourceLine,actor:e.dataset.focusActor})"))
+                assert await page.locator('.a01-screen[data-focus-actor="Tovan"]').count(), "RB03 A01 narrative focus did not select Tovan's portrait "+str(focus_trace)+": "+str(await page.locator(".a01-screen").evaluate("""e=>({cue:e.dataset.focusCue,actor:e.dataset.focusActor,intent:e.dataset.focusIntent,text:e.querySelector('.a01-story p')?.textContent,source:e.dataset.sourcePassage+':'+e.dataset.sourceLine,page:e.querySelector('.a01-page-count')?.textContent})"""))
+                assert await page.locator('.a01-screen[data-mode="dialogue"] .watch-dialogue-portrait').count() == 1
+                assert not await page.locator(".a01-speaker").count(), "Narration was relabeled as Tovan dialogue."
+                await page.screenshot(path=str(EVIDENCE / "posada-tovan-narrative-focus-mobile.png"), full_page=True)
                 for _ in range(20):
                     if await page.locator("[data-a01-start]").count():
                         break
@@ -115,6 +131,8 @@ async def main() -> None:
                     bounds:document.querySelector('.a01-device')?.getBoundingClientRect().toJSON()})""")
                 assert speaker_metrics["font"] == "28px", f"Dialogue font is not the native Watch size: {speaker_metrics}"
                 assert speaker_metrics["button"] >= 88, f"Dialogue control is too small: {speaker_metrics}"
+                assert .33 <= speaker_metrics["panel"]["height"] / speaker_metrics["bounds"]["height"] <= .37, f"A01 reading panel dimensions are inconsistent: {speaker_metrics}"
+                assert await page.locator(".a01-kicker").evaluate("e=>getComputedStyle(e).display") == "none", "Redundant title still consumes conversation space."
                 await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-speaker-native.png"))
                 await page.screenshot(path=str(EVIDENCE / "posada-speaker-mobile.png"), full_page=True)
                 speakers_seen = [speaker.strip()]
@@ -136,8 +154,41 @@ async def main() -> None:
                 await navigate("mvp")
                 await page.locator("[data-a20-new]").click()
                 await page.locator('.a20-device[data-stage="STORY"]').wait_for()
+                # #212 review: resizing while still reading must preserve the
+                # visible source beat, never jump to the decision page.
+                first_copy = " ".join((await page.locator(".a20-story-panel > p").inner_text()).split())
+                first_counter = (await page.locator(".a20-story-panel > small").inner_text()).strip()
+                assert first_counter.startswith("1 /"), f"Expected the first narrative page, got {first_counter!r}."
+                first_anchor = first_copy[:32]
+                await page.set_viewport_size({"width": 390, "height": 844})
+                await page.wait_for_timeout(120)
+                resized_copy = " ".join((await page.locator(".a20-story-panel > p").inner_text()).split())
+                resized_counter = (await page.locator(".a20-story-panel > small").inner_text()).strip()
+                assert resized_counter.startswith("1 /"), f"Resize skipped unread narration: {resized_counter!r}."
+                assert first_anchor in resized_copy, "Resize did not preserve the currently read source beat."
+                assert await page.locator("[data-a20-read-next]").count(), "Reading control disappeared after resize."
+                layout = await page.locator(".a20-device").evaluate("d=>{const p=d.querySelector('.a20-story-panel'),r=p.getBoundingClientRect(),b=d.getBoundingClientRect();return {panelRatio:r.height/b.height,font:getComputedStyle(p.querySelector('p')).fontSize,topRatio:(r.top-b.top)/b.height}}")
+                assert layout["panelRatio"] <= .49 and layout["font"] == "26px", layout
+                await page.set_viewport_size({"width": 442, "height": 932})
+                await page.wait_for_timeout(120)
+                for _ in range(12):
+                    if await page.locator('[data-focus-cue="edris_basket"]').count(): break
+                    advance = page.locator("[data-a20-read-next]")
+                    if not await advance.count(): advance = page.locator("[data-a20-dialogue-continue]")
+                    if not await advance.count(): break
+                    await advance.click()
+                focused = page.locator('[data-focus-cue="edris_basket"]')
+                assert await focused.count(), "Authored narrative focus did not show Edris's contextual portrait."
+                assert not await page.locator(".a20-dialogue-speaker").count(), "Narration was incorrectly relabeled as character dialogue."
+                portrait = focused.locator('[data-actor="Edris"]')
+                assert await portrait.count() and await portrait.evaluate("e=>e.complete&&e.naturalWidth>0"), "Narrative focus portrait failed to load."
+                await page.screenshot(path=str(EVIDENCE / "a20-edris-narrative-focus-native.png"))
                 manifest = await (await page.request.get(base + "api/v1/mvp/manifest")).json()
                 assert manifest["assets"]["tovanDialoguePortrait"]["available"], "Dialogue portrait candidate unavailable."
+                entry = manifest["entry_transition"]
+                assert entry["lifecycle"] == "diagnostic_reference_only", "RB02 entry reference was promoted beyond its approval gate."
+                assert entry["proposal"]["screen_path"]["start"] == [151, 417]
+                assert entry["proposal"]["screen_path"]["end"] == [226, 417]
                 assert manifest["assets"]["hilanderaBattleSequenceV002"]["available"], "Hilandera sequence candidate unavailable."
                 assert manifest["assets"]["edrisDialoguePortrait"]["available"], "Edris transparent bust missing from A20."
                 assert manifest["assets"]["fenDialoguePortrait"]["available"], "Fen transparent bust missing from A20."
@@ -147,10 +198,23 @@ async def main() -> None:
                         if await page.locator("[data-a20-choice]").count():
                             return
                         button = page.locator("[data-a20-read-next]")
+                        if not await button.count(): button = page.locator("[data-a20-dialogue-continue]")
                         if not await button.count():
                             break
                         await button.click()
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
+
+                async def read_until_speaker(name: str, text: str | None = None) -> None:
+                    for _ in range(24):
+                        active = page.locator(".a20-dialogue-speaker")
+                        if await active.count() and (await active.inner_text()).strip() == name:
+                            passage = (await page.locator(".a20-story-panel > p").inner_text()).strip()
+                            if text is None or text in passage: return
+                        button = page.locator("[data-a20-read-next]")
+                        if not await button.count():
+                            break
+                        await button.click()
+                    raise AssertionError(f"No authored {name} speaker cue became visible.")
 
                 async def gallery_metrics(label: str) -> dict:
                     # Scroll only the outer device into view, never the in-game
@@ -237,6 +301,7 @@ async def main() -> None:
                     try:
                         for width, height in ((360, 800), (390, 844), (442, 932)):
                             await page.set_viewport_size({"width": width, "height": height})
+                            await page.wait_for_timeout(100)  # let the A20 responsive repagination settle
                             for index in range(3):
                                 metrics = await gallery_metrics(f"before-choice-{index}")
                                 target = next((b for b in metrics["buttons"] if b["choice"] == "enter_gallery"), None)
@@ -288,15 +353,19 @@ async def main() -> None:
 
                 await read_until_choices()
                 await choose("ask_edris")
+                reset_counter = page.locator(".a20-story-panel > small")
+                if await reset_counter.count():
+                    assert (await reset_counter.inner_text()).startswith("1 /"), "New dialogue action did not restart its passage."
+                await read_until_speaker("Edris", "Si oyes mi voz")
                 await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=balanced]").wait_for()
                 assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").count() == 2, "A20 dialogue did not balance both active scene busts."
                 assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "A20 dialogue bust failed to load."
-                assert await page.locator(".a20-dialogue-speaker").text_content() == "Tovan", "A20 speaker should be named once inside the text panel."
+                assert await page.locator(".a20-dialogue-speaker").text_content() == "Edris", "A20 speaker must follow the exact RB03 cue for this passage."
                 edris_text = (await page.locator(".a20-story-panel > p").inner_text()).strip()
                 assert edris_text and edris_text != ".", f"Beat transition retained a stale narrative page: {edris_text!r}"
                 page_counter = page.locator(".a20-story-panel > small")
                 if await page_counter.count():
-                    assert (await page_counter.inner_text()).startswith("1 /"), "New dialogue beat did not reset to its first page."
+                    assert "/" in await page_counter.inner_text(), "Dialogue passage pagination is missing."
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-edris-conversation-native.png"))
                 await read_until_choices()
                 await verify_gallery_hitboxes()
@@ -307,12 +376,20 @@ async def main() -> None:
                 await page.screenshot(path=str(EVIDENCE / "a20-gallery-entry-walk-mobile.png"), full_page=True)
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.sceneTransitionAction") == "gallery-entry", "Gallery entrance did not play its separate walk transition."
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.transitionActor") == "Tovan · walk v015 candidate", "Gallery entrance did not show Tovan's walk atlas."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.transitionPhase") == "walk_on_E", "Tovan should enter on the forest background first."
+                assert await page.locator(".a20-device").get_attribute("data-transition-active") == "true", "Scene controls were not frozen during the committed entrance."
+                assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "hidden", "The new passage appeared before the transition completed."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_out_E'", timeout=1400)
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_in_G'", timeout=900)
                 await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=2500)
+                assert await page.locator(".a20-device").get_attribute("data-transition-active") is None
+                assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "visible"
                 await read_until_choices()
                 await choose("respond_fen")
-                await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=balanced]").wait_for()
-                assert await page.locator(".a20-dialogue-layer [data-actor=Fen]").count() == 1, "Fen bust missing from the authorized localized encounter."
-                assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "Fen/Tovan dialogue bust failed to load."
+                await read_until_speaker("Tovan")
+                assert await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=single]").count() == 1, "A Tovan reply must not depict Fen before a visual-presence fact exists."
+                assert await page.locator(".a20-dialogue-layer [data-actor=Fen]").count() == 0, "Fen portrait was shown without a confirmed visible position."
+                assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "Tovan response portrait failed to load."
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-fen-conversation-native.png"))
                 await read_until_choices()
                 await choose("advance_camera")
@@ -334,6 +411,10 @@ async def main() -> None:
                 await choose("engage")
                 await page.locator('.a20-device[data-stage="COMBAT"]').wait_for()
                 await read_until_choices()
+                skill_shortcut = page.locator("[data-a20-skills]")
+                assert await skill_shortcut.count() == 1, "Eligible Guide ability was hidden behind ordinary action paging."
+                await skill_shortcut.click()
+                assert await page.locator('.a20-device[data-stage="COMBAT"] [data-a20-choice="G01"]').count() == 1, "G01 was not directly reachable from the abilities control."
                 await choose("G01")
                 g01_state = await page.locator(".a20-canvas").evaluate("c => ({active:c.dataset.g01Active,front:c.dataset.g01Front,stage:c.dataset.sceneTransitionProgress})")
                 if g01_state["active"] != "true":
@@ -341,22 +422,46 @@ async def main() -> None:
                 assert g01_state["active"] == "true", "Persisted G01 effect did not render."
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.g01Front") == "true", "Selective foreground layer did not load."
                 await page.screenshot(path=str(EVIDENCE / "g01-mobile.png"), full_page=True)
-                await page.locator("[data-a20-result-next]").click()
+                result_next = page.locator("[data-a20-result-next]")
+                assert await result_next.is_disabled(), "Combat result could be skipped before its confirmed G01/action presentation."
+                await result_next.wait_for(state="visible")
+                for _ in range(25):
+                    if not await result_next.is_disabled():
+                        break
+                    await page.wait_for_timeout(100)
+                assert not await result_next.is_disabled(), "Confirmed action/effect did not release Continue after its authored duration."
+                await result_next.click()
                 await read_until_choices()
                 await choose("ATTACK")
                 await page.wait_for_timeout(180)
                 assert await page.locator(".a20-canvas").evaluate("c => (c.dataset.enemyAction || '').startsWith('candidate-lunge-')"), "Persisted Hilandera attack did not play its three-pose candidate sequence."
                 await page.screenshot(path=str(EVIDENCE / "hilandera-attack-mobile.png"), full_page=True)
 
+                # Second combat pulse: observing is not a strike command.
+                await page.locator("[data-a20-result-next]").click()
+                await read_until_choices()
+                await choose("OBSERVE")
+                observed_copy = (await page.locator(".a20-story-panel > p").inner_text()).strip()
+                if not observed_copy.startswith("El Guía observó; la acción de Tovan fue autónoma."):
+                    debug = await page.locator(".a20-device").evaluate("e=>({html:e.outerHTML.slice(0,3000),mode:e.dataset.mode,stage:e.dataset.stage,transition:e.dataset.transitionActive})")
+                    session = await page.evaluate("localStorage.getItem('nexusStudio.a20quest.session')")
+                    persisted = await (await page.request.get(base + f"api/v1/a20/quest/sessions/{session}")).json()
+                    raise AssertionError(json.dumps({"copy":observed_copy,"device":debug,"result":persisted.get("result")},ensure_ascii=False))
+                await page.screenshot(path=str(EVIDENCE / "a20-observe-autonomous-action-native.png"))
+
                 assert not errors, "Browser errors: " + "; ".join(errors)
                 (EVIDENCE / "result.json").write_text(json.dumps({
                     "viewport": [442, 932], "device_native": [410, 502], "isolated_database": True,
                     "posada": "persisted mission; approved Watch layout; Maela/Ivar exact candidate portraits with Ivar fallback-safe review state",
+                    "posada_narrative_focus": "RB03 passage/line cues show the selected actor without relabeling narration; compact fixed-height panel, redundant kicker removed, dialogue and portrait share a zero-gap edge",
                     "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px; target >=88px",
-                    "a20_dialogue": "shared scene-bust component; balanced Tovan/Edris and Tovan/Fen; no avatar cards",
+                    "a20_dialogue": "RB03 per-passage speaker cues; Edris/Tovan pair only on the confirmed route line; Tovan speaks alone to unseen Fen",
+                    "a20_narrative_focus": "RB03 focus cue displays Edris portrait while keeping Narración distinct; fixture injects the open PR #224 data shape into isolated Studio only",
+                    "watch_reflow": "442→390 px resize on unread opening preserves page 1 and current source text; read mode 26px, decision page only when decision controls are actually rendered",
+                    "observe": "Guide observation is named separately from the persisted autonomous Raider action",
                     "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
-                    "scene_transition": "cross-fade; no character translation",
-                    "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event", "attack_sequence": "three pose candidate",
+                    "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
+                    "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event; full-screen accessible tap, compact caption leaves reveal art unobstructed", "attack_sequence": "three pose candidate",
                     "g01": "persisted event; front and rear layers verified",
                     "new_deliveries": sorted(deliveries),
                     "production_ledger_modified": False, "browser_errors": errors

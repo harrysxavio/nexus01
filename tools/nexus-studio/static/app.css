@@ -374,3 +374,26 @@
 .a20-device[data-mode=reveal] .a20-reveal-overlay{position:absolute;z-index:4;left:18px;right:18px;bottom:12px;display:grid;gap:8px;padding:12px 14px 14px;border:1px solid #d5bd8270;border-radius:10px;background:linear-gradient(180deg,#0b0e0ed9,#0b0e0ef5);color:#fff3d6}
 .a20-device[data-mode=reveal] .a20-reveal-overlay p{margin:0;font:28px/1.12 Georgia,serif;text-shadow:0 1px 3px #000}
 .a20-device[data-mode=reveal] .a20-reveal-overlay .a20-primary{min-height:88px;font-size:18px}
+
+/* On final narrative pages, keep reading and choices within one Watch panel. */
+.a20-device[data-mode=decision] .a20-control-stack{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.a20-device[data-mode=decision] .a20-options{display:contents}
+.a20-device[data-mode=decision] .a20-control-stack .a20-small-control{grid-column:auto;min-width:0}
+.a20-device[data-mode=decision] .a20-control-stack:has(>[data-a20-confirm]) .a20-small-control{grid-column:1}
+.a20-device[data-mode=decision] .a20-control-stack:has(>[data-a20-confirm]) >[data-a20-confirm]{grid-column:2}
+.a20-device[data-mode=decision] .a20-control-stack:not(:has(>[data-a20-confirm])) .a20-small-control{grid-column:1/-1}
+.a20-device[data-transition-active=true] .a20-story-panel,.a20-device[data-transition-active=true] .a20-topline,.a20-device[data-transition-active=true] .a20-reserve{visibility:hidden}
+
+/* Narrative reading keeps the authored scene visible and uses only a compact lower band. */
+.a20-device[data-mode=read] .a20-story-panel{top:auto;bottom:2%;max-height:48%;background:linear-gradient(165deg,#101713d9,#101412eb)}
+.a20-device[data-mode=read] .a20-story-panel h2{display:none}
+.a20-device[data-mode=read] .a20-story-panel>p{font:26px/1.15 Georgia,serif;letter-spacing:0}
+.a20-device[data-mode=read] .a20-narrative-focus .watch-dialogue-actors{top:4%;bottom:50%;left:0;right:0}
+
+/* A01 keeps a stable reading frame; narration can focus a real character without renaming the narrator. */
+.a01-device .a01-screen[data-mode=dialogue] .a01-story,.a01-device .a01-screen[data-mode=narrative] .a01-story{top:auto!important;bottom:124px!important;height:35%!important;min-height:35%!important;max-height:35%!important;overflow:hidden!important}
+.a01-device .a01-screen[data-mode] .a01-story>.a01-kicker{display:none!important}
+.a01-device .a01-screen[data-mode=narrative] .a01-story>p{font:26px/1.16 Georgia,serif!important}
+.a20-device[data-mode=reveal] .a20-reveal-overlay{inset:0;display:block;pointer-events:none;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.a20-device[data-mode=reveal] .a20-reveal-overlay p{position:absolute;left:18px;right:18px;bottom:10px;margin:0;padding:7px 12px;border-radius:8px;background:linear-gradient(90deg,#0b0e0edb,#0b0e0eaa);font:20px/1.15 Georgia,serif;text-align:center}
+.a20-device[data-mode=reveal] .a20-reveal-overlay .a20-primary{position:absolute;inset:0;width:100%;height:100%;min-height:88px;border:0;background:transparent;color:transparent;opacity:.01;pointer-events:auto}
