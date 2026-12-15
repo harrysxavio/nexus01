@@ -1,0 +1,18 @@
+{
+  "schema": "rb04-playback-qa-v001",
+  "html_sha256": "4cd10f30be11d6a6673be98ea53b012fc141f5caa7f89b1ebb3554a962d3426c",
+  "browser": "Chromium headless 390×844",
+  "resources": 12,
+  "timing_checks": 378,
+  "rectangles": 177,
+  "rendered_frames": 177,
+  "viewport_checks": 177,
+  "frames_different_from_first": 155,
+  "controls": "PASS: one-shot stop, reduced static peak, reduced ambient disabled, play/pause, isolated/context",
+  "mobile_no_horizontal_overflow": true,
+  "page_errors": [],
+  "external_network_requests": [],
+  "gameplay_integration": "NOT_VERIFIED",
+  "hardware": "NOT_VERIFIED",
+  "scope": "isolated atlas player; static source compositions and illustrative anchors; not live Studio"
+}
