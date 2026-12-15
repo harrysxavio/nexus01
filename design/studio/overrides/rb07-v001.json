@@ -342,7 +342,133 @@
         "Sources verified locally: design/enemies/hilandera-negra-turnaround-360.png SHA256 3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568 (1916x821); design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd. ImageGen new illustration guided by visual inspection of those references; generation output preserved unmodified. Source masters not edited.",
         "Static illustration, not a zoomed sprite. No new H02, H03, VFX or camera binding. Existing lateral effects may only be used under approved binding; don't delay player with a compulsory second screen.",
         "Owner direct instruction: use this exact dramatic, scene-integrated cinematic artwork as the visual direction reference for beast revelations throughout the game. Scope is future already-authorized encounters, not mass generation or new bestiary/quests. No approval inheritance; new illustration must preserve species master and pass applicable review. Source of decision: issue #182 comment 7720249537. RB11 reconcile in SQLite using existing authorized owner-decision import, no fabricated local event.",
-        "RB05 independent identity gate completed on exact hashes; native export pixel-exact from approved master. Owner approval preserved. No runtime, physical or animation certification. See docs/RB05_A20_REVEAL_A01_DIALOGUE_GATE_V001.md"
+        "RB05 independent identity gate completed on exact hashes; native export pixel-exact from approved master. Owner approval preserved. No runtime, physical or animation certification. See docs/RB05_A20_REVEAL_A01_DIALOGUE_GATE_V001.md",
+        "2026-12-15 delivery audit: studio-state 93ccd4f2ba6f4f42fa0840fd6be6f404bdafdd3d contains both exact original PNGs as RECEIVED_HASH_VERIFIED (path-based RB05 catalog) and the RB07 approved delivery with Visual Lock PASS; PR #197 integrated manifest binding; deployed commit 6042889b377eb9432bae81b82f2dc0bfb7d6412d / #240 report, draw branch present. Owner #89 explicitly confirms seeing the image. Projection still integrated=false; RB11 reconcile exact runtime proof and status, do not ask owner to approve again. New pre-reveal is separate revision, not replacement."
+      ]
+    },
+    {
+      "record_id": "RB07:A20:HILANDERA:PRE-REVEAL:v001",
+      "resource_id": "RB07:A20:HILANDERA:PRE-REVEAL",
+      "discipline": "RB07",
+      "category": "creature",
+      "title": "Hilandera Negra · Prerrevelación de las patas A20",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "pre-reveal-master",
+          "role": "master",
+          "store": "drive",
+          "path": "design/enemies/hilandera-pre-reveal-v001-master.png",
+          "sha256": "841b4ab82552d87e75683bd0e6135a4e6b6d9481e9b992d4b47978ad59863684",
+          "bytes": 2439927,
+          "dimensions": [
+            1133,
+            1388
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "pre-reveal-watch",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/hilandera-pre-reveal-v001-watch-410x502.png",
+          "sha256": "4cc9957f77a26d8ebd7a81fea853c7f21fb2290a93ba2e341428aff4ab292d33",
+          "bytes": 345751,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "pre-reveal-master"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB07:A20:HILANDERA:REVEAL",
+          "revision": "v001",
+          "relation": "approved full reveal follows; immutable, separate art decision"
+        },
+        {
+          "resource_id": "RB05-055",
+          "revision": null,
+          "relation": "creature identity"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/overrides/rb07-v001.json",
+          "section": "RB07:A20:HILANDERA:REVEAL:v001",
+          "commit": "6042889b377eb9432bae81b82f2dc0bfb7d6412d"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/250",
+          "section": "Solicitud #89: first legs, then approved reveal; request only, not art approval"
+        },
+        {
+          "kind": "repo_document",
+          "locator": ".agents/skills/rune-boy-runemotion-director/SKILL.md",
+          "commit": "6042889b377eb9432bae81b82f2dc0bfb7d6412d"
+        }
+      ],
+      "acceptance_criteria": [
+        "S03 confirmed REVEAL: beat 1 exact native pre-reveal PNG with existing 'Tovan vio primero las patas.'; beat 2 exact already-approved full reveal PNG with the next authorized RB03 revelation sentence (do not invent text). Do not put the original first sentence on both images. Each beat art-dominant, compact text in lower area, tap or explicit accessible Continue; no forced extra screen beyond the two owner-requested beats. Then existing S03 choices and combat. This supersedes the one-card presentation only for #89; retain old fallback if new asset not available or rejected.",
+        "RB11 import both exact PNGs by SHA; only activate pre-reveal after applicable custody and owner decision. Track local presentation cursor by session+confirmed scene; persist cursor on advancing, not on mere display. Reload between the two beats resumes the pending beat; reload after combat must not replay. No RM09 event, damage, cost, new facts, choices, or reserve changes. Missing pre-reveal uses original approved full reveal fallback; skip only if requested and existing flow allows it.",
+        "RB05 compare leg chitin, joints, proportions and palette with approved reveal and original creature; no whole-body identity claim based on partial view. Do not interpret hidden body as absent anatomy. New image has separate approval, no inheritance. #90 entrance descent and #91 lab gameplay are separate work, not supplied by these static images."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Generated master RGB PNG 1133×1388, native 410×502 RGB ImageOps.fit Lanczos; both uploaded to existing enemies folder and downloaded again with identical SHA256/bytes, decoded; native pixel-for-pixel rederived from returned master.",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/studio/overrides/rb07-v001.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "New ImageGen interpretation of approved full reveal; compare partial legs, material and environment independently with RB05, no inherited approval.",
+          "evidence": []
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "New static candidate inspected for narrative intent; no owner approval or runtime playtest.",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Custodial identity review and separate owner art decision; RB11 exact receipt and two-beat integration; RB03 authorizes second text."
+      },
+      "notes": [
+        "Issue #250 / owner request #89. Original approved reveal master b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6; original watch 4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811. Both unchanged.",
+        "Cinematic pre-reveal new illustration, not a combat sprite, descent animation or full enemy replacement. Private Drive files published, receipt of new revision not yet recorded in studio-state."
       ]
     }
   ]
