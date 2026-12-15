@@ -1954,7 +1954,7 @@
               "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
             }
           ],
-          "scope": "Subcheck estático PASS únicamente: rostro y torso base conservados. Visual Lock global NOT_VERIFIED hasta revisión especialista de uniones visibles, anatomía y lectura de la pose. No habilitar decisión del propietario."
+          "scope": "Static identity subcheck PASS: region y<110 and 2745 original opaque face/fang pixels exact, six distal segments locally articulated without resizing, source anatomy/style retained in torso. Overall Visual Lock NOT_VERIFIED until RB08/RB07 specialist review of visible joins, anatomy and pose intent. Do not expose to owner decision until the specialist gate passes."
         },
         "perceptual": {
           "state": "not_verified",
