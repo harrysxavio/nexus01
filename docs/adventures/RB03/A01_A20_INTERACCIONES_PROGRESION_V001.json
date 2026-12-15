@@ -5865,6 +5865,208 @@
           "scope": "source/manifest check only; real scene QA pending"
         }
       }
+    },
+    "reveal_two_beats_253": {
+      "revision": "2026-12-15",
+      "request_ids": [
+        89,
+        90
+      ],
+      "issues": [
+        250,
+        251
+      ],
+      "source_prs": [
+        192,
+        253,
+        255
+      ],
+      "source_build": "15bbabae208e638c0b40d6d737cd96e7089be3ad",
+      "status": "RB03 authorial text selection approved; art and runtime gates remain separate",
+      "source": {
+        "manuscript": "docs/adventures/RB03/RB-A20-reina-hilos-negros.md",
+        "blob": "defc32cb347affdcb800d1492ea61e343183ccf9",
+        "scene": "A20.S03",
+        "rm02_reveal": "Tovan vio primero las patas."
+      },
+      "beats": [
+        {
+          "id": "pre_reveal",
+          "voice": "Narración",
+          "text": "Tovan vio primero las patas.",
+          "source_exact": true,
+          "asset": "pre-reveal-watch",
+          "asset_record": "RB07:A20:HILANDERA:PRE-REVEAL:v001",
+          "sha256": "4cc9957f77a26d8ebd7a81fea853c7f21fb2290a93ba2e341428aff4ab292d33",
+          "dimensions": [
+            410,
+            502
+          ],
+          "gate": "exact receipt, identity/Visual Lock and applicable owner art approval of new revision; not currently approved",
+          "next": "full_reveal"
+        },
+        {
+          "id": "full_reveal",
+          "voice": "Narración",
+          "text": "Después apareció el cuerpo, cubierto de pelos negros, y una hilera de ojos que devolvían puntos de luz.",
+          "source_exact": true,
+          "asset": "reveal-watch",
+          "asset_record": "RB07:A20:HILANDERA:REVEAL:v001",
+          "sha256": "4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811",
+          "dimensions": [
+            410,
+            502
+          ],
+          "gate": "owner approval exact already recorded #192; bytes and integration verified",
+          "next": "existing_reveal_choices"
+        }
+      ],
+      "scope": "Selection of two existing sentences from same authored S03, not new prose. Owner explicitly requested two beats #89; the earlier one-beat presentation #137/#224 is superseded only here when both exact resources are eligible. Keep preceding chamber reading as appropriate and other manuscript observations only when scene evidence permits. Do not repeat first/second sentence in later generic paragraphs; source order preserved. No automatic attack, claim of Fen rescue, additional gameplay stage, new fact or reward.",
+      "presentation": {
+        "cursor": "Local presentation cursor keyed by session+confirmed scene instance (and revision as appropriate), start → full → done. Write cursor only on intentional advance or skip; never mark seen on render, no RM09 write. Reload between beats resumes pending beat; old seen marker maps to done for existing sessions to avoid replays; fresh eligible session starts anew. Read-only receipt checks, no extra action, no timer. Tap surface or small accessible control; art remains dominant. Do not advance RM09 when navigating images.",
+        "fallback": "If new pre-reveal not approved/received/valid, retain original full art with original first sentence; if full art absent use existing approved composition and first sentence, text-only if necessary. If pre already acknowledged but full art missing, show second exact sentence against eligible scene. Do not create a synthetic image or replay pre-reveal. Keep reveal choices separate, existing narrative cursor does not count as combat decision."
+      },
+      "descent": {
+        "request": 90,
+        "text": "La criatura bajó sin hacer ruido.",
+        "source_exact": true,
+        "scope": "Optional entrance presentation only, after images and before first S04 combat decision; no attack, damage, reserve or state mutation. Acknowledge full reveal then use existing camera C and verified suspended/ground pose sequence once if available. RB05/RB08/RB07 gates #251: identity, silk layer/occlusion, contact, ground anchor, timing, actual sprite sequence; no rejected H02/K2. If clip absent/unverified, static current camera/idle with no claim of animated descent; omit sentence asserting descent unless actually represented by authorized confirmed entrance. Reduced motion may use authorized grounded final pose with text only if entry presentation is eligible. Existing reveal/engage/retreat choices remain; if player retreats, no compulsory descent/attack. Before first S04 decision HOLD, do not resolve pulsing until actual intervention/commit. No new resolver action."
+      },
+      "qa": {
+        "source_quotes_exact": 3,
+        "reference_vectors": 16,
+        "failed": 0,
+        "base": {
+          "receipt": true,
+          "match": true,
+          "location": "C",
+          "stage": "REVEAL",
+          "scene": "A20.S03",
+          "enemy": true,
+          "fullAsset": true,
+          "preAsset": true,
+          "cursor": "start"
+        },
+        "vectors": [
+          {
+            "id": "fresh eligible",
+            "patch": {},
+            "expected": "pre_art"
+          },
+          {
+            "id": "pending owner approval",
+            "patch": {
+              "preAsset": false
+            },
+            "expected": "original_full_fallback"
+          },
+          {
+            "id": "missing pre asset",
+            "patch": {
+              "preAsset": null
+            },
+            "expected": "original_full_fallback"
+          },
+          {
+            "id": "reload first unacknowledged",
+            "patch": {},
+            "expected": "pre_art"
+          },
+          {
+            "id": "reload second acknowledged first",
+            "patch": {
+              "cursor": "full"
+            },
+            "expected": "full_art"
+          },
+          {
+            "id": "reload second with missing full",
+            "patch": {
+              "cursor": "full",
+              "fullAsset": false
+            },
+            "expected": "full_text"
+          },
+          {
+            "id": "both unavailable",
+            "patch": {
+              "preAsset": false,
+              "fullAsset": false
+            },
+            "expected": "original_text_fallback"
+          },
+          {
+            "id": "completed",
+            "patch": {
+              "cursor": "done"
+            },
+            "expected": "existing_choices"
+          },
+          {
+            "id": "historical seen",
+            "patch": {
+              "cursor": "legacy_seen"
+            },
+            "expected": "existing_choices"
+          },
+          {
+            "id": "already fighting",
+            "patch": {
+              "stage": "COMBAT"
+            },
+            "expected": "none"
+          },
+          {
+            "id": "after outcome",
+            "patch": {
+              "stage": "ENDING"
+            },
+            "expected": "none"
+          },
+          {
+            "id": "no receipt",
+            "patch": {
+              "receipt": false
+            },
+            "expected": "none"
+          },
+          {
+            "id": "wrong scene",
+            "patch": {
+              "scene": "A20.S02"
+            },
+            "expected": "none"
+          },
+          {
+            "id": "no enemy proof",
+            "patch": {
+              "enemy": null
+            },
+            "expected": "none"
+          },
+          {
+            "id": "stale event",
+            "patch": {
+              "match": false
+            },
+            "expected": "none"
+          },
+          {
+            "id": "wrong location",
+            "patch": {
+              "location": "G"
+            },
+            "expected": "none"
+          }
+        ],
+        "scope": "Reference JS selector only, no server, asset inspection, browser or hardware execution.",
+        "acceptance": [
+          "Fresh A20 S03 shows legs only with first sentence, next full approved art with second sentence; no double text or oversized button.",
+          "Reload before first tap, between beats and after reveal; no duplicate state/receipt/cost or replay after combat.",
+          "Pending or rejected pre-reveal keeps existing original presentation; missing full art text fallback. No newly inherited approval.",
+          "Once eligible #90 clip exists, confirm descent with actual grounded pose before S04 choices; no damage/attack or automatic pulse; reduced motion and retreat tested."
+        ]
+      }
     }
   }
 }
