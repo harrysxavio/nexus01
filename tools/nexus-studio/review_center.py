@@ -122,8 +122,14 @@ def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
         item = next((asset for asset in app.assets() if asset.get("source") == "drive"
                      and asset.get("source_path") == rel and asset.get("sha256") == expected_sha), None)
         if item:
-            result.update(asset_id=item["id"], version=item.get("version"),
-                          label=item.get("label") or item.get("name"))
+            # The delivery manifest identifies the review target. Catalog identity
+            # is a fallback for legacy entries, not authority to rewrite an explicit
+            # delivery ID/revision (owner decisions are keyed to that exact tuple).
+            if not result.get("asset_id"):
+                result["asset_id"] = item["id"]
+            if not result.get("version"):
+                result["version"] = item.get("version")
+            result["label"] = item.get("label") or item.get("name")
     except (OSError, TypeError, ValueError, struct.error, zlib.error):
         return result
     return result
