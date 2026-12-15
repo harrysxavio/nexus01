@@ -98,6 +98,12 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(self.call("/",identity="other@example.invalid")[0],403)
         self.assertIn(b"NEXUS Studio",self.call("/")[1])
 
+    def test_root_versions_all_static_assets_with_the_current_build_id(self):
+        body=self.call("/")[1].decode("utf-8")
+        for asset in ("app.css","app.js","a20-battle.js","a20-timing.js","a20-quest.js"):
+            self.assertIn(f"./static/{asset}?v={self.app.build_id}",body)
+        self.assertNotIn(b"__BUILD_ID__",body.encode("utf-8"))
+
     def test_a20_timing_script_is_served_and_included_in_build(self):
         status, raw, content_type, _ = self.call("/static/a20-timing.js")
         self.assertEqual(status, 200)

@@ -378,7 +378,7 @@
         },
         {
           "artifact_id": "pre-reveal-watch",
-          "role": "preview",
+          "role": "pose",
           "store": "drive",
           "path": "design/enemies/hilandera-pre-reveal-v001-watch-410x502.png",
           "sha256": "4cc9957f77a26d8ebd7a81fea853c7f21fb2290a93ba2e341428aff4ab292d33",
@@ -392,7 +392,9 @@
           "mime": "image/png",
           "derived_from": [
             "pre-reveal-master"
-          ]
+          ],
+          "asset_id": "rb11:delivery:RB07:A20:HILANDERA:PRE-REVEAL:v001",
+          "version": "v001"
         }
       ],
       "dependencies": [

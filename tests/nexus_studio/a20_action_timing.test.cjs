@@ -317,3 +317,43 @@ test("A20 reading pages retain scene composition until actual choices are displa
     ],"viewport "+width);
   }
 });
+
+
+// RB07 #91: compare the actual lab renderer with the same authored timing
+// used by the quest. Canvas recording checks dispatch, not perceptual quality.
+function probeLabBodyTiming(source, action, key, times) {
+  const timing=require("../../tools/nexus-studio/static/a20-timing.js");
+  const win={NexusA20Timing:timing};
+  let now=10000, calls=[];
+  const ctx={clearRect(){},fillRect(){},fillText(){},drawImage(im,...args){calls.push({key:im.key,args});},
+    save(){},restore(){},beginPath(){},rect(){},clip(){}};
+  const canvas={dataset:{},getContext:()=>ctx};
+  const instrumented=source.replace("window.NexusA20Battle={render,stop};",
+    "window.NexusA20Battle={render,stop};window.probe={state,draw};");
+  assert.notEqual(instrumented,source,"Lab export changed; update probe");
+  Function("window","document","performance","matchMedia","setTimeout",instrumented)(
+    win,{}, {now:()=>now},()=>({matches:false}),()=>1);
+  const {state,draw}=win.probe;
+  state.ctx={isCurrent:()=>true};
+  state.manifest={...battleManifest,action_candidates:actionManifest};
+  state.images=new Map(["cameraC","tovanT01","hilanderaK0",key].map(k=>[k,{value:{key:k,complete:true,naturalWidth:1}}]));
+  state.snapshot={revision:1,tovan_condition:70,hilandera_condition:45};
+  state.result={status:"ok",trace:["commit_ok","readback_ok"],snapshot:state.snapshot,
+    event:{revision:1,persisted:true,storage_receipt_valid:true,campaign_write:false,
+      raider_action:action,body_cues:[action==="strike"?"TOVAN_ATTACK":action==="evade"?"TOVAN_EVADE":"TOVAN_DEFEND"],effect_cues:[]}};
+  state.resultAt=10000;
+  return times.map(t=>{now=10000+t;calls=[];draw(canvas,state.epoch);
+    return {frame:calls.find(x=>x.key===key)?.args[0]??null,
+      idle:calls.some(x=>x.key==="tovanT01")};});
+}
+for(const [action,key] of [["strike","tovanBattleAttack"],["evade","tovanEvadeAction"],["defend","tovanDefendAction"]]){
+  test("lab "+action+" respects the quest's exact sprite lifetime (#91)",()=>{
+    const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-battle.js"),"utf8");
+    const meta=action==="strike"?battleManifest.assets[key]:actionManifest.actions[action];
+    const duration=meta.frame_durations_ms.reduce((a,b)=>a+b,0),width=meta.cell[0];
+    const times=[0,meta.frame_durations_ms[0],duration-1,duration,duration+100];
+    const expected=times.map(t=>{const pose=frameAt(meta.sequence,meta.frame_durations_ms,t);
+      return {frame:pose.done?null:pose.frame*width,idle:pose.done};});
+    assert.deepEqual(probeLabBodyTiming(source,action,key,times),expected);
+  });
+}

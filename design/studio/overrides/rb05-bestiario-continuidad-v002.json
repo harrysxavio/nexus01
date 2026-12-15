@@ -1871,7 +1871,9 @@
           "mime": "image/png",
           "derived_from": [
             "design/enemies/rm05-qa/hilandera-k0-v003.png"
-          ]
+          ],
+          "asset_id": "rb11:delivery:RB05-055:entry-suspension-s01:v001",
+          "version": "entry-suspension-s01-v001"
         },
         {
           "artifact_id": "review-2x",
