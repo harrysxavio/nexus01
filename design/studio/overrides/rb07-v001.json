@@ -194,6 +194,127 @@
       "notes": [
         "Superseded by CONTEXTO v004; Archivo técnico, do not promote or duplicate."
       ]
+    },
+    {
+      "record_id": "RB07:A20:HILANDERA:REVEAL:v001",
+      "resource_id": "RB07:A20:HILANDERA:REVEAL",
+      "discipline": "RB07",
+      "category": "creature",
+      "title": "Hilandera Negra · Revelación cinematográfica A20",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "reveal-master",
+          "role": "master",
+          "store": "drive",
+          "path": "design/enemies/hilandera-reveal-v001-master.png",
+          "sha256": "b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6",
+          "bytes": 2701972,
+          "dimensions": [
+            1133,
+            1388
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "reveal-watch",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/hilandera-reveal-v001-watch-410x502.png",
+          "sha256": "4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811",
+          "bytes": 367121,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": null,
+          "relation": "identity reference; accepted master remains unchanged"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "docs/adventures/RB03/A01_A20_INTERACCIONES_PROGRESION_V001.json",
+          "section": "avanza_129.hilandera",
+          "commit": "efb662ed0dc4571db1a9cdedd1eab95c3a326654"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/enemies/rm05-hilandera-intake-v001.json",
+          "commit": "efb662ed0dc4571db1a9cdedd1eab95c3a326654"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "design/combat/rb07/runemotion-m01/README.md",
+          "commit": "efb662ed0dc4571db1a9cdedd1eab95c3a326654"
+        }
+      ],
+      "acceptance_criteria": [
+        "Use only as S03 one-time optional presentation after confirmed reveal, not as combat camera, enemy pose or action; keep exact source text 'Tovan vio primero las patas.' and title 'La Hilandera'. Return to CONTEXTO v004 and eligible choices. Do not replay on resume or add an event, damage, power, cost, or fact.",
+        "RB05/RB10 compare against exact turnaround master, especially leg topology, markings, eye arrangement and armor palette; generated illustration has greater realism and changed perspective/detail, no inherited approval. Reject or revise if identity fails.",
+        "RB11 import exact native file by SHA for review; no active promotion before applicable identity/owner approval. Single Continue/skip; reduced motion static, no mandatory animation time. If absent or rejected, use existing reveal fallback."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Master and native RGB PNG decoded, native 410×502 generated with Pillow ImageOps.fit Lanczos; 2/2 Drive SHA, sizes, folder metadata and downloaded byte-for-byte reread match. No UI or physical test.",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/studio/overrides/rb07-v001.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "ImageGen interpretation, not pixel-exact derivative. Master source checked by SHA; direction/custodian approval pending.",
+          "evidence": []
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Draft shown to owner, no decision or accepted scene evidence.",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Visual Lock and owner art acceptance; RB11 exact receipt and integration pending"
+      },
+      "notes": [
+        "Owner requests #20/#42/#50; issues #131/#167/#182. General feedback without source asset hash: no fabricated correction_links.",
+        "Sources verified locally: design/enemies/hilandera-negra-turnaround-360.png SHA256 3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568 (1916x821); design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd. ImageGen new illustration guided by visual inspection of those references; generation output preserved unmodified. Source masters not edited.",
+        "Static illustration, not a zoomed sprite. No new H02, H03, VFX or camera binding. Existing lateral effects may only be used under approved binding; don't delay player with a compulsory second screen."
+      ]
     }
   ]
 }
