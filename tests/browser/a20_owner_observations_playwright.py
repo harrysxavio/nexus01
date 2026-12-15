@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import os
 import shutil
@@ -381,8 +382,12 @@ async def main() -> None:
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.transitionPhase") == "walk_on_E", "Tovan should enter on the forest background first."
                 assert await page.locator(".a20-device").get_attribute("data-transition-active") == "true", "Scene controls were not frozen during the committed entrance."
                 assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "hidden", "The new passage appeared before the transition completed."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_out_E' && Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= .73")
+                boundary_before = await page.locator(".a20-canvas").evaluate("c=>{const d=c.getContext('2d').getImageData(0,0,410,502).data;let n=0;for(let i=0;i<d.length;i+=4)n+=(d[i]+d[i+1]+d[i+2])/3;return n/(d.length/4)}")
                 await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_out_E'", timeout=1400)
                 await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionPhase === 'fade_in_G'", timeout=900)
+                boundary_after = await page.locator(".a20-canvas").evaluate("c=>{const d=c.getContext('2d').getImageData(0,0,410,502).data;let n=0;for(let i=0;i<d.length;i+=4)n+=(d[i]+d[i+1]+d[i+2])/3;return n/(d.length/4)}")
+                assert abs(boundary_before - boundary_after) < 22, f"Gallery fade flashed across the E→G boundary: before={boundary_before:.1f}, after={boundary_after:.1f}."
                 await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=2500)
                 assert await page.locator(".a20-device").get_attribute("data-transition-active") is None
                 assert await page.locator(".a20-device .a20-story-panel").evaluate("e => getComputedStyle(e).visibility") == "visible"
@@ -437,6 +442,9 @@ async def main() -> None:
                 await choose("ATTACK")
                 await page.wait_for_timeout(180)
                 assert await page.locator(".a20-canvas").evaluate("c => (c.dataset.enemyAction || '').startsWith('candidate-lunge-')"), "Persisted Hilandera attack did not play its three-pose candidate sequence."
+                await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.raiderAction === 'strike:1'", timeout=1000)
+                quest_canvas = await page.locator(".a20-canvas").evaluate("c=>c.toDataURL('image/png')")
+                (EVIDENCE / "a20-quest-combat-native.png").write_bytes(base64.b64decode(quest_canvas.split(",", 1)[1]))
                 await page.screenshot(path=str(EVIDENCE / "hilandera-attack-mobile.png"), full_page=True)
 
                 # Second combat pulse: observing is not a strike command.
@@ -463,7 +471,9 @@ async def main() -> None:
                     "observe": "Guide observation is named separately from the persisted autonomous Raider action",
                     "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
                     "scene_transition": "committed E→G; walk v015 from pinned RB02 anchors [151,417]→[226,417], then fade-out-E/fade-in-G over 2160ms; controls/text held until complete",
+                    "scene_transition_boundary_mean_rgb": {"fade_out_E": boundary_before, "fade_in_G": boundary_after, "absolute_delta": abs(boundary_before-boundary_after)},
                     "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event; full-screen accessible tap, compact caption leaves reveal art unobstructed", "attack_sequence": "three pose candidate",
+                    "quest_attack_native_capture": "a20-quest-combat-native.png; isolated full-quest runtime",
                     "g01": "persisted event; front and rear layers verified",
                     "new_deliveries": sorted(deliveries),
                     "production_ledger_modified": False, "browser_errors": errors
