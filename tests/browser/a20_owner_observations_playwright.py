@@ -96,6 +96,7 @@ async def main() -> None:
                 focus_payload = await (await page.request.get(base + "api/v1/a20/quest/text")).json()
                 assert focus_payload["dialogue_cues"]["narrative_focus_212"]["a01_cues"], "Isolated PR #224 cue fixture was not returned by A20 API."
                 await page.locator("[data-a01-next]").wait_for(state="visible")
+                assert not await page.locator(".a01-speaker").count(), "Ambient narration should not get a character/speaker label."
                 focus_trace = []
                 for _ in range(20):
                     if await page.locator('.a01-screen[data-focus-actor="Tovan"]').count(): break
