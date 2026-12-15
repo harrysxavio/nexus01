@@ -4160,5 +4160,1024 @@
         "RB07 measures actual typography and controls at 410x502; record readability and press count on full eligible text, no claim hardware verification."
       ]
     }
+  },
+  "avanza_197_dialogue_cues": {
+    "revision": "2026-12-14",
+    "source_build": "a05f0c9c50d1e66e5b3b01e6c79efddc05113bd0",
+    "build_id": "105d44bfb1beca5cc1ce6f07ecb3f0acbc00fb25fd3d063b0d0110b73e2d5ba1",
+    "source_prs": [
+      152,
+      183,
+      191,
+      193,
+      192,
+      197,
+      200
+    ],
+    "requests": [
+      44,
+      46,
+      47,
+      48,
+      51,
+      52,
+      53,
+      54
+    ],
+    "issues": [
+      118,
+      169,
+      176,
+      178,
+      187,
+      194,
+      195,
+      196
+    ],
+    "source_hashes": {
+      "a01": "609f38fea094d199a4eaf01ac69ac3c9fbc5c52b",
+      "a20": "defc32cb347affdcb800d1492ea61e343183ccf9",
+      "quest_js": "42113718a6e4178f74ba37eaa412b44075a99fdb",
+      "engine": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f"
+    },
+    "status": "author-side machine-readable cues ready for integration; not runtime or artwork approval",
+    "scope": "RB10 explicitly authorized complete A20 including optional Edris/Fen branches for isolated web prototype (#118/7695004173). Earlier reduced MVP still valid for separate lab, not the full quest. Preserve manuscript, receipt gates and authorized outcomes. No new rules or art.",
+    "defects": [
+      {
+        "id": "NAR-06",
+        "source": "a20-quest.js dialogueFor(s) + paragraphs()",
+        "actual": "dialogueFor uses last action ask_edris/respond_fen, hardcodes speaker Tovan and both actors for whole STORY stage; paragraphs drops speaker identity and replays base scene after actions. Initial Edris lines and Fen voice can be labeled incorrectly or shown without matching cast. At END the function returns null regardless of actual speaker.",
+        "fix": "Use authored per-paragraph speaker and passage ID, inherited for split pages only. Show solo speaker by default, two actors solely confirmed exchange and both physically present/visible. Tovan left if paired, interlocutor opposite as authorized by layout reference. Do not infer presence from action name or portray unseen Fen. Select action reply as its own beat, not replay of entire introduction. No new fact for paging. Use existing transparent candidate manifests subject to exact gates; narration scene only, name/text fallback when missing."
+      },
+      {
+        "id": "NAR-07",
+        "source": "a20-quest.js paragraphs() S02/S09A/S09C/S09D; engine resolve_a20_quest_action",
+        "actual": "S02 unconditionally reads audible voice from manuscript; S09C noFen branch can show Edris promise without presence/consent; S09D replacement removes conditional 'si Edris presente'; S09A/C may present exterior/rescue text on location or status alone. Existing engine sets location E and fen_status safe in a single action; this does not independently demonstrate travel or consent.",
+        "fix": "Normalize proof from existing validated state/event chain or obtain gate from RB06; missing evidence -> omit dependent dialogue and use exact neutral source passages only where eligible; do not invent new facts, presence, rescue, safe position, or canonical outcome. Keep legacy history intact; do not rewrite receipts. RB06 decides functional corrections, RB11 implements. No need to block other verified scenes."
+      },
+      {
+        "id": "NAR-08",
+        "source": "a20-quest.js resultCopy()",
+        "actual": "Only generic strike/defend/evade and enemy attack strings; does not distinguish intervention OBSERVE from resolved autonomous action, can label an attack as a direct effect of observation.",
+        "fix": "Show suggestion/intervention and actual confirmed Raider action separately; OBSERVE = no intervention, not an attack command. Use exact scene/result clauses where matching proof exists, generic neutral only for unknown action, no success without evidence. Retain final pulse result before ending."
+      }
+    ],
+    "a01_cues": {
+      "index_base": 0,
+      "source": "A01_SANTUARIO_MVP_V001.json passages",
+      "lines": [
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 1,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 2,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 3,
+          "speaker": "Tovan",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 4,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 5,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 6,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 7,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 1,
+          "speaker": "Tovan",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 2,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 3,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_e",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_e",
+          "line_index_zero_based": 1,
+          "speaker": "Tovan",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_e",
+          "line_index_zero_based": 2,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_o",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s01_o",
+          "line_index_zero_based": 1,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s01_o",
+          "line_index_zero_based": 2,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_drawer",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_drawer_detail",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_testimony",
+          "line_index_zero_based": 0,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Tovan",
+            "Maela"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 1,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 2,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 3,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 4,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 5,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s02_lintel",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 1,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 2,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 3,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 4,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 5,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 6,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 1,
+          "speaker": "Ivar",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 2,
+          "speaker": "Maela",
+          "actors_if_present": [
+            "Maela",
+            "Ivar"
+          ],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "speaker name and text; eligible speaker portrait only if available"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 3,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 4,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        },
+        {
+          "passage": "end",
+          "line_index_zero_based": 0,
+          "speaker": "Narración",
+          "actors_if_present": [],
+          "required": "existing passage eligibility and author-confirmed presence; no new facts",
+          "fallback": "scene only"
+        }
+      ],
+      "layout": "Use approved owner composition reference for A01/A20; no portrait cards/borders/buttons, character transparent above dialogue, face fully visible, one name, text readable 410×502. Pair conditional; if missing secondary, solo speaker; if missing speaker, text only. Narration no forced portrait. No artwork implied approved by cue. Existing #85/#137 S02 and memory gates remain."
+    },
+    "a20_cues": {
+      "source": "RB-A20-reina-hilos-negros.md; exact quoted substrings only (outer quotation or punctuation retained by consumer from original source).",
+      "lines": [
+        {
+          "scene": "A20.S01",
+          "id": "edris_fen_last_seen",
+          "source_substring": "—Fen venía por aquí.",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Edris"
+          ],
+          "requires": [
+            "edris_present_at_E"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "edris_warning",
+          "source_substring": "—Le dije que no bajara más allá de donde pudiera ver la luz.",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Edris"
+          ],
+          "requires": [
+            "edris_present_at_E"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "edris_route_reply",
+          "source_substring": "—Si oyes mi voz, no sigas buscando otro camino sin avisar",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Tovan",
+            "Edris"
+          ],
+          "requires": [
+            "edris_present_at_E",
+            "ask_edris_confirmed",
+            "exit_reference_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S02",
+          "id": "fen_voice",
+          "source_substring": "—¿Hay alguien?",
+          "speaker": "Fen",
+          "actors_if_present": [],
+          "requires": [
+            "fen_alive_audible_confirmed"
+          ],
+          "portrait_policy": "voice only, no visible Fen portrait; do not assert his position",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S02",
+          "id": "tovan_reply",
+          "source_substring": "—Estoy aquí. No te muevas hasta que vea dónde estás",
+          "speaker": "Tovan",
+          "actors_if_present": [
+            "Tovan"
+          ],
+          "requires": [
+            "fen_alive_audible_confirmed",
+            "respond_fen_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S03",
+          "id": "fen_warning",
+          "source_substring": "—¡Cuidado!",
+          "speaker": "Fen",
+          "actors_if_present": [
+            "Fen"
+          ],
+          "requires": [
+            "fen_localized",
+            "fen_visible_at_R"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S06",
+          "id": "fen_call",
+          "source_substring": "—¡Por aquí! —llamó Fen.",
+          "speaker": "Fen",
+          "actors_if_present": [
+            "Fen"
+          ],
+          "requires": [
+            "fen_localized",
+            "fen_audible_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S06",
+          "id": "fen_not_yet",
+          "source_substring": "—¡Todavía no! —gritó",
+          "speaker": "Fen",
+          "actors_if_present": [
+            "Fen"
+          ],
+          "requires": [
+            "fen_localized",
+            "fen_cover_attempt_failed",
+            "fen_audible_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S07",
+          "id": "fen_exit",
+          "source_substring": "—¡Puedo llegar a la salida!",
+          "speaker": "Fen",
+          "actors_if_present": [
+            "Fen"
+          ],
+          "requires": [
+            "fen_in_cover_confirmed",
+            "fen_audible_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S09A",
+          "id": "edris_reunion",
+          "source_substring": "—Te dije que no perdieras la luz",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Edris",
+            "Fen"
+          ],
+          "requires": [
+            "boss_defeated_confirmed",
+            "fen_safe_at_E",
+            "edris_present_at_E"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S09A",
+          "id": "edris_unresolved",
+          "source_substring": "—Entonces todavía tenemos que averiguar dónde está",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Edris"
+          ],
+          "requires": [
+            "boss_defeated_confirmed",
+            "edris_present_at_E",
+            "fen_pending_confirmed",
+            "tovan_at_E"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S09B",
+          "id": "tovan_driveoff",
+          "source_substring": "—Se ha apartado. No significa que no vaya a volver.",
+          "speaker": "Tovan",
+          "actors_if_present": [
+            "Tovan"
+          ],
+          "requires": [
+            "boss_driven_off_confirmed",
+            "safe_position_confirmed"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S09C",
+          "id": "fen_relief",
+          "source_substring": "—Pensé que no volvería a verla",
+          "speaker": "Fen",
+          "actors_if_present": [
+            "Fen"
+          ],
+          "requires": [
+            "escape_completed_confirmed",
+            "fen_safe_at_E"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.S09C",
+          "id": "edris_return_plan",
+          "source_substring": "—Volveremos cuando tengamos un camino seguro para buscarlo",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Edris"
+          ],
+          "requires": [
+            "escape_completed_confirmed",
+            "edris_present_at_E",
+            "fen_pending_confirmed",
+            "edris_accepts_return"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        },
+        {
+          "scene": "A20.END",
+          "id": "edris_mark",
+          "source_substring": "—Los que recorren caminos difíciles dejan marcas para quienes vienen detrás. Esta parece incompleta.",
+          "speaker": "Edris",
+          "actors_if_present": [
+            "Tovan",
+            "Edris"
+          ],
+          "requires": [
+            "safe_position_confirmed",
+            "gallery_mark_observed",
+            "edris_present",
+            "edris_recognizes_public_mark",
+            "edris_authorizes_account"
+          ],
+          "portrait_policy": "only visible/present actor portraits; audible but unseen actor uses name and text only",
+          "fallback": "omit conditional line when evidence missing; use authored ordinary alternative or narration, not invented dialogue"
+        }
+      ],
+      "semantic_proof_only": "Names in requires are semantic predicates, not new Store fields, UI flags, or evidence invented by renderer. Must map RB06 approved proofs; null/missing is not true. An audible actor need not be visible. No non-diegetic narrator labeling as Tovan. If conditional text not proven, no invented fallback. A20.S02 alternative without audible Fen exists in source; use only if stone fall observed, otherwise retain earlier gallery paragraphs. S09D neutral clause ends before conditional Edris; S09C first two lines only if return confirmed. At END only without-clue source unless all optional clue gates satisfied. Reveal #192 exact approved artifact remains one-time, no repeated approval."
+    },
+    "qa": {
+      "a01_line_count": 41,
+      "a20_source_substrings": 15,
+      "source_matches": 15,
+      "synthetic_gate_vectors": 52,
+      "failed": 0,
+      "run_scope": "JS reference checks only, no RM09/HTTP/Chromium/hardware executed",
+      "vectors": [
+        {
+          "id": "edris_fen_last_seen",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_fen_last_seen",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_warning",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_warning",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_route_reply",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_route_reply",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_route_reply",
+          "kind": "missing_ask_edris_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_route_reply",
+          "kind": "missing_exit_reference_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_voice",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_voice",
+          "kind": "missing_fen_alive_audible_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "tovan_reply",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "tovan_reply",
+          "kind": "missing_fen_alive_audible_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "tovan_reply",
+          "kind": "missing_respond_fen_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_warning",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_warning",
+          "kind": "missing_fen_localized",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_warning",
+          "kind": "missing_fen_visible_at_R",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_call",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_call",
+          "kind": "missing_fen_localized",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_call",
+          "kind": "missing_fen_audible_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_not_yet",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_not_yet",
+          "kind": "missing_fen_localized",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_not_yet",
+          "kind": "missing_fen_cover_attempt_failed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_not_yet",
+          "kind": "missing_fen_audible_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_exit",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_exit",
+          "kind": "missing_fen_in_cover_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_exit",
+          "kind": "missing_fen_audible_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_reunion",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_reunion",
+          "kind": "missing_boss_defeated_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_reunion",
+          "kind": "missing_fen_safe_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_reunion",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_unresolved",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_unresolved",
+          "kind": "missing_boss_defeated_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_unresolved",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_unresolved",
+          "kind": "missing_fen_pending_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_unresolved",
+          "kind": "missing_tovan_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "tovan_driveoff",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "tovan_driveoff",
+          "kind": "missing_boss_driven_off_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "tovan_driveoff",
+          "kind": "missing_safe_position_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_relief",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "fen_relief",
+          "kind": "missing_escape_completed_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "fen_relief",
+          "kind": "missing_fen_safe_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_return_plan",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_return_plan",
+          "kind": "missing_escape_completed_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_return_plan",
+          "kind": "missing_edris_present_at_E",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_return_plan",
+          "kind": "missing_fen_pending_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_return_plan",
+          "kind": "missing_edris_accepts_return",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_mark",
+          "kind": "positive",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "edris_mark",
+          "kind": "missing_safe_position_confirmed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_mark",
+          "kind": "missing_gallery_mark_observed",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_mark",
+          "kind": "missing_edris_present",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_mark",
+          "kind": "missing_edris_recognizes_public_mark",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "edris_mark",
+          "kind": "missing_edris_authorizes_account",
+          "expected": false,
+          "actual": false
+        }
+      ],
+      "acceptance": [
+        "A01 Maela solo, Tovan solo, Ivar/Maela dialogue pair, narration; page split inherits speaker without extra action; 410×502 no overlap.",
+        "A20 opening Edris lines correctly labeled; ask_edris reply Edris not Tovan; verify actual action and presence.",
+        "A20 Fen audible not visible: voice/name only; no portrait or location inferred; reply Tovan only.",
+        "A20 localized visible Fen, rescue pending vs safe, with/without Edris; correct ending line and no false rescue/return.",
+        "A20 OBSERVE separate from autonomous action and final pulse result preserved, no new outcome.",
+        "Reload each selected passage, unchanged receipt/facts, no repeated discovery; native hitboxes and gallery fix #200 remain RB11/RB07."
+      ]
+    }
   }
 }
