@@ -88,7 +88,7 @@ def _artifact_signature(path, device, inode, size, mtime, ctime):
 def _review_artifact(app: Any, artifact: dict[str, Any]) -> dict[str, Any]:
     rel, expected_sha, expected_bytes = artifact.get("path"), artifact.get("sha256"), artifact.get("bytes")
     result = {key: artifact.get(key) for key in
-              ("artifact_id", "role", "path", "sha256", "bytes", "dimensions", "mime", "frames", "frame_delays_ms")}
+              ("artifact_id", "asset_id", "version", "role", "path", "sha256", "bytes", "dimensions", "mime", "frames", "frame_delays_ms")}
     result["available"] = False
     if not isinstance(rel, str) or not rel or rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
         return result
@@ -152,12 +152,19 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
     visible = [item for item in all_artifacts if item.get("role") in visible_roles and item["available"]]
     primary = next((item for item in visible if item.get("role") == "animation"), None)
     if primary is None:
+        primary = next((item for item in visible if item.get("asset_id") and item.get("role") in {
+            "portrait_expression_candidate", "pose", "sprite", "spritesheet", "effect", "master",
+            "portrait_master_candidate"}), None)
+    if primary is None:
         primary = next((item for item in visible if item.get("role") in {"portrait_expression_candidate",
                       "pose", "master", "portrait_master_candidate"}), None)
     if primary is None:
         primary = next((item for item in visible if item.get("role") not in {"evidence", "preview"}), None)
     if primary is None:
         primary = next((item for item in visible if item.get("role") in {"preview", "evidence"}), None)
+    for artifact in all_artifacts:
+        if artifact.get("asset_id") and not artifact.get("version"):
+            artifact["version"] = revision
     row = {"record_id": record_id, "title": title, "discipline": discipline, "category": category,
            "revision": revision, "pr": pr, "lifecycle": lifecycle, "approval": approval, "qa": qa,
            "production": production, "blocker": blocker or production.get("blocker"),
@@ -169,6 +176,10 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
            "comparison": [_review_artifact(app, item) for item in (comparison or [])],
            "decision_scope": decision_scope, "owner_decision": None,
            "decision_required": bool(primary and primary.get("asset_id") and lifecycle == "candidate")}
+    if not row["comparison"] and primary:
+        master = next((item for item in all_artifacts if item.get("role") == "master" and item is not primary and item.get("available")), None)
+        if master:
+            row["comparison"] = [master, primary]
     if primary and primary.get("asset_id"):
         matches = [item for item in app.decisions(asset_id=primary["asset_id"], limit=200)
                    if item.get("artifact_sha256") == primary.get("sha256")

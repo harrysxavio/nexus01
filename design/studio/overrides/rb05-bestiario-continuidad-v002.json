@@ -1871,7 +1871,9 @@
           "mime": "image/png",
           "derived_from": [
             "design/enemies/rm05-qa/hilandera-k0-v003.png"
-          ]
+          ],
+          "asset_id": "rb11:delivery:RB05-055:entry-suspension-s01:v001",
+          "version": "entry-suspension-s01-v001"
         },
         {
           "artifact_id": "review-2x",
@@ -1945,14 +1947,14 @@
           "scope": "3/3 unique Drive PNGs read back byte-exact; decoded dimensions, binary alpha, transparent borders, one 8-connected foreground component; source K0 exact."
         },
         "visual_lock": {
-          "state": "pass",
+          "state": "not_verified",
           "evidence": [
             {
               "kind": "repo_document",
               "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
             }
           ],
-          "scope": "Static identity only: region y<110 and 2745 original opaque face/fang pixels exact, six distal segments locally articulated without resizing, source anatomy/style retained in torso. Hidden roots and joint continuity are not certified."
+          "scope": "Subcheck estático PASS únicamente: rostro y torso base conservados. Visual Lock global NOT_VERIFIED hasta revisión especialista de uniones visibles, anatomía y lectura de la pose. No habilitar decisión del propietario."
         },
         "perceptual": {
           "state": "not_verified",

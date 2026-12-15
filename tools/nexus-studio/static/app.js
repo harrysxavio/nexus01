@@ -329,8 +329,10 @@
   const a01SourcePages=(manifest,...ids)=>ids.flatMap(passageId=>(manifest.passages?.[passageId]?.lines||[]).map((line,lineIndex)=>({passageId,line,lineIndex}))).flatMap(({passageId,line,lineIndex})=>{
     const text=String(line.text||"").trim().replace(/\s+/g," ");if(!text)return[];
     const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),narration=manifest.speakers?.[line.speaker]==="Narración";
-    ctx.font="28px Georgia";
-    const maxWidth=Math.max(250,a01DisplayWidth()-80),maxLines=3;
+    // Keep the native Watch copy compact and paginate before the fixed story
+    // panel can clip it. This measurement must match the rendered 20px face.
+    ctx.font="20px Georgia";
+    const maxWidth=Math.max(250,a01DisplayWidth()-72),maxLines=4;
     const wrap=part=>{const words=part.split(/\s+/),rows=[];let current="";for(const word of words){const next=current?`${current} ${word}`:word;if(ctx.measureText(next).width<=maxWidth){current=next;continue;}if(current)rows.push(current);if(ctx.measureText(word).width<=maxWidth){current=word;continue;}let fragment="";for(const char of word){if(fragment&&ctx.measureText(fragment+char).width>maxWidth){rows.push(fragment);fragment=char;}else fragment+=char;}current=fragment;}if(current)rows.push(current);return rows;};
     const chunks=[];
     let remaining=text;
