@@ -375,11 +375,15 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
     def test_a20_full_quest_routes_keep_story_and_combat_in_one_session(self):
         status,raw,_,_=self.call("/api/v1/a20/quest/text")
         self.assertEqual(status,200)
-        story=json.loads(raw)["scenes"]
+        payload=json.loads(raw);story=payload["scenes"]
         self.assertIn("A20.S01",story);self.assertIn("A20.S09D",story);self.assertIn("A20.END",story)
         self.assertNotIn("Control", " ".join(story.values()))
         self.assertNotRegex("\n".join(story.values()), r"(?m)^\s*[ABC]\. ")
         self.assertNotIn("Si Fen está en cobertura", " ".join(story.values()))
+        focus=payload["dialogue_cues"]["narrative_focus_212"]
+        self.assertEqual(len(focus["a20_cues"]),12)
+        self.assertEqual(len(focus["a01_cues"]),19)
+        self.assertEqual(len(focus["owner_followup_65_69"]["a01_object_cues"]),12)
 
         status,raw,_,_=self.call("/api/v1/a20/quest/start",method="POST",body={})
         self.assertEqual(status,201)

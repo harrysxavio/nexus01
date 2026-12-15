@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
-const { frameAt, presentsTransientBattle } = require("../../tools/nexus-studio/static/a20-timing.js");
+const { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame } = require("../../tools/nexus-studio/static/a20-timing.js");
 
 const root = path.resolve(__dirname, "../..");
 const battleManifest = JSON.parse(fs.readFileSync(path.join(root, "prototype/runemotion-m01/manifest-mvp-a20-v001.json"), "utf8"));
@@ -39,6 +39,20 @@ test("idempotent readback does not replay transient combat animation", () => {
   assert.equal(presentsTransientBattle({...committed,event:{...event,storage_receipt_valid:false}}), false);
   assert.equal(presentsTransientBattle({...committed,snapshot:{revision:3}}), false);
   assert.equal(presentsTransientBattle({ status: "ok", event: {} }), false);
+});
+
+test("confirmed battle result waits for every applicable authored action and effect",()=>{
+  const result={status:"ok",trace:["commit_ok","readback_ok"],snapshot:{revision:4},event:{revision:4,persisted:true,storage_receipt_valid:true,campaign_write:false,effect_cues:["VFX_G01"],battle_event:{raider_action:"defend",body_cues:["HILANDERA_ATTACK"]}}};
+  const manifest={...battleManifest,action_candidates:actionManifest,g01_depth:{binding:{timing:{effect_frame_delays_ms:Array(18).fill(100)}}}};
+  assert.equal(battlePresentationDuration(result,manifest),1800);
+  assert.equal(battlePresentationDuration({...result,status:"replay"},manifest),0);
+});
+
+test("reduced-motion fallback selects a meaningful authored body pose",()=>{
+  assert.deepEqual(representativeActionFrame("evade",actionManifest.actions.evade.sequence),{frame:2,index:2});
+  assert.deepEqual(representativeActionFrame("defend",actionManifest.actions.defend.sequence),{frame:2,index:2});
+  assert.deepEqual(representativeActionFrame("strike",battleManifest.assets.tovanBattleAttack.sequence),{frame:1,index:1});
+  assert.equal(representativeActionFrame("observe",null),null);
 });
 
 
