@@ -1,0 +1,223 @@
+{
+  "schema": "rb04-g02-depth-qa-v001",
+  "scope": "exact static camera, base v014 at 2x and K0; offline composition, not live Studio, not new atlas or gameplay binding",
+  "references": {
+    "G02_atlas.png": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+    "base-v014.png": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "camara-c-preview-410x502.png": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "hilandera-k0-v003.png": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1"
+  },
+  "viewport": [
+    24,
+    50,
+    386,
+    278
+  ],
+  "ground_anchor": [
+    104,
+    274
+  ],
+  "baseline_origin": [
+    8,
+    102
+  ],
+  "candidate_origin": [
+    8,
+    100
+  ],
+  "duration_ms": 1900,
+  "frames": 18,
+  "peak_comparison_frame": 10,
+  "baseline_frames_with_outside_alpha": 16,
+  "baseline_frames_with_head_change": 13,
+  "baseline_total_outside_alpha_pixel_frames": 6574,
+  "baseline_total_head_changed_pixel_frames": 14764,
+  "candidate_outside_pixel_frames": 0,
+  "candidate_head_changed_pixel_frames": 0,
+  "candidate_front_max_alpha": 179,
+  "rows": [
+    {
+      "frame": 0,
+      "ms": 70,
+      "baseline_nonzero_alpha_outside_viewport": 0,
+      "baseline_head_pixels_changed": 0,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 0,
+      "candidate_pixels_changed": 0
+    },
+    {
+      "frame": 1,
+      "ms": 80,
+      "baseline_nonzero_alpha_outside_viewport": 619,
+      "baseline_head_pixels_changed": 0,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 174,
+      "candidate_pixels_changed": 3718
+    },
+    {
+      "frame": 2,
+      "ms": 80,
+      "baseline_nonzero_alpha_outside_viewport": 510,
+      "baseline_head_pixels_changed": 0,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 176,
+      "candidate_pixels_changed": 4653
+    },
+    {
+      "frame": 3,
+      "ms": 90,
+      "baseline_nonzero_alpha_outside_viewport": 460,
+      "baseline_head_pixels_changed": 29,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 6310
+    },
+    {
+      "frame": 4,
+      "ms": 90,
+      "baseline_nonzero_alpha_outside_viewport": 470,
+      "baseline_head_pixels_changed": 233,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 8515
+    },
+    {
+      "frame": 5,
+      "ms": 100,
+      "baseline_nonzero_alpha_outside_viewport": 490,
+      "baseline_head_pixels_changed": 405,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 9603
+    },
+    {
+      "frame": 6,
+      "ms": 100,
+      "baseline_nonzero_alpha_outside_viewport": 491,
+      "baseline_head_pixels_changed": 1083,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 11133
+    },
+    {
+      "frame": 7,
+      "ms": 110,
+      "baseline_nonzero_alpha_outside_viewport": 471,
+      "baseline_head_pixels_changed": 1806,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 12745
+    },
+    {
+      "frame": 8,
+      "ms": 110,
+      "baseline_nonzero_alpha_outside_viewport": 482,
+      "baseline_head_pixels_changed": 1976,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 178,
+      "candidate_pixels_changed": 13477
+    },
+    {
+      "frame": 9,
+      "ms": 120,
+      "baseline_nonzero_alpha_outside_viewport": 427,
+      "baseline_head_pixels_changed": 2345,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 179,
+      "candidate_pixels_changed": 14971
+    },
+    {
+      "frame": 10,
+      "ms": 150,
+      "baseline_nonzero_alpha_outside_viewport": 393,
+      "baseline_head_pixels_changed": 2773,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 179,
+      "candidate_pixels_changed": 18309
+    },
+    {
+      "frame": 11,
+      "ms": 150,
+      "baseline_nonzero_alpha_outside_viewport": 381,
+      "baseline_head_pixels_changed": 2511,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 179,
+      "candidate_pixels_changed": 17116
+    },
+    {
+      "frame": 12,
+      "ms": 110,
+      "baseline_nonzero_alpha_outside_viewport": 320,
+      "baseline_head_pixels_changed": 1191,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 177,
+      "candidate_pixels_changed": 14999
+    },
+    {
+      "frame": 13,
+      "ms": 110,
+      "baseline_nonzero_alpha_outside_viewport": 384,
+      "baseline_head_pixels_changed": 275,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 177,
+      "candidate_pixels_changed": 12311
+    },
+    {
+      "frame": 14,
+      "ms": 100,
+      "baseline_nonzero_alpha_outside_viewport": 265,
+      "baseline_head_pixels_changed": 86,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 170,
+      "candidate_pixels_changed": 8160
+    },
+    {
+      "frame": 15,
+      "ms": 100,
+      "baseline_nonzero_alpha_outside_viewport": 221,
+      "baseline_head_pixels_changed": 51,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 168,
+      "candidate_pixels_changed": 5125
+    },
+    {
+      "frame": 16,
+      "ms": 100,
+      "baseline_nonzero_alpha_outside_viewport": 190,
+      "baseline_head_pixels_changed": 0,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 158,
+      "candidate_pixels_changed": 2503
+    },
+    {
+      "frame": 17,
+      "ms": 130,
+      "baseline_nonzero_alpha_outside_viewport": 0,
+      "baseline_head_pixels_changed": 0,
+      "candidate_outside_pixels_changed": 0,
+      "candidate_head_pixels_changed": 0,
+      "candidate_front_peak_alpha": 0,
+      "candidate_pixels_changed": 0
+    }
+  ],
+  "perceptual": "candidate pending review",
+  "runtime": "NOT_VERIFIED",
+  "hardware": "NOT_VERIFIED"
+}
