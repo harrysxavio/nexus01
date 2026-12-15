@@ -1945,14 +1945,14 @@
           "scope": "3/3 unique Drive PNGs read back byte-exact; decoded dimensions, binary alpha, transparent borders, one 8-connected foreground component; source K0 exact."
         },
         "visual_lock": {
-          "state": "pass",
+          "state": "not_verified",
           "evidence": [
             {
               "kind": "repo_document",
               "locator": "docs/RB05_HILANDERA_ENTRADA_S01_V001.md"
             }
           ],
-          "scope": "Static identity only: region y<110 and 2745 original opaque face/fang pixels exact, six distal segments locally articulated without resizing, source anatomy/style retained in torso. Hidden roots and joint continuity are not certified."
+          "scope": "Static identity subcheck PASS: region y<110 and 2745 original opaque face/fang pixels exact, six distal segments locally articulated without resizing, source anatomy/style retained in torso. Overall Visual Lock NOT_VERIFIED until RB08/RB07 specialist review of visible joins, anatomy and pose intent. Do not expose to owner decision until the specialist gate passes."
         },
         "perceptual": {
           "state": "not_verified",
