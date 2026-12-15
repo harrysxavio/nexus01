@@ -1469,12 +1469,17 @@
       "title": "Tovan — curiosidad sin fondo (derivado de revisión)",
       "revision": "v002",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "not_applicable",
         "scope": "art",
-        "authority": "propietario",
-        "evidence": []
+        "authority": "RB01 — retired from owner decision queue by specialist perceptual gate; no owner decision asserted",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "225"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -1565,6 +1570,14 @@
         {
           "kind": "repo_manifest",
           "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #68 / GitHub issue #222"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "225"
         }
       ],
       "acceptance_criteria": [
@@ -1615,13 +1628,14 @@
       },
       "production": {
         "blocked": true,
-        "blocker": "Expression legibility inadequate as standalone cue; review only, neutral fallback; new natural expression required for #61.",
+        "blocker": "RB01 perceptual FAIL: insufficient standalone expression legibility; historical evidence only, no owner approval request and no runtime. Neutral fallback until natural replacement passes.",
         "exported": true,
         "integrated": false
       },
       "notes": [
         "Existing non-rejected candidates, not newly produced emotions. No redraw, deformation or facial overlay in this operation. Same mask for all three expressions. Source and historical rejections preserved.",
-        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close."
+        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close.",
+        "Codex P1 review of #225: historical lifecycle prevents _make_delivery from requesting a new owner art decision for this exact unapproved derivative. Preserve all files and hashes. No owner rejection is inferred. No approved source or decision changed."
       ]
     },
     {
@@ -1632,12 +1646,17 @@
       "title": "Tovan — determinación sin fondo (derivado de revisión)",
       "revision": "v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "not_applicable",
         "scope": "art",
-        "authority": "propietario",
-        "evidence": []
+        "authority": "RB01 — retired from owner decision queue by specialist perceptual gate; no owner decision asserted",
+        "evidence": [
+          {
+            "kind": "pull_request",
+            "locator": "225"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -1728,6 +1747,14 @@
         {
           "kind": "repo_manifest",
           "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #68 / GitHub issue #222"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "225"
         }
       ],
       "acceptance_criteria": [
@@ -1778,13 +1805,14 @@
       },
       "production": {
         "blocked": true,
-        "blocker": "Expression legibility inadequate as standalone cue; review only, neutral fallback; new natural expression required for #61.",
+        "blocker": "RB01 perceptual FAIL: insufficient standalone expression legibility; historical evidence only, no owner approval request and no runtime. Neutral fallback until natural replacement passes.",
         "exported": true,
         "integrated": false
       },
       "notes": [
         "Existing non-rejected candidates, not newly produced emotions. No redraw, deformation or facial overlay in this operation. Same mask for all three expressions. Source and historical rejections preserved.",
-        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close."
+        "Five unique PNGs published; shared comparison deliberately reused. Request #61 is general gameplay without source asset/revision/hash, no fabricated correction_links. Do not close.",
+        "Codex P1 review of #225: historical lifecycle prevents _make_delivery from requesting a new owner art decision for this exact unapproved derivative. Preserve all files and hashes. No owner rejection is inferred. No approved source or decision changed."
       ]
     }
   ]
