@@ -152,6 +152,65 @@ async def main() -> None:
                         await button.click()
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
 
+                async def verify_gallery_hitboxes() -> None:
+                    # Issue #198 / request #55. Inspect real hit testing, not
+                    # DOM existence or Playwright's ability to auto-scroll.
+                    session = await page.evaluate(
+                        "localStorage.getItem('nexusStudio.a20quest.session')")
+                    assert session
+                    url = base + f"api/v1/a20/quest/sessions/{session}"
+                    before = (await (await page.request.get(url)).json())["result"]["snapshot"]
+                    assert before["scene_id"] == "A20.S01"
+                    sizes = [(360, 800), (390, 844), (442, 844)]
+                    report = []
+                    try:
+                        for width, height in sizes:
+                            await page.set_viewport_size({"width": width, "height": height})
+                            await page.wait_for_timeout(150)
+                            if not await page.locator('[data-a20-choice="enter_gallery"]').count():
+                                await page.locator("[data-a20-page]").click()
+                            await page.locator('[data-a20-choice="enter_gallery"]').click()
+                            metrics = await page.evaluate("""() => {
+                              const device = document.querySelector('.a20-device');
+                              const panel = device.querySelector('.a20-story-panel');
+                              const pr = panel.getBoundingClientRect();
+                              const dr = device.getBoundingClientRect();
+                              const buttons = Array.from(panel.querySelectorAll(
+                                '[data-a20-choice],[data-a20-page],[data-a20-confirm]'));
+                              const clip = panel.querySelector(':scope > p');
+                              return {
+                                mode: device.dataset.mode, device:[dr.width,dr.height],
+                                textClip: clip ? clip.scrollHeight-clip.clientHeight : 0,
+                                buttons:buttons.map(b=>{
+                                  const r=b.getBoundingClientRect(), hit=document.elementFromPoint(
+                                    r.x+r.width/2,r.y+r.height/2);
+                                  return {label:b.textContent, height:r.height,
+                                    inside:r.top>=pr.top-1 && r.bottom<=pr.bottom+1 &&
+                                      r.left>=pr.left-1 && r.right<=pr.right+1 &&
+                                      r.top>=dr.top-1 && r.bottom<=dr.bottom+1,
+                                    hit:!!hit && (hit===b || b.contains(hit))};
+                                })
+                              };
+                            }""")
+                            # Store the failure evidence before asserting.
+                            report.append({"viewport": [width, height], **metrics})
+                            (EVIDENCE / "a20-gallery-hitboxes.json").write_text(
+                                json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+                            await page.locator(".a20-device").screenshot(
+                                path=str(EVIDENCE / f"a20-gallery-selected-{width}.png"))
+                            assert metrics["mode"] == "decision", metrics
+                            assert metrics["textClip"] <= 1, metrics
+                            assert len(metrics["buttons"]) == 4, metrics
+                            assert all(b["inside"] and b["hit"] and b["height"] >= 88
+                                       for b in metrics["buttons"]), metrics
+                            # Selection, page change and resize are pure UI.
+                            readback = (await (await page.request.get(url)).json())["result"]["snapshot"]
+                            assert readback == before, (readback, before)
+                        # Return to original viewport and confirm through the
+                        # ordinary UI; the existing route assertions follow.
+                    finally:
+                        await page.set_viewport_size({"width": 390, "height": 844})
+
                 async def choose(name: str) -> None:
                     for _ in range(3):
                         option = page.locator(f'[data-a20-choice="{name}"]')
@@ -178,6 +237,7 @@ async def main() -> None:
                     assert (await page_counter.inner_text()).startswith("1 /"), "New dialogue beat did not reset to its first page."
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-edris-conversation-native.png"))
                 await read_until_choices()
+                await verify_gallery_hitboxes()
                 await choose("enter_gallery")
                 assert await page.locator('.a20-device[data-stage="STORY"]').count() == 1
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "body-sprite", "Gallery narrative should return to the real body sprite."
