@@ -315,3 +315,62 @@
   .a20-device[data-stage=REVEAL] .a20-story-panel{top:44%;}
   .a20-device[data-stage=COMBAT] .a20-story-panel{top:49%;}
 }
+
+/* Watch dialogue composition approved in #176: transparent bust on the live scene, text and one speaker name in the lower panel. */
+.watch-dialogue-actors{position:absolute;z-index:2;inset:0 12px 0;display:flex;align-items:flex-end;justify-content:center;gap:0;overflow:hidden;pointer-events:none}
+.watch-dialogue-portrait{display:block;width:min(92%,360px);height:100%;min-width:0;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 8px #05080685)}
+.watch-dialogue-actors[data-layout=balanced] .watch-dialogue-portrait{width:50%;max-width:205px}
+.a01-screen[data-mode=dialogue] .watch-dialogue-actors{bottom:246px;left:0;right:0}
+.a01-screen[data-mode=dialogue] .a01-story,.a01-screen[data-mode=narrative] .a01-story{z-index:3;top:auto!important;left:24px!important;right:24px!important;bottom:112px!important;height:auto;max-height:180px!important;overflow:hidden!important;padding:10px 12px!important;background:linear-gradient(165deg,#101713ee,#101412f7)!important}
+.a01-screen[data-mode=dialogue] .a01-story p,.a01-screen[data-mode=narrative] .a01-story p{font:28px/1.16 Georgia,serif!important;letter-spacing:0!important;max-height:none!important;overflow:hidden!important}
+.a01-device .a01-kicker{font-size:12px!important;line-height:1.15;margin:0 0 4px}
+.a01-device .a01-speaker{font-size:16px!important;line-height:1.15;margin:0 0 5px}
+.a01-device .a01-page-count{font:11px/1.1 system-ui!important;margin-top:3px}
+.a01-screen[data-mode=decision] .a01-story{z-index:3;top:12px!important;bottom:auto!important;left:24px!important;right:24px!important;max-height:142px!important;padding:9px 12px!important}
+.a01-screen[data-mode=decision] .a01-story p{font:28px/1.14 Georgia,serif!important}
+.a01-screen[data-mode] .a01-controls{z-index:4;left:24px!important;right:24px!important;bottom:12px!important;gap:8px!important}
+.a01-screen[data-mode] .a01-controls>.button,.a01-screen[data-mode] .a01-choice,.a01-screen[data-mode] .a01-choice-actions .button{min-height:88px!important;height:auto!important;max-height:none!important;font-size:18px!important;line-height:1.15;padding:10px 12px}
+.a01-screen[data-mode] .a01-choice-list{grid-template-columns:1fr 1fr;gap:8px}
+.a01-screen[data-mode] .a01-choice-actions{grid-template-columns:1fr 1fr;gap:8px}
+.a01-screen[data-mode] .a01-choice-prompt,.a01-screen[data-mode] .a01-finish-note{font-size:15px;line-height:1.2}
+.a20-dialogue-layer{position:absolute;z-index:2;inset:0 12px 0;pointer-events:none;overflow:hidden}
+.a20-device[data-mode=dialogue] .a20-dialogue-layer .watch-dialogue-actors{bottom:54%;left:0;right:0}
+.a20-device[data-mode=dialogue] .a20-story-panel{z-index:4;top:44%;bottom:2%;gap:4px;padding:10px 12px}
+.a20-device[data-mode=dialogue] .a20-story-panel>p,.a20-device[data-mode=read] .a20-story-panel>p{font:28px/1.15 Georgia,serif;letter-spacing:0}
+.a20-dialogue-speaker{flex:none;color:#e7cc86;font:600 16px/1.1 system-ui}
+.a20-device[data-mode=read] .a20-story-panel{top:44%;bottom:2%;gap:5px;padding:10px 12px}
+.a20-device[data-mode=decision] .a20-dialogue-layer{display:none}
+.a20-device[data-mode=decision] .a20-story-panel{top:2%;bottom:2%;gap:8px;padding:12px}
+.a20-device[data-mode=decision] .a20-story-panel>p{font:28px/1.15 Georgia,serif}
+.a20-device[data-stage=STORY] .a20-control-stack{gap:8px;overflow:visible;max-height:none}
+.a20-device[data-stage=STORY] .a20-choice,.a20-device[data-stage=STORY] .a20-primary,.a20-device[data-stage=STORY] .a20-secondary,.a20-device[data-stage=STORY] .a20-small-control{min-height:88px;height:auto;max-height:none;font-size:18px;line-height:1.15;padding:10px 12px}
+.a20-device[data-stage=STORY] .a20-options{gap:8px}
+@media(max-width:780px){
+  .a01-screen[data-mode=dialogue] .a01-story,.a01-screen[data-mode=narrative] .a01-story{left:18px!important;right:18px!important;bottom:112px!important;max-height:180px!important}
+  .a01-screen[data-mode=decision] .a01-story{left:18px!important;right:18px!important;top:10px!important}
+  .a01-screen[data-mode] .a01-controls{left:18px!important;right:18px!important;bottom:12px!important}
+  .a01-screen[data-mode] .a01-controls>.button,.a01-screen[data-mode] .a01-choice,.a01-screen[data-mode] .a01-choice-actions .button{min-height:88px!important;font-size:16px!important}
+  .a20-device[data-mode=dialogue] .a20-story-panel,.a20-device[data-mode=read] .a20-story-panel{top:44%;bottom:2%}
+  .a20-device[data-mode=decision] .a20-story-panel{top:2%;bottom:2%}
+  .a20-device[data-stage=STORY] .a20-choice,.a20-device[data-stage=STORY] .a20-primary,.a20-device[data-stage=STORY] .a20-secondary,.a20-device[data-stage=STORY] .a20-small-control{min-height:88px;font-size:16px}
+}
+
+/* Resolve the older mobile sizing rules at higher selector specificity: the native Watch contract stays 28px/88px. */
+.a01-device .a01-screen[data-mode=dialogue] .a01-story p,.a01-device .a01-screen[data-mode=narrative] .a01-story p{font:28px/1.16 Georgia,serif!important;letter-spacing:0!important}
+.a01-device .a01-screen[data-mode=decision] .a01-story p{font:28px/1.14 Georgia,serif!important}
+.a01-device .a01-screen[data-mode] .a01-controls>.button,.a01-device .a01-screen[data-mode] .a01-choice,.a01-device .a01-screen[data-mode] .a01-choice-actions .button{min-height:88px!important;height:auto!important;max-height:none!important;font-size:18px!important;line-height:1.15;padding:10px 12px}
+.a01-device .a01-screen[data-mode=dialogue] .watch-dialogue-actors{top:0;bottom:246px;left:0;right:0}
+.a20-device[data-mode=reveal] .a20-canvas{z-index:1}
+.a20-device[data-mode=reveal] .a20-story-panel{z-index:4;top:auto;left:24px;right:24px;bottom:12px;max-height:138px;gap:5px;padding:9px 12px;background:linear-gradient(180deg,#0b0e0ed9,#0b0e0ef2)}
+.a20-device[data-mode=reveal] .a20-story-panel h2{font-size:18px;line-height:1.1}
+.a20-device[data-mode=reveal] .a20-story-panel>p{font:24px/1.12 Georgia,serif;max-height:2.3em}
+.a20-device[data-mode=reveal] .a20-control-stack{margin-top:4px}
+.a20-device[data-mode=reveal] .a20-primary{min-height:88px;height:88px;font-size:18px}
+@media(max-width:780px){
+  .a01-device .a01-screen[data-mode] .a01-controls>.button,.a01-device .a01-screen[data-mode] .a01-choice,.a01-device .a01-screen[data-mode] .a01-choice-actions .button{min-height:88px!important;font-size:16px!important}
+}
+
+/* S03 owner-approved reveal: keep the art unobstructed and place only the authored line + one control. */
+.a20-device[data-mode=reveal] .a20-reveal-overlay{position:absolute;z-index:4;left:18px;right:18px;bottom:12px;display:grid;gap:8px;padding:12px 14px 14px;border:1px solid #d5bd8270;border-radius:10px;background:linear-gradient(180deg,#0b0e0ed9,#0b0e0ef5);color:#fff3d6}
+.a20-device[data-mode=reveal] .a20-reveal-overlay p{margin:0;font:28px/1.12 Georgia,serif;text-shadow:0 1px 3px #000}
+.a20-device[data-mode=reveal] .a20-reveal-overlay .a20-primary{min-height:88px;font-size:18px}

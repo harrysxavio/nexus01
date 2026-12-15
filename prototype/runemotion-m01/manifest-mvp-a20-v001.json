@@ -473,6 +473,41 @@
       "role": "attack sequence candidate for isolated A20 prototype; Visual Lock NOT_VERIFIED",
       "status": "candidate_pending_visual_lock_and_perceptual_review",
       "source_master_sha256": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1"
+    },
+    "edrisDialoguePortrait": {
+      "path": "design/npcs/a20-portrait-candidates-v001/edris-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "0d55a9b8f2e80c38d3704d239e8f08dda59c964b5b26f020caefd5712782ab93",
+      "dimensions": [
+        278,
+        278
+      ],
+      "role": "PR #183 transparent dialogue bust candidate; identity QA PASS; owner perception and runtime integration pending",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "source_master_sha256": "c1cc9ea765711a9ba3ad98341e93b9a60e680ace09fd428cc51cdeeb7aa63f52"
+    },
+    "fenDialoguePortrait": {
+      "path": "design/npcs/a20-portrait-candidates-v001/fen-dialogue-neutral-alpha-source-v001.png",
+      "sha256": "86af11b84c5e328c941b4399e822a665aeadf620016929bd27c545311c4ef737",
+      "dimensions": [
+        278,
+        278
+      ],
+      "role": "PR #183 transparent dialogue bust candidate; identity QA PASS; owner perception and runtime integration pending",
+      "status": "candidate_pending_owner_perceptual_and_integration_review",
+      "source_master_sha256": "2c1b2ead628025216bc8c398bf88cf0c39247cff56a6a84ea450d05c4c1cf664"
+    },
+    "hilanderaApprovedRevealV001": {
+      "path": "design/enemies/hilandera-reveal-v001-watch-410x502.png",
+      "sha256": "4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "Exact owner-approved PR #190/#192 S03 reveal illustration; one-time narrative presentation only, not combat pose or attack",
+      "status": "owner_art_approved_identity_review_and_runtime_integration_pending",
+      "source_pr": 192,
+      "master_path": "design/enemies/hilandera-reveal-v001-master.png",
+      "master_sha256": "b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6"
     }
   },
   "composition": {

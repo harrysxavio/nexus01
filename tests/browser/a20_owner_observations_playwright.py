@@ -14,7 +14,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = Path("/home/harrys/nexus/out/nexus-studio")
 DRIVE = Path("/home/harrys/nexus/drive-mirror")
-EVIDENCE = Path("/home/harrys/nexus/out/nexus-studio/owner-observations-31-45")
+EVIDENCE = Path("/home/harrys/nexus/out/nexus-studio/conversation-watch-20261215")
 OWNER = "owner-observation-test@example.invalid"
 
 
@@ -93,7 +93,7 @@ async def main() -> None:
                 await page.locator('.a01-screen[data-stage="S02"]').wait_for()
                 for _ in range(20):
                     speaker = (await page.locator(".a01-speaker").text_content()) if await page.locator(".a01-speaker").count() else ""
-                    portrait = page.locator(".a01-speaker-portrait")
+                    portrait = page.locator(".watch-dialogue-portrait")
                     if speaker and speaker.strip().lower() in {"maela", "ivar"} and await portrait.count():
                         break
                     next_button = page.locator("[data-a01-next]")
@@ -102,9 +102,35 @@ async def main() -> None:
                     await next_button.click()
                 assert await page.locator(".a01-cast-card").count() == 0, "Static NPC cards still cover the Posada."
                 assert await page.locator(".a01-background").evaluate("el => el.complete && el.naturalWidth > 0"), "Posada background did not load."
-                assert await page.locator(".a01-speaker-portrait").count() == 1, "Active NPC portrait is not present in the dialogue scene."
-                assert await page.locator(".a01-speaker-portrait").evaluate("el => el.complete && el.naturalWidth > 0"), "Active NPC portrait failed to load."
+                assert await page.locator(".watch-dialogue-portrait").count() == 1, "Active NPC portrait is not a single scene bust."
+                assert await page.locator(".watch-dialogue-portrait").evaluate("el => el.complete && el.naturalWidth > 0"), "Active NPC portrait failed to load."
+                assert await page.locator(".watch-dialogue-actors[data-layout=single]").count() == 1, "Single speaker is not centered by the shared dialogue component."
+                assert await page.locator(".a01-scene-portrait").count() == 0, "An avatar card/frame remains in the dialogue scene."
+                await page.set_viewport_size({"width": 442, "height": 932})
+                await page.wait_for_timeout(50)
+                speaker_metrics = await page.evaluate("""() => ({font:getComputedStyle(document.querySelector('.a01-story p')).fontSize,
+                    button:Math.max(0,...Array.from(document.querySelectorAll('.a01-controls button')).map(el=>el.getBoundingClientRect().height)),
+                    actor:document.querySelector('.watch-dialogue-portrait')?.getBoundingClientRect().toJSON(),
+                    panel:document.querySelector('.a01-story')?.getBoundingClientRect().toJSON(),
+                    bounds:document.querySelector('.a01-device')?.getBoundingClientRect().toJSON()})""")
+                assert speaker_metrics["font"] == "28px", f"Dialogue font is not the native Watch size: {speaker_metrics}"
+                assert speaker_metrics["button"] >= 88, f"Dialogue control is too small: {speaker_metrics}"
+                await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-speaker-native.png"))
                 await page.screenshot(path=str(EVIDENCE / "posada-speaker-mobile.png"), full_page=True)
+                speakers_seen = [speaker.strip()]
+                for _ in range(30):
+                    next_button = page.locator("[data-a01-next]")
+                    if not await next_button.count(): break
+                    await next_button.click()
+                    active = (await page.locator(".a01-speaker").text_content()) if await page.locator(".a01-speaker").count() else ""
+                    active = active.strip()
+                    if active and active != "Narración":
+                        speakers_seen.append(active)
+                        if active.lower() == "ivar" and await page.locator(".watch-dialogue-portrait").count():
+                            await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-ivar-native.png"))
+                            break
+                assert "Maela" in speakers_seen, f"Maela dialogue not captured: {speakers_seen}"
+                assert "Ivar" in speakers_seen, f"Ivar dialogue not captured: {speakers_seen}"
 
                 # A20: clean session, no library preloading, real RM09 story and battle routes.
                 await navigate("mvp")
@@ -113,9 +139,8 @@ async def main() -> None:
                 manifest = await (await page.request.get(base + "api/v1/mvp/manifest")).json()
                 assert manifest["assets"]["tovanDialoguePortrait"]["available"], "Dialogue portrait candidate unavailable."
                 assert manifest["assets"]["hilanderaBattleSequenceV002"]["available"], "Hilandera sequence candidate unavailable."
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "dialogue-portrait-candidate"
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentationAnchor") == "left", "Tovan dialogue portrait is not anchored on the left."
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.edrisPresentation") == "portrait-bust-candidate", "Edris still appears as an extra full-body actor."
+                assert manifest["assets"]["edrisDialoguePortrait"]["available"], "Edris transparent bust missing from A20."
+                assert manifest["assets"]["fenDialoguePortrait"]["available"], "Fen transparent bust missing from A20."
 
                 async def read_until_choices() -> None:
                     for _ in range(20):
@@ -141,9 +166,21 @@ async def main() -> None:
                     raise AssertionError(f"A20 action not available: {name}")
 
                 await read_until_choices()
+                await choose("ask_edris")
+                await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=balanced]").wait_for()
+                assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").count() == 2, "A20 dialogue did not balance both active scene busts."
+                assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "A20 dialogue bust failed to load."
+                assert await page.locator(".a20-dialogue-speaker").text_content() == "Tovan", "A20 speaker should be named once inside the text panel."
+                edris_text = (await page.locator(".a20-story-panel > p").inner_text()).strip()
+                assert edris_text and edris_text != ".", f"Beat transition retained a stale narrative page: {edris_text!r}"
+                page_counter = page.locator(".a20-story-panel > small")
+                if await page_counter.count():
+                    assert (await page_counter.inner_text()).startswith("1 /"), "New dialogue beat did not reset to its first page."
+                await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-edris-conversation-native.png"))
+                await read_until_choices()
                 await choose("enter_gallery")
                 assert await page.locator('.a20-device[data-stage="STORY"]').count() == 1
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "dialogue-portrait-candidate", "Advancing the gallery displaced Tovan from his presentation anchor."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.tovanPresentation") == "body-sprite", "Gallery narrative should return to the real body sprite."
                 await page.wait_for_function("() => document.querySelector('.a20-canvas')?.dataset.transitionActor?.includes('walk v015')", timeout=2500)
                 await page.screenshot(path=str(EVIDENCE / "a20-gallery-entry-walk-mobile.png"), full_page=True)
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.sceneTransitionAction") == "gallery-entry", "Gallery entrance did not play its separate walk transition."
@@ -151,15 +188,27 @@ async def main() -> None:
                 await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=2500)
                 await read_until_choices()
                 await choose("respond_fen")
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.fenPresentation") == "portrait-bust-candidate", "Fen still appears as a full-body extra actor or is missing its portrait."
+                await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=balanced]").wait_for()
+                assert await page.locator(".a20-dialogue-layer [data-actor=Fen]").count() == 1, "Fen bust missing from the authorized localized encounter."
+                assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "Fen/Tovan dialogue bust failed to load."
+                await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-fen-conversation-native.png"))
                 await read_until_choices()
                 await choose("advance_camera")
                 await page.locator('.a20-device[data-stage="REVEAL"]').wait_for()
                 await page.wait_for_function("() => Number(document.querySelector('.a20-canvas')?.dataset.sceneTransitionProgress || 0) >= 1", timeout=3000)
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.scene") == "hilandera-intro", "Hilandera close-up is missing before combat."
-                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.revealComposition") == "camera-c-cinematic-candidate", "Dramatic Hilandera reveal composition did not render."
-                await page.screenshot(path=str(EVIDENCE / "hilandera-intro-mobile.png"), full_page=True)
+                assert manifest["assets"]["hilanderaApprovedRevealV001"]["available"], "Approved S03 art missing from verified manifest."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.scene") == "hilandera-intro", "S03 reveal scene is missing before combat."
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.revealComposition") == "owner-approved-s03-v001", "Exact approved Hilandera reveal did not render."
+                assert await page.locator(".a20-device[data-mode=reveal] [data-a20-reveal-continue]").count() == 1, "Reveal should offer one Continue control only."
+                assert await page.locator(".a20-reveal-overlay p").inner_text() == "Tovan vio primero las patas.", "Approved reveal's authored line is missing."
+                assert await page.locator(".a20-reveal-overlay small").count() == 0, "Narrative page counter should not appear on the one-time reveal card."
+                assert await page.locator(".a20-dialogue-layer").count() == 0, "Reveal art must not be covered with portrait sprites."
+                await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "hilandera-approved-reveal-native.png"))
+                await page.locator("[data-a20-reveal-continue]").click()
+                assert await page.locator(".a20-canvas").evaluate("c => c.dataset.revealComposition || ''") == "", "One-time reveal art replayed after Continue."
                 await read_until_choices()
+                assert await page.locator('.a20-device[data-stage="REVEAL"] [data-a20-choice="engage"]').count() == 1, "Reveal did not return to the existing S03 choices."
+                assert await page.locator('.a20-device[data-stage="REVEAL"] [data-a20-choice="RETREAT"]').count() == 1, "Reveal removed the existing retreat choice."
                 await choose("engage")
                 await page.locator('.a20-device[data-stage="COMBAT"]').wait_for()
                 await read_until_choices()
@@ -179,11 +228,13 @@ async def main() -> None:
 
                 assert not errors, "Browser errors: " + "; ".join(errors)
                 (EVIDENCE / "result.json").write_text(json.dumps({
-                    "viewport": [390, 844], "isolated_database": True,
-                    "posada": "persisted mission; active NPC portrait and authored decision",
-                    "static_posada_cards": 0, "tovan_story_presentation": "dialogue portrait",
+                    "viewport": [442, 932], "device_native": [410, 502], "isolated_database": True,
+                    "posada": "persisted mission; approved Watch layout; Maela/Ivar exact candidate portraits with Ivar fallback-safe review state",
+                    "dialogue_speakers_captured": sorted(set(speakers_seen)), "dialogue_size": "28px; target >=88px",
+                    "a20_dialogue": "shared scene-bust component; balanced Tovan/Edris and Tovan/Fen; no avatar cards",
+                    "static_posada_cards": 0, "tovan_story_presentation": "body sprite in exploration; portrait component in dialogue",
                     "scene_transition": "cross-fade; no character translation",
-                    "hilandera_reveal": "present before combat", "attack_sequence": "three pose candidate",
+                    "hilandera_reveal": "exact owner-approved S03 art, shown once without a new RM09 event", "attack_sequence": "three pose candidate",
                     "g01": "persisted event; front and rear layers verified",
                     "new_deliveries": sorted(deliveries),
                     "production_ledger_modified": False, "browser_errors": errors

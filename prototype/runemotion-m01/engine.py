@@ -245,9 +245,11 @@ A20_BATTLE_PHASES = (
 A20_BATTLE_ACTIONS = {"ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL", "RETREAT"}
 
 
-def initial_a20_battle_snapshot(namespace: str) -> dict[str, Any]:
+def initial_a20_battle_snapshot(namespace: str, *, ruleset: str = "A20_BATTLE_PROTOTYPE_002") -> dict[str, Any]:
+    if ruleset not in {"A20_BATTLE_PROTOTYPE_001", "A20_BATTLE_PROTOTYPE_002"}:
+        raise ValueError("unsupported A20 battle ruleset")
     return {"namespace": namespace, "experience": "a20_battle_lab",
-            "ruleset": "A20_BATTLE_PROTOTYPE_001", "revision": 0,
+            "ruleset": ruleset, "revision": 0,
             "stage": "PRE_DECISION", "pulse": 1, "scene_id": "A20.S04",
             "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
             "flank_open": False, "boss_staggered": False, "last_event_id": None,
@@ -338,6 +340,8 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
                               "scene_before": snapshot["scene_id"], "campaign_write": False,
                               "facts_added": [], "body_cues": [], "effect_cues": [],
                               "battle_event": None, "ending": None}
+    if snapshot.get("ruleset") == "A20_QUEST_PROTOTYPE_002":
+        result["ruleset"] = "A20_QUEST_PROTOTYPE_002"
     stage, scene = snapshot["stage"], snapshot["scene_id"]
     if stage == "STORY" and scene == "A20.S01":
         if action == "inspect_thread":
@@ -376,7 +380,9 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
             after.update(stage="ENDING", scene_id="A20.S09D", location="E",
                          text_id="end_retreat", ending="retreat")
         else:
-            battle = initial_a20_battle_snapshot("a20_quest")
+            battle_ruleset = ("A20_BATTLE_PROTOTYPE_001" if snapshot.get("ruleset") == "A20_QUEST_PROTOTYPE_001"
+                              else "A20_BATTLE_PROTOTYPE_002")
+            battle = initial_a20_battle_snapshot("a20_quest", ruleset=battle_ruleset)
             # Carry the actual adventure state into the encounter; no reset at
             # the scene boundary. The boss has the existing five-beat condition.
             battle.update(tovan_condition=snapshot["tovan_condition"],
@@ -455,9 +461,6 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
         applied_to_tovan = max(0, snapshot["tovan_condition"] + healing - after["tovan_condition"])
         result["damage_to_hilandera"] = applied_to_hilandera
         result["damage_to_tovan"] = applied_to_tovan
-        result["battle_event"] = {**result["battle_event"],
-                                  "damage_to_hilandera": applied_to_hilandera,
-                                  "damage_to_tovan": applied_to_tovan}
     result.update(scene_after=after["scene_id"], stage_after=after["stage"],
                   revision=after["revision"], campaign_write=False)
     return result, after
@@ -466,7 +469,7 @@ def resolve_a20_quest_action(snapshot: dict[str, Any], action: str) -> tuple[dic
 def project_a20_battle(snapshot: dict[str, Any]) -> dict[str, Any]:
     pulse = snapshot.get("pulse")
     if (snapshot.get("experience") != "a20_battle_lab"
-            or snapshot.get("ruleset") != "A20_BATTLE_PROTOTYPE_001"
+            or snapshot.get("ruleset") not in {"A20_BATTLE_PROTOTYPE_001", "A20_BATTLE_PROTOTYPE_002"}
             or isinstance(pulse, bool) or not isinstance(pulse, int)
             or not 1 <= pulse <= len(A20_BATTLE_PHASES)):
         raise ConflictError("A20 battle snapshot is invalid")
@@ -492,7 +495,7 @@ def resolve_a20_battle_action(snapshot: dict[str, Any], action: str) -> tuple[di
     pulse = snapshot["pulse"]
     phase = A20_BATTLE_PHASES[pulse - 1]
     after = dict(snapshot)
-    result: dict[str, Any] = {"ruleset": "A20_BATTLE_PROTOTYPE_001", "pulse": pulse,
+    result: dict[str, Any] = {"ruleset": snapshot["ruleset"], "pulse": pulse,
                               "scene_id": phase["scene"], "guide_intervention": action,
                               "campaign_write": False, "cost_applied": 0,
                               "healing_applied": 0, "barrier_applied": False,
@@ -557,7 +560,11 @@ def resolve_a20_battle_action(snapshot: dict[str, Any], action: str) -> tuple[di
         result["tovan_attack"] = "esquiva"
         result["body_cues"].append("TOVAN_EVADE")
     after["hilandera_condition"] = max(0, snapshot["hilandera_condition"] - boss_damage)
-    result["damage_to_hilandera"] = boss_damage
+    if snapshot.get("ruleset") == "A20_BATTLE_PROTOTYPE_002":
+        result["nominal_damage_to_hilandera"] = boss_damage
+        result["damage_to_hilandera"] = max(0, snapshot["hilandera_condition"] - after["hilandera_condition"])
+    else:
+        result["damage_to_hilandera"] = boss_damage
 
     enemy_still_active = after["hilandera_condition"] > 0
     enemy_damage = phase["incoming"] if enemy_still_active else 0
@@ -570,7 +577,11 @@ def resolve_a20_battle_action(snapshot: dict[str, Any], action: str) -> tuple[di
     if result["barrier_applied"]:
         enemy_damage = max(0, enemy_damage - 20)
     after["tovan_condition"] = max(0, after["tovan_condition"] - enemy_damage)
-    result["damage_to_tovan"] = enemy_damage
+    if snapshot.get("ruleset") == "A20_BATTLE_PROTOTYPE_002":
+        result["nominal_damage_to_tovan"] = enemy_damage
+        result["damage_to_tovan"] = max(0, snapshot["tovan_condition"] + result["healing_applied"] - after["tovan_condition"])
+    else:
+        result["damage_to_tovan"] = enemy_damage
     if enemy_still_active:
         result["enemy_attack"] = phase["enemy_attack"]
         result["body_cues"].append("HILANDERA_ATTACK")
@@ -954,12 +965,15 @@ class EventStore:
             return snapshot
         if len(events) != revision:
             raise PersistenceError("lab event history is incomplete")
+        first_result = self._json(events[0]["result_json"], "first lab event result")
         if namespace == "a01":
             previous = initial_a01_snapshot(namespace)
         elif namespace == "a20_battle":
-            previous = initial_a20_battle_snapshot(namespace)
+            battle_ruleset = first_result.get("ruleset", "A20_BATTLE_PROTOTYPE_001")
+            previous = initial_a20_battle_snapshot(namespace, ruleset=battle_ruleset)
         elif namespace == "a20_quest":
-            previous = initial_a20_quest_snapshot(namespace)
+            quest_ruleset = first_result.get("ruleset", "A20_QUEST_PROTOTYPE_001")
+            previous = initial_a20_quest_snapshot(namespace, ruleset=quest_ruleset)
         else:
             previous = None
         for expected, event in enumerate(events, 1):
