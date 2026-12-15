@@ -1,0 +1,1553 @@
+{
+  "schema": "rb04-creative-vfx-v001",
+  "revision": "v001",
+  "scope": "Candidate presentation only; 6 priorities, 10 resources. No powers, gameplay rules or character edits.",
+  "references": {
+    "camara-c-preview-410x502.png": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+    "base-v014.png": "c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",
+    "hilandera-k0-v003.png": "2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",
+    "galeria-iluminada-revision-v001.png": "38daac49c31c092b1650a4d3013e9c2960d65128bdc363ea11477f80eb2742ea",
+    "grieta-dia-410x502.png": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e"
+  },
+  "context": {
+    "canvas": [
+      410,
+      502
+    ],
+    "viewport": [
+      24,
+      50,
+      386,
+      278
+    ],
+    "gallery": "proportional cover crop from exact master; illustrative, no official geometry",
+    "combat": "CONTEXTO v004 static actors exact SHA; overlay excludes every nontransparent actor pixel",
+    "anchors": "illustrative only"
+  },
+  "records": [
+    {
+      "id": "FXP03",
+      "title": "Estela de esquiva",
+      "group": "physical",
+      "cell": [
+        112,
+        56
+      ],
+      "pivot": [
+        82,
+        40
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "times": [
+        60,
+        50,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        100,
+        110
+      ],
+      "scene": "C",
+      "anchor": [
+        195,
+        263
+      ],
+      "gate": "RAIDER_EVADE confirmado con desplazamiento real, dirección y punto de suelo validados; invertir solamente estela si corresponde, nunca sprite. Sin teletransporte.",
+      "layer": "rear_ground",
+      "loop_runtime": false,
+      "frames": 15,
+      "duration_ms": 1020,
+      "peak_visual_index": 8,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXP03_atlas.png",
+          "sha256": "07799a764724a8f50ced691b606e48ed1b2ade6fd5ca573d982dfd740cfc7201",
+          "bytes": 30602,
+          "size": [
+            560,
+            168
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXP03_context.gif",
+          "sha256": "ac2ba0a30bf9dd567d2324c1a94bba38ca7987167e442041c5f418a58be0e520",
+          "bytes": 2944876,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 15,
+          "delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXP03_context_peak.png",
+          "sha256": "9999ae7de180942c71991eb2195e13c3d873d2c209f204004839e070af559d33",
+          "bytes": 416435,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXP03_preview.gif",
+          "sha256": "63b8ae93945f1256348c3d777391d7dcb975a000969e5ea75edd1a938aed7216",
+          "bytes": 22749,
+          "size": [
+            112,
+            56
+          ],
+          "frames": 15,
+          "delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXP03_reduced.gif",
+          "sha256": "c376c6a4d77e54cca9110b031864bed0c0081d884d6c4b66fe7446a03a281d4b",
+          "bytes": 589193,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXS01",
+      "title": "Tensión de seda",
+      "group": "enemy",
+      "cell": [
+        168,
+        56
+      ],
+      "pivot": [
+        84,
+        30
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110
+      ],
+      "scene": "C",
+      "anchor": [
+        205,
+        240
+      ],
+      "gate": "A20.S05: hilo existente realmente tensado y extremos registrados; no crea bloqueo ni contacto; prop persistente gestionado aparte.",
+      "layer": "depth_sorted_prop",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 1270,
+      "peak_visual_index": 3,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXS01_atlas.png",
+          "sha256": "eb92c5c7a47d98271bc9bcf84baa66f6bbca16b1aff2ac8b844647fa7f06a597",
+          "bytes": 45749,
+          "size": [
+            672,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS01_context.gif",
+          "sha256": "2eaef0b23e1e51e00e32ae5e295392569a9e2c123d417393c7d763fe3af40356",
+          "bytes": 3136794,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXS01_context_peak.png",
+          "sha256": "eaabc1d9480fcb86f17959301cd805e408aac683a004b27e81a5838473aca643",
+          "bytes": 416798,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS01_preview.gif",
+          "sha256": "f24def1d93434f33a7d519af6313233d51d04a531f8fcaf9195770e3af97988c",
+          "bytes": 30761,
+          "size": [
+            168,
+            56
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXS01_reduced.gif",
+          "sha256": "22f4c423834a87d9a8640bcceaea7eb2b34d1ce05a1e27b7c42df0d962a689cd",
+          "bytes": 588955,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXS02",
+      "title": "Ruptura y retroceso de seda",
+      "group": "enemy",
+      "cell": [
+        168,
+        64
+      ],
+      "pivot": [
+        84,
+        33
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        60,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        90,
+        90,
+        100,
+        110
+      ],
+      "scene": "C",
+      "anchor": [
+        205,
+        240
+      ],
+      "gate": "A20.S05: solo si acción compatible y ruptura física confirmada; si solo se destensa, no mostrar ruptura. Corredor libre depende del resultado persistido, nunca del efecto.",
+      "layer": "depth_sorted_prop",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 1150,
+      "peak_visual_index": 6,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXS02_atlas.png",
+          "sha256": "34b41472056829e60eca9669f77790f1d1f2bea646c06b99b12dc32eac4739e7",
+          "bytes": 64117,
+          "size": [
+            672,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS02_context.gif",
+          "sha256": "755f7da63144bc740b8e0d98a6e2bbbfa731403bfa9238edb92c26e8759d26de",
+          "bytes": 3140202,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXS02_context_peak.png",
+          "sha256": "e6ce86b0fc21f499d3b6e7d5dd17f6e504ba7c17897b12f35f43ec34a27f5bf1",
+          "bytes": 417473,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS02_preview.gif",
+          "sha256": "74bf0d5f4f6abdeaec4335c77449366a9c88f4e9b56594b56157cced3d2885d4",
+          "bytes": 32568,
+          "size": [
+            168,
+            64
+          ],
+          "frames": 16,
+          "delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            100,
+            110
+          ]
+        },
+        {
+          "name": "FXS02_reduced.gif",
+          "sha256": "716989e659baf90a8e4a2b26cff0294308ea6cf71e77b3771cb4b842715d79b3",
+          "bytes": 589212,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXS05",
+      "title": "Destensado de seda sin ruptura",
+      "group": "enemy",
+      "cell": [
+        168,
+        72
+      ],
+      "pivot": [
+        84,
+        32
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110,
+        120
+      ],
+      "scene": "C",
+      "anchor": [
+        205,
+        240
+      ],
+      "gate": "Hilo existente cede o pierde tensión según resultado confirmado, sin ruptura certificada; prop y corredor dependen de hechos persistidos y geometría.",
+      "layer": "depth_sorted_prop",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 1310,
+      "peak_visual_index": 10,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXS05_atlas.png",
+          "sha256": "a47b80c1a40511ecead633d301e5383c4189e5bde75b7074d749fda2513f3cd5",
+          "bytes": 49888,
+          "size": [
+            672,
+            288
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS05_context.gif",
+          "sha256": "00d51d9332cd63969460cdebd2dae48a91fbfea64b36e20ec3f688b9d32f3cbb",
+          "bytes": 3138934,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "name": "FXS05_context_peak.png",
+          "sha256": "fbe0a1e16d0e43a97256f6e98858558a8cf0746e54afe870b855a9334ed2ec14",
+          "bytes": 416841,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS05_preview.gif",
+          "sha256": "cca25be1967f7a9d9f453e0196a7dabd2366b627a2aa160ed0a93daa998a5b73",
+          "bytes": 32050,
+          "size": [
+            168,
+            72
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            100,
+            100,
+            110,
+            120
+          ]
+        },
+        {
+          "name": "FXS05_reduced.gif",
+          "sha256": "f1c30fa6409236cc60ebeb65797ac3d990cdb9cbe2519452b522a6009dfce9d3",
+          "bytes": 589139,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXS03",
+      "title": "Proyección de seda",
+      "group": "enemy",
+      "cell": [
+        176,
+        64
+      ],
+      "pivot": [
+        88,
+        33
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        50,
+        40,
+        40,
+        40,
+        40,
+        50,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        80,
+        100
+      ],
+      "scene": "C",
+      "anchor": [
+        226,
+        268
+      ],
+      "gate": "Biblioteca: requiere ataque de proyección explícitamente autorizado y ejecutado, emisor, dirección y trayectoria verificados. A20 no confirma ese ataque; no habilitar automáticamente. No captura ni daño inferidos.",
+      "layer": "depth_sorted_projectile",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 910,
+      "peak_visual_index": 11,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXS03_atlas.png",
+          "sha256": "4628b20d17afd261b21b21df662c3c11a8f8478b32ed7b7584fad811c27c817a",
+          "bytes": 45887,
+          "size": [
+            704,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS03_context.gif",
+          "sha256": "0a97eb32167166e7793f0f5a18bfdc876bdcdebc2f8c0d90729b2301bd6fd3dc",
+          "bytes": 3145491,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            50,
+            40,
+            40,
+            40,
+            40,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            100
+          ]
+        },
+        {
+          "name": "FXS03_context_peak.png",
+          "sha256": "9e2cfb2be902d1f31de06acee658a7567c3dc2dbb34355caa56561acf5cd97f3",
+          "bytes": 417293,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS03_preview.gif",
+          "sha256": "a67a877161acef371c1ac795f5bf556cf363a4bb2c819e37443dd808d3a47111",
+          "bytes": 26742,
+          "size": [
+            176,
+            64
+          ],
+          "frames": 16,
+          "delays_ms": [
+            50,
+            40,
+            40,
+            40,
+            40,
+            50,
+            50,
+            50,
+            50,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            100
+          ]
+        },
+        {
+          "name": "FXS03_reduced.gif",
+          "sha256": "87d6aedc202815ae9dac756b9600f9bc5fd76d1745c42a617c8943c693476e52",
+          "bytes": 589415,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXS04",
+      "title": "Advertencia de ataque",
+      "group": "telegraph",
+      "cell": [
+        80,
+        48
+      ],
+      "pivot": [
+        40,
+        34
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "times": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "scene": "C",
+      "anchor": [
+        294,
+        91
+      ],
+      "gate": "PRE_DECISION: amenaza realmente anunciada, enemigo activo e intención confirmada; acompañar con texto. No ejecuta ataque, daño, plazo ni revela área de impacto.",
+      "layer": "presentation_marker",
+      "loop_runtime": false,
+      "frames": 12,
+      "duration_ms": 1200,
+      "peak_visual_index": 5,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXS04_atlas.png",
+          "sha256": "009a32f807d9306ab20de1637c543fb6325959b46eb22b9a041e45b009554084",
+          "bytes": 11504,
+          "size": [
+            320,
+            144
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS04_context.gif",
+          "sha256": "47bfa49b727c5c7cbaa395d5eb256c66f9ae6a0397619da636befdfd522d4896",
+          "bytes": 2359605,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 12,
+          "delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "name": "FXS04_context_peak.png",
+          "sha256": "a92a0fc46340a6c1477ee4c924603b9337f08ea0c7438f310c1b0aad9b1638c7",
+          "bytes": 416994,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXS04_preview.gif",
+          "sha256": "e878d8e78a4a18e2a754b41c50121f76b660595ace9d9cff7e3ca53bb196b76b",
+          "bytes": 13736,
+          "size": [
+            80,
+            48
+          ],
+          "frames": 12,
+          "delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "name": "FXS04_reduced.gif",
+          "sha256": "40134a014a011535af28eba2f9b2c0982d2762e5d48255546afe33abbcda1b69",
+          "bytes": 589591,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXI01",
+      "title": "Enfoque de objeto o pista",
+      "group": "interaction",
+      "cell": [
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        70,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        110,
+        110,
+        120
+      ],
+      "scene": "G",
+      "anchor": [
+        204,
+        203
+      ],
+      "gate": "Objetivo existente visible y examinado/descubierto según hecho confirmado; nunca crea pista, conocimiento, objeto ni don D06. Para enfoque previo a la acción, solo señal de objeto ya visible.",
+      "layer": "target_marker",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 1430,
+      "peak_visual_index": 7,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXI01_atlas.png",
+          "sha256": "2f56c3b5e8e6b902d51cc17da77742d275e24f2d43a6e18fd594cd0256348169",
+          "bytes": 14451,
+          "size": [
+            256,
+            256
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXI01_context.gif",
+          "sha256": "dcd5305470fe907cfc359f788b3741e4b75758511727163ea389fb8c0fcdfeb3",
+          "bytes": 3522107,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            110,
+            110,
+            120
+          ]
+        },
+        {
+          "name": "FXI01_context_peak.png",
+          "sha256": "03b20bd33d52d5f6d9c02ede18ae4cb6298339524e46b6d8d7910e69804c193b",
+          "bytes": 460955,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXI01_preview.gif",
+          "sha256": "a583b5a41afa506481281d523d0f788219f35582f7c0fe3f5637808400043771",
+          "bytes": 14893,
+          "size": [
+            64,
+            64
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            70,
+            70,
+            70,
+            80,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            100,
+            110,
+            110,
+            120
+          ]
+        },
+        {
+          "name": "FXI01_reduced.gif",
+          "sha256": "42b6401fdde6774561bb493a05f2bb1950781d9b7ce15ecd4c786de8b7cdff24",
+          "bytes": 660409,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXI02",
+      "title": "Destello de objeto hallado",
+      "group": "interaction",
+      "cell": [
+        56,
+        56
+      ],
+      "pivot": [
+        28,
+        28
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        80,
+        80,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        110,
+        130
+      ],
+      "scene": "E",
+      "anchor": [
+        204,
+        246
+      ],
+      "gate": "Objeto ya existente y hallazgo confirmado; material/luz compatibles. No genera objeto, recompensa, pista, poder ni conocimiento; no usar por selección sin resultado.",
+      "layer": "target_marker",
+      "loop_runtime": false,
+      "frames": 16,
+      "duration_ms": 1370,
+      "peak_visual_index": 7,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "single_stable_peak",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXI02_atlas.png",
+          "sha256": "f6ccd9917326fc71bcb995fc75fc1768290d237eab80116face60d406df2636d",
+          "bytes": 19832,
+          "size": [
+            224,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXI02_context.gif",
+          "sha256": "6e3ae5a2fd4f27e3a357b3e14a67fcf2195c7985c88ce5f0198f846493c0edab",
+          "bytes": 3498724,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            110,
+            110,
+            130
+          ]
+        },
+        {
+          "name": "FXI02_context_peak.png",
+          "sha256": "83b106a84cefb0d754b61637e0dfd7773305c17872048b33c5caa85619a05140",
+          "bytes": 509848,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXI02_preview.gif",
+          "sha256": "46bd934dc743b326cfc0e24d84d2ed69139ef7a698ebf7a9c7af93cd942d3736",
+          "bytes": 16266,
+          "size": [
+            56,
+            56
+          ],
+          "frames": 16,
+          "delays_ms": [
+            70,
+            60,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            90,
+            90,
+            100,
+            100,
+            110,
+            110,
+            130
+          ]
+        },
+        {
+          "name": "FXI02_reduced.gif",
+          "sha256": "ac63547d3a351ee156365aadfe3b9f9d01243c103252fff3ec711976bf417638",
+          "bytes": 655902,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "delays_ms": [
+            90,
+            180,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FXA01",
+      "title": "Motas ambientales suspendidas",
+      "group": "ambient",
+      "cell": [
+        160,
+        112
+      ],
+      "pivot": [
+        80,
+        56
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "scene": "G",
+      "anchor": [
+        202,
+        157
+      ],
+      "gate": "Capa ambiental opcional en escena con partículas compatibles; sin hecho narrativo ni mecánica, no tapa texto; pausa en suspensión y baja batería.",
+      "layer": "rear_ambient",
+      "loop": true,
+      "loop_runtime": true,
+      "frames": 16,
+      "duration_ms": 2400,
+      "peak_visual_index": 5,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "disabled_static_background",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXA01_atlas.png",
+          "sha256": "65f90465583cfff70cf0228d3378232144f7b4df3f5e0f019c68d4b33b221c2c",
+          "bytes": 25410,
+          "size": [
+            640,
+            448
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXA01_context.gif",
+          "sha256": "c667dcb2e98c5245121db517a8e9d3c07bc5fd2097694d531a2e1e78d8d0a563",
+          "bytes": 3521110,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "name": "FXA01_context_peak.png",
+          "sha256": "e72c8051f4a8cd1dd3992898fb1ce36f8f59e73fc81648e216c424e7a0aaaa59",
+          "bytes": 460719,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXA01_preview.gif",
+          "sha256": "a3ee67375574c3b6b5553e3795c9d08f4991d350fe2f577329fc58fe7aad9730",
+          "bytes": 15337,
+          "size": [
+            160,
+            112
+          ],
+          "frames": 16,
+          "delays_ms": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "name": "FXA01_reduced.png",
+          "sha256": "e409ebe6b54f9bc4530abcd3a8f21c20b23752604813db5bfaaa15b1c1f3ccf5",
+          "bytes": 460567,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "id": "FXA02",
+      "title": "Goteo de caverna",
+      "group": "ambient",
+      "cell": [
+        64,
+        112
+      ],
+      "pivot": [
+        32,
+        94
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "times": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "scene": "G",
+      "anchor": [
+        262,
+        245
+      ],
+      "gate": "Solo ambiente húmedo con origen y superficie de llegada visualmente compatibles. No implica agua disponible, peligro, daño ni cambio de terreno.",
+      "layer": "rear_ambient",
+      "loop": true,
+      "loop_runtime": true,
+      "frames": 16,
+      "duration_ms": 1600,
+      "peak_visual_index": 12,
+      "anchor_binding": null,
+      "playback_candidate": true,
+      "reduced_motion": "disabled_static_background",
+      "source": "procedural deterministic source",
+      "qa": {
+        "RGBA_cell_roundtrip": "PASS",
+        "transparent_border": "PASS",
+        "endpoint_or_periodic_closure": "PASS",
+        "exact_gif_timing": "PASS",
+        "viewport_and_actor_pixels": "PASS",
+        "perceptual": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED",
+        "hardware": "NOT_VERIFIED"
+      },
+      "artifacts": [
+        {
+          "name": "FXA02_atlas.png",
+          "sha256": "ef9b9447101a25126b23efdf7e958b979017e6673ba704f9f15f2bbf922826ce",
+          "bytes": 8773,
+          "size": [
+            256,
+            448
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXA02_context.gif",
+          "sha256": "5ed087395ccc7fcec065f8c566d79cc62ec492e87a2d085e48516aa50a47a8b9",
+          "bytes": 3522071,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 16,
+          "delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "name": "FXA02_context_peak.png",
+          "sha256": "5139d93e09d660212b1057febbd7637b94bc40eb2b08f8c24ec3b2b894f01e3e",
+          "bytes": 460657,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "name": "FXA02_preview.gif",
+          "sha256": "72830943f9856cb71298d09e988226302f0a7e0d9768e67131ce9a5543710b63",
+          "bytes": 9171,
+          "size": [
+            64,
+            112
+          ],
+          "frames": 16,
+          "delays_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "name": "FXA02_reduced.png",
+          "sha256": "e409ebe6b54f9bc4530abcd3a8f21c20b23752604813db5bfaaa15b1c1f3ccf5",
+          "bytes": 460567,
+          "size": [
+            410,
+            502
+          ],
+          "frames": 1
+        }
+      ]
+    }
+  ],
+  "shared_artifacts": [
+    {
+      "name": "RB04_creative_contact.png",
+      "sha256": "5a123c1c3c6279d79c2ef1260d087fa6a7893b6ddee79f71d8f66686390df32b",
+      "bytes": 1178526,
+      "size": [
+        1000,
+        1590
+      ],
+      "frames": 1
+    },
+    {
+      "name": "generate_creative.py",
+      "sha256": "50c25d7a4d9c3bf7214b4b3ced576e6b6b7ac9a522e3ed513a133b51458d161d",
+      "bytes": 19762
+    }
+  ]
+}
