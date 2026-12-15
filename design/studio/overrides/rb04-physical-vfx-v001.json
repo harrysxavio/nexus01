@@ -1,0 +1,435 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB04-FXP01-v001",
+      "resource_id": "RB04-FXP01",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Polvo de impacto",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXP01-v001-atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP01_atlas.png",
+          "sha256": "0e5fbe2775717442612c05aaec021ed90805f39fd0f8971c7377002b6b1baf5b",
+          "bytes": 39083,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            448,
+            216
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP01-v001-preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP01_preview.gif",
+          "sha256": "75d3753cf2fd2cf7dd35200de57cd0dd7c88f777f55c1250b5ef2c2966c2b94e",
+          "bytes": 23003,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            112,
+            72
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            100,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXP01-v001-context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP01_context.gif",
+          "sha256": "2334792657e8751e92f9e5809ad64ae28449d02064cb902e0cc31f47222944f8",
+          "bytes": 2355658,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 12,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            60,
+            60,
+            70,
+            70,
+            80,
+            80,
+            90,
+            100,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXP01-v001-context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP01_context_peak.png",
+          "sha256": "37174bc3a7557c46b5d16e2a0310053e8132be59431c42810f4c07a558fac863",
+          "bytes": 416593,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP01-v001-reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP01_reduced.gif",
+          "sha256": "247ebf579876f41950a86216dd14cb612f68d01a77e9b33fe2f3a8d100b725d1",
+          "bytes": 588929,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            80,
+            120,
+            180
+          ]
+        },
+        {
+          "artifact_id": "physical-vfx-v001-source",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/generate_physical.py",
+          "sha256": "c62673fdbc8eb266d1e04b824be0f117dc6ec63cc91417535bbc38631e549663",
+          "bytes": 7910,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "physical-vfx-v001-manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/physical-vfx-manifest.json",
+          "sha256": "c040d1f1b818fd15c40fd2580c8cf72f4a8c8bbadb7c390e382a206fab2252b1",
+          "bytes": 5417,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_PHYSICAL_VFX_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#152"
+        }
+      ],
+      "acceptance_criteria": [
+        "H04 / ground_contact confirmado y persistido, superficie compatible con polvo, contacto proyectado verificado. Sin daño inferido.",
+        "No alterar actor, enemigo, escenario ni resultado. Respetar viewport y oclusión real; ancla demo no es vinculante.",
+        "Sin cambios de coste, daño, poderes o persistencia. Omitir si faltan hechos, materiales o contacto, mantener resultado persistido."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Atlas RGBA y bordes, extremos vacíos, reconstrucción por celda exacta, tiempos GIF, exterior viewport intacto; 12 SHA locales cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_PHYSICAL_VFX_V001.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Pico estático revisado sobre cámara real; secuencia temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Referencias originales con SHA intacto; gate artístico de Studio pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Revisión artística, ancla/material y evento persistido real por RB07/RB06/RB11; no habilitación automática"
+      },
+      "notes": [
+        "Celda 112x72, grid 4x3, pivote 56,58, 12 frames, 900 ms, one-shot.",
+        "Efecto físico, no forma parte de las 21 familias mágicas. Preview GIF repite para revisión, runtime no. Ancla demo no es un socket ni evidencia de contacto. Fuente determinista en Drive."
+      ]
+    },
+    {
+      "record_id": "RB04-FXP02-v001",
+      "resource_id": "RB04-FXP02",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Chispas de contacto duro",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXP02-v001-atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP02_atlas.png",
+          "sha256": "c092b1ca588a847bc497c9321d02802ad1b2f91438c9cfcdb560d66d22351b64",
+          "bytes": 11834,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            480,
+            176
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP02-v001-preview.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP02_preview.gif",
+          "sha256": "061518676b5d5b3cc50491012d7a517d6c13a14eaf3ae9cb40b4a27cfdb97129",
+          "bytes": 9703,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            96,
+            88
+          ],
+          "frames": 10,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            70,
+            80,
+            100,
+            100,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXP02-v001-context.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP02_context.gif",
+          "sha256": "106ae189c9a29b57733a75e5489396962eb6a9b64b735f8b36a45d15a49e991b",
+          "bytes": 1965201,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 10,
+          "frame_delays_ms": [
+            60,
+            50,
+            50,
+            50,
+            60,
+            70,
+            80,
+            100,
+            100,
+            130
+          ]
+        },
+        {
+          "artifact_id": "FXP02-v001-context_peak.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP02_context_peak.png",
+          "sha256": "c5b745aa5c22d4a404a627ad022ad9a23be638c607fb86efb3d9f213117fc3c7",
+          "bytes": 417003,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP02-v001-reduced.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/FXP02_reduced.gif",
+          "sha256": "d960bfa9dcb9a5e7503a17762b13f4b65947c9e6cd17f87a187bfbba499fe29e",
+          "bytes": 589523,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 3,
+          "frame_delays_ms": [
+            80,
+            120,
+            180
+          ]
+        },
+        {
+          "artifact_id": "physical-vfx-v001-source",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/generate_physical.py",
+          "sha256": "c62673fdbc8eb266d1e04b824be0f117dc6ec63cc91417535bbc38631e549663",
+          "bytes": 7910,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        },
+        {
+          "artifact_id": "physical-vfx-v001-manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/effects/physical-vfx-v001/physical-vfx-manifest.json",
+          "sha256": "c040d1f1b818fd15c40fd2580c8cf72f4a8c8bbadb7c390e382a206fab2252b1",
+          "bytes": 5417,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "design/effects/RB04_PHYSICAL_VFX_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A20_MVP_JUGABLE01_V001.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "#152"
+        }
+      ],
+      "acceptance_criteria": [
+        "Contacto físico/desvío confirmado y persistido, materiales compatibles con chispas comprobados y ancla de contacto verificada. No por guardia genérica, daño, G01 ni contacto de carne.",
+        "No alterar actor, enemigo, escenario ni resultado. Respetar viewport y oclusión real; ancla demo no es vinculante.",
+        "Sin cambios de coste, daño, poderes o persistencia. Omitir si faltan hechos, materiales o contacto, mantener resultado persistido."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Atlas RGBA y bordes, extremos vacíos, reconstrucción por celda exacta, tiempos GIF, exterior viewport intacto; 12 SHA locales cotejados con metadata remota Drive",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "design/effects/RB04_PHYSICAL_VFX_V001.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Pico estático revisado sobre cámara real; secuencia temporal oficial pendiente",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Referencias originales con SHA intacto; gate artístico de Studio pendiente",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Revisión artística, ancla/material y evento persistido real por RB07/RB06/RB11; no habilitación automática"
+      },
+      "notes": [
+        "Celda 96x88, grid 5x2, pivote 48,44, 10 frames, 750 ms, one-shot.",
+        "Efecto físico, no forma parte de las 21 familias mágicas. Preview GIF repite para revisión, runtime no. Ancla demo no es un socket ni evidencia de contacto. Fuente determinista en Drive."
+      ]
+    }
+  ]
+}
