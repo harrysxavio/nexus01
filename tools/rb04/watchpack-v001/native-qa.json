@@ -1,0 +1,10 @@
+{
+  "schema": "rb04-watchpack-native-qa-v001",
+  "host": "C99 compiled with -Wall -Wextra -Werror; host only",
+  "exact_frames_random_order": 177,
+  "invalid_streams_rejected_without_writes": 10,
+  "max_actual_input_plus_output_bytes": 48794,
+  "index_and_crc_checks": "PASS",
+  "hardware": "NOT_VERIFIED",
+  "runtime": "NOT_VERIFIED"
+}
