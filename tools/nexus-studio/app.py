@@ -1043,11 +1043,12 @@ class StudioApplication:
         selected = json.loads(self.a20_playable_path.read_text(encoding="utf-8"))
         interaction_contract = json.loads(self.a20_dialogue_cues_path.read_text(encoding="utf-8"))
         dialogue_cues = interaction_contract.get("avanza_197_dialogue_cues", {})
-        # RB03 PR #224 keeps narrative focus and owner follow-ups in sibling
-        # objects so they cannot be mistaken for authored dialogue or runtime
-        # events. Expose those exact contracts alongside the existing cue map.
+        # Normalize RB03 PR #224's reviewed focus and owner-follow-up contracts
+        # alongside the existing dialogue map. These remain presentation cues,
+        # never authored dialogue or runtime events.
         for key in ("narrative_focus_212", "owner_followup_65_69"):
-            value = interaction_contract.get(key, dialogue_cues.get(key))
+            focus = dialogue_cues.get("narrative_focus_212", {})
+            value = interaction_contract.get(key, dialogue_cues.get(key, focus.get(key)))
             if isinstance(value, dict):
                 dialogue_cues[key] = value
         if dialogue_cues.get("status") != "author-side machine-readable cues ready for integration; not runtime or artwork approval":

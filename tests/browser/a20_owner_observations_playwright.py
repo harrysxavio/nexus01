@@ -44,19 +44,6 @@ async def main() -> None:
         shutil.copytree(PRIVATE / "mvp-assets", data / "mvp-assets")
         app = StudioApplication(data, base_path="/studio", allowed_users={OWNER}, repo_root=ROOT,
                                 drive_root=DRIVE)
-        original_quest_text = app.a20_full_quest_text
-        def quest_text_with_reviewed_focus_fixture():
-            payload = original_quest_text()
-            payload["dialogue_cues"]["narrative_focus_212"] = {"a20_cues": [
-                {"scene":"A20.S01","id":"edris_basket","source_substring":"Edris estaba arrodillada ante una cesta volcada.","mode":"portrait","visual_focus":"Edris","expression_intent":"preocupación contenida","requires":["edris_present_at_E"],"voice":"Narración"},
-                {"scene":"A20.S01","id":"tovan_entrance","source_substring":"[R] miró la abertura.","mode":"portrait","visual_focus":"Tovan","expression_intent":"curiosidad contenida","requires":["tovan_at_E"],"voice":"Narración"},
-            ], "a01_cues": [
-                {"passage":"s01_open","line_index_zero_based":1,"voice":"Narración","visual_focus":"Tovan","expression_intent":"neutral","mode":"portrait","requires":["existing_passage_eligible","actor_present"]},
-                {"passage":"s01_open","line_index_zero_based":5,"voice":"Narración","visual_focus":"Tovan","expression_intent":"curiosidad contenida","mode":"portrait","requires":["existing_passage_eligible","actor_present"]},
-                {"passage":"s01_open","line_index_zero_based":6,"voice":"Narración","visual_focus":"Maela","expression_intent":"seriedad","mode":"portrait","requires":["existing_passage_eligible","actor_present"]},
-            ]}
-            return payload
-        app.a20_full_quest_text = quest_text_with_reviewed_focus_fixture
         server = LimitedThreadingHTTPServer(("127.0.0.1", 0), app)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -435,7 +422,15 @@ async def main() -> None:
                 assert g01_state["active"] == "true", "Persisted G01 effect did not render."
                 assert await page.locator(".a20-canvas").evaluate("c => c.dataset.g01Front") == "true", "Selective foreground layer did not load."
                 await page.screenshot(path=str(EVIDENCE / "g01-mobile.png"), full_page=True)
-                await page.locator("[data-a20-result-next]").click()
+                result_next = page.locator("[data-a20-result-next]")
+                assert await result_next.is_disabled(), "Combat result could be skipped before its confirmed G01/action presentation."
+                await result_next.wait_for(state="visible")
+                for _ in range(25):
+                    if not await result_next.is_disabled():
+                        break
+                    await page.wait_for_timeout(100)
+                assert not await result_next.is_disabled(), "Confirmed action/effect did not release Continue after its authored duration."
+                await result_next.click()
                 await read_until_choices()
                 await choose("ATTACK")
                 await page.wait_for_timeout(180)

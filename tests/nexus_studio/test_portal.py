@@ -384,6 +384,7 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertEqual(len(focus["a20_cues"]),12)
         self.assertEqual(len(focus["a01_cues"]),19)
         self.assertEqual(len(focus["owner_followup_65_69"]["a01_object_cues"]),12)
+        self.assertEqual(len(payload["dialogue_cues"]["owner_followup_65_69"]["a01_object_cues"]),12)
 
         status,raw,_,_=self.call("/api/v1/a20/quest/start",method="POST",body={})
         self.assertEqual(status,201)
