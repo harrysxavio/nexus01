@@ -1,0 +1,115 @@
+{
+  "schema": "rb04-watchpack-qa-v001",
+  "resources": 12,
+  "frames_exact_rgba": 177,
+  "source_atlas_png_bytes": 367130,
+  "full_frames_rgba_bytes": 6139392,
+  "cropped_rgba_bytes": 2175328,
+  "pack_payload_bytes": 539202,
+  "index_bytes": 46951,
+  "total_bytes": 586153,
+  "max_full_frame_bytes": 71680,
+  "max_crop_bytes": 47120,
+  "max_frame_payload_bytes": 10358,
+  "rows": [
+    {
+      "id": "FXP01",
+      "frames": 12,
+      "full_rgba_bytes": 387072,
+      "cropped_rgba_bytes": 87276,
+      "packed_bytes": 63472,
+      "source_png_bytes": 39083
+    },
+    {
+      "id": "FXP02",
+      "frames": 10,
+      "full_rgba_bytes": 337920,
+      "cropped_rgba_bytes": 79920,
+      "packed_bytes": 12816,
+      "source_png_bytes": 11834
+    },
+    {
+      "id": "FXP03",
+      "frames": 15,
+      "full_rgba_bytes": 376320,
+      "cropped_rgba_bytes": 58020,
+      "packed_bytes": 42662,
+      "source_png_bytes": 30602
+    },
+    {
+      "id": "FXS01",
+      "frames": 16,
+      "full_rgba_bytes": 602112,
+      "cropped_rgba_bytes": 194848,
+      "packed_bytes": 81360,
+      "source_png_bytes": 45749
+    },
+    {
+      "id": "FXS02",
+      "frames": 16,
+      "full_rgba_bytes": 688128,
+      "cropped_rgba_bytes": 304624,
+      "packed_bytes": 82820,
+      "source_png_bytes": 64117
+    },
+    {
+      "id": "FXS05",
+      "frames": 16,
+      "full_rgba_bytes": 774144,
+      "cropped_rgba_bytes": 271200,
+      "packed_bytes": 82440,
+      "source_png_bytes": 49888
+    },
+    {
+      "id": "FXS03",
+      "frames": 16,
+      "full_rgba_bytes": 720896,
+      "cropped_rgba_bytes": 91812,
+      "packed_bytes": 50880,
+      "source_png_bytes": 45887
+    },
+    {
+      "id": "FXS04",
+      "frames": 12,
+      "full_rgba_bytes": 184320,
+      "cropped_rgba_bytes": 68040,
+      "packed_bytes": 28200,
+      "source_png_bytes": 11504
+    },
+    {
+      "id": "FXI01",
+      "frames": 16,
+      "full_rgba_bytes": 262144,
+      "cropped_rgba_bytes": 67016,
+      "packed_bytes": 26260,
+      "source_png_bytes": 14451
+    },
+    {
+      "id": "FXI02",
+      "frames": 16,
+      "full_rgba_bytes": 200704,
+      "cropped_rgba_bytes": 45388,
+      "packed_bytes": 29992,
+      "source_png_bytes": 19832
+    },
+    {
+      "id": "FXA01",
+      "frames": 16,
+      "full_rgba_bytes": 1146880,
+      "cropped_rgba_bytes": 727236,
+      "packed_bytes": 27400,
+      "source_png_bytes": 25410
+    },
+    {
+      "id": "FXA02",
+      "frames": 16,
+      "full_rgba_bytes": 458752,
+      "cropped_rgba_bytes": 179948,
+      "packed_bytes": 10900,
+      "source_png_bytes": 8773
+    }
+  ],
+  "hardware": "NOT_VERIFIED",
+  "runtime": "NOT_VERIFIED",
+  "source_scope": "12 candidate FX only; no approved magical families or game assets"
+}
