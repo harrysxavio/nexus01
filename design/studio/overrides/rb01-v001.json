@@ -162,6 +162,178 @@
       ]
     },
     {
+      "record_id": "RB01:Tovan:evade-lateral-key:v001",
+      "resource_id": "RB01:Tovan:evade-lateral-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — clave lateral de esquiva v001, apoyo extendido",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-native-v001.png",
+          "sha256": "cb286b969e225a86e1715b6a6f86ab11a02170c4e8a9bca1b0099cd3dd507348",
+          "bytes": 12233,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-qa-410x502-v001.png",
+          "sha256": "ee8f1c192a55b53f078e3343aeb991cee37993462d600d7e62949356d9821e07",
+          "bytes": 55533,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-context-410x502-v001.png",
+          "sha256": "f5b1c6380cb9ddf96fdf860e32d031ae6c6f8695a157efeeaf52b4e4c57a2b43",
+          "bytes": 382876,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Identity reference base-v014.png exact SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v017",
+          "relation": "Exact source listen-v017.png SHA256 4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e, zero-based cell 2 [192,0,288,112]. Existing inclined torso and arm reference; no rejected guard or defense key used."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic context camera C SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd only."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #78 / GitHub issue #237"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #56 / GitHub issue #202"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "260"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/characters/ursak/bambu/tovan/clip-manifest-v017.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Static lateral lunge key for specialist evaluation only. Verify rear leg extension, front knee and ankle articulation, boot/cuff joins and center-of-mass transfer. This is not evidence of actual evade timing, direction or contact avoidance. No owner decision until Visual Lock and perception pass.",
+        "96×112 RGBA, pivot [48,108], integer scale 2; soles at y107, exclusive bbox bottom108. RB08 independently inspect exact key against base and F2, then decide whether to correct or author entry/recovery poses; no whole sprite displacement or duplicated defend clip as substitute.",
+        "RB11 sync 3 exact files by path, hash and bytes. Do not offer ordinary owner approval, animate or integrate while blocked. Context is diagnostic, not a Studio screenshot. No gameplay rule change."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact base, listen and camera source SHA verified locally. Binary alpha, one main connected silhouette, bbox [13,15,83,108), all rows 0–79 identical to F2; 951 changed RGBA pixels within [15,82,80,108). Sole runs at y107 x15..27 and x62..79 vs F2 x25..37 and x55..72; start-to-start spacing 47 vs 30 px. 3 Drive files match SHA256, bytes and folder; fixed canvas and pivot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "RB01 static comparison preserves exact upper body (head, hair, cape, armor and brooch) from F2. Lower trouser/boot geometry reconstructed using hand-painted contours and sampled source texture with local mappings; distal original boot pixels repositioned. Cuff/ankle and knee connections need independent review; no blanket identity approval.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Lateral lunge silhouette with widened support is visually distinct from F2 and defense; upper pose still identical to F2. Does not demonstrate a complete dodge or natural transfer over time. RB08/RB07 must inspect 1×/2× and actual scene, judge whether it reads evade rather than a wide stance; no owner decision.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/evade-lateral-key-v001/tovan-evade-lateral-key-context-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime or sequence produced; RB11 owns integration.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Specialist identity/anatomy and perceptual check required; no owner approval or runtime activation while gate pending.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Three local correction cycles: flat polygon trousers and boots lacked original material shading; remapped nearest valid texels from source material to new leg contours; restored exact distal boot surfaces from F2 crops (24,103,41,108) and (53,103,74,108) at (14,103) and (60,103), respectively. Upper body retained unchanged; remove isolated pixels. No generated full-body redraw, no reused rejected guard or defense, no whole-sprite translation. New key only; no atlas or finished evade animation.",
+        "#78 is general gameplay feedback without exact replacement revision/hash. Original issue ID referenced without fabricated correction_links. #271 defense independent, not modified."
+      ]
+    },
+    {
       "record_id": "RB01:Tovan:dialogue-neutral-alpha:v001",
       "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
       "discipline": "RB01",
