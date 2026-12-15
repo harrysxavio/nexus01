@@ -2187,6 +2187,223 @@
         "Reproducible eye edit: inverse nearest-neighbor displacement y'=round(y+(y-cy)*0.32*max(1-r²,0)^2), two elliptic supports (640,429,60,55),(777,429,40,50). Mouth locally painted on 3-px raster in region [644,500,788,568]; outer polygon [(648,511),(658,516),(675,524),(695,529),(721,528),(740,522),(753,518),(767,525),(782,510),(779,527),(768,541),(750,547),(728,550),(704,550),(682,545),(664,539),(652,525)]; dark contour RGB (39,26,24), inner (66,39,38), muted inner highlight (128,72,64)/(151,89,78). No new fangs. Exact source expression retained for future editing. Common alpha mask reused.",
         "Requests #61/#68 are general gameplay observations, not exact asset-correction targets; no fabricated correction_links. This candidate is not a replacement for rejected curiosity/determination or a new canonical master. No combat art claim."
       ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-calm-focus:v001",
+      "resource_id": "RB01:Tovan:dialogue-calm-focus",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — determinación calmada v001, retrato de diálogo",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-calm-focus-alpha-128-v001.png",
+          "sha256": "c8713c0f1e3c63e28fe19de7b3dbac4927fd885ac48d8d15c5680799aa499b5e",
+          "bytes": 30443,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-calm-focus-alpha-source-v001.png",
+          "sha256": "0a4f0b7658c66cadc8acb4a20e6cd5b0c9e7ab6593eb0ac685e3f5cd4983ee4e",
+          "bytes": 1523437,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "expression-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-calm-focus-source-v001.png",
+          "sha256": "ec7c4cd22c9e21c122f76d6804c0dd1575b4993c54adf18c70ea0874ddd190c6",
+          "bytes": 1829965,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "Tovan:neutral-master:PR53"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-qa-410x502-v001.png",
+          "sha256": "191125379e3760b7171fa4b8a9ca5ee01190165b8da0402003062faa2aee0f72",
+          "bytes": 122861,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        },
+        {
+          "artifact_id": "context-diagnostic",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-context-410x502-v001.png",
+          "sha256": "d8338c566fababa46784b785dc6d0ea963cc3c4ec5cb3b94b9f17c3baa50ad32",
+          "bytes": 344679,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "cameraC"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "rb11:portrait:tovan-neutral-master",
+          "revision": "PR #53",
+          "relation": "Exact neutral source design/characters/ursak/bambu/tovan/portraits/tovan-portrait-neutral-master.png SHA256 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2, intact."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Exact common alpha mask from #173 SHA256 da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f, same framing."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic context only, SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd. Not a claim of actual scene location/renderer."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #94 / GitHub issue #263"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio requests #61/#68 / GitHub issues #215/#222"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "224"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "235"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "docs/adventures/RB03/A01_A20_INTERACCIONES_PROGRESION_V001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Authorized narrative cue only: narrative_focus_212.a20_cues, scene A20.S09B, id tovan_after_driveoff, source substring 'En el último lugar seguro, [R] miró hacia la abertura.', intent determinación calmada, voice Narración. Must satisfy boss_driven_off_confirmed and safe_position_confirmed. Do not relabel narrator as Tovan, do not infer facts from illustration.",
+        "New expression distinct from retired determination-v001; not approved for use, not a new master, no inheritance. Neutral fallback until owner decision, authorized test and scene QA. The expression also reads serious/firm; not anger, pain, threat or surprise.",
+        "Only portrait-128 primary decision by exact SHA c8713c0f1e3c63e28fe19de7b3dbac4927fd885ac48d8d15c5680799aa499b5e. Originals and evidence auxiliary. Use matched high-res alpha for larger composition, preserve framing and alpha. Actual 410x502 cue capture and RB08 legibility validation required."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact neutral, alpha and camera SHA verified locally; 15,745 of 1,572,516 RGB pixels changed, bbox [597,341,830,543) exclusive, 98.9987383% identical, zero changed pixels outside original opaque mask. Same RGBA alpha bit-for-bit; LANCZOS 128. 5 Drive metadata SHA/bytes/parent match local output.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "RB01 static whole portrait and equal scale facial comparison; local eyebrows, eyelids and mouth only, protected head silhouette, hair, fur outside face edit, clothing, brooch, palette and original framing unchanged. No new generated redraw.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-context-410x502-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "pass",
+          "scope": "Static candidate: three intensities compared at 128 and larger; selected lowest intensity, inward brow emphasis, narrower eye opening, firm closed mouth distinguishable from neutral. Reads concentration/seriousness, limited use for specified calm determination cue; slight raster mouth angularity. Actual scene, independent RB08 and owner perception pending; diagnostic context is not a live screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-qa-410x502-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-calm-focus-context-410x502-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime writes, cue mapping or actual scene capture by RB01. RB11 must test the exact eligible cue and neutral fallback; current main narrativeFocusLayout uses neutral lookup.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Pending exact owner decision, independent perceptual cue review and actual scene integration; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "New raster edit of the exact neutral, not a repackaging of the insufficient prior determination. Compact support inverse nearest-neighbor displacement; w=max(1-((x-cx)/rx)^2-((y-cy)/ry)^2,0)^2, sample x'=round(x-sum(dx*w)), y'=round(y-sum(dy*w)). Controls (cx,cy,rx,ry,dx,dy): [(630,369,35,33,0,-8),(688,386,26,33,-2,19),(765,384,26,32,1,16),(807,372,26,31,0,-7),(640,408,49,24,0,12),(772,413,33,24,0,10),(651,515,22,21,0,12),(686,528,26,18,0,-4),(784,514,19,20,0,10),(767,528,22,18,0,-4)]. Trials 1.0,1.35,1.65 intensity; k=1 chosen. Preserve approved neutral alpha exact; RGB zero outside mask.",
+        "General request #94 has no exact replaced asset/revision/hash: reference original ID without fabricated correction_links. Historical expression remains blocked. Context composition uses camera C and 224px portrait as illustrative test, not proof of current actual placement. No combat pose claimed."
+      ]
     }
   ]
 }
