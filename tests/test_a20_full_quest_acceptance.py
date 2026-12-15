@@ -194,23 +194,30 @@ class A20FullQuestAcceptance(unittest.TestCase):
             self.assertEqual(db.execute("SELECT count(*) FROM lab_events").fetchone()[0], count + 1)
 
     def test_applied_combat_damage_matches_actual_condition_delta(self) -> None:
-        self.enter_camera(fen=False)
-        self.act("engage")
-        # Includes a lethal final strike: displayed applied damage must not
-        # exceed the remaining condition. A nominal strike is a separate value.
-        for action in ("ATTACK", "ATTACK", "ATTACK", "G01", "ATTACK"):
-            before = self.store.lab_state(self.namespace)
-            event = self.act(action)
-            after = self.snapshot
-            battle_event = event["battle_event"]
-            with self.subTest(action=action, pulse=battle_event["pulse"]):
-                self.assertEqual(event["damage_to_hilandera"],
-                                 before["hilandera_condition"] - after["hilandera_condition"])
-                healed = battle_event["healing_applied"]
-                self.assertEqual(event["damage_to_tovan"],
-                                 before["tovan_condition"] + healed - after["tovan_condition"])
-                self.assertEqual(event["cost_applied"], before["reserve"] - after["reserve"])
-        self.assertEqual(self.snapshot["hilandera_condition"], 0)
+        # The earlier G01 path does not overshoot the remaining boss condition.
+        # The five-strike path reproduces the real overkill on the final pulse.
+        # Both use independent SQLite sessions, not fabricated snapshots.
+        for label, actions in (("barrier", ("ATTACK", "ATTACK", "ATTACK", "G01", "ATTACK")),
+                               ("overkill", ("ATTACK",) * 5)):
+            self.store = EventStore(Path(self.temp.name) / f"damage-{label}.sqlite3")
+            self.snapshot, created = self.store.lab_create(
+                self.namespace, initial_a20_quest_snapshot(self.namespace))
+            self.assertTrue(created)
+            self.enter_camera(fen=False)
+            self.act("engage")
+            for action in actions:
+                before = self.store.lab_state(self.namespace)
+                event = self.act(action)
+                after = self.snapshot
+                battle_event = event["battle_event"]
+                with self.subTest(route=label, action=action, pulse=battle_event["pulse"]):
+                    self.assertEqual(event["damage_to_hilandera"],
+                                     before["hilandera_condition"] - after["hilandera_condition"])
+                    healed = battle_event["healing_applied"]
+                    self.assertEqual(event["damage_to_tovan"],
+                                     before["tovan_condition"] + healed - after["tovan_condition"])
+                    self.assertEqual(event["cost_applied"], before["reserve"] - after["reserve"])
+            self.assertEqual(self.snapshot["hilandera_condition"], 0)
 
     def test_idempotent_replay_and_payload_conflict(self) -> None:
         request = {"namespace": self.namespace, "event_id": "fixed", "revision": 1,
