@@ -1,0 +1,279 @@
+{
+  "schema": "rb02-a20-entry-transition-v001",
+  "resource_id": "RB02:A20:entry-transition:visual-reference",
+  "revision": "v001",
+  "date": "2026-12-15",
+  "owner": "RB02",
+  "consumer": "RB11",
+  "lifecycle": "diagnostic_reference_only",
+  "issues": [
+    162,
+    181,
+    198,
+    118
+  ],
+  "requests": [
+    37,
+    49
+  ],
+  "ack": "7721383439",
+  "base": {
+    "deployed_commit": "a05f0c9c50d1e66e5b3b01e6c79efddc05113bd0",
+    "main_quest_blob": "5a500224b1e95bd9709f750c5ffab96f78515da7",
+    "operational_state_blob": "9b77c303a3b9364c00bfe8d2a1daaefeca2d3ff2",
+    "source_manifest": "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+  },
+  "sources": [
+    {
+      "id": "E",
+      "path": "design/environments/bosque/grieta/revision-v001/grieta-dia-410x502.png",
+      "sha256": "42dd5b9670d5f8a9e6cc8dbeab8a49a46b0da5dd79193f097770587ea16d975e",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "id": "G",
+      "path": "design/environments/bosque/galerias-seda/revision-v001/galeria-iluminada-preview-410x502.png",
+      "sha256": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "id": "walk",
+      "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-atlas.png",
+      "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
+      "dimensions": [
+        1152,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "frames": 12,
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "frame_ms": 90
+    }
+  ],
+  "defect": "Current gallery-entry renderer blends old canvas and gallery from start, overlays walk using Sanctuary anchor (150,310), starting x=-55 and ending x150. On E source conservative floor samples 0/12, screen bbox 5/12. Reproduction is geometry sampling, not user's session.",
+  "proposal": {
+    "canvas": [
+      410,
+      502
+    ],
+    "floor_polygon": [
+      [
+        122,
+        388
+      ],
+      [
+        280,
+        388
+      ],
+      [
+        295,
+        409
+      ],
+      [
+        287,
+        429
+      ],
+      [
+        255,
+        444
+      ],
+      [
+        249,
+        463
+      ],
+      [
+        285,
+        486
+      ],
+      [
+        282,
+        501
+      ],
+      [
+        92,
+        501
+      ],
+      [
+        86,
+        465
+      ],
+      [
+        102,
+        438
+      ],
+      [
+        103,
+        418
+      ]
+    ],
+    "screen_path": {
+      "start": [
+        151,
+        417
+      ],
+      "end": [
+        226,
+        417
+      ],
+      "interpolation": "linear x; fixed y; samples round(151+75*i/11)",
+      "scope": "foreground approach only, not actual entry collision or navigation"
+    },
+    "sequence": [
+      {
+        "phase": "walk_on_E",
+        "duration_ms": 1080,
+        "frames": 12
+      },
+      {
+        "phase": "fade_out_E",
+        "duration_ms": 540,
+        "frames": 6
+      },
+      {
+        "phase": "fade_in_G",
+        "duration_ms": 540,
+        "frames": 6
+      }
+    ],
+    "total_ms": 2160,
+    "loop": false,
+    "gate": "single committed enter_gallery transition E→G; no pagination, duplicate, reload replay, or unconfirmed write; reduced-motion immediate G; portrait dialogue resumes only after transition",
+    "visual_lock": "do not change sources, no resize/reflect except exact existing actor scale 2x nearest; no new backgrounds or sprite sheets",
+    "implementation": "RB11 use same existing canvas and source assets, no dependency on GIF runtime; preserve existing state/readback and fix #55 #199/#200 independently; never claim actual path or invent a narrative state"
+  },
+  "qa": {
+    "candidate_support_pass": "12/12",
+    "candidate_bbox_pass": "12/12",
+    "baseline_support_pass": "0/12",
+    "baseline_bbox_pass": "5/12",
+    "scope": "hand-traced conservative screen polygon and alpha bottom support row at twelve frames; static review inspected; no actual gait/foot-slip, real time playback, collision, portrait/HUD integration or hardware verification",
+    "sha_sources": "PASS 3/3 local exact manifest",
+    "preview": "24 frames 90ms each, 2160ms, infinite preview loop only; unencoded final frame exact G",
+    "zip_crc": "PASS",
+    "drive_names_sizes": "PASS 7/7",
+    "drive_remote_sha": "NOT_VERIFIED",
+    "studio_receipt": "NOT_VERIFIED",
+    "runtime": "NOT_VERIFIED",
+    "owner_approval": "NOT_REQUESTED; technical evidence only"
+  },
+  "assets": [
+    {
+      "artifact_id": "a20-entry-reference-v001.gif",
+      "role": "preview",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/a20-entry-reference-v001.gif",
+      "bytes": 4972970,
+      "sha256": "fd37ee4fa65d1dc4fb2aa39661adcdb26f9a5594572a38e5a0629e13f4432eee",
+      "dimensions": [
+        410,
+        502
+      ],
+      "frames": 24,
+      "frame_delays_ms": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "duration_ms": 2160,
+      "loop_count": 0
+    },
+    {
+      "artifact_id": "a20-entry-review-v001.png",
+      "role": "evidence",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/a20-entry-review-v001.png",
+      "bytes": 1023309,
+      "sha256": "0ac4e080eefc164785e5be59ce9c119a7cc27e830ccca41157686d9b715fa11a",
+      "dimensions": [
+        1640,
+        538
+      ]
+    },
+    {
+      "artifact_id": "a20-entry-floor-mask-v001.png",
+      "role": "mask",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/a20-entry-floor-mask-v001.png",
+      "bytes": 859,
+      "sha256": "c10e9f3f7ae7ed8e910d54d8ef0a8e37d8b2cbae92bb103723c6d6ece430ca62",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "artifact_id": "a20-entry-anchor-control-v001.png",
+      "role": "evidence",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/a20-entry-anchor-control-v001.png",
+      "bytes": 506433,
+      "sha256": "8832adf49561a13cd8e70ffed7b372c87d2c45006ba4cc976fb47af03d70b887",
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    {
+      "artifact_id": "qa.json",
+      "role": "test",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/qa.json",
+      "bytes": 7093,
+      "sha256": "a4c4ffbcb50fc202f5fef70f6c1dd8408c926c3b0ec0df68c59e51c43fccb3c7",
+      "dimensions": null
+    },
+    {
+      "artifact_id": "manifest.json",
+      "role": "manifest",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/manifest.json",
+      "bytes": 896,
+      "sha256": "57cb6f153d623a2f128c8cbe1f44f5c67c286923cf9e4c4428be568c895c4583",
+      "dimensions": null
+    },
+    {
+      "artifact_id": "RB02_A20_ENTRY_QA_V001.zip",
+      "role": "package",
+      "store": "drive",
+      "path": "design/environments/bosque/grieta/revision-v001/qa-entry-transition-v001/RB02_A20_ENTRY_QA_V001.zip",
+      "bytes": 6367609,
+      "sha256": "21cf65e62b4a14b4d301cb6ce8db98cddd45fedd68cf27755f01d1f0750f6eb0",
+      "dimensions": null
+    }
+  ],
+  "next": "RB11 reproduce with actual commit, after Confirmar hitbox fix. Test E→G once, freeze dialogue, no extra sprite on G, no motion on pagination/reload, reduced motion. Obtain visual recording and real receipt; do not close #37/#49 by this PR."
+}
