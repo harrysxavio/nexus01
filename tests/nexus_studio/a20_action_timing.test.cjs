@@ -60,7 +60,7 @@ test("reduced-motion fallback selects a meaningful authored body pose",()=>{
 // browser clock. This is a lifecycle regression, not a visual/Chromium test.
 // No real endpoint, campaign, storage, network, or image is accessed.
 async function exerciseQuestLifecycle(source) {
-  let seq=0, draws=0, canvas=null, markup="", handlers=new Map();
+  let seq=0, draws=0, canvas=null, markup="", handlers=new Map(), deviceHandler=null;
   const timers=new Map(), storage=new Map(), window={addEventListener(){}};
   const context={clearRect(){draws++},fillRect(){},drawImage(){},measureText(s){return {width:s.length*8}}};
   const element=selector=>({addEventListener:(event,fn)=>handlers.set(selector+":"+event,fn)});
@@ -68,13 +68,13 @@ async function exerciseQuestLifecycle(source) {
     set innerHTML(value){
       if(canvas)canvas.isConnected=false;
       markup=value;handlers=new Map();
-      canvas={isConnected:true,dataset:{},getContext:()=>context};
+      canvas={isConnected:true,dataset:{},getContext:()=>context,addEventListener(){}};
     },
     get innerHTML(){return markup;},
     querySelector(selector){
       if(selector===".a20-canvas")return canvas;
+      if(selector===".a20-device")return {addEventListener:(event,fn)=>{if(event==="click")deviceHandler=fn;}};
       if(selector==="[data-a20-new]"&&markup.includes("data-a20-new"))return element(selector);
-      if(selector==="[data-a20-read-next]"&&markup.includes("data-a20-read-next"))return element(selector);
       return null;
     },
     querySelectorAll(){return [];}
@@ -97,6 +97,7 @@ async function exerciseQuestLifecycle(source) {
   );
   await window.NexusA20Quest.render({main,request,pageHead:()=>"",renderNav(){},isCurrent:()=>true});
   const initial=[...timers.keys()];
+  assert.ok(handlers.get("[data-a20-new]:click"),`New game button handler missing; markup=${markup}; handlers=${[...handlers.keys()]}`);
   await handlers.get("[data-a20-new]:click")();
   const afterStart=[...timers.keys()];
   // If the old interval survives replacement, let its callback run, as a browser would.
@@ -105,9 +106,10 @@ async function exerciseQuestLifecycle(source) {
   const beforeDraw=draws;
   for(const fn of [...timers.values()])fn();
   const drawsOnCurrentTick=draws-beforeDraw;
-  const readNext=handlers.get("[data-a20-read-next]:click");
-  assert.ok(readNext,"Expected next narrative page in fixture");
-  readNext();
+  assert.match(markup,/data-a20-tap-advance="true"/);
+  assert.doesNotMatch(markup,/data-a20-read-next|Leer siguiente/);
+  assert.ok(deviceHandler,"Game surface tap handler missing");
+  deviceHandler({target:{closest:()=>null}});
   const afterPage=[...timers.keys()];
   window.NexusA20Quest.stop();
   return {initial,afterStart,afterOldTick,drawsOnCurrentTick,afterPage,afterStop:[...timers.keys()]};
@@ -256,17 +258,18 @@ for(const [intervention,raider,key,cue,frames] of [
 // Exercise the actual adapter with fixture endpoints and a deterministic DOM;
 // no private art, server, browser pixels or saved player session are used.
 function probeStoryReadMode(source, width) {
-  let html="", handlers=new Map(), seq=0;
+  let html="", handlers=new Map(), seq=0, deviceHandler=null;
   const context={clearRect(){},fillRect(){},drawImage(){},fillText(){},
     measureText(s){return {width:s.length*8}},save(){},restore(){},beginPath(){},rect(){},clip(){}};
-  let canvas={dataset:{},isConnected:true,getContext:()=>context};
+  let canvas={dataset:{},isConnected:true,getContext:()=>context,addEventListener(){}};
   const win={innerWidth:width,addEventListener(){}};
   const doc={createElement:()=>({getContext:()=>context})};
   const main={
-    set innerHTML(v){html=v;handlers=new Map();canvas={dataset:{},isConnected:true,getContext:()=>context};},
+    set innerHTML(v){html=v;handlers=new Map();canvas={dataset:{},isConnected:true,getContext:()=>context,addEventListener(){}};},
     get innerHTML(){return html;},
     querySelector(sel){
       if(sel===".a20-canvas")return canvas;
+      if(sel===".a20-device")return {addEventListener:(event,fn)=>{if(event==="click")deviceHandler=fn;}};
       if(/^\[data-a20-[a-z-]+\]$/.test(sel)&&html.includes(sel.slice(1,-1)))
         return {addEventListener:(_event,fn)=>handlers.set(sel,fn)};
       return null;
@@ -294,11 +297,10 @@ function probeStoryReadMode(source, width) {
   for(let i=0;i<paragraphs().length;i++){
     renderGame();
     seen.push({mode:html.match(/data-mode="([^"]+)"/)?.[1],
-      read:html.includes("data-a20-read-next"),choice:html.includes("data-a20-choice="),
+      read:html.includes('data-a20-tap-advance="true"'),button:html.includes("data-a20-read-next"),choice:html.includes("data-a20-choice="),
       sameSnapshot:before===JSON.stringify(state.snapshot)});
     if(i<paragraphs().length-1){
-      const next=handlers.get("[data-a20-read-next]");
-      assert.ok(next,"Reading control missing.");next();
+      assert.ok(deviceHandler,"Tap handler missing.");deviceHandler({target:{closest:()=>null}});
     }
   }
   win.NexusA20Quest.stop();
@@ -309,9 +311,9 @@ test("A20 reading pages retain scene composition until actual choices are displa
   const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
   for(const width of [360,390,442,1366]){
     assert.deepEqual(probeStoryReadMode(source,width),[
-      {mode:"read",read:true,choice:false,sameSnapshot:true},
-      {mode:"read",read:true,choice:false,sameSnapshot:true},
-      {mode:"decision",read:false,choice:true,sameSnapshot:true}
+      {mode:"read",read:true,button:false,choice:false,sameSnapshot:true},
+      {mode:"read",read:true,button:false,choice:false,sameSnapshot:true},
+      {mode:"decision",read:false,button:false,choice:true,sameSnapshot:true}
     ],"viewport "+width);
   }
 });
