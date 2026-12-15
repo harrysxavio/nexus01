@@ -5178,6 +5178,454 @@
         "A20 OBSERVE separate from autonomous action and final pulse result preserved, no new outcome.",
         "Reload each selected passage, unchanged receipt/facts, no repeated discovery; native hitboxes and gallery fix #200 remain RB11/RB07."
       ]
+    },
+    "narrative_focus_212": {
+      "revision": "2026-12-15",
+      "source_build": "bb7526322f283229afd03f36160579e98dcb0d69",
+      "source_pr": 212,
+      "request_ids": [
+        59,
+        60,
+        61,
+        63
+      ],
+      "issues": [
+        213,
+        214,
+        215,
+        217
+      ],
+      "status": "author-side delta only; no new art, canon, motor event or approval",
+      "supersedes": "Only the previous default 'narration scene only' for the specific focus cues below, per owner #61. Speaker/actor gates and #207 remain authoritative. Environmental narration stays scene-only; visual focus is not a speaker label.",
+      "defects": [
+        {
+          "id": "NAR-09",
+          "actual": "dialogueFor matches complete source_substring against already paginated string and returns null for narrative focus; long quoted dialogue can lose its cue when split, and Tovan narrative never receives portrait.",
+          "fix": "Resolve cue before wrapping using stable source paragraph/line ID; retain voice, visual_focus, expression_intent and eligibility through every split page. Distinguish dialogue from narration; narrator never relabeled Tovan. Select focus once per source beat; default environmental wide view. When a source paragraph has distinct focus spans (A01 s01_open line 5), assign the Tovan portrait only to the span beginning 'En el sello, Tovan reconoció'; do not show Tovan reacting to Maela's preceding smile. Preserve all words and punctuation, no new script."
+        }
+      ],
+      "a20_cues": [
+        {
+          "scene": "A20.S01",
+          "id": "forest_open",
+          "source_substring": "La Arboleda de las Costillas tenía sus propios sonidos.",
+          "mode": "scene",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "quiet_entrance",
+          "source_substring": "Pero junto a la grieta, no se oía nada.",
+          "mode": "scene",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "edris_basket",
+          "source_substring": "Edris estaba arrodillada ante una cesta volcada.",
+          "mode": "portrait",
+          "visual_focus": "Edris",
+          "expression_intent": "preocupación contenida",
+          "requires": [
+            "edris_present_at_E"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "edris_points",
+          "source_substring": "Señaló una abertura entre las raíces.",
+          "mode": "scene",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "tovan_entrance",
+          "source_substring": "[R] miró la abertura.",
+          "mode": "portrait",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "tovan_at_E"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S01",
+          "id": "tovan_thread",
+          "source_substring": "[R] rozó una hoja cercana.",
+          "mode": "portrait",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "tovan_at_E",
+            "thread_observation_confirmed"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S02",
+          "id": "gallery_roots",
+          "source_substring": "Las raíces descendían desde el techo como dedos",
+          "mode": "scene",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S02",
+          "id": "tovan_gallery",
+          "source_substring": "[R] avanzó hasta una galería",
+          "mode": "scene",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [
+            "gallery_arrival_confirmed"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S02",
+          "id": "tovan_chalk",
+          "source_substring": "[R] comparó la marca con la entrada.",
+          "mode": "portrait",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "tovan_at_G",
+            "gallery_reference_confirmed"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S03",
+          "id": "hilandera_reveal",
+          "source_substring": "[R] vio primero las patas.",
+          "mode": "reveal",
+          "visual_focus": null,
+          "expression_intent": null,
+          "requires": [
+            "current_reveal_eligible"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.S09B",
+          "id": "tovan_after_driveoff",
+          "source_substring": "En el último lugar seguro, [R] miró hacia la abertura.",
+          "mode": "portrait",
+          "visual_focus": "Tovan",
+          "expression_intent": "determinación calmada",
+          "requires": [
+            "boss_driven_off_confirmed",
+            "safe_position_confirmed"
+          ],
+          "voice": "Narración"
+        },
+        {
+          "scene": "A20.END",
+          "id": "tovan_epilogue",
+          "source_substring": "[R] se quedó un momento escuchándolos.",
+          "mode": "portrait",
+          "visual_focus": "Tovan",
+          "expression_intent": "calma",
+          "requires": [
+            "safe_position_confirmed",
+            "ending_confirmed"
+          ],
+          "voice": "Narración"
+        }
+      ],
+      "a01_cues": [
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 1,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "neutral",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 5,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_open",
+          "line_index_zero_based": 6,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "atención",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_p",
+          "line_index_zero_based": 2,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_e",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_o",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "atención",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s01_o",
+          "line_index_zero_based": 2,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "neutral",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s02_drawer",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "neutral",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Ivar",
+          "expression_intent": "reconocimiento contenido",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 2,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s02_ivar",
+          "line_index_zero_based": 4,
+          "voice": "Narración",
+          "visual_focus": "Ivar",
+          "expression_intent": "incertidumbre",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s02_lintel",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 2,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03a",
+          "line_index_zero_based": 3,
+          "voice": "Narración",
+          "visual_focus": "Ivar",
+          "expression_intent": "neutral",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 0,
+          "voice": "Narración",
+          "visual_focus": "Maela",
+          "expression_intent": "seriedad",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 3,
+          "voice": "Narración",
+          "visual_focus": "Ivar",
+          "expression_intent": "incertidumbre",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        },
+        {
+          "passage": "s03b",
+          "line_index_zero_based": 4,
+          "voice": "Narración",
+          "visual_focus": "Tovan",
+          "expression_intent": "curiosidad contenida",
+          "requires": [
+            "existing_passage_eligible",
+            "actor_present"
+          ],
+          "mode": "portrait"
+        }
+      ],
+      "layout": {
+        "narration": "#59/#60: compact bottom reading band only as tall as measured text+safe controls; no full-screen opaque panel. Preserve original paragraphs, split by sentence/word, no scroll inside device. Owner explicitly says type too large: RB07 may trial 26px for narrative and 28px dialogue against current baseline; this is a candidate, not a new universal typography requirement. Measure 410x502 and mobile, maintain readability/hit targets; prefer fewer lines rather than scaling down indefinitely.",
+        "reveal": "#63: exact approved #192 image dominates full 410x502, no new art. First reveal beat unobstructed except brief title/caption at lower safe area if fits. Prefer a single explicit tap anywhere on image with accessible action label (hit area >=88px), or bottom compact overlay outside focal silhouette; no giant opaque button covering art. Existing exact sentence retained in next reading beat if overlay would occlude; no forced timer or added page beyond existing reveal/continue. Reveal is not combat and no new state write."
+      },
+      "expression_policy": {
+        "rule": "Select expression by intent only from exact eligible transparent export with Visual Lock, alpha, dimensions, approval/test permission and perceptual gates. Missing expression -> eligible neutral transparent; missing neutral -> scene/name+text. No artificial cutout of opaque portrait, no rejected Ivar expression, no approval inherited from board or master.",
+        "existing_candidates": [
+          {
+            "asset_key": "tovan-curiosity-v002",
+            "sha256": "c9644d71144f679ea8e7b1bbc761281bfe16e58dc28facb8271ab54f62618118",
+            "intent": "curiosidad contenida",
+            "state": "candidate not_runtime/not_integrated; needs eligible transparent export and review"
+          },
+          {
+            "asset_key": "tovan-determined-v003",
+            "sha256": "f713f057f1abc1847bc3ebc8e178c114065c9acfdc590f8c76e132abad05a6cf",
+            "intent": "determinación calmada",
+            "state": "candidate not_runtime/not_integrated; needs eligible transparent export and review"
+          },
+          {
+            "asset_key": "tovan-dialogue-neutral-alpha-v001",
+            "sha256": "da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f",
+            "state": "candidate integration/perceptual pending; use only authorized lab candidate"
+          },
+          {
+            "asset_key": "maela-dialogue-cordial-alpha-v001",
+            "sha256": "27d03db2ab117be489d1d686a56e05ec167ee65d895b93354e42603b695aebea",
+            "state": "candidate"
+          },
+          {
+            "asset_key": "maela-dialogue-seria-alpha-v001",
+            "sha256": "27f245f417a94087d1a3fdd2b9245df5330da59e0fd6bb50ad1a406f72ded160",
+            "state": "candidate"
+          }
+        ]
+      },
+      "qa": {
+        "source_refs_checked": 31,
+        "reference_vectors": 174,
+        "failures": 0,
+        "scope": "Synthetic reference mode-selection and source substring/line checks; not actual runtime, renderer or visual QA.",
+        "acceptance": [
+          "S01 opening wide scene; Edris portrait when shown in authored beat; Tovan visible on looking at entrance, voice remains narration.",
+          "Long Edris speech split into pages retains identity; no extra state change on pagination.",
+          "Tovan observation of thread and chalk only after matching eligible proof; no portrait during actual entry transition.",
+          "A01 narration switches focal character at selected line/span; silence is not speech; use approved reference for composition.",
+          "Reveal approved art fully visible, no oversized opaque control; original sentence still present, continue/skip no gameplay effect.",
+          "Missing/rejected expression falls back to eligible neutral, then scene; no false approval, no extra facts."
+        ]
+      }
     }
   }
 }
