@@ -103,9 +103,9 @@
       "drive_transfer": "PASS_SHA256_BYTES_DIMENSIONS_READBACK",
       "local_dimension_qa": "PASS",
       "identity": "PASS_RB05_AND_RB01_STATIC_IDENTITY",
-      "perceptual": "FAVORABLE_RB01_128_RECOGNITION_CONTEXTUAL_CORDIAL_NOT_UNEQUIVOCAL_SURPRISE",
-      "owner_approval": "pending",
-      "studio_receipt": "NOT_VERIFIED",
+      "perceptual": "FAIL_OWNER_REJECTED_NATURAL_EXPRESSION; previous independent static review retained in history",
+      "owner_approval": "rejected",
+      "studio_receipt": "REJECTED_REVISION_PRESENT_IN_CATALOG; replacement_not_received",
       "functional": "NOT_APPLICABLE",
       "hardware": "NOT_VERIFIED",
       "independent_review": {
@@ -126,7 +126,17 @@
           12,
           14
         ],
-        "status": "candidate"
+        "status": "rejected"
+      },
+      "replacement_assignment": {
+        "primary": "RB11",
+        "state": "assigned",
+        "request_id": 16,
+        "issue": 124,
+        "source_asset_sha256": "b9b4d6d5d657f594976c6825d379a2ce3834450dec68a2ccc9c6ae6ad883b8c6",
+        "owner_comment": "terrible, realizalo nuevamente",
+        "source_state_blob": "7da89286ef90c143180679b7a2a652f04f6f8bfd",
+        "candidate_received": false
       }
     },
     {
@@ -168,9 +178,9 @@
       "drive_transfer": "PASS_SHA256_BYTES_DIMENSIONS_READBACK",
       "local_dimension_qa": "PASS",
       "identity": "PASS_RB05_AND_RB01_STATIC_IDENTITY",
-      "perceptual": "FAVORABLE_RB01_128_UNCERTAINTY_CONCERN_MOUTH_EYES_BROW",
-      "owner_approval": "pending",
-      "studio_receipt": "NOT_VERIFIED",
+      "perceptual": "FAIL_OWNER_REJECTED_NATURAL_EXPRESSION; previous independent static review retained in history",
+      "owner_approval": "rejected",
+      "studio_receipt": "REJECTED_REVISION_PRESENT_IN_CATALOG; replacement_not_received",
       "functional": "NOT_APPLICABLE",
       "hardware": "NOT_VERIFIED",
       "independent_review": {
@@ -188,7 +198,17 @@
         "correction_ids": [
           13
         ],
-        "status": "candidate"
+        "status": "rejected"
+      },
+      "replacement_assignment": {
+        "primary": "RB11",
+        "state": "assigned",
+        "request_id": 18,
+        "issue": 126,
+        "source_asset_sha256": "d3725e5fb5411aa58afd607bdf509697e99b096864da9fe4afdecc792e58262c",
+        "owner_comment": "rechazado, quiero que eñ personaje se vea con expresión, no que monten una expresión sobre su cara solo para parecer que cambia, a esa cara manteniendo la consistencia dale una expresión, igual con todos, es crear la imagen cuidando al.personaje y su consistencia y coherencia",
+        "source_state_blob": "7da89286ef90c143180679b7a2a652f04f6f8bfd",
+        "candidate_received": false
       }
     }
   ],
@@ -216,13 +236,19 @@
     "New artwork contours at large scale require RB01 review; no owner approval, Studio receipt or hardware validation. No new enemies in this correction increment."
   ],
   "latest_reconciliation": {
-    "date": "2026-12-12",
-    "report": "docs/RB05_VISUAL_LOCK_RECONCILIACION_V004.md",
-    "source_state_blob": "16a788e255ca293b947104394f3756a640a6779a",
+    "date": "2026-12-15",
+    "report": "docs/RB05_IVAR_RECHAZOS_RECONCILIACION_V005.md",
+    "source_state_blob": "7da89286ef90c143180679b7a2a652f04f6f8bfd",
     "drive_readback_verified": 7,
     "all_receipt_files": 17,
-    "studio_receipt": "NOT_VERIFIED",
-    "owner_approval": "pending",
-    "independent_review": "PASS_STATIC_IDENTITY_FAVORABLE_CONTEXTUAL_LEGIBILITY"
+    "studio_receipt": "historical_candidates_received; replacement_not_received",
+    "owner_approval": "rejected",
+    "independent_review": "PASS_STATIC_IDENTITY_FAVORABLE_CONTEXTUAL_LEGIBILITY",
+    "active_replacement_requests": [
+      16,
+      18
+    ],
+    "active_executor": "RB11",
+    "historical_links": "rejected; original requests remain open"
   }
 }
