@@ -1,0 +1,120 @@
+diff --git a/prototype/runemotion-m01/engine.py b/prototype/runemotion-m01/engine.py
+--- a/prototype/runemotion-m01/engine.py
++++ b/prototype/runemotion-m01/engine.py
+@@ -245,9 +245,14 @@
+ A20_BATTLE_ACTIONS = {"ATTACK", "EVADE", "DEFEND", "OBSERVE", "G01", "HEAL", "RETREAT"}
+ 
+ 
+-def initial_a20_battle_snapshot(namespace: str) -> dict[str, Any]:
++A20_BATTLE_RULESETS = ("A20_BATTLE_PROTOTYPE_001", "A20_BATTLE_PROTOTYPE_002")
++A20_QUEST_RULESETS = ("A20_QUEST_PROTOTYPE_001", "A20_QUEST_PROTOTYPE_002")
++
++def initial_a20_battle_snapshot(namespace: str, *, ruleset: str = A20_BATTLE_RULESETS[1]) -> dict[str, Any]:
++    if ruleset not in A20_BATTLE_RULESETS:
++        raise ConflictError("unsupported A20 battle ruleset")
+     return {"namespace": namespace, "experience": "a20_battle_lab",
+-            "ruleset": "A20_BATTLE_PROTOTYPE_001", "revision": 0,
++            "ruleset": ruleset, "revision": 0,
+             "stage": "PRE_DECISION", "pulse": 1, "scene_id": "A20.S04",
+             "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
+             "flank_open": False, "boss_staggered": False, "last_event_id": None,
+@@ -265,9 +270,11 @@
+ }
+ 
+ 
+-def initial_a20_quest_snapshot(namespace: str) -> dict[str, Any]:
++def initial_a20_quest_snapshot(namespace: str, *, ruleset: str = A20_QUEST_RULESETS[1]) -> dict[str, Any]:
++    if ruleset not in A20_QUEST_RULESETS:
++        raise ConflictError("unsupported A20 quest ruleset")
+     return {"namespace": namespace, "experience": "a20_full_quest",
+-            "ruleset": "A20_QUEST_PROTOTYPE_001", "revision": 0,
++            "ruleset": ruleset, "revision": 0,
+             "stage": "STORY", "scene_id": "A20.S01", "location": "E",
+             "text_id": "forest", "facts": [], "fen_status": "unknown",
+             "tovan_condition": 100, "hilandera_condition": 100, "reserve": 3,
+@@ -281,7 +288,7 @@
+ 
+ def project_a20_quest(snapshot: dict[str, Any]) -> dict[str, Any]:
+     if (snapshot.get("experience") != "a20_full_quest"
+-            or snapshot.get("ruleset") != "A20_QUEST_PROTOTYPE_001"
++            or snapshot.get("ruleset") not in A20_QUEST_RULESETS
+             or snapshot.get("campaign_write") is not False):
+         raise ConflictError("A20 quest snapshot is invalid")
+     stage = snapshot.get("stage")
+@@ -358,7 +365,7 @@
+             after.update(stage="ENDING", scene_id="A20.S09D", location="E",
+                          text_id="end_retreat", ending="retreat")
+         else:
+-            battle = initial_a20_battle_snapshot("a20_quest")
++            battle = initial_a20_battle_snapshot("a20_quest", ruleset=A20_BATTLE_RULESETS[A20_QUEST_RULESETS.index(snapshot["ruleset"])])
+             # Carry the actual adventure state into the encounter; no reset at
+             # the scene boundary. The boss has the existing five-beat condition.
+             battle.update(tovan_condition=snapshot["tovan_condition"],
+@@ -429,6 +436,8 @@
+         after.update(finished=True)
+         result.update(text_id="epilogue", finished=True)
+     after["revision"] = snapshot["revision"] + 1
++    if snapshot["ruleset"] == A20_QUEST_RULESETS[1]:
++        result["facts_added"] = [f for f in after["facts"] if f not in snapshot["facts"]]
+     result.update(scene_after=after["scene_id"], stage_after=after["stage"],
+                   revision=after["revision"], campaign_write=False)
+     return result, after
+@@ -437,7 +446,7 @@
+ def project_a20_battle(snapshot: dict[str, Any]) -> dict[str, Any]:
+     pulse = snapshot.get("pulse")
+     if (snapshot.get("experience") != "a20_battle_lab"
+-            or snapshot.get("ruleset") != "A20_BATTLE_PROTOTYPE_001"
++            or snapshot.get("ruleset") not in A20_BATTLE_RULESETS
+             or isinstance(pulse, bool) or not isinstance(pulse, int)
+             or not 1 <= pulse <= len(A20_BATTLE_PHASES)):
+         raise ConflictError("A20 battle snapshot is invalid")
+@@ -463,7 +472,7 @@
+     pulse = snapshot["pulse"]
+     phase = A20_BATTLE_PHASES[pulse - 1]
+     after = dict(snapshot)
+-    result: dict[str, Any] = {"ruleset": "A20_BATTLE_PROTOTYPE_001", "pulse": pulse,
++    result: dict[str, Any] = {"ruleset": snapshot["ruleset"], "pulse": pulse,
+                               "scene_id": phase["scene"], "guide_intervention": action,
+                               "campaign_write": False, "cost_applied": 0,
+                               "healing_applied": 0, "barrier_applied": False,
+@@ -575,6 +584,9 @@
+         result.update(outcome="continue", narrative=f"Tovan {('ataca' if raider_action == 'strike' else 'se repliega' if raider_action == 'evade' else 'resiste')}; la Hilandera responde con {phase['enemy_attack']}" if enemy_damage else f"Tovan {('ataca' if raider_action == 'strike' else 'se repliega' if raider_action == 'evade' else 'resiste')}; la Hilandera pierde su oportunidad.",
+                       boundary=None, next_scene=after["scene_id"])
+     after["revision"] = snapshot["revision"] + 1
++    if snapshot["ruleset"] == A20_BATTLE_RULESETS[1]:
++        result["damage_to_hilandera"] = snapshot["hilandera_condition"] - after["hilandera_condition"]
++        result["damage_to_tovan"] = snapshot["tovan_condition"] + result["healing_applied"] - after["tovan_condition"]
+     return result, after
+ 
+ 
+@@ -919,7 +931,17 @@
+             raise PersistenceError("lab snapshot identity/revision mismatch")
+         events = db.execute("SELECT event_id,revision,request_json,result_json,snapshot_json,payload_sha256 "
+                             "FROM lab_events WHERE namespace=? ORDER BY revision", (namespace,)).fetchall()
++        seed = None
++        try:
++            if namespace == "a20_battle":
++                seed = initial_a20_battle_snapshot(namespace, ruleset=snapshot.get("ruleset"))
++            elif namespace == "a20_quest":
++                seed = initial_a20_quest_snapshot(namespace, ruleset=snapshot.get("ruleset"))
++        except ConflictError as exc:
++            raise PersistenceError("unknown stored A20 ruleset") from exc
+         if revision == 0:
++            if seed is not None and canonical(snapshot) != canonical(seed):
++                raise PersistenceError("A20 initial state does not match its ruleset")
+             if events or snapshot.get("last_event_id") is not None:
+                 raise PersistenceError("initial lab state conflicts with event history")
+             return snapshot
+@@ -927,10 +949,8 @@
+             raise PersistenceError("lab event history is incomplete")
+         if namespace == "a01":
+             previous = initial_a01_snapshot(namespace)
+-        elif namespace == "a20_battle":
+-            previous = initial_a20_battle_snapshot(namespace)
+-        elif namespace == "a20_quest":
+-            previous = initial_a20_quest_snapshot(namespace)
++        elif namespace in {"a20_battle", "a20_quest"}:
++            previous = seed
+         else:
+             previous = None
+         for expected, event in enumerate(events, 1):
