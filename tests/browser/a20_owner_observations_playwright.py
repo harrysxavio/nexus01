@@ -152,66 +152,128 @@ async def main() -> None:
                         await button.click()
                     assert await page.locator("[data-a20-choice]").count(), "Story did not reach its decisions."
 
+                async def gallery_metrics(label: str) -> dict:
+                    # Scroll only the outer device into view, never the in-game
+                    # controls. Measure before any click or screenshot.
+                    await page.locator(".a20-device").scroll_into_view_if_needed()
+                    metrics = await page.evaluate("""() => {
+                      const device = document.querySelector('.a20-device');
+                      const panel = device.querySelector('.a20-story-panel');
+                      const pr = panel.getBoundingClientRect();
+                      const dr = device.getBoundingClientRect();
+                      const clip = panel.querySelector(':scope > p');
+                      const buttons = Array.from(panel.querySelectorAll(
+                        '[data-a20-choice],[data-a20-page],[data-a20-confirm]'));
+                      return {
+                        mode: device.dataset.mode, device:[dr.width,dr.height],
+                        textClip: clip ? Math.max(0,clip.scrollHeight-clip.clientHeight) : 0,
+                        buttons:buttons.map(el=>{
+                          const r=el.getBoundingClientRect();
+                          let left=Math.max(r.left,pr.left,dr.left,0);
+                          let right=Math.min(r.right,pr.right,dr.right,innerWidth);
+                          let top=Math.max(r.top,pr.top,dr.top,0);
+                          let bottom=Math.min(r.bottom,pr.bottom,dr.bottom,innerHeight);
+                          let innerScroll=false;
+                          for(let p=el.parentElement;p;p=p.parentElement){
+                            const style=getComputedStyle(p), b=p.getBoundingClientRect();
+                            // Translate client-box geometry into viewport coordinates.
+                            const sx=p.offsetWidth ? b.width/p.offsetWidth : 1;
+                            const sy=p.offsetHeight ? b.height/p.offsetHeight : 1;
+                            if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
+                              left=Math.max(left,b.left+p.clientLeft*sx);
+                              right=Math.min(right,b.left+(p.clientLeft+p.clientWidth)*sx);
+                            }
+                            if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
+                              top=Math.max(top,b.top+p.clientTop*sy);
+                              bottom=Math.min(bottom,b.top+(p.clientTop+p.clientHeight)*sy);
+                            }
+                            if(p.scrollTop || p.scrollLeft) innerScroll=true;
+                            if(p===device) break;
+                          }
+                          const x=r.x+r.width/2, y=r.y+r.height/2;
+                          const target=document.elementFromPoint(x,y);
+                          return {label:el.textContent, choice:el.dataset.a20Choice ?? null,
+                            nav:el.hasAttribute('data-a20-page'),
+                            confirm:el.hasAttribute('data-a20-confirm'),
+                            disabled:el.disabled, selected:el.classList.contains('selected'),
+                            width:r.width,height:r.height,
+                            visibleWidth:Math.max(0,right-left),
+                            visibleHeight:Math.max(0,bottom-top),innerScroll,
+                            centerHit:!!target && el.contains(target),x,y};
+                        })
+                      };
+                    }""")
+                    metrics["viewport"] = page.viewport_size
+                    metrics["phase"] = label
+                    # Preserve failure evidence without giving Playwright a
+                    # chance to scroll a hidden in-game button into view.
+                    report = EVIDENCE / "a20-gallery-hitboxes.json"
+                    previous = json.loads(report.read_text(encoding="utf-8")) if report.exists() else []
+                    previous.append(metrics)
+                    report.write_text(json.dumps(previous, ensure_ascii=False, indent=2), encoding="utf-8")
+                    await page.locator(".a20-device").screenshot(
+                        path=str(EVIDENCE / f"gallery-touch-{page.viewport_size['width']}-{label}.png"))
+                    assert metrics["mode"] == "decision", metrics
+                    assert metrics["textClip"] <= 1, metrics
+                    assert metrics["buttons"], metrics
+                    for button in metrics["buttons"]:
+                        assert button["width"] >= 88 and button["height"] >= 88, metrics
+                        assert button["visibleWidth"] >= button["width"] - 1, metrics
+                        assert button["visibleHeight"] >= button["height"] - 1, metrics
+                        assert not button["innerScroll"] and button["centerHit"], metrics
+                    return metrics
+
                 async def verify_gallery_hitboxes() -> None:
-                    # Issue #198 / request #55. Inspect real hit testing, not
-                    # DOM existence or Playwright's ability to auto-scroll.
+                    # #55 / #198: use actual pointer coordinates, not locator.click
+                    # (which can silently scroll a clipped panel).
                     session = await page.evaluate(
                         "localStorage.getItem('nexusStudio.a20quest.session')")
                     assert session
                     url = base + f"api/v1/a20/quest/sessions/{session}"
                     before = (await (await page.request.get(url)).json())["result"]["snapshot"]
                     assert before["scene_id"] == "A20.S01"
-                    sizes = [(360, 800), (390, 844), (442, 844)]
-                    report = []
+                    original = page.viewport_size
+                    (EVIDENCE / "a20-gallery-hitboxes.json").write_text("[]", encoding="utf-8")
                     try:
-                        for width, height in sizes:
+                        for width, height in ((360, 800), (390, 844), (442, 932)):
                             await page.set_viewport_size({"width": width, "height": height})
-                            await page.wait_for_timeout(150)
-                            if not await page.locator('[data-a20-choice="enter_gallery"]').count():
-                                await page.locator("[data-a20-page]").click()
-                            await page.locator('[data-a20-choice="enter_gallery"]').click()
-                            metrics = await page.evaluate("""() => {
-                              const device = document.querySelector('.a20-device');
-                              const panel = device.querySelector('.a20-story-panel');
-                              const pr = panel.getBoundingClientRect();
-                              const dr = device.getBoundingClientRect();
-                              const buttons = Array.from(panel.querySelectorAll(
-                                '[data-a20-choice],[data-a20-page],[data-a20-confirm]'));
-                              const clip = panel.querySelector(':scope > p');
-                              return {
-                                mode: device.dataset.mode, device:[dr.width,dr.height],
-                                textClip: clip ? clip.scrollHeight-clip.clientHeight : 0,
-                                buttons:buttons.map(b=>{
-                                  const r=b.getBoundingClientRect(), hit=document.elementFromPoint(
-                                    r.x+r.width/2,r.y+r.height/2);
-                                  return {label:b.textContent, height:r.height,
-                                    inside:r.top>=pr.top-1 && r.bottom<=pr.bottom+1 &&
-                                      r.left>=pr.left-1 && r.right<=pr.right+1 &&
-                                      r.top>=dr.top-1 && r.bottom<=dr.bottom+1,
-                                    hit:!!hit && (hit===b || b.contains(hit))};
-                                })
-                              };
-                            }""")
-                            # Store the failure evidence before asserting.
-                            report.append({"viewport": [width, height], **metrics})
-                            (EVIDENCE / "a20-gallery-hitboxes.json").write_text(
-                                json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-                            await page.locator(".a20-device").screenshot(
-                                path=str(EVIDENCE / f"a20-gallery-selected-{width}.png"))
-                            assert metrics["mode"] == "decision", metrics
-                            assert metrics["textClip"] <= 1, metrics
-                            assert len(metrics["buttons"]) == 4, metrics
-                            assert all(b["inside"] and b["hit"] and b["height"] >= 88
-                                       for b in metrics["buttons"]), metrics
-                            # Selection, page change and resize are pure UI.
+                            for index in range(3):
+                                metrics = await gallery_metrics(f"before-choice-{index}")
+                                target = next((b for b in metrics["buttons"] if b["choice"] == "enter_gallery"), None)
+                                if target:
+                                    assert not target["disabled"], metrics
+                                    await page.mouse.click(target["x"], target["y"])
+                                    break
+                                nav = next((b for b in metrics["buttons"] if b["nav"]), None)
+                                assert nav and not nav["disabled"], metrics
+                                await page.mouse.click(nav["x"], nav["y"])
+                            else:
+                                raise AssertionError("Gallery choice not reachable by paging.")
+                            selected = await gallery_metrics("selected")
+                            assert any(b["choice"] == "enter_gallery" and b["selected"]
+                                       for b in selected["buttons"]), selected
+                            assert any(b["confirm"] and not b["disabled"]
+                                       for b in selected["buttons"]), selected
+                            # Resize, pagination and selection are presentation only.
                             readback = (await (await page.request.get(url)).json())["result"]["snapshot"]
                             assert readback == before, (readback, before)
-                        # Return to original viewport and confirm through the
-                        # ordinary UI; the existing route assertions follow.
                     finally:
-                        await page.set_viewport_size({"width": 390, "height": 844})
+                        if original:
+                            await page.set_viewport_size(original)
 
                 async def choose(name: str) -> None:
+                    if name == "enter_gallery":
+                        # The preceding multi-viewport regression has selected
+                        # this action without committing it. Confirm at the
+                        # restored viewport through a measured physical click.
+                        metrics = await gallery_metrics("confirm")
+                        assert any(b["choice"] == name and b["selected"]
+                                   for b in metrics["buttons"]), metrics
+                        confirm = next((b for b in metrics["buttons"] if b["confirm"]), None)
+                        assert confirm and not confirm["disabled"], metrics
+                        await page.mouse.click(confirm["x"], confirm["y"])
+                        await page.wait_for_timeout(550)
+                        return
                     for _ in range(3):
                         option = page.locator(f'[data-a20-choice="{name}"]')
                         if await option.count():
