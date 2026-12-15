@@ -178,6 +178,7 @@ test("G02 effect lifetime ends at 1900ms without dismissing the result",()=>{
 
 
 
+
 // RB07 #56: a persisted terminal result must present its last body action
 // before the ending. This isolates draw dispatch, not the engine or pixels.
 function probeTerminalAction(source, intervention, raider, key, cue, terminal, replay=false) {
@@ -236,4 +237,5 @@ for(const [intervention,raider,key,cue,frames] of [
     assert.ok(replay.samples.every(s=>s.frame===null),"Replay repeated transient action");
   });
 }
+
 
