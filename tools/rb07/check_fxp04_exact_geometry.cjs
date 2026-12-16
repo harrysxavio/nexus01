@@ -12,8 +12,10 @@ let src=read("tools/nexus-studio/static/a20-hit-response.js");
 if(process.argv.includes("--preview-fix")){
  const old="if(!t||!enemy||JSON.stringify(clip.pivot)";
  const next='if(!t||!enemy||JSON.stringify(t.source)!=="[192,0,192,224]"||JSON.stringify(t.dest)!=="[8,54,192,224]"||enemy.source[2]!==224||enemy.source[3]!==192||enemy.dest[2]!==224||enemy.dest[3]!==192||JSON.stringify(fx.pivot)!=="[96,56]"||a.cameraC?.available!==true||!a.cameraC?.url||JSON.stringify(clip.pivot)';
- if(src.split(old).length!==2)throw Error("Rebase candidate to new FXP04 code");
- src=src.replace(old,next);
+ // The exact guard may already have landed via RB04; do not apply it twice.
+ if(src.includes(next)){ /* Already integrated: exercise the real helper unchanged. */ }
+ else if(src.split(old).length===2)src=src.replace(old,next);
+ else throw Error("Rebase candidate to new FXP04 code");
 }
 const hit=load(src);
 if(!hit.strikeMotionFrame)throw Error("Use source checkout containing FXP04 #328");
