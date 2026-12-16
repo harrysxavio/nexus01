@@ -145,7 +145,50 @@
     const make=()=>{const c=create();c.width=410;c.height=502;return c;};
     return {front:make(),mask:make()};
   }
-  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers };
+  // RB04: telegraph of the server-confirmed next threat, not a success/attack cue.
+  // Common center HUD lane (between the quest meters); no anatomical anchor.
+  const THREAT_SHA="009a32f807d9306ab20de1637c543fb6325959b46eb22b9a041e45b009554084";
+  const THREAT_PHASES=["A20.S04","A20.S05","A20.S06","A20.S07","A20.S08"];
+  const THREAT_NAMES=["embestida","barrido de hilos","zarpazo lateral","golpe a la columna","embestida final"];
+  function threatFrame(result, open, session, clock, now, reduced=false) {
+    const s=result?.snapshot,p=result?.presentation;
+    if(open!==true||!session||!clock||!Number.isFinite(now)||!["ok","replay"].includes(result?.status)||
+      !result?.trace?.includes("readback_ok")||s?.campaign_write!==false||s?.finished!==false||
+      !Number.isInteger(s?.revision)||s.revision<0||!Array.isArray(p?.choices)||!p.choices.includes("OBSERVE"))return null;
+    const quest=s.experience==="a20_full_quest",lab=s.experience==="a20_battle_lab",battle=quest?s.battle:s;
+    if((!quest&&!lab)||(quest&&(s.stage!=="COMBAT"||s.location!=="C"||p.stage!=="COMBAT"||p.scene_id!==s.scene_id))||
+      (lab&&(s.stage!=="PRE_DECISION"||p.mode!=="a20_battle_lab")))return null;
+    const pulse=battle?.pulse;
+    if(!Number.isInteger(pulse)||pulse<1||pulse>5||battle.finished!==false||!(battle.hilandera_condition>0)||
+      battle.scene_id!==THREAT_PHASES[pulse-1]||s.scene_id!==battle.scene_id||
+      (lab&&(p.phase?.scene!==battle.scene_id||p.phase?.enemy_attack!==THREAT_NAMES[pulse-1])))return null;
+    const key=JSON.stringify([session,s.experience,s.revision,pulse]);
+    // A fresh decision starts once, after result presentation. Recovery shows a
+    // static reminder, never a replay of the previous attack or a countdown.
+    if(clock.key!==key){clock.key=key;clock.started=now;clock.static=reduced||result.status!=="ok"||!result.trace.includes("commit_ok");}
+    const elapsed=Math.max(0,now-clock.started);
+    const frame=reduced||clock.static||elapsed>=1200?5:Math.floor(elapsed/100);
+    return {frame,threat:THREAT_NAMES[pulse-1],pulse};
+  }
+  function paintThreatMarker(ctx, image, meta, marker){
+    if(!marker||!image||meta?.sha256!==THREAT_SHA||(image.naturalWidth||image.width)!==320||(image.naturalHeight||image.height)!==144||
+      !Number.isInteger(marker.frame)||marker.frame<0||marker.frame>=12)return false;
+    ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.imageSmoothingEnabled=false;
+    ctx.beginPath();ctx.rect(188,52,34,26);ctx.clip();
+    // Dark backing is confined to the existing meter gap; preserve contrast.
+    ctx.fillStyle="#071015";ctx.fillRect(188,52,34,26);
+    ctx.drawImage(image,(marker.frame%4)*80,Math.floor(marker.frame/4)*48,80,48,185,52,40,24);ctx.restore();
+    return true;
+  }
+  // One fresh presentation gate for both experiences. Readback/replay is not an attack.
+  function freshCombat(result){
+    const e=result?.event,s=result?.snapshot,b=e?.battle_event||e;
+    return result?.status==="ok"&&result?.trace?.includes("commit_ok")&&result?.trace?.includes("readback_ok")&&e?.persisted===true&&e?.storage_receipt_valid===true&&e?.campaign_write===false&&Number.isInteger(e?.revision)&&e.revision===s?.revision&&!!b&&((s?.experience==="a20_full_quest"&&!!e.battle_event)||(s?.experience==="a20_battle_lab"&&!e.battle_event))||false;
+  }
+  // Only describes currently authorized A20 actions. Eligibility remains server-owned.
+  function guideCost(action){return action==="G01"?1:action==="HEAL"?2:null;}
+  function guideActionLabel(action,label){const cost=guideCost(action);return cost===null?label:label+" · "+cost+" reserva"+(cost===1?"":"s");}
+  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();
