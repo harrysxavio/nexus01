@@ -2188,12 +2188,17 @@
       "title": "Tovan — sonrisa cordial, retrato transparente v001",
       "revision": "v001",
       "classification": "confirmed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "candidate",
+        "state": "not_applicable",
         "scope": "art",
-        "authority": "propietario",
-        "evidence": []
+        "authority": "RB01: retirado de revisión ordinaria por solicitud de corrección #98; no se inventa decisión de rechazo.",
+        "evidence": [
+          {
+            "kind": "private_review_event",
+            "locator": "Studio request #98 / GitHub issue #276"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -2304,6 +2309,10 @@
         {
           "kind": "repo_manifest",
           "locator": "design/studio/resource-dimension-contract-v001.json"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #98 / GitHub issue #276"
         }
       ],
       "acceptance_criteria": [
@@ -2333,9 +2342,13 @@
           ]
         },
         "perceptual": {
-          "state": "pass",
-          "scope": "RB01 static comparative review at 128 and 176: open smile is distinguishable from neutral; eye compression and mouth jointly convey a cordial/amused smile. Some stylized angularity of hand-painted mouth remains; not a broad laugh or unambiguous intense happiness. Owner interpretation, in-scene cues and temporal transition NOT_VERIFIED.",
+          "state": "fail",
+          "scope": "Owner correction #98 exact SHA: la boca es muy pintada, parece joker, no se ve serio e imponente. Prior static PASS superseded for this presentation; identity remains independently recorded. Not a formal owner decision.",
           "evidence": [
+            {
+              "kind": "private_review_event",
+              "locator": "Studio request #98 / GitHub issue #276"
+            },
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-warm-smile-qa-410x502-v001.png"
@@ -2354,14 +2367,215 @@
       },
       "production": {
         "blocked": true,
-        "blocker": "Candidate pending exact owner art decision, cue mapping and scene validation; no runtime promotion.",
+        "blocker": "Solicitud #98, conservar evidencia histórica; no activar ni solicitar aprobación ordinaria.",
         "exported": true,
         "integrated": false
       },
       "notes": [
         "New localized raster expression after prior full-frame generative surprise failed Visual Lock; three intensities and two palette passes evaluated. Selected least eye compression (0.32), open mouth with darker outline and restrained interior shading. No equipment or silhouette change.",
         "Reproducible eye edit: inverse nearest-neighbor displacement y'=round(y+(y-cy)*0.32*max(1-r²,0)^2), two elliptic supports (640,429,60,55),(777,429,40,50). Mouth locally painted on 3-px raster in region [644,500,788,568]; outer polygon [(648,511),(658,516),(675,524),(695,529),(721,528),(740,522),(753,518),(767,525),(782,510),(779,527),(768,541),(750,547),(728,550),(704,550),(682,545),(664,539),(652,525)]; dark contour RGB (39,26,24), inner (66,39,38), muted inner highlight (128,72,64)/(151,89,78). No new fangs. Exact source expression retained for future editing. Common alpha mask reused.",
-        "Requests #61/#68 are general gameplay observations, not exact asset-correction targets; no fabricated correction_links. This candidate is not a replacement for rejected curiosity/determination or a new canonical master. No combat art claim."
+        "Requests #61/#68 are general gameplay observations, not exact asset-correction targets; no fabricated correction_links. This candidate is not a replacement for rejected curiosity/determination or a new canonical master. No combat art claim.",
+        "Correction #98 targets exact portrait-128 source revision v001/hash. Preserve its files; no automatic approval transfer."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:dialogue-serious:v002",
+      "resource_id": "RB01:Tovan:dialogue-serious",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Tovan — mirada seria y firme v002 · corrección #98",
+      "revision": "v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-serious-alpha-128-v002.png",
+          "sha256": "0ca8f72814c38c274902317ac36b03ac3a92def320c84b9cd9636efda3dd1b40",
+          "bytes": 30454,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "derived_from": [
+            "alpha-source"
+          ],
+          "asset_id": "rb11:portrait:tovan-dialogue-serious-v002",
+          "version": "v002"
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-serious-alpha-source-v002.png",
+          "sha256": "a5d8b33f89dc19c81d510084a4f8c3037d35d40fcdabab1b9af5cf7a2a7d48bd",
+          "bytes": 1522994,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "expression-source"
+          ]
+        },
+        {
+          "artifact_id": "expression-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-portrait-serious-source-v002.png",
+          "sha256": "41822aa1cd1d18f5019f0f9b1763085e1f1f9291957517de045de346f7d4e8fc",
+          "bytes": 1829772,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "derived_from": [
+            "Tovan:neutral-master:PR53"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-serious-qa-410x502-v002.png",
+          "sha256": "9dd995fcf7a46a2a7fb7e470ebaace60913d960a17963c5b2bafa8133f515243",
+          "bytes": 84908,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "alpha-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "rb11:portrait:tovan-neutral-master",
+          "revision": "PR #53",
+          "relation": "Exact source SHA256 06a5e7b35bf7b084d637d73523e32a97e549d1a2c0555cd4f7b9c210ff146ad2; no modified master."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Exact common alpha SHA256 da1d5c8b1776d55e160920dca9471ccc742eec29e1380d60b80c9cf7519e8e3f."
+        },
+        {
+          "resource_id": "RB01:Tovan:dialogue-warm-smile",
+          "revision": "v001",
+          "relation": "Correction target only; previous smile NOT used as drawing source."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #98 / GitHub issue #276"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "258"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "272"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "correction_links": [
+        {
+          "correction_id": 98,
+          "source": {
+            "asset_id": "rb11:portrait:tovan-dialogue-warm-smile-v001",
+            "revision": "v001",
+            "sha256": "ed1d173f39eff14a87f890f6173128bc6ac11e5247655da4152567339da0b7f6",
+            "path": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-dialogue-warm-smile-alpha-128-v001.png"
+          },
+          "target_artifact_id": "portrait-128",
+          "evidence_artifact_ids": [
+            "comparison"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "acceptance_criteria": [
+        "Owner #98: mouth closed, no painted lip or exaggerated grin; serious and firm expression. Compare against exact neutral and reported v001 at same scale. This is not a cheerful smile; use only in existing serious/firm narrative cues authorized by RB03, no automatic substitution of cheerful cues.",
+        "One exact decision target portrait-128, preserve previous correction/decision ledger and master. Neutral fallback until decision and scene validation. Separate calm-focus #272 remains independent, not replaced or automatically approved.",
+        "RB11 verify receipt and correction link #98 exact source/revision/hash and candidate target hash; test 410×502 actual scene before activation."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact local neutral and alpha hashes checked; 18,611/1,572,516 RGB pixels changed (98.81648% unchanged), bbox [596,341,830,552), no change outside opaque mask. Source colors sampled only, no new paint; common alpha bit-exact, LANCZOS 128. 4/4 Drive SHA/size/folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-serious-qa-410x502-v002.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "pass",
+          "scope": "Whole and facial equal-scale comparison: localized original-pixel sampling on eyebrows, eyelids, corners of the existing closed mouth; no painted lips or changes to clothing, head silhouette, hair, ornaments, fur outside edit, framing or light. Static custodial review.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-serious-qa-410x502-v002.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "pass",
+          "scope": "Static RB01 inspection: three strengths compared; middle selected for firm serious gaze and closed original-texture mouth. More serious than v001 grin; small angularity from pixel sampling remains. Owner view of imposing quality, cue and actual scene NOT_VERIFIED.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/portraits/candidates/tovan-serious-qa-410x502-v002.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime change or new narrative cue. RB11/RB03 map only authorized context and verify exact correction link.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Owner review of correction #98 and real narrative context required; not integrated.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Reproducible compact elliptic inverse nearest-neighbor sampling: w=max(1-((x-cx)/rx)^2-((y-cy)/ry)^2,0)^2; sample x'=round(x-sum(dx*w*k)), y'=round(y-sum(dy*w*k)). Eye controls [(630,369,35,33,0,-8),(688,386,26,33,-2,19),(765,384,26,32,1,16),(807,372,26,31,0,-7),(640,408,49,24,0,12),(772,413,33,24,0,10)], mouth [(650,514,34,28,0,15),(782,513,27,28,0,13),(704,535,48,20,0,-4)]. Middle trial k_eye=1.15,k_mouth=1.15. No redraw or palette changes. Diagnostic PNG is not runtime screenshot.",
+        "Correction_link exact source and target; historical v001 retained as evidence, not owner rejection. No combat pose or approval claimed."
       ]
     },
     {
