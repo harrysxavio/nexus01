@@ -29,7 +29,7 @@ function run(mode,ms,opts={}){
  function canvas(id){const ctx=new Proxy({drawImage:(im,...args)=>calls.push({dest:id,id:im?.id,args}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});return {id,dataset:{},getContext:()=>ctx}}
  const can=canvas('main'),w={NexusA20Timing:timing,RB04HitResponse:hit,addEventListener(){},removeEventListener(){}},ex=mode==='quest'?'window.NexusA20Quest={render,stop};':'window.NexusA20Battle={render,stop};',code=sources[mode==='quest'?2:3];
  new Function('window','performance','matchMedia','localStorage','setTimeout','clearTimeout','setInterval','clearInterval','document',code.replace(ex,ex+'\nwindow.__qa={state,draw};'))(w,{now:()=>1000+ms},()=>({matches:!!opts.reduced}),{getItem:()=>null,setItem:()=>{}},()=>0,()=>{},()=>0,()=>{},{createElement:()=>canvas('buf'+idx++),querySelector:()=>null});
- const st=w.__qa.state,ims={...images};if(opts.missing)delete ims.fxStrikeMotion;
+ const st=w.__qa.state,ims={...images};if(opts.missing)delete ims.fxStrikeMotion;if(opts.noCamera)delete ims.cameraC;if(opts.badCamera)ims.cameraC={...ims.cameraC,naturalWidth:409};
  Object.assign(st,{manifest,result:r,snapshot:r.snapshot,session:'test',mode:opts.decision?'decision':'result',step:opts.decision?'decision':'result',showResult:!opts.decision,frame:0,epoch:0,resultAt:1000,effectStartedAt:1000,healOffset:opts.heal?1900:0,resultDuration:3360,healDuration:3360,ctx:{isCurrent:()=>true}});
  st.images=mode==='quest'?ims:new Map(Object.entries(ims).map(([k,v])=>[k,{value:v}]));
  if(mode==='quest')w.__qa.draw(can);else w.__qa.draw(can,0);
@@ -38,7 +38,7 @@ function run(mode,ms,opts={}){
 for(const mode of ['quest','battle']){
  for(const [ms,active] of [[259,false],[260,true],[380,true],[739,true],[740,false]])eq(run(mode,ms).active,String(active),mode+' time');
  let zero=run(mode,380,{damage:0});eq(zero.active,'true','motion without damage');eq(zero.receiver.includes('hilandera'),false,'no false damage');
- eq(run(mode,380,{decision:true}).active,'false','decision');eq(run(mode,380,{reduced:true}).active,'false','reduced');eq(run(mode,380,{missing:true}).active,'false','missing');
+ eq(run(mode,380,{decision:true}).active,'false','decision');eq(run(mode,380,{reduced:true}).active,'false','reduced');eq(run(mode,380,{missing:true}).active,'false','missing');eq(run(mode,380,{noCamera:true}).active,'false','missing decoded camera');eq(run(mode,380,{badCamera:true}).active,'false','wrong decoded camera size');
  eq(run(mode,380,{change:r=>r.status='replay'}).active,'false','replay');eq(run(mode,2280,{heal:true}).active,'true','body clock after heal');
 }
 const library=Object.values(manifest.assets).filter(a=>a.physical_library);
