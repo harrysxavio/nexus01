@@ -1503,6 +1503,195 @@
         "Ensayos de corte recto descartados por costura visible; seleccionado recorrido adaptativo de menor diferencia color/alfa, sin alterar cabeza, manos ni brazos de RB01. No se sustituye v001.",
         "Contexto diagnóstico sin HUD ni oclusión certificada; comparativa adicional incluye esquiva #274 y S01/S02 #268/#281 en registro nominal, no secuencias. El GIF alterna dos estados para comparar, NO es clip jugable."
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:defend-material-key:v003",
+      "resource_id": "RB08:Tovan:defend-material-key",
+      "discipline": "RB08",
+      "category": "character",
+      "title": "Tovan — defensa v003, revisión localizada del material de brazales",
+      "revision": "v003",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-key-v003.png",
+          "sha256": "2e48fb9755d3b0afef19a5536694301bc3bc163172734a3a26f8c70a89fa2cfa",
+          "bytes": 11184,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-context-v003.png",
+          "sha256": "84576173eba06b4a4b9921d34d40fd22a1e597d73113322a306d7657118f8e93",
+          "bytes": 415019,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "detail",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png",
+          "sha256": "2f44544797d1f5385950b2a1ffd8d54765f5a08caffd5d679d03864331569efe",
+          "bytes": 43197,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            2304,
+            920
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-review-v003.png",
+          "sha256": "015912db9e8d57df01e664f352258c7a8773f6a0027d2b8f71c9283a0caca862",
+          "bytes": 447537,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            534
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/defense-material-manifest-v003.json",
+          "sha256": "ab4b60b37d948da11b6e3842619f09b146e91d958d73222999f899cc24493ecd",
+          "bytes": 2659,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/build_defense_material_v003.py",
+          "sha256": "c7a9f7b825aa6aa5164ee7353bfde35a42e1ade1d25a4359c514fbc28b332b28",
+          "bytes": 4789,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB08:Tovan:defend-support-key",
+          "revision": "v002",
+          "relation": "PR286, SHA dcd4f065156e893b290c44caf74189b648d52fa736b2c9d4963d20e09e2bad7b, conservado."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "base-v014.png SHA c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122, donante de textura original."
+        }
+      ],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "286"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #78/#56/#100; issue #237, dictamen custodial RB01 posterior a PR286"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB01: confirmar textura de cuero y unión de muñeca; aún falta corregir contorno de puño, articulación y claves intermedias; no promover esta revisión parcial.",
+        "Conservar 96×112, pivote48,108, apoyo original y silueta de v002; ninguna modificación del maestro.",
+        "No convertir esta evidencia en animación jugable; no aprobar por coincidencia de píxeles."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "6/6 Drive relectura exacta y SHA; 4 fuentes exactas; 120 píxeles modificados exclusivamente en zonas de brazal y muñeca, alfa idéntica, filas0–28 y60–111 exactas a v002; filas90+ exactas a base. Escala2, pivot48,108.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/defense-material-manifest-v003.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Material más texturizado en comparación estática; pendiente dictamen RB01 del conjunto y puños.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/defense-material-manifest-v003.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Se descartaron tres pruebas de sustitución del puño por costura de muñeca visible. No se secuencia; falta anatomía y transición.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/defense-material-manifest-v003.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Retoque parcial, contorno de puños y articulación/clave intermedia pendientes."
+      },
+      "notes": [
+        "No reemplaza v002 ni #271; versiones y originales intactos. 120 cambios, 69/45 en paneles y 6 en muñeca. Solo texels originales, no nuevo color ni forma global. Pruebas de puño rechazadas no publicadas.",
+        "QA estática 410×502, detalle 8x; sin atlas, sin GIF jugable, sin runtime. No cierre #78/#56/#100."
+      ]
     }
   ]
 }
