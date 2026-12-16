@@ -66,8 +66,8 @@
       ]
     },
     "walk": {
-      "path": "design/characters/ursak/bambu/tovan/sprites/walk-v014.png",
-      "sha256": "6c4c397ba976ae1c73471349cedc4f1a3334ea7aacb53569b721ef0b58baf860",
+      "path": "design/characters/ursak/bambu/tovan/qa/walk-clean-v015/walk-clean-v015-atlas.png",
+      "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
       "dimensions": [
         1152,
         112
@@ -144,8 +144,8 @@
       ]
     },
     "rest": {
-      "path": "design/characters/ursak/bambu/tovan/sprites/rest-v016.png",
-      "sha256": "b0714b50aa629c264b90b65b422729e46298d9f96e3ff853be763d2b46555ead",
+      "path": "design/characters/ursak/bambu/tovan/qa/rest-fixed-support-v017/rest-fixed-support-v017-atlas.png",
+      "sha256": "8d3056785e3c69c6174ddbb49a32874eff80c0807ea2b4465d01f95bd5826e8c",
       "dimensions": [
         384,
         112
