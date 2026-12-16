@@ -2510,6 +2510,146 @@
         "Localized source-guided face editing only; not generated face pasted on portrait. Existing neutral preserved, no rejected source reused.",
         "Offline context mockup uses existing Posada background and exact s03a narrative text; not actual Studio capture, no narrative or UI changes."
       ]
+    },
+    {
+      "record_id": "RB05-055:entry-silk-s01-qa:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "test",
+      "title": "Hilandera — capa de seda S01, propuesta de anclaje (QA)",
+      "revision": "entry-silk-s01-qa-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_HILANDERA_SILK_S01_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "silk-layer",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-silk-s01-layer-v001.png",
+          "sha256": "663c02f2d9bf134fccc63e2a50430eedc93951e787b948125b5bfda2ac7aff38",
+          "bytes": 1048,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-suspension-s01-v001.png",
+            "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-silk-s01-context-v001.png",
+          "sha256": "e1a4f5389810e5e4c18174cac121bbced8d581e4797e10fb00f89a7e11ddf112",
+          "bytes": 416886,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-suspension-s01-v001.png",
+            "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "entry-suspension-s01-v001",
+          "relation": "Candidate S01 exact SHA; not accepted anatomy; layer behind opaque sprite, no body edits"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_HILANDERA_SILK_S01_V001.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/251",
+          "section": "Request #90, missing silk attachment"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "286"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Review proposed web root and occluded attachment with RB07/RB08, at native scale and in correct camera. Never interpret nominal screen coordinates as proven spinneret or physical constraint.",
+        "Keep silk independent of actor pixels; no runtime activation, animation or owner approval target until S01/S02, extension and attachment gates pass."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_SILK_S01_V001.md"
+            }
+          ],
+          "scope": "2 PNG 410x502 decoded; remote re-download SHA/bytes exact; pinned camera, S01 and T01 SHA exact; 105 nonzero-alpha silk pixels, 61 visible and 44 occluded; zero opaque creature pixels changed; zero Tovan overlap."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_SILK_S01_V001.md"
+            }
+          ],
+          "scope": "Actor appearance unchanged exactly; silk style and anatomical attachment still need specialist acceptance."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_SILK_S01_V001.md"
+            }
+          ],
+          "scope": "Offline nominal composition inspected; fine visible thread joins existing web visually, but geometry not anatomically certified."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Static QA layer only. No approved attachment, valid body sequence, timing, release cue or runtime."
+      },
+      "notes": [
+        "Nominal projection root (322,73), hidden endpoint (322,124). Do not attach to top of abdomen as proven spinneret. No changes to existing actors, camera, source PNGs or runtime.",
+        "Maela #295 four PNG separately re-downloaded and SHA/bytes checked, no new portrait produced. Studio projection 0fbbd21f still lacks previews for S02 and Maela; no receipt claim."
+      ]
     }
   ]
 }
