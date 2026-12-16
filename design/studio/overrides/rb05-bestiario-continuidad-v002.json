@@ -2650,6 +2650,454 @@
         "Nominal projection root (322,73), hidden endpoint (322,124). Do not attach to top of abdomen as proven spinneret. No changes to existing actors, camera, source PNGs or runtime.",
         "Maela #295 four PNG separately re-downloaded and SHA/bytes checked, no new portrait produced. Studio projection 0fbbd21f still lacks previews for S02 and Maela; no receipt claim."
       ]
+    },
+    {
+      "record_id": "RB05-049:reveal:v001",
+      "resource_id": "RB05-049",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Centinela de las Cenizas — revelación estática candidata",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source-rgba",
+          "role": "original",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-reveal-v001-source-rgba.png",
+          "bytes": 171094,
+          "sha256": "61307305bbf04e49c2eab15c83237f790282d71f58cb907e6c1c840dfa08f94c",
+          "dimensions": [
+            222,
+            497
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "centinela-source-rgba-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "master",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-reveal-v001-master.png",
+          "bytes": 596248,
+          "sha256": "d7ee7833cb35ebd6244070947e1ab30e4ebac4feff9a866c813afd941e3167fd",
+          "dimensions": [
+            820,
+            1004
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "source-rgba"
+          ]
+        },
+        {
+          "artifact_id": "watch-410x502",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/centinela-cenizas-qa/centinela-reveal-v001-watch-410x502.png",
+          "bytes": 206895,
+          "sha256": "3bec440151d5095f45c528208449263583ef68c366896550f6631caaf0b10d7d",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "master"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-049",
+          "revision": null,
+          "relation": "Source design and exact prior approval retained; new reveal does not inherit approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "34",
+          "section": "Prior approved source/pose only"
+        }
+      ],
+      "acceptance_criteria": [
+        "Owner and custodian review composition, silhouette, anatomy, contour and readability at 410×502.",
+        "Do not treat atmospheric background as canonical location, attack or new lore; no animation or runtime activation."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local PNG decode, dimensions, SHA256 and Drive metadata byte/SHA readback verified."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Extracted from existing master and checked against approved pose; candidate contour/composition requires acceptance."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local native-size visual review; owner acceptance pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "New art candidate; receipt and owner approval pending. Static presentation only."
+      },
+      "notes": [
+        "Source centinela-source-rgba-v001.png; SHA256 7544b01ce121eac95b87442e6f88f7bd0cd681ca80e8f8fdadab4a1489f7a493.",
+        "Neutral atmosphere generated separately; body colors from source; no new equipment, action, lore or environment."
+      ]
+    },
+    {
+      "record_id": "RB05-060:reveal:v001",
+      "resource_id": "RB05-060",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Capitán del Cordón Rojo — revelación estática candidata",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source-rgba",
+          "role": "original",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-reveal-v001-source-rgba.png",
+          "bytes": 215799,
+          "sha256": "7c1c4f19ef98c078ba71b8f33723eddb678c5b9d221ab48eb8ed9ea298fb1437",
+          "dimensions": [
+            229,
+            539
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "capitan-cordon-rojo-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "master",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-reveal-v001-master.png",
+          "bytes": 612460,
+          "sha256": "fd895ac8a0370c964b80ef0982c3f2190b831fd48d410eb5041df9dcda81f6a3",
+          "dimensions": [
+            820,
+            1004
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "source-rgba"
+          ]
+        },
+        {
+          "artifact_id": "watch-410x502",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/capitan-cordon-rojo-qa/capitan-reveal-v001-watch-410x502.png",
+          "bytes": 207744,
+          "sha256": "71adf11f295edc5dd324bd1fff66d4da8548ab6cf320f98f2ad79175cb3b0495",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "master"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-060",
+          "revision": "sprite-first-base-v001",
+          "relation": "Source design and exact prior approval retained; new reveal does not inherit approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "16",
+          "section": "Prior approved source/pose only"
+        }
+      ],
+      "acceptance_criteria": [
+        "Owner and custodian review composition, silhouette, anatomy, contour and readability at 410×502.",
+        "Do not treat atmospheric background as canonical location, attack or new lore; no animation or runtime activation."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local PNG decode, dimensions, SHA256 and Drive metadata byte/SHA readback verified."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Extracted from existing master and checked against approved pose; candidate contour/composition requires acceptance."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local native-size visual review; owner acceptance pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "New art candidate; receipt and owner approval pending. Static presentation only."
+      },
+      "notes": [
+        "Source capitan-cordon-rojo-turnaround-360.png; SHA256 b98deb7d39f77306005ce9a3455a78296a686927b42a395e6134537db9a5a5e0.",
+        "Neutral atmosphere generated separately; body colors from source; no new equipment, action, lore or environment."
+      ]
+    },
+    {
+      "record_id": "RB05-032:reveal:v001",
+      "resource_id": "RB05-032",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Acechador de Ceniza — revelación estática candidata",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "RB05/RB10/propietario",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source-rgba",
+          "role": "original",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-reveal-v001-source-rgba.png",
+          "bytes": 82556,
+          "sha256": "36b5fc08064dd96ba591c32e3fb7d1c0968695c6f5d0b2975001ccb4f20ee708",
+          "dimensions": [
+            230,
+            211
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "acechadores-ceniza-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "master",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-reveal-v001-master.png",
+          "bytes": 601065,
+          "sha256": "568e0a34e2e93b100612b2c2a7e50802dd5ea1544bbc7664d41a384973b2d29a",
+          "dimensions": [
+            820,
+            1004
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "source-rgba"
+          ]
+        },
+        {
+          "artifact_id": "watch-410x502",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/enemies/acechadores-ceniza-qa/acechador-reveal-v001-watch-410x502.png",
+          "bytes": 225021,
+          "sha256": "4095ff4f955ccaddcf4fdc90982f2aa106fa4f93cd0b7c1cbb21b950dfaf3a16",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "master"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-032",
+          "revision": "sprite-first-base-v002",
+          "relation": "Source design and exact prior approval retained; new reveal does not inherit approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+        },
+        {
+          "kind": "owner_decision",
+          "locator": "18",
+          "section": "Prior approved source/pose only"
+        }
+      ],
+      "acceptance_criteria": [
+        "Owner and custodian review composition, silhouette, anatomy, contour and readability at 410×502.",
+        "Do not treat atmospheric background as canonical location, attack or new lore; no animation or runtime activation."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local PNG decode, dimensions, SHA256 and Drive metadata byte/SHA readback verified."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Extracted from existing master and checked against approved pose; candidate contour/composition requires acceptance."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_REVELACIONES_LOTE_V001.md"
+            }
+          ],
+          "scope": "Local native-size visual review; owner acceptance pending."
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "New art candidate; receipt and owner approval pending. Static presentation only."
+      },
+      "notes": [
+        "Source acechadores-ceniza-turnaround-360.png; SHA256 465530328c471cb7e992c14c1b5e068dfde3eb5e229800a8480c43b8b6ca3ea7.",
+        "Neutral atmosphere generated separately; body colors from source; no new equipment, action, lore or environment.",
+        "Removed 213 alpha pixels from small ground remnants below claws; remaining actor colors unchanged."
+      ]
     }
   ]
 }
