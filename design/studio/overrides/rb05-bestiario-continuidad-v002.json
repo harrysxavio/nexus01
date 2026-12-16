@@ -3511,6 +3511,275 @@
       "notes": [
         "2px reserve issue from RB07 remains; nominal coordinates unchanged."
       ]
+    },
+    {
+      "record_id": "RB05-008:reveal:v001",
+      "resource_id": "RB05-008",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Bestia bajo las raíces — revelación cinematográfica candidata",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "reveal-master",
+          "role": "master",
+          "store": "drive",
+          "path": "design/enemies/bestia-raices-reveal-v001-master.png",
+          "sha256": "5293f17f2a3739189f0117c6ca39b2c18a9b4c6453ddca4875959a65ba6e6ad4",
+          "bytes": 3088934,
+          "dimensions": [
+            1133,
+            1388
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/bestia-raices-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "reveal-watch",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/bestia-raices-reveal-v001-watch-410x502.png",
+          "sha256": "e861740cfe28900a0e82ea5034971db56196e998519ae71e48e16991ea42c127",
+          "bytes": 466131,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/bestia-raices-reveal-v001-comparativa.png",
+          "sha256": "931ff27b0f8e532e4902d608c657eefbc90ca199e59bb15a14dce0f871cfd363",
+          "bytes": 670779,
+          "dimensions": [
+            900,
+            552
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master",
+            "reveal-watch",
+            "design/enemies/bestia-raices-turnaround-360.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-008",
+          "revision": null,
+          "relation": "Exact approved turnaround documented in inventory, SHA 18b0682ccb9ad58c70154de106f66a68d6be09bbb9349e51a4d9a4b8372499b2"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A02-bestia-raices.md",
+          "section": "Escena 01"
+        }
+      ],
+      "acceptance_criteria": [
+        "Validate plate shape, horn scale, muzzle, rings, dorsal lichens and anatomy against approved source; check trapped foreleg and defensive, not hostile, reading.",
+        "Watch composition readable without embedded text or UI; do not confirm species origin or change narrative."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "3/3 local decode, dimensions, SHA256 and Drive metadata SHA/bytes/folder match.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Distinct original illustration retains broad quadruped, root body, cyan ring and veins, skull-like muzzle, moss/fungi. Dorsal spines larger/lighter, muzzle and plate shapes differ and warm lighting changes appearance; requires independent art review.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static 410x502 checked; trapped leg and roar visible. No runtime or owner review.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Independent Visual Lock and owner exact decision, receipt and runtime context pending."
+      },
+      "notes": [
+        "Cinematic candidate, not a new turnaround or creature design. Do not infer technological origin. No pre-reveal generated."
+      ]
+    },
+    {
+      "record_id": "RB05-055:lateral-custody-qa:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "test",
+      "title": "Hilandera — revisión custodial lateral v001/v002",
+      "revision": "lateral-custody-qa-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "reference",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/rb05-hilandera-lateral-gate-v001.png",
+          "sha256": "b2a814c1b084df4708ead0a4f7bea9dbce76098c5fffc38cd04d36bca45c4a2a",
+          "bytes": 78932,
+          "dimensions": [
+            960,
+            596
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "hilandera-k0-v003.png",
+            "hilandera-lateral-anticipation-key-v001.png",
+            "hilandera-lateral-light-key-v002.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "lateral-anticipation-v001",
+          "relation": "RB08 #321 exact pose b62a756e6352b963778bbc4aadfcc2a042a8ce4b051320059a933f022e43db0f"
+        },
+        {
+          "resource_id": "RB05-055",
+          "revision": "lateral-light-v002",
+          "relation": "RB08 #332 exact pose d93f5f071719bf091b3170ee47c8f3fe445ab3ca44faa92907a1a845bb214cb0"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "321"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        }
+      ],
+      "acceptance_criteria": [
+        "Use QA evidence only; RB08 correct proximal root and occlusion, verify remaining leg support; RB07 confirm spatial reserve and context. No new key or owner target."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact PNG source hashes measured after Drive readback, 2788 changes K0→v001, 1163 v001→v002, zero differences K0→v002 in x>=80, alpha v001/v002 exact, bbox [13,20,201,174), screen left x195; comparison 960x596 metadata SHA exact.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Identity of preserved body favorable. Proximal raised limb overlaps without clear plate hinge; posterior support is partially obscured, highlight flattens local segmentation. Full anatomical gate remains closed.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "1x and 3x static review; raised leg distinct; no validated motion.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": false,
+        "integrated": false,
+        "blocker": "Diagnostic only. No sequencing until root/occlusion and spatial reserve accepted."
+      },
+      "notes": [
+        "RB08 owns source candidate. No editing, duplicate or approval."
+      ]
     }
   ]
 }
