@@ -24,7 +24,7 @@ function applyQuestWatch(q,css){
  edit('canvas.dataset.portraitReplacesBody=String(!!portraitLayout?.actors?.some','canvas.dataset.portraitReplacesBody=String(!nativeCombat&&!!portraitLayout?.actors?.some',"Body stays visible");
  // Hint is noninteractive; the canvas already has keyboard activation.
  edit('${parts.length>1&&!state.showResult?`<small>${state.page+1} / ${parts.length}</small>`:""}','${parts.length>1&&!state.showResult?`<small>${state.page+1} / ${parts.length}${combatReadPending?" · Toca para decidir":""}</small>`:combatReadPending?\'<small>Toca para decidir</small>\':""}',"Explicit final read hint");
- const sel='.a20-device[data-native-combat="true"]';
+ const sel='.a20-device[data-native-combat="true"][data-stage="COMBAT"][data-mode="decision"]';
  css+="\n/* RB07 native decision controls: separate authored reading from choice. */\n"+[
  sel+"{container-type:inline-size;border:0;outline:1px solid #b89a5e;outline-offset:-1px}",
  sel+" .a20-story-panel{position:absolute;left:5.853659%;right:5.853659%;top:57.768924%;bottom:4.780876%;padding:0;border:0;box-shadow:none;background:none;overflow:visible}",
