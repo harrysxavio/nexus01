@@ -1,0 +1,171 @@
+{
+  "base": "c367a33350d50499bc0c284421a21def1cb34a21",
+  "engine_blob": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f",
+  "timing_blob": "fb115a88cf18560de1ef53a8b21dc88b6cb4732f",
+  "method": "Real Python and SQLite against byte/length/FNV-checked engine excerpts. A01/Store from merged #318 evidence; fresh battle and quest excerpts matched pinned source. No complete checkout, authenticated portal HTTP, live session or hardware. Pure reducer enumeration is not thousands of persisted sessions.",
+  "additional_excerpts": [
+    {
+      "lines": "237–260",
+      "chars": 1474,
+      "fnv1a": "e5333cb1",
+      "sha256": "c740c090eaaef7e5826157da0d10c52fad8c311e98765703c78de4391fe8a656"
+    },
+    {
+      "lines": "469–620",
+      "chars": 8393,
+      "fnv1a": "337b4cce",
+      "sha256": "a6fee17799358b93e5dc4739abda5c10101521eecf2b8eadc662ae3b65dfac80"
+    },
+    {
+      "lines": "261–468",
+      "chars": 12132,
+      "fnv1a": "490f5109",
+      "sha256": "d2502807e96f1bf2f23ac5e85d708ed79201fde0a7fd25275dfb5b89644b0dc8"
+    }
+  ],
+  "published_blobs": {
+    "atomic": "88b785388f999a2a13a73c16bc7cd7f7e84940a0",
+    "combat": "4f9d56edc1d62f2c88b34ae79e1807d1dcc17fd0",
+    "parity": "13af7a6ac674cc364e4e85fdcdadce923702781f"
+  },
+  "atomic": {
+    "namespaces": [
+      "a01",
+      "a20_battle",
+      "a20_quest"
+    ],
+    "baseline_pass": 12,
+    "candidate_pass": 18,
+    "total": 18,
+    "per_namespace": {
+      "baseline": {
+        "snapshot_revision": 1,
+        "event_revision": 2,
+        "live_revision": 2,
+        "first_receipt_after_later_commit": "FAIL"
+      },
+      "candidate": {
+        "snapshot_revision": 1,
+        "event_revision": 1,
+        "live_revision": 2,
+        "first_receipt_after_later_commit": "PASS"
+      }
+    },
+    "both_commits_retained": true,
+    "isolated_same_type_sessions": true,
+    "corruption_rejected": true,
+    "scope": "Candidate exact bundle/readback replacements; no CLI wiring yet. Preserve #318 zero-revision creation/write guards. No Sanctuary changes. A historical receipt may prove an action, not claim current state; client must reconcile revision on conflict."
+  },
+  "combat": {
+    "transitions": 7093,
+    "terminal_histories": 5996,
+    "invariant_failures": 0,
+    "barrier": 964,
+    "heal": 639,
+    "observe_defend": 187,
+    "observe_strike": 911,
+    "counter": 17,
+    "enemy_families": {
+      "embestida": 5,
+      "barrido de hilos": 28,
+      "zarpazo lateral": 161,
+      "golpe a la columna": 903,
+      "embestida final": 4147
+    },
+    "legacy_zero_damage_narrative_conflict": 380,
+    "witnesses": [
+      {
+        "actions": [
+          "G01"
+        ],
+        "physical": "defend/counter",
+        "enemy": "embestida",
+        "damage_to_tovan": 0,
+        "damage_to_hilandera": 14,
+        "cost": 1
+      },
+      {
+        "actions": [
+          "ATTACK",
+          "DEFEND",
+          "DEFEND"
+        ],
+        "physical": "defend/counter",
+        "enemy": "zarpazo lateral",
+        "damage_to_tovan": 10,
+        "damage_to_hilandera": 12,
+        "cost": 0
+      },
+      {
+        "actions": [
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "EVADE"
+        ],
+        "physical": "evade",
+        "enemy": "golpe a la columna",
+        "damage_to_tovan": 0,
+        "cost": 0
+      },
+      {
+        "actions": [
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "HEAL"
+        ],
+        "physical": "strike",
+        "damage_to_hilandera": 11,
+        "cost": 2
+      },
+      {
+        "actions": [
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "OBSERVE"
+        ],
+        "physical": "defend",
+        "damage_to_tovan": 10,
+        "cost": 0
+      },
+      {
+        "actions": [
+          "ATTACK",
+          "ATTACK",
+          "ATTACK",
+          "EVADE",
+          "OBSERVE"
+        ],
+        "physical": "strike",
+        "damage_to_hilandera": 36,
+        "cost": 0
+      }
+    ],
+    "note": "Counts are path occurrences, not probabilities or unique art assets. Existing #316 combatResultSummary already addresses legacy narrative; six representative fixture receipts x two adaptors tested against real V8 helper, 12/12 PASS, replay and stale blank. Do not mutate persisted old narrative."
+  },
+  "parity": {
+    "combat_transitions": 14186,
+    "terminal_histories": 11992,
+    "ending_transitions": 41288,
+    "closed_routes": 15551,
+    "ending_families": {
+      "boss_defeated": 1502,
+      "escaped": 1806,
+      "driven_off": 5616,
+      "retreat": 3068
+    },
+    "failures": 0,
+    "scope": "Two prefixes, with/without Fen localized; all legal combat actions and every terminal continuation, no infinite story loops. Pure reducer; no visual rescue-path certification, not full persistence enumeration. Conditions, eligible actions, nested receipts and costs equal. No new facts during combat, a20_seen exactly once at closure; safe only on rescue choice."
+  },
+  "integration": [
+    "RB11 use lab_read_bundle in existing battle/quest/A01 init and resume; use snapshot and event from same tuple; attach event_id/revision from request on all responses; preserve trace and projection, no replay animations. Do not use historical selected receipt as current snapshot.",
+    "Combine #318 seed/receipt guards with this candidate; apply after exact anchor review; run check_lab_atomic.py --preview-fix then on integrated code without flag (18/18), existing Python/Chromium, two-tab tests including simultaneous next action after first commit. Preserve idempotency and stale action rejection.",
+    "Run check_battle_cues.py and check_quest_battle_parity.py at same engine revision; use witness paths in quest and lab for actual visual sprite coverage #104/#106, #105. Do not replace missing poses with rig/flash or invent new skill.",
+    "Verify selected session identity as well as revision in external inspector; no raw database path from client. #318 merged but not deployed at observed build #301.",
+    "Use existing #316 result summary in both fresh-result paths; no stale/legacy nominal damage presented as exact. Integrate #324/312/314/306 as applicable without duplicate patches. Update studio validation to actual deployed build."
+  ]
+}
