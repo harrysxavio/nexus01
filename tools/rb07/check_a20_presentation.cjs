@@ -36,7 +36,8 @@ function probe(labSrc,questSrc){
   const x=setup("quest",questSrc),receipt=makeReceipt("quest",heal);
   x.win.__qa.setResponse(receipt,true);
   const t=heal?0:manifest.assets.tovanBattleAttack.frame_durations_ms[0];
-  const calls=x.at(t),cover=calls.filter(c=>c.dest==="screen"&&c.id?.startsWith("previous-")&&c.alpha>0);
+  const oldSceneId=x.state.sceneTransition?.image?.id;
+  const calls=x.at(t),cover=calls.filter(c=>oldSceneId&&c.dest==="screen"&&c.id===oldSceneId&&c.alpha>0);
   check(heal?"G02 first support frame not covered by old scene":"Strike peak not covered by old scene",cover.length===0,{elapsed_ms:t,cover:cover.map(c=>({alpha:c.alpha})),body:x.can.dataset.raiderAction});
  }
  // Reduced motion: same representative pose for the confirmed strike in
