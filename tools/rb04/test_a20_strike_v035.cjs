@@ -46,4 +46,12 @@ eq(library.length,13,'13 nonmagical resources');eq(new Set(library.map(a=>a.phys
 for(const a of library){eq(a.frames,a.frame_durations_ms.length,'frame count');eq(a.duration_ms,a.frame_durations_ms.reduce((x,y)=>x+y,0),'timing');eq(a.dimensions,[a.cell[0]*a.grid[0],a.cell[1]*a.grid[1]],'atlas geometry');eq(a.physical_library.peak>=0&&a.physical_library.peak<a.frames,true,'valid preview');eq(/^[a-f0-9]{64}$/.test(a.sha256),true,'SHA');eq(!!a.physical_library.use,true,'context');}
 const app=sources[4],part=app.slice(app.indexOf('  function physicalEffectBook(){'),app.indexOf('  function bindPhysicalEffectBook(){'));const html=new Function('effectsLab','esc',part+'\nreturn physicalEffectBook();')({mvp:manifest},String);
 eq((html.match(/<option value=/g)||[]).length,13,'book exposes all');eq(html.includes('no concede poderes'),true,'library not skill');
+const selection=receipt('quest',2);selection.event.action='ATTACK';
+eq(timing.confirmedSelection(selection,{revision:2},true),true,'fresh selection');
+eq(timing.confirmedSelection(selection,{revision:3},true),false,'same revision');
+eq(timing.confirmedSelection(selection,{revision:2},false),false,'resume');
+eq(timing.confirmedSelection(selection,{revision:2},true,true),false,'reduced selection');
+for(const mutate of [r=>r.status='replay',r=>r.trace=[],r=>r.event.revision=2,r=>r.event.campaign_write=true,r=>r.event.storage_receipt_valid=false,r=>delete r.event.action]){
+ const x=JSON.parse(JSON.stringify(selection));mutate(x);eq(timing.confirmedSelection(x,{revision:2},true),false,'no false confirmation');
+}
 console.log(JSON.stringify({checks,scope:'real adapters/helper/book markup; synthetic readback and pose masks; no live browser or active atlas verification'}));
