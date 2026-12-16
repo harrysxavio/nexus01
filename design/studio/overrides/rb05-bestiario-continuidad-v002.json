@@ -3098,6 +3098,419 @@
         "Neutral atmosphere generated separately; body colors from source; no new equipment, action, lore or environment.",
         "Removed 213 alpha pixels from small ground remnants below claws; remaining actor colors unchanged."
       ]
+    },
+    {
+      "record_id": "RB05-004:reveal:v001",
+      "resource_id": "RB05-004",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Guardián del Puente — revelación cinematográfica candidata",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "reveal-master",
+          "role": "master",
+          "store": "drive",
+          "path": "design/enemies/guardian-puente-reveal-v001-master.png",
+          "sha256": "a3d73dced12273db14d152709424e291d283b4f858f0d5f8d7298a0ec8c68be6",
+          "bytes": 3139949,
+          "dimensions": [
+            1133,
+            1388
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/guardian-puente-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "reveal-watch",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/guardian-puente-reveal-v001-watch-410x502.png",
+          "sha256": "1b1edb0705884a8ec50ffdc1d12a7c29057e8186224989e6e539144a0ee0c677",
+          "bytes": 453922,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/guardian-puente-reveal-v001-comparativa.png",
+          "sha256": "bb5558f635a1606a32a0ac468b089ef5c12d55e7e0393ffeffd9d334474c39b5",
+          "bytes": 618901,
+          "dimensions": [
+            688,
+            552
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master",
+            "reveal-watch",
+            "design/enemies/guardian-puente-turnaround-360.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-004",
+          "revision": null,
+          "relation": "Approved turnaround documented in inventory; exact source SHA 293967076ebaab79cafc70ee25ab76cdb80623645c6f566c87ab52800c26f99f"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "Verify root crown, rocky face and beard, green chest crack, moss and plate proportions vs approved design; no automatic approval.",
+        "Review composition for PILOT section 3, no premature bridge-collapse implication, readable 410×502."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "3/3 local PNG dimensions and SHA; Drive metadata hashes, bytes and folder match."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "Recognizable concept, generation varies facial sculpt, beard/wood balance and perspective. Independent Visual Lock required; not a replacement turnaround."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "Original illustrated scene, not enlarged sprite; compare exact art before owner review."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "RB05/RB07 identity and contextual approval, RB11 receipt and runtime acceptance pending."
+      },
+      "notes": [
+        "Master preserved. Atmospheric rain/river/bridge drawn from PILOT_V010 section 3, no binding to actual game map or action."
+      ]
+    },
+    {
+      "record_id": "RB05-055:entry-suspension-s01:v002",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Hilandera — S01 retoque localizado de uniones",
+      "revision": "entry-suspension-s01-v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "pose",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-s01-joint-retouch-v002.png",
+          "sha256": "f68bd976179b3683d0d9f301fa59453b197b870ce00da1a1a6591e74aba9ef9d",
+          "bytes": 39597,
+          "dimensions": [
+            224,
+            192
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-suspension-s01-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-joint-retouch-comparativa-v002.png",
+          "sha256": "882adadde9be58c7fca5d833816f0e2e1da6aa5c4be80fbd0dea5e87883a7b97",
+          "bytes": 74408,
+          "dimensions": [
+            940,
+            510
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "pose",
+            "design/enemies/rm05-qa/hilandera-s01-joint-retouch-v002.png",
+            "design/enemies/rm05-qa/hilandera-s02-joint-retouch-v002.png"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-s01-joint-context-410x502-v002.png",
+          "sha256": "9b5b558a83314ac6b61a5c1ae0a97c68070a07471faa98fd43ff74a2ee1c7859",
+          "bytes": 416897,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "pose",
+            "design/enemies/rm05-qa/hilandera-silk-s01-layer-v001.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "entry-suspension-s01-v001",
+          "relation": "Exact parent geometry retained, localized joint cleanup; v001 remains historical candidate, not automatic replacement"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB08/RB07 inspect altered joins and gray edge removal at native scale; no full anatomical pass implied.",
+        "Keep #307 layer independent, verify silk attachment and extension before sequence."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "35 changed pixels, 27 alpha differences; 0 outside declared patch; rows y<108 and y>=145 exact, bbox unchanged, one connected component, binary alpha. Drive metadata hash/bytes exact."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "Local palette samples; face/abdomen/contact region unchanged. Roots, articulated geometry, leg length and spinneret unresolved."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "Local before/after inspected; independent naturalness review pending."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "No runtime, interpolation, approved pose or extension key."
+      },
+      "notes": [
+        "Only microscopic seam/edge refinement, not new complete pose. Nominal coordinates retained for comparison."
+      ]
+    },
+    {
+      "record_id": "RB05-055:entry-grounded-s02:v002",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Hilandera — S02 retoque localizado de uniones",
+      "revision": "entry-grounded-s02-v002",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "pose",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-s02-joint-retouch-v002.png",
+          "sha256": "1c3ce13c869d41ef4cd43b79f01e6eb26e23f6e591447d408b5430c7341c2cd6",
+          "bytes": 39809,
+          "dimensions": [
+            224,
+            192
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-landing-s02-candidate-v001.png"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-s02-joint-context-410x502-v002.png",
+          "sha256": "067574d776dddaad1350346ed4899a7914ae2aedc045ec939d2f009febe55e67",
+          "bytes": 415783,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "pose"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "entry-grounded-s02-v001",
+          "relation": "Exact parent geometry retained; small local pixel correction only"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB08/RB07 inspect anterior right joint and residual fringe; compare shared evidence under S01 v002.",
+        "Verify geometry, extension, floor contact and reserve before sequencing."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "19 changed pixels, 13 alpha differences; 0 outside declared patch; rows y<108 and y>=145 exact, bbox unchanged, one connected component, binary alpha. Drive metadata hash/bytes exact."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "No whole-anatomy validation, unchanged facial core and foot tips."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_LOTE_GUARDIAN_HILANDERA_V002.md"
+            }
+          ],
+          "scope": "Static native and enlarged comparison; independent acceptance pending."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "No complete anatomy repair, extension, clip or runtime."
+      },
+      "notes": [
+        "2px reserve issue from RB07 remains; nominal coordinates unchanged."
+      ]
     }
   ]
 }
