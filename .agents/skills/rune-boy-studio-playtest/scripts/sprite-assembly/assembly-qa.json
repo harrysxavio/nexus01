@@ -1,0 +1,125 @@
+{
+  "scope": "8 unit tests plus exact local RGBA round-trip of 16 approved source cells; no new art, no live runtime validation",
+  "unit_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "actual_sources": [
+    {
+      "source": "walk-clean-v015-atlas.png",
+      "sha256": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
+      "poses": 12,
+      "duration_ms": 1080,
+      "exact_rgba": true,
+      "bbox": [
+        [
+          16,
+          4,
+          69,
+          108
+        ],
+        [
+          13,
+          5,
+          68,
+          108
+        ],
+        [
+          9,
+          6,
+          71,
+          108
+        ],
+        [
+          6,
+          6,
+          76,
+          108
+        ],
+        [
+          6,
+          7,
+          73,
+          108
+        ],
+        [
+          8,
+          6,
+          67,
+          108
+        ],
+        [
+          10,
+          6,
+          68,
+          108
+        ],
+        [
+          11,
+          6,
+          69,
+          108
+        ],
+        [
+          12,
+          5,
+          73,
+          108
+        ],
+        [
+          14,
+          5,
+          72,
+          108
+        ],
+        [
+          16,
+          5,
+          72,
+          108
+        ],
+        [
+          17,
+          6,
+          71,
+          108
+        ]
+      ]
+    },
+    {
+      "source": "rest-fixed-support-v017-atlas.png",
+      "sha256": "8d3056785e3c69c6174ddbb49a32874eff80c0807ea2b4465d01f95bd5826e8c",
+      "poses": 4,
+      "duration_ms": 2920,
+      "exact_rgba": true,
+      "bbox": [
+        [
+          12,
+          18,
+          85,
+          108
+        ],
+        [
+          12,
+          19,
+          85,
+          108
+        ],
+        [
+          12,
+          18,
+          85,
+          108
+        ],
+        [
+          12,
+          17,
+          85,
+          108
+        ]
+      ]
+    }
+  ],
+  "private_strike_source": "NOT_AVAILABLE",
+  "visual_lock": "NOT_VERIFIED for future new poses"
+}
