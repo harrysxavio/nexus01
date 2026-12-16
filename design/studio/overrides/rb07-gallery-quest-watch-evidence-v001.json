@@ -1,0 +1,235 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB07:A20:gallery-arrival:qa:v001",
+      "resource_id": "RB07:A20:gallery-arrival:qa",
+      "discipline": "RB07",
+      "category": "test",
+      "title": "Galería — continuidad de llegada y reposo",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "gallery-arrival-candidate.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/gallery-arrival-review-v001/gallery-arrival-candidate.gif",
+          "sha256": "0193c059a0ea298be83de1c8a0d2f9b21a7968a521d477ccf6f7cc71bc8b49ea",
+          "bytes": 5202710,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "gallery-arrival-comparison.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/gallery-arrival-review-v001/gallery-arrival-comparison.png",
+          "sha256": "688022cffa2c6000f2694703d877a07701ddb3afe1efd58b85abde8c0f6c4935",
+          "bytes": 522058,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            544
+          ]
+        },
+        {
+          "artifact_id": "gallery-review.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/gallery-arrival-review-v001/gallery-review.json",
+          "sha256": "67fa5757f0d49d240af346450b40ec51e476e91154713d55b28ef61757a90460",
+          "bytes": 2129,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "build_gallery_review.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/gallery-arrival-review-v001/build_gallery_review.py",
+          "sha256": "f8c4e89697a98d4036ef5bb5e0c62c2f82f3f36751a0b3c07ccc60fc0d892a88",
+          "bytes": 3792,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "311"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "331"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "333"
+        }
+      ],
+      "acceptance_criteria": [
+        "Existing E walk, G T01 at anchor 210,300, scale 1.25; no new rear gait. Runtime/owner approval not verified."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Four original sources SHA exact; source anchor delta (-21,-165), candidate (0,0) and identical endpoint/rest pixels. Four outputs Drive verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/combat/rb07/runemotion-m01/gallery-arrival-review-v001/gallery-review.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "QA only; no approved new gait, no runtime deployment"
+      }
+    },
+    {
+      "record_id": "RB07:A20:quest-native-combat:qa:v001",
+      "resource_id": "RB07:A20:quest-native-combat:qa",
+      "discipline": "RB07",
+      "category": "test",
+      "title": "Aventura A20 — lectura y elección Watch-First",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "quest-watch-fixture.html",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/quest-watch-integration-v001/quest-watch-fixture.html",
+          "sha256": "a649156bf18b081319c9a4ff0b3b956f3371cf0c8b2351c2bce976238abd4851",
+          "bytes": 635258,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/html"
+        },
+        {
+          "artifact_id": "quest-native-skills.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/quest-watch-integration-v001/quest-native-skills.png",
+          "sha256": "cc055cdc11f2c2ecde4c70a558c43b90c1b5da423e281e4ce11e6ffc73bec5d1",
+          "bytes": 348221,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "quest-layout-report.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/quest-watch-integration-v001/quest-layout-report.json",
+          "sha256": "b396c8ce978775dfe59bfeb060b019e0611846b34e794392e339193bcb7e9504",
+          "bytes": 9390,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "check_quest_watch.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/quest-watch-integration-v001/check_quest_watch.py",
+          "sha256": "3c4b23a8f1f415f22a61edfa916c67a10e585d8bd82a7c61cee3f54dfdaa8ff4",
+          "bytes": 8806,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "314"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "331"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "333"
+        }
+      ],
+      "acceptance_criteria": [
+        "Separate last authored page from decision; no new lore, no gameplay writes in fixture; eligible choices only, all seven accessible when offered. Native controls 175×88. Live verification pending."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "14/14 real renderGame functions with simulated DOM; 12/12 Chromium fixture viewport/page checks; 4/4 Drive metadata SHA/bytes/parent. Preserve 23 preceding controls and FXP04.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/combat/rb07/runemotion-m01/quest-watch-integration-v001/quest-layout-report.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "QA only; no approved new gait, no runtime deployment"
+      }
+    }
+  ]
+}
