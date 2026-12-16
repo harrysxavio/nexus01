@@ -1,0 +1,84 @@
+{
+  "base": "7fe92c9936ebbddec02276241ca3e66fc481c5c3",
+  "buildReviewed": "916d2aa730acb708420af79824506791aa29c9f3",
+  "previousPRs": [
+    318,
+    327
+  ],
+  "generator": {
+    "blob": "df100e30eface62000310db25fb9d963c39f165f",
+    "method": "Exact GitHub source loaded in V8; pure prepare transform evaluated against main, and repeated with deployed app.js. 28 unique anchors, 9 complete output files, JS syntax PASS, changed anchor fails closed. Full filesystem staging CLI/Python compilation not executed locally.",
+    "checksPassed": 28,
+    "filesGenerated": 9,
+    "changedAnchorRejected": true,
+    "deployedAppAnchorCompatibility": 28,
+    "sourceBlobs": {
+      "engine": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f",
+      "cli": "5c223e4c5e84f57b7f3335ed24f446f31889bcb7",
+      "bridge": "6d367f3d08be89c4a831558ee3cbbada239f70f1",
+      "portal": "b3eae0912bfa826450512bac2cf5de11977eef59",
+      "app": "ef954bf7c4b0413d755d4e5d9e564910fa75364a",
+      "deployedApp": "cbe9b8fd59cb2c89d98966d83d41c577ffedb771",
+      "index": "c933db257014466fa6adcd2096f68b89579b7784"
+    }
+  },
+  "view": {
+    "blob": "5156c35a3a6f06709e725a70656bf95ea1b8a2d8",
+    "method": "Published JS test function run on exact generated view in V8, DOM and requests simulated.",
+    "pass": 14,
+    "total": 14,
+    "checks": [
+      "closed initially; no request",
+      "GET only",
+      "same identity/revision",
+      "close rearm",
+      "reopen reads again",
+      "reject other session",
+      "reject other revision",
+      "navigation discards in-flight",
+      "detached mount discards in-flight",
+      "close discards in-flight",
+      "old request cannot overwrite reopened",
+      "latest request visible",
+      "offline suppresses gains",
+      "invalid receipt suppresses gains"
+    ]
+  },
+  "route": {
+    "method": "Real localhost HTTP and Python compilation/execution of exact generated route and bridge method with stub registry/CLI; extracted fragments FNV1a checked. Authentication, real DB/CLI, cache and full portal are not tested here. check_inspector_route.py reproduces this harness from staging.",
+    "routeFnv": "b712d32",
+    "bridgeFnv": "26d3437b",
+    "pass": 16,
+    "total": 16,
+    "checks": [
+      "valid GET",
+      "duplicate revision",
+      "negative revision",
+      "missing revision",
+      "path query rejected",
+      "long revision",
+      "blank revision",
+      "unknown session",
+      "bad ID",
+      "malformed route",
+      "invalid requests do not reach CLI",
+      "wrong revision",
+      "wrong namespace",
+      "campaign write true",
+      "invalid payload",
+      "unconfirmed response"
+    ]
+  },
+  "remaining": "Full staged checkout Python compile and tests, authenticated HTTP integration, #318/#327 combined Store regression, actual Chromium and private Studio deploy/owner acceptance NOT_VERIFIED. No runtime edits or production writes. Candidate bridge missing-state and eligibility guards inspected and generated, not separately executed here.",
+  "commands": [
+    "node tools/rb06/prepare_verified_integration.cjs <checkout> <empty-outside-dir>",
+    "node tools/rb06/check_inspector_binding.cjs <staging-dir>",
+    "python3 tools/rb06/check_inspector_route.py <staging-dir>",
+    "RB11 review staged manifest and copy files into disposable checkout; preserve #331 and other work.",
+    "python3 tools/rb06/check_integrated_inspector_http.py",
+    "python3 tools/rb06/check_lab_atomic.py",
+    "python3 tools/rb06/check_a01_store_boundary.py",
+    "python3 -m unittest discover -s tests -p test_a01_inspector_candidate.py",
+    "run complete existing portal/engine/browser suites and validate actual build; no automatic merge."
+  ]
+}
