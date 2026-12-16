@@ -5,13 +5,9 @@
 const fs=require("node:fs"),path=require("node:path");const root=path.resolve(__dirname,"../..");const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 function checkReading(js,manuscript,contract,preview){
   // The new environmental cues refer only to existing manuscript and scene assets, never a new prop or event.
-  const details=[
-    ["A20.S01","entrance_thread","Un hilo oscuro atravesaba la entrada de un lado al otro."],
-    ["A20.S02","gallery_light","La luz de la entrada se hizo estrecha a su espalda."],
-    ["A20.S02","chalk_mark","En una piedra se distinguía una marca trazada con tiza."],
-    ["A20.S03","silk_column","En el centro, una columna de piedra se elevaba hasta perderse en el techo, y en torno a ella se extendían hilos que relucían cuando alcanzaban la luz."],
-    ["A20.S07","gallery_opening","Algo cayó desde lo alto."]
-  ];
+  const proposal=contract.avanza_197_dialogue_cues.narrative_focus_212.reading_focus_325;
+  if(!proposal||proposal.cues.length!==5)throw Error("Missing RB03 reading focus contract");
+  const details=proposal.cues.map(c=>[c.scene,c.id,c.source_substring]);
   const cues=JSON.parse(JSON.stringify(contract.avanza_197_dialogue_cues));
   for(const [scene,id,span] of details){
     if(!manuscript.includes(span))throw Error("Missing literal manuscript span "+id);
@@ -22,7 +18,7 @@ function checkReading(js,manuscript,contract,preview){
   const rendering=sub("openingTovanLayout=","const choices=choicesMarkup()");
   const opening=rendering.slice("openingTovanLayout=".length,rendering.indexOf(",portraitLayout="));
   const state={snapshot:null,story:{scenes:{},dialogue_cues:cues},portraits:{assets:{"tovan-dialogue-neutral-alpha-v001":{available:true},"edris-dialogue-neutral-alpha-v001":{available:true}}},showResult:false,result:null};
-  const doc={createElement:()=>({getContext:()=>({measureText:t=>({width:t.length*9})})})},win={innerWidth:292};
+  let metric=9;const doc={createElement:()=>({getContext:()=>({measureText:t=>({width:t.length*metric})})})},win={innerWidth:292};
   // Separate only exact, eligible quote/object spans. All text stays in its original order.
   function readingBeats(s,paragraph,state){
     const matches=[];
@@ -72,7 +68,8 @@ function checkReading(js,manuscript,contract,preview){
     {id:"gallery_opening",scene:"A20.S07",location:"C",stage:"COMBAT",text:details[4][2],sceneOnly:true},
     {id:"mixed_quote",scene:"A20.S01",location:"E",text:"Edris estaba arrodillada ante una cesta volcada. —Fen venía por aquí. Señaló una abertura entre las raíces.",mixed:true}
   ];
-  for(const width of [260,292,442]){
+  for(const charWidth of [9,15])for(const width of [260,292,442]){
+    metric=charWidth;
     win.innerWidth=width;
     for(const t of cases){
       const s=state.snapshot={scene_id:t.scene,location:t.location,stage:t.stage||"STORY",facts:t.facts||[],fen_status:"unknown"};
@@ -85,7 +82,7 @@ function checkReading(js,manuscript,contract,preview){
       if(t.sceneOnly)ok=ok&&rows.length>0&&rows.every(x=>x.mode==="scene"&&!x.opening&&!x.speaker);
       if(t.focus)ok=ok&&rows.every(x=>x.focus===t.focus);
       if(t.mixed)ok=ok&&rows.some(x=>x.speaker==="Edris"&&x.page.includes("Fen venía"))&&rows.some(x=>x.mode==="scene"&&!x.opening&&x.page.includes("Señaló"))&&rows.filter(x=>x.page.includes("Señaló")).every(x=>!x.speaker);
-      tests.push({id:t.id,width,pass:!!ok,intact,rows});
+      tests.push({id:t.id,width,charWidth,pass:!!ok,intact,rows});
     }
   }
   return tests;
