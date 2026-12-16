@@ -2411,7 +2411,7 @@
           "derived_from": [
             "alpha-source"
           ],
-          "asset_id": "rb11:portrait:tovan-dialogue-serious-v002",
+          "asset_id": "rb11:delivery:RB01:Tovan:dialogue-serious:v002",
           "version": "v002"
         },
         {
@@ -2960,6 +2960,143 @@
       "notes": [
         "New raster edit of the exact neutral, not a repackaging of the insufficient prior determination. Compact support inverse nearest-neighbor displacement; w=max(1-((x-cx)/rx)^2-((y-cy)/ry)^2,0)^2, sample x'=round(x-sum(dx*w)), y'=round(y-sum(dy*w)). Controls (cx,cy,rx,ry,dx,dy): [(630,369,35,33,0,-8),(688,386,26,33,-2,19),(765,384,26,32,1,16),(807,372,26,31,0,-7),(640,408,49,24,0,12),(772,413,33,24,0,10),(651,515,22,21,0,12),(686,528,26,18,0,-4),(784,514,19,20,0,10),(767,528,22,18,0,-4)]. Trials 1.0,1.35,1.65 intensity; k=1 chosen. Preserve approved neutral alpha exact; RGB zero outside mask.",
         "General request #94 has no exact replaced asset/revision/hash: reference original ID without fabricated correction_links. Historical expression remains blocked. Context composition uses camera C and 224px portrait as illustrative test, not proof of current actual placement. No combat pose claimed."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:defend-bracer-key:v003",
+      "resource_id": "RB01:Tovan:defend-bracer-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — defensa v003 · refinamiento de material de brazales",
+      "revision": "v003",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-key-v003.png",
+          "sha256": "37ef9ce0c69b966dafec3f53d79f08a19e7cc8e98319ab93e13c83fd92a4bdae",
+          "bytes": 10990,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png",
+          "sha256": "71e9127ba4a0ffe70cc858d018937fe016fc60171a1b37ee00d417615be4faf3",
+          "bytes": 40849,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB08:Tovan:defend-support-key",
+          "revision": "v002",
+          "relation": "Exact key SHA256 dcd4f065156e893b290c44caf74189b648d52fa736b2c9d4963d20e09e2bad7b; #286 source support fixed, no replacement."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Exact base-v014.png SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; original bracer material pixels only."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #78 / issue #237"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #100 / issue #285"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "286"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "271"
+        }
+      ],
+      "acceptance_criteria": [
+        "Localized material correction only. Compare raised bracers against original material, verify cuff/wrist, elbow joint and scale. No new pose or claim of animation; no sequence until RB08/RB07 and custodial Visual Lock/perceptual gate pass.",
+        "Same 96×112 cell, pivot [48,108], scale 2, unchanged alpha and exact sole contacts y107 x34..44,60..68. No contour or feet change. No new equipment.",
+        "RB11 receive exact 2 files for specialist review, not ordinary owner approval or runtime. No general-request correction_links fabricated."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Real master and v002 source SHA locally matched. 82 RGBA pixels changed exclusively bbox [48,40,77,57) in predeclared forearm areas; all replacement colors exact original master samples. Entire alpha and rows <39 and >=61 identical to v002. Exact feet and fixed pivot retained. 2/2 Drive SHA/bytes/parent verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Material refinement favorable to RB01 inspection; full geometry/raised hand and wrist articulation inherited unmodified from unverified v002. No claim that bracer reconstruction alone validates full-body identity.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static leather texture less flat than v002; four local sampling attempts, last chosen. Wrists/elbows, hands, scene composition, intermediate lift and return still unverified. No timing or motion created.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No runtime, animation or gameplay change.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "RB08/RB07 review of localized material and complete anatomical pose, transition and recovery pending.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Method: keep old RGBA except existing opaque bracer interiors matching flat palette {(177,120,66),(151,99,54),(99,62,38),(183,133,53),(72,48,32)}. Near arm sample base along elbow→wrist source (35.5,55)→(35.5,64) vs target (49,56)→(58,45), lateral coordinate scaled 0.75, width3.4; retain leather RGB with R>1.12G,R>=40,B<=G, reject |Rnew−Rold|>65. Initial far arm trial source (67,56)→(70,64), target (69,49)→(74,40), width3.1, same filters. Final far arm pass for x67..78,y40..52: t=(50−y)/10,c=69.5+3t, accept −0.2<=t<=1,|x−c|<=4.2; source sy=round(57+clip(t,0,1)*6), sx=round(68.7+clip(t,0,1)*2.4+(x−c)*0.70), accept R>1.13G,R>42,G>=B, alpha255. Nearest exact sample; no global recolor, no alpha edit or new anatomy.",
+        "This derivative improves texture only; v002 remains independently available. No master changed, no owner approval or gameplay implied."
       ]
     }
   ]
