@@ -20,6 +20,16 @@ function build(read){
  e("b",'if(state.busy||!state.choice||state.step!=="decision")return;','if(state.busy||!state.choice||state.step!=="decision"||!state.result?.presentation?.choices?.includes(state.choice))return;',"Lab rejects stale choice");
  // New action controls start y290; move meters to existing upper HUD lane.
  e("b",'bar(12,289,176,snap.tovan_condition||0,"#75c89c","Tovan");bar(222,289,176,snap.hilandera_condition||0,"#d96762","Hilandera");','bar(12,52,176,snap.tovan_condition||0,"#75c89c","Tovan");bar(222,52,176,snap.hilandera_condition||0,"#d96762","Hilandera");',"Lab meters outside action zone");
+ // Chromium fixture found subpixel 87.66px buttons and long HEAL label overflow.
+ // Draw the frame outline inside the screen without consuming the native area.
+ const originalLabel="escape(window.NexusA20Timing?.guideActionLabel(x,LABEL[x])||LABEL[x])";
+ const separatedLabel="escape(LABEL[x])+(Number.isFinite(window.NexusA20Timing?.guideCost?.(x))?'<span class=\"battle-action-cost\"> '+window.NexusA20Timing.guideCost(x)+' reserva'+(window.NexusA20Timing.guideCost(x)===1?'':'s')+'</span>':'')";
+ e("b",originalLabel,separatedLabel,"Preserve full skill labels and render real cost on a separate line");
+ css+="\n.battle-screen[data-step=decision]{border:0;outline:1px solid #67583d;outline-offset:-1px}\n"+
+ ".battle-screen[data-step=decision] .battle-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}\n"+
+ ".battle-screen[data-step=decision] .battle-action:has(.battle-action-cost){font-size:clamp(18px,6.097561cqw,25px)}\n"+
+ ".battle-screen[data-step=decision] .battle-action-cost{display:block;font:600 clamp(16px,5.853659cqw,24px)/1.05 system-ui}\n";
+ edits.push("Restore actual 175x88 native control geometry and prevent HEAL overflow");
  new Function(q);new Function(b);
  return {before,after:{q,b,css},edits,verify:async()=>({quest:await qc.probe(q,b),lab:bc.probe(b,css,JSON.parse(read("design/ux/watch-first-v001.json")))})};
 }
