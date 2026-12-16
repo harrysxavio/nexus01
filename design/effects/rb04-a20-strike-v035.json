@@ -1,0 +1,129 @@
+{
+  "schema": "rb04-a20-strike-v035",
+  "status": "candidate_not_deployed",
+  "requests": [
+    105,
+    106,
+    96,
+    77,
+    83
+  ],
+  "scope": "Original nonmagical attack motion accent, no collision, no new skill; candidate adapter and visual library",
+  "fx": {
+    "id": "FXP04",
+    "cell": [
+      128,
+      112
+    ],
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "duration_ms": 480,
+    "frame_durations_ms": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+    ],
+    "pivot": [
+      96,
+      56
+    ],
+    "clock_window_ms": [
+      260,
+      740
+    ],
+    "clip_xyxy": [
+      24,
+      112,
+      134,
+      244
+    ],
+    "reference_origin": [
+      8,
+      126
+    ],
+    "requires": "fresh confirmed strike and golpe_desarmado, actual frame 1 of exact strike atlas, ground anchor 104,274, verified decoded actor/enemy and effect assets, camera C exact; reduced OFF",
+    "no_damage_inference": true
+  },
+  "qa": {
+    "reference_tests": 1514,
+    "static_raster_checks": 24,
+    "frames": 8,
+    "peak_visible_pixels": 846,
+    "protected_pixels_changed": 0,
+    "source_sha_verified": 3,
+    "scope": "Exact static source raster and code fixtures; no real attack atlas pixel, active-pose browser, DB, hardware or live Studio claim"
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_strike_motion_atlas.png",
+      "sha256": "ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead",
+      "bytes": 39978,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_frames.png",
+      "sha256": "d8ba0d0ae182f2495cd3a88424179028e559bc5ce13bc1a431eecf2c6e2c7949",
+      "bytes": 26296,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_reference_comparison.png",
+      "sha256": "6d19c73812b3584e7101482a45aca90ec4e4dfe04d60a3f5007330946604676b",
+      "bytes": 427776,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_reference_motion.gif",
+      "sha256": "804685bd612c798dd418422913752641c3b1406044e384b5cf9f17a070449",
+      "bytes": 1769611,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_raster_qa.json",
+      "sha256": "5280372cb8c1f234dbf4adaaede4f014556cfedda2995f8f645456670f93e1f8",
+      "bytes": 2205,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-strike-motion-v035/build_strike.py",
+      "sha256": "8b6491000645f9e28dcf7d5bdd84a291a7900019255dc8e93953b5887fcad9c0",
+      "bytes": 5337,
+      "drive_metadata_verified": true
+    }
+  ],
+  "studio": {
+    "blob": "604b03bf50377985cf84af3c915960d1bf440430",
+    "sync": {
+      "catalog_records": null,
+      "drive_copied": 0,
+      "drive_detected": null,
+      "drive_divergent": 0,
+      "drive_verified": 0,
+      "finished_at": "2026-12-16T03:06:47+00:00",
+      "github_commit": "5a4172e020e12f448b04324b45009d708bc4920a",
+      "message": "Una fuente no pudo verificarse; revisar logs locales.",
+      "started_at": "2026-12-16T03:06:40+00:00",
+      "state": "failed"
+    },
+    "receipt_new": false,
+    "rb04_registered": 14
+  },
+  "remaining": [
+    "RB11 sync, private strike atlas transfer and real quest/lab/browser acceptance",
+    "RB01/RB08 approved complete attack/defense/evade/counter/skill body sequences",
+    "RB05/RB08 special attacks, RB02 column contact gate",
+    "RB10/RB06 authorization for new skills"
+  ],
+  "integration": {
+    "integrated": false,
+    "production_authorized": false
+  }
+}

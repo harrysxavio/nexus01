@@ -1,0 +1,171 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB04-FXP04-v035",
+      "resource_id": "FXP04",
+      "discipline": "RB04",
+      "category": "effect",
+      "title": "Estela física de golpe desarmado",
+      "revision": "v035",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "FXP04-v035-FXP04_strike_motion_atlas.png",
+          "role": "spritesheet",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/FXP04_strike_motion_atlas.png",
+          "sha256": "ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead",
+          "bytes": 39978,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            512,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP04-v035-FXP04_frames.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/FXP04_frames.png",
+          "sha256": "d8ba0d0ae182f2495cd3a88424179028e559bc5ce13bc1a431eecf2c6e2c7949",
+          "bytes": 26296,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            512,
+            224
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP04-v035-FXP04_reference_comparison.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/FXP04_reference_comparison.png",
+          "sha256": "6d19c73812b3584e7101482a45aca90ec4e4dfe04d60a3f5007330946604676b",
+          "bytes": 427776,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            820,
+            502
+          ],
+          "frames": 1
+        },
+        {
+          "artifact_id": "FXP04-v035-FXP04_reference_motion.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/FXP04_reference_motion.gif",
+          "sha256": "804685bd612c798dd418422913752641c3b1406044e384b5cf9f17a070449",
+          "bytes": 1769611,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 9
+        },
+        {
+          "artifact_id": "FXP04-v035-FXP04_raster_qa.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/FXP04_raster_qa.json",
+          "sha256": "5280372cb8c1f234dbf4adaaede4f014556cfedda2995f8f645456670f93e1f8",
+          "bytes": 2205,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "FXP04-v035-build_strike.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/effects/a20-strike-motion-v035/build_strike.py",
+          "sha256": "8b6491000645f9e28dcf7d5bdd84a291a7900019255dc8e93953b5887fcad9c0",
+          "bytes": 5337,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/effects/rb04-a20-strike-v035.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "tools/rb04/a20-strike-v035-qa.json"
+        },
+        {
+          "kind": "issue",
+          "locator": "#317"
+        }
+      ],
+      "acceptance_criteria": [
+        "Actual fresh confirmed golpe_desarmado and frame 1 of exact atlas; body clock 260–740 ms; no counter, guard, projectile, magic, contact or damage inference.",
+        "Preserve actual actor/enemy alpha and column ROI, native 410x502; reduced motion off, no replay.",
+        "RB11 actual integration and RB07 perceptual acceptance after private strike atlas transfer."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "8 static frames, 24 raster checks; 1514 fixture/regression checks; 6 Drive metadata SHA matches",
+          "evidence": [
+            {
+              "kind": "repo_manifest",
+              "locator": "design/effects/rb04-a20-strike-v035.json"
+            },
+            {
+              "kind": "repo_manifest",
+              "locator": "tools/rb04/a20-strike-v035-qa.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Studio sync failed; private attack pose unavailable for visual certification and RB11 actual browser integration pending"
+      },
+      "notes": [
+        "8 frames / 480ms; physical motion cue independent of hit or damage. Static comparison is not a body animation.",
+        "Separate physical resources from 21 skill families. No auto-authorize technique."
+      ]
+    }
+  ]
+}

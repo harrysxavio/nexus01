@@ -74,6 +74,43 @@
     }
     return output;
   }
-  const api={responsePhase,outlineRGBA,paintResponse,prepareResponse,poseFromDraw,paintCombatResponses};
+  // FXP04: physical motion decoration, not a collision, projectile, magic skill, or hit.
+  const STRIKE_FX_SHA="ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead",STRIKE_LANE=[24,112,134,244];
+  function strikeMotionFrame(timing,result,manifest,elapsed,reduced,drawn,image){
+    const e=result?.event,b=e?.battle_event||e,a=manifest?.assets||{},clip=a.tovanBattleAttack,fx=a.fxStrikeMotion;
+    if(reduced||!timing?.freshCombat(result)||b?.raider_action!=="strike"||b?.tovan_attack!=="golpe_desarmado"||
+      !b.body_cues?.includes("TOVAN_ATTACK")||!b.effect_cues?.includes("VFX_STRIKE")||
+      drawn?.tovan?.assetKey!=="tovanBattleAttack"||drawn.tovan.frame!==1||
+      clip?.sha256!==PROFILES.tovan.sha||JSON.stringify(clip.sequence)!=="[0,1,2]"||JSON.stringify(clip.frame_durations_ms)!=="[260,700,500]"||
+      a.cameraC?.sha256!=="023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd"||
+      fx?.available!==true||!fx.url||fx.sha256!==STRIKE_FX_SHA||JSON.stringify(fx.cell)!=="[128,112]"||JSON.stringify(fx.grid)!=="[4,2]"||
+      JSON.stringify(fx.frame_durations_ms)!=="[60,60,60,60,60,60,60,60]"||!image||(image.naturalWidth||image.width)!==512||(image.naturalHeight||image.height)!==224||
+      !Number.isFinite(elapsed)||elapsed<260||elapsed>=740)return null;
+    const assets={...a,...manifest?.action_candidates?.assets},t=poseFromDraw(drawn.tovan,assets),enemy=poseFromDraw(drawn.hilandera,assets);
+    if(!t||!enemy||JSON.stringify(clip.pivot)!=="[96,220]"||t.dest[0]+96*t.dest[2]/192!==104||t.dest[1]+220*t.dest[3]/224!==274)return null;
+    return {frame:Math.floor((elapsed-260)/60),poses:[t,enemy],origin:[8,126]};
+  }
+  function paintStrikeMotion(ctx,timing,result,manifest,elapsed,reduced,drawn,image,cache,create){
+    const phase=strikeMotionFrame(timing,result,manifest,elapsed,reduced,drawn,image);
+    if(!phase||!cache)return false;
+    const [x0,y0,x1,y1]=STRIKE_LANE,w=x1-x0,h=y1-y0;
+    // ROI buffers, not a full-screen alpha readback. Exclude every nonzero-alpha actor pixel.
+    const make=()=>{const c=create();c.width=w;c.height=h;return c;};
+    try{
+      const mask=cache.mask||(cache.mask=make()),out=cache.out||(cache.out=make()),mc=mask.getContext("2d",{willReadFrequently:true}),fc=out.getContext("2d");
+      const key=JSON.stringify(phase.poses.map(p=>[p.sha256,p.source,p.dest]));
+      if(cache.key!==key){
+        mc.clearRect(0,0,w,h);mc.globalAlpha=1;mc.globalCompositeOperation="source-over";mc.imageSmoothingEnabled=false;
+        for(const p of phase.poses){const [x,y,pw,ph]=p.dest;mc.drawImage(p.image,...p.source,x-x0,y-y0,pw,ph);}
+        const maskData=mc.getImageData(0,0,w,h);for(let i=3;i<maskData.data.length;i+=4)maskData.data[i]=maskData.data[i]?255:0;
+        mc.putImageData(maskData,0,0);cache.key=key;
+      }
+      fc.clearRect(0,0,w,h);fc.globalAlpha=1;fc.globalCompositeOperation="source-over";fc.imageSmoothingEnabled=false;
+      fc.drawImage(image,(phase.frame%4)*128,Math.floor(phase.frame/4)*112,128,112,phase.origin[0]-x0,phase.origin[1]-y0,128,112);
+      fc.globalCompositeOperation="destination-out";fc.drawImage(mask,0,0);fc.globalCompositeOperation="source-over";
+      ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.imageSmoothingEnabled=false;ctx.drawImage(out,x0,y0);ctx.restore();return true;
+    }catch(_){return false;}
+  }
+  const api={responsePhase,outlineRGBA,paintResponse,prepareResponse,poseFromDraw,paintCombatResponses,strikeMotionFrame,paintStrikeMotion};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RB04HitResponse=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

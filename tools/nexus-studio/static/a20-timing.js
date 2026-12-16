@@ -202,7 +202,12 @@
     const lead=b.guide_intervention==="OBSERVE"?"Guía observa. ":"";
     return lead+[action,enemy,damage,support].filter(Boolean).join(". ")+".";
   }
-  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel, combatResultSummary };
+  // UI acknowledgement is not a physical or magical effect. Only a new committed selection.
+  function confirmedSelection(result,before,animate,reduced=false){
+    const e=result?.event,s=result?.snapshot;
+    return animate===true&&!reduced&&result?.status==="ok"&&result?.trace?.includes("commit_ok")&&result?.trace?.includes("readback_ok")&&e?.persisted===true&&e?.storage_receipt_valid===true&&e?.campaign_write===false&&Number.isInteger(before?.revision)&&Number.isInteger(s?.revision)&&s.revision===before.revision+1&&e.revision===s.revision&&typeof e.action==="string"||false;
+  }
+  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel, combatResultSummary, confirmedSelection };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();
