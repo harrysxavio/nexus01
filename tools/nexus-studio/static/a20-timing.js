@@ -175,6 +175,8 @@
       !Number.isInteger(marker.frame)||marker.frame<0||marker.frame>=12)return false;
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.imageSmoothingEnabled=false;
     ctx.beginPath();ctx.rect(188,52,34,26);ctx.clip();
+    // Dark backing is confined to the existing meter gap; preserve contrast.
+    ctx.fillStyle="#071015";ctx.fillRect(188,52,34,26);
     ctx.drawImage(image,(marker.frame%4)*80,Math.floor(marker.frame/4)*48,80,48,185,52,40,24);ctx.restore();
     return true;
   }
