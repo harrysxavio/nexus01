@@ -1,0 +1,1015 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB01:Orven:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Orven:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Orven — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/albos/orven/portraits/orven-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "ffa8684bc3c89797cbb9b041866366ca150eda0c638d45774cf0c9684856c9e8",
+          "bytes": 34970,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Orven:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/albos/orven/portraits/orven-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "cac5d3995e981806177c039d759a6279c280bdbccdd78e437c5991aaf1e20534",
+          "bytes": 1850002,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "orven:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/ursak/albos/orven/portraits/orven-portrait-neutral-master.png SHA256 b5857e5882e5016e858c33cd0911c823c964a8a16ab391f83c1e9a4302db3e3d; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Rhydan:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Rhydan:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Rhydan — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "151df00f569927e6f2b13db0091f907e5f10ec86e53181dde776f7f7edfc0fe8",
+          "bytes": 37021,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Rhydan:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "b15fe37daf669069200a4aed638ba11e81e326587607363fc6f22d38ca69281c",
+          "bytes": 2246097,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "rhydan:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-portrait-neutral-master.png SHA256 bac2ea29d207cb7ed6b9b052ac5b385e97e9caa137a23a95e8a259e123db46f6; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Saeryn:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Saeryn:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Saeryn — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "646c1e5d23efd57f0bd0a51b6f0b9bdd927e8a1b0576c88a6c80cfa56502ee90",
+          "bytes": 36438,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Saeryn:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "fc186c32e3554d3e49f8748a9888bc6f3bf075120d0c83297cee68eb562de4a3",
+          "bytes": 2158558,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "saeryn:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-portrait-neutral-master.png SHA256 51fd5a99f06772a8e420c5c92d226eaa24daa2aab48312c95e0970211c0d7427; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Maelor:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Maelor:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Maelor — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/aethrakar/jade/maelor/portraits/maelor-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "30f53aba4d9a3db054717cf0bc19ce8cd083e712c5614153bc3ad0068125ce23",
+          "bytes": 41633,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Maelor:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/aethrakar/jade/maelor/portraits/maelor-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "1be206084d0c0b1bf82940ff16b0c68f8d4cf6d960131ef3f54bb8c114e088a2",
+          "bytes": 2474143,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "maelor:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/aethrakar/jade/maelor/portraits/maelor-portrait-neutral-master.png SHA256 a17d50b254a246206acd01aa97b3a4c8e4383cff0ebd060e4172eec96a26b477; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Kaedra:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Kaedra:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Kaedra — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "a3879beb4d9f5e8cae56bb00389234ab46aa87d6f493cdb84ac95d3c3f975e34",
+          "bytes": 34001,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Kaedra:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "c86e02083f46926a8dd0531a875bde776cfb76eca9576ada75a9777d14b2a5b6",
+          "bytes": 1945104,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "kaedra:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-portrait-neutral-master.png SHA256 b41f84c39882594fc5e3870463db578ebb3a89916613d753518825e8b4508d43; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Elira:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Elira:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Elira — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/lethari/nivales/elira/portraits/elira-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "09808f8b29be4432e727cf9433b277991ca764933f3aec9b85ab1a7ae817851e",
+          "bytes": 33198,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Elira:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/lethari/nivales/elira/portraits/elira-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "85db59e1834b69bd09f3acbc433b3ea1dc627417cf812751c88aeb21c2afd569",
+          "bytes": 1972390,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "elira:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/lethari/nivales/elira/portraits/elira-portrait-neutral-master.png SHA256 c5a317fc4eb1106330892fc8092d5ff7f7fcd1f8e1f19249461006c4b268634d; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:Siven:dialogue-neutral-alpha:v001",
+      "resource_id": "RB01:Siven:dialogue-neutral-alpha",
+      "discipline": "RB01",
+      "category": "portrait",
+      "title": "Siven — retrato neutral transparente v001",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "candidate",
+        "scope": "art",
+        "authority": "propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/characters/lethari/silvestres/siven/portraits/siven-dialogue-neutral-alpha-128-v001.png",
+          "sha256": "14dc61aeed6fbdcefb44006b5f369b571ed4fccc2691246178bb05c927c76494",
+          "bytes": 27004,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            128,
+            128
+          ],
+          "asset_id": "rb11:delivery:RB01:Siven:dialogue-neutral-alpha:v001",
+          "version": "v001",
+          "derived_from": [
+            "alpha-source"
+          ]
+        },
+        {
+          "artifact_id": "alpha-source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/lethari/silvestres/siven/portraits/siven-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "7bfd4f89735e8c88254fad6e2c0e4d8836863e0d0babc0e7f464a2b07f9f80d1",
+          "bytes": 1729333,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "siven:portrait-neutral-master",
+          "revision": "existing approved master",
+          "relation": "design/characters/lethari/silvestres/siven/portraits/siven-portrait-neutral-master.png SHA256 6e0dcccbe2c7896b4c5f5a40e601e11725976f80e0d8db71cc7265b9320a3062; visualApproval in existing source manifest; no inherited approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve neutral expression, framing and costume. Review fine silhouette, hair/horn/ear edges and enclosed gaps on light and dark compositions.",
+        "128×128 exact primary decision target; 1254×1254 alpha source auxiliary. Do not crop, stretch or recolor.",
+        "RB11 receive by SHA and verify authorized selection/dialogue use; no automatic addition to A01/A20."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source bytes SHA match Drive metadata and manifest size; binary alpha 1254×1254, all retained RGB identical, transparent RGB zero; 128×128 LANCZOS output exact pixel-array match. Both remote SHA, bytes and folder verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Static comparison at full and 128 preserves visible identity; automatic extraction can leave small fringes or enclosed background gaps. Independent contour and identity gate required.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Static native-scale QA only, not deployed UI or physical watch.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Contour/identity review, receipt and exact owner decision pending; no runtime promotion.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Derivative from approved neutral master, not a new illustration or expression. GrabCut at 512×512 seeded by connected purple background and color distance, retain largest foreground component, nearest-neighbor native binary mask; preserve source RGB, LANCZOS 128. Original unchanged."
+      ]
+    },
+    {
+      "record_id": "RB01:raider-portrait-batch:qa:v001",
+      "resource_id": "RB01:raider-portrait-batch:qa",
+      "discipline": "RB01",
+      "category": "test",
+      "title": "Raiders — comparativa técnica de siete retratos transparentes",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "batch-preview",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/rb01-portrait-batch-qa-v001/rb01-raiders-batch-preview-v001.png",
+          "sha256": "965d2957b6d06c8feb2ac1d7c545b75178a9be33046a9d3fefc3f37b5bfac5e4",
+          "bytes": 560537,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            880,
+            530
+          ]
+        },
+        {
+          "artifact_id": "watch-qa-01",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png",
+          "sha256": "18075d4176e19f1ac64591509162257ec09cef7235e71a679db721e90122a993",
+          "bytes": 143374,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "watch-qa-02",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-02.png",
+          "sha256": "8ae8c99452de745d8108ca9f35a643f1158fd050adcf7e9c399bbbdf7030b949",
+          "bytes": 93818,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:Orven:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Rhydan:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Saeryn:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Maelor:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Kaedra:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Elira:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        },
+        {
+          "resource_id": "RB01:Siven:dialogue-neutral-alpha",
+          "revision": "v001",
+          "relation": "Static QA only"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_manifest",
+          "locator": "design/asset-manifest-raider-portraits.json"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/resource-dimension-contract-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Evidence sheets only; never master or actual game screenshot."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "3/3 QA PNG verified remote SHA/bytes. 410×502 native scale pages use exact 128 export.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/rb01-portrait-batch-qa-v001/rb01-raider-batch-watch-qa-01.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Evidence only",
+        "exported": true,
+        "integrated": false
+      }
+    }
+  ]
+}
