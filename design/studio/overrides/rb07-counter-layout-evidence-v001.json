@@ -1,0 +1,307 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB07:Tovan:counter-timing:qa:v001",
+      "resource_id": "RB07:Tovan:counter-timing:qa",
+      "discipline": "RB07",
+      "category": "test",
+      "title": "Contraataque Tovan — estudio de ritmo con poses completas",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "counter-keys-qa-strip.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-keys-qa-strip.png",
+          "sha256": "5a7d6781ab1a441832c9e5767c232278dc5f29811d87772c5a0e4bf62e693c2c",
+          "bytes": 24814,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            384,
+            112
+          ]
+        },
+        {
+          "artifact_id": "counter-native-comparison.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-native-comparison.png",
+          "sha256": "bd4270574db522ba2240bfe3104707a8380a2d87a425dd25a38f550e3da75c4a",
+          "bytes": 483772,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1700,
+            600
+          ]
+        },
+        {
+          "artifact_id": "counter-no-damage-review.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-no-damage-review.gif",
+          "sha256": "114c3462b155fc160bd01f0823b210cc95d2cf65709a0895bab179e8ab3ba971",
+          "bytes": 784750,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 4,
+          "frame_delays_ms": [
+            100,
+            260,
+            240,
+            260
+          ]
+        },
+        {
+          "artifact_id": "counter-with-damage-review.gif",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-with-damage-review.gif",
+          "sha256": "de0e7f5004d44269da7ee73cbe58da2ffe10e9b14fc003c72fde38c837c20873",
+          "bytes": 981991,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 5,
+          "frame_delays_ms": [
+            100,
+            220,
+            140,
+            240,
+            260
+          ]
+        },
+        {
+          "artifact_id": "counter-timing-manifest.json",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-timing-manifest.json",
+          "sha256": "66df9493572ef9f6ad04e9f33c87fc130c6984b71a965579d4a002b142a519c7",
+          "bytes": 4171,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "build_counter_review.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/build_counter_review.py",
+          "sha256": "cadda6a71b9237cf560036e66361901f9bbfeec0dd28c0553caae58eae13c36c",
+          "bytes": 5962,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "297"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "300"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "327"
+        }
+      ],
+      "acceptance_criteria": [
+        "Separate legal counter witnesses with/without received damage. No inferred contact, no G01 visual, no full animation or production approval.",
+        "Missing transition and recovery keys; not a production atlas."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "6 sources exact SHA, 4 exact strip cells, 2 GIF timelines; 6/6 outputs Drive metadata SHA/bytes/parent match. Existing static keys, no new anatomy.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/rb07-counter-timing-v001/counter-timing-manifest.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "QA evidence only; no runtime art or approval"
+      }
+    },
+    {
+      "record_id": "RB07:watch-control-layout:qa:v001",
+      "resource_id": "RB07:watch-control-layout:qa",
+      "discipline": "RB07",
+      "category": "test",
+      "title": "Combate Watch-First — geometría y coste",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "watch-layout-fixture.html",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-layout-fixture.html",
+          "sha256": "793a378468fa678833d2a4d2cdde0f1fd191c87d6151abb50967c65ae4f1ead9",
+          "bytes": 632237,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/html"
+        },
+        {
+          "artifact_id": "watch-native-skills-fixture.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-native-skills-fixture.png",
+          "sha256": "37990a93eb9f0d0c224baf595d47d666232af0abd2fa8aae8a0d3f8b4e949439",
+          "bytes": 339819,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "watch-native-skills-before.png",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-native-skills-before.png",
+          "sha256": "5486c25e15c834d137b740df20b7c5eb5bea1d3066f55736fb7c1aeb18c614b5",
+          "bytes": 341249,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "watch-layout-report.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-layout-report.json",
+          "sha256": "2f42023870c40e485fa446b20e155f3eba3fb05ebb8f48071f0cad11646e863b",
+          "bytes": 9216,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "watch-layout-baseline.json",
+          "role": "test",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-layout-baseline.json",
+          "sha256": "a2b10780187507e069ea65b74ceed1b25f05292e73267f396779fddf369ea14d",
+          "bytes": 9570,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "check_watch_layout.py",
+          "role": "code",
+          "store": "drive",
+          "path": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/check_watch_layout.py",
+          "sha256": "00098c44962da67bf60429ce34991f422e06027974b19d2c95130a93d2a4f0bc",
+          "bytes": 7301,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "314"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "324"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve cost labels, 2 choices per page, clear choice on navigation. Fixture only, not live Studio or hardware."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Chromium fixture on actual private art, 12/12 viewport-page checks no overflow after fix; native 175×88, 12 gap; 6/6 Drive metadata SHA/bytes/parent match.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/combat/rb07/runemotion-m01/watch-layout-integration-v001/watch-layout-report.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "QA evidence only; no runtime art or approval"
+      }
+    }
+  ]
+}
