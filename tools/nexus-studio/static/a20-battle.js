@@ -33,7 +33,7 @@
   }
   function draw(canvas,epoch){
     const ctx=canvas?.getContext("2d");if(!ctx||epoch!==state.epoch||state.ctx?.isCurrent()===false)return;
-    const a=state.manifest?.assets||{},event=state.result?.event||{},snap=state.snapshot||{},now=performance.now(),rawElapsed=state.resultAt&&state.step!=="decision"?now-state.resultAt:1e9,elapsed=rawElapsed-(state.healOffset||0);
+    const a=state.manifest?.assets||{},event=state.result?.event||{},snap=state.snapshot||{},now=performance.now(),reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches,rawElapsed=state.resultAt&&state.step!=="decision"?now-state.resultAt:1e9,elapsed=rawElapsed-(state.healOffset||0);
     const img=key=>{const promise=state.images.get(key);return promise?.value||null;};
     const images={};for(const key of ["cameraC","tovanT01","hilanderaH01","hilanderaK0","tovanBattleAttack","hilanderaBattleLunge","a20BattleImpact","g01","g02Heal","front"])images[key]=null;
     // Cached decode promises are read without awaiting in the frame loop.
@@ -45,7 +45,7 @@
     if(healFrame>=0){state.healBuffers=timing.healBuffers(state.healBuffers,()=>document.createElement("canvas"));timing.paintHealReference(ctx,healFrame,key=>images[key],state.healBuffers);canvas.dataset.tovanPose="support";}
     else {
     // Keep complete body actions on screen long enough to read on the native watch-sized stage.
-    const cues=elapsed<1800?(event.body_cues||[]):[],fx=elapsed<2000?(event.effect_cues||[]):[];
+    const authoredCues=event.body_cues||[],cues=elapsed<1800?authoredCues:[],fx=elapsed<2000?(event.effect_cues||[]):[];
     const playAtlas=(key,cell,grid,delays,duration,rect,opacity=1)=>{const im=images[key];if(!im||!state.resultAt||elapsed>duration)return;let t=Math.max(0,elapsed),frame=0;while(frame<delays.length-1&&t>=delays[frame])t-=delays[frame++];const col=frame%grid[0],row=Math.floor(frame/grid[0]);blit(im,col*cell[0],row*cell[1],cell[0],cell[1],...rect,opacity);};
     const depth=state.manifest?.g01_depth,depthBinding=depth?.binding||{},g01Active=elapsed>=0&&elapsed<(a.g01?.duration_ms||1790)&&window.NexusA20Timing?.confirmedGuide(state.result,"G01")&&depth?.state==="candidate_verified"&&images.g01;
     if(g01Active){const cell=depthBinding.effect_cell||[160,160],origin=depthBinding.origin_at_current_anchor||[4,93],scale=Number(depthBinding.effect_scale||1.25),delays=depthBinding.timing?.effect_frame_delays_ms||a.g01?.frame_durations_ms||Array(18).fill(100),clip=depthBinding.viewport_xyxy_exclusive||[24,50,386,278];let t=Math.max(0,elapsed),frame=0;while(frame<delays.length-1&&t>=delays[frame])t-=delays[frame++];ctx.save();ctx.beginPath();ctx.rect(clip[0],clip[1],clip[2]-clip[0],clip[3]-clip[1]);ctx.clip();blit(images.g01,(frame%6)*cell[0],Math.floor(frame/6)*cell[1],cell[0],cell[1],origin[0],origin[1],cell[0]*scale,cell[1]*scale);ctx.restore();}
@@ -58,11 +58,11 @@
     else if(enemyAttacking&&images.hilanderaH01){enemySprite={im:images.hilanderaH01,frame:2,cell:[224,192],x:182,y:80};blit(enemySprite.im,448,0,224,192,182,80,224,192);}
     else if(images.hilanderaH01){const m=a.hilanderaH01||{},seq=m.sequence||[0,1,2,1],delays=m.frame_durations_ms||[720,360,560,360];let t=now%delays.reduce((x,y)=>x+y,0),i=0;while(i<delays.length-1&&t>=delays[i])t-=delays[i++];enemySprite={im:images.hilanderaH01,frame:seq[i],cell:[224,192],x:182,y:80};blit(enemySprite.im,enemySprite.frame*224,0,224,192,182,80,224,192);}
     else{enemySprite={im:images.hilanderaK0,frame:0,cell:[224,192],x:182,y:80};blit(enemySprite.im,0,0,224,192,182,80,224,192);}
-    let body=null;const action=event.raider_action,attackCue=cues.includes("TOVAN_ATTACK");
+    let body=null;const action=event.raider_action;
     // Use the same manifest-driven authored timing as the full quest renderer.
-    const spec=action==="strike"&&attackCue?a.tovanBattleAttack:state.manifest?.action_candidates?.actions?.[action];
+    const attackCue=authoredCues.includes("TOVAN_ATTACK"),spec=action==="strike"&&attackCue?a.tovanBattleAttack:state.manifest?.action_candidates?.actions?.[action];
     const key=action==="strike"?"tovanBattleAttack":spec?.asset,im=key?state.images.get(key)?.value:null;
-    const pose=window.NexusA20Timing?.frameAt(spec?.sequence,spec?.frame_durations_ms,elapsed);
+    const pose=reducedMotion?window.NexusA20Timing?.representativeActionFrame(action,spec?.sequence):window.NexusA20Timing?.frameAt(spec?.sequence,spec?.frame_durations_ms,elapsed);
     if(im&&spec&&pose&&!pose.done)body={im,frame:pose.frame,cell:spec.cell||[192,224]};
     let actorSprite;
     if(body){actorSprite={im:body.im,frame:body.frame,cell:body.cell,x:8,y:58,w:192,h:224};canvas.dataset.tovanPose=`${attackCue?"strike":action}:${body.frame}`;blit(body.im,body.frame*body.cell[0],0,body.cell[0],body.cell[1],8,58,192,224);}
