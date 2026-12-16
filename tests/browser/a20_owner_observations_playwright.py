@@ -20,6 +20,39 @@ EVIDENCE = Path(os.environ.get("NEXUS_OWNER_EVIDENCE_DIR", "/home/harrys/nexus/o
 OWNER = "owner-observation-test@example.invalid"
 
 
+async def assert_watch_portrait_dock(page, label: str) -> None:
+    """Check actual visible alpha, not merely the image element bounding box."""
+    actors = page.locator(".watch-dialogue-portrait:visible")
+    await page.wait_for_function("""() => {
+        const actors=[...document.querySelectorAll('.watch-dialogue-portrait')];
+        return actors.length>0 && actors.every(img=>img.complete&&img.naturalWidth&&img.dataset.dockState==='ready');
+    }""")
+    assert await actors.count(), f"{label}: no verified visible portraits"
+    metrics = await actors.evaluate_all("""imgs => imgs.map(img => {
+        const screen=img.closest('.a01-screen,.a20-device');
+        const panel=screen.querySelector('.a01-story,.a20-story-panel');
+        const box=img.getBoundingClientRect(), seam=panel.getBoundingClientRect().top;
+        const layer=img.closest('.watch-dialogue-actors').getBoundingClientRect();
+        const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+        const ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
+        const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+        let bottom=-1;
+        for(let y=c.height-1;y>=0&&bottom<0;y--){
+            let count=0;
+            for(let x=0;x<c.width;x++)if(pixels[(y*c.width+x)*4+3]>=32&&++count>=2){bottom=y;break;}
+        }
+        const visibleBottom=box.top+box.height*(bottom+1)/c.height;
+        return {actor:img.dataset.actor,alphaBottom:bottom,gap:seam-visibleBottom,
+                layerGap:seam-layer.bottom,ratio:box.width/box.height,sourceRatio:c.width/c.height};
+    })""")
+    for item in metrics:
+        assert item["alphaBottom"] >= 0, (label, item)
+        # One CSS pixel of deliberate overlap closes antialiasing at the seam.
+        assert -2.5 <= item["gap"] <= 1.0, (label, item)
+        assert -2.5 <= item["layerGap"] <= 0.1, (label, item)
+        assert abs(item["ratio"] - item["sourceRatio"]) <= .025, (label, item)
+
+
 async def read_a01_pages(page) -> None:
     for _ in range(30):
         if await page.locator("[data-a01-choice]").count():
@@ -174,6 +207,7 @@ async def main() -> None:
                 expected_panel_range = (.35, .37)
                 assert expected_panel_range[0] <= panel_ratio <= expected_panel_range[1], f"A01 reading panel dimensions are inconsistent: {speaker_metrics}"
                 assert await page.locator(".a01-kicker").evaluate("e=>getComputedStyle(e).display") == "none", "Redundant title still consumes conversation space."
+                await assert_watch_portrait_dock(page, "A01 active NPC")
                 await page.locator(".a01-device").screenshot(path=str(EVIDENCE / "posada-speaker-native.png"))
                 await page.screenshot(path=str(EVIDENCE / "posada-speaker-mobile.png"), full_page=True)
                 speakers_seen = [speaker.strip()]
@@ -201,6 +235,7 @@ async def main() -> None:
                 opening_metrics = await page.locator(".a20-device").evaluate("e=>({mode:e.dataset.mode,stage:e.dataset.stage,actors:[...e.querySelectorAll('.a20-dialogue-layer img')].map(x=>({actor:x.dataset.actor,src:x.currentSrc,complete:x.complete,width:x.naturalWidth})),html:e.querySelector('.a20-dialogue-layer')?.outerHTML})")
                 assert await opening_portrait.count() == 1 and await opening_portrait.evaluate("e=>e.complete&&e.naturalWidth>0"), "A20 opening did not show Tovan's portrait candidate: " + json.dumps(opening_metrics)
                 assert await page.locator(".a20-canvas").evaluate("c=>c.dataset.portraitReplacesBody==='true'&&!c.dataset.tovanPresentation"), "A20 opening still composites Tovan's full body under the portrait."
+                await assert_watch_portrait_dock(page, "A20 opening Tovan")
                 await page.locator(".a20-device").screenshot(path=str(EVIDENCE / "a20-opening-tovan-portrait-native.png"))
                 await page.locator("[data-a20-open-battle-lab]").click()
                 await page.locator("[data-a20-battle-overlay]:not([hidden])").wait_for()
@@ -224,6 +259,7 @@ async def main() -> None:
                 first_anchor = first_copy[:32]
                 await page.set_viewport_size({"width": 390, "height": 844})
                 await page.wait_for_timeout(120)
+                await assert_watch_portrait_dock(page, "A20 opening resized 390")
                 resized_copy = " ".join((await page.locator(".a20-story-panel > p").inner_text()).split())
                 resized_counter = (await page.locator(".a20-story-panel > small").inner_text()).strip()
                 assert resized_counter.startswith("1 /"), f"Resize skipped unread narration: {resized_counter!r}."
@@ -246,6 +282,7 @@ async def main() -> None:
                 assert not await page.locator(".a20-dialogue-speaker").count(), "Narration was incorrectly relabeled as character dialogue."
                 portrait = focused.locator('[data-actor="Edris"]')
                 assert await portrait.count() and await portrait.evaluate("e=>e.complete&&e.naturalWidth>0"), "Narrative focus portrait failed to load."
+                await assert_watch_portrait_dock(page, "A20 Edris narrative focus")
                 await page.screenshot(path=str(EVIDENCE / "a20-edris-narrative-focus-native.png"))
                 manifest = await (await page.request.get(base + "api/v1/mvp/manifest")).json()
                 assert manifest["assets"]["tovanDialoguePortrait"]["available"], "Dialogue portrait candidate unavailable."
@@ -435,6 +472,7 @@ async def main() -> None:
                 await page.locator(".a20-dialogue-layer .watch-dialogue-actors[data-layout=balanced]").wait_for()
                 assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").count() == 2, "A20 dialogue did not balance both active scene busts."
                 assert await page.locator(".a20-dialogue-layer .watch-dialogue-portrait").evaluate_all("els => els.every(el => el.complete && el.naturalWidth > 0)"), "A20 dialogue bust failed to load."
+                await assert_watch_portrait_dock(page, "A20 balanced dialogue")
                 assert await page.locator(".a20-dialogue-speaker").text_content() == "Edris", "A20 speaker must follow the exact RB03 cue for this passage."
                 edris_text = (await page.locator(".a20-story-panel > p").inner_text()).strip()
                 assert edris_text and edris_text != ".", f"Beat transition retained a stale narrative page: {edris_text!r}"
