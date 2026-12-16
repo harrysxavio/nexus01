@@ -1,0 +1,75 @@
+{
+  "schema": "rb04-a20-strike-v035-qa",
+  "scope": "V8 exact repository JS and manifests, fixtures and recording canvas; not actual browser/DB/active pose",
+  "total": 1514,
+  "report": [
+    {
+      "file": "tools/rb04/test_a20_threat_marker.cjs",
+      "blob": "e204119cbe90a7aba9c5ea31961e18abcbaf3606",
+      "pass": true,
+      "checks": 410
+    },
+    {
+      "file": "tools/rb04/test_a20_heal_phase.cjs",
+      "blob": "ab98a16a68b48d61b3f163f54868b581a1188200",
+      "pass": true,
+      "checks": 166
+    },
+    {
+      "file": "tools/rb04/test_a20_impact_sync.cjs",
+      "blob": "8f6efa9bb42fc5023c9c849604b04c242d1cd0e1",
+      "pass": true,
+      "checks": 39
+    },
+    {
+      "file": "tools/rb04/test_a20_combat_integration_v034.cjs",
+      "blob": "93e81fe7ef12a63ad93ea61eb5c8c2c55c1c39ce",
+      "pass": true,
+      "checks": 374
+    },
+    {
+      "file": "tools/rb01/check_a20_body_anchors.cjs",
+      "blob": "b57664d551de7d35619cf485f816ebe5ef07d4d3",
+      "pass": true,
+      "checks": 26
+    },
+    {
+      "file": "tools/rb07/check_a20_presentation.cjs",
+      "blob": "2b07f44eaf20808f2a3e6f7ffc58b9703e0d7346",
+      "pass": true,
+      "checks": 4
+    },
+    {
+      "file": "tools/rb04/test_a20_strike_v035.cjs",
+      "blob": "ae0c91cbb4a0137c090bd7216ffcb03a656a5c11",
+      "pass": true,
+      "checks": 495
+    }
+  ],
+  "source_blobs": [
+    {
+      "path": "tools/nexus-studio/static/a20-timing.js",
+      "blob": "9e9d19ffa9664a36c4fe870155ca731e4f67a537"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-quest.js",
+      "blob": "ade6f738f85e30c3bdd0a49d258eba0c63b31229"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-battle.js",
+      "blob": "faf131addf09cfe8245e2ee9fef5c063fe823610"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-v001.json",
+      "blob": "1bb561f2f20ab6c5b47ad5b89b96afad6adda54e"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-hit-response.js",
+      "blob": "aa0d30eb71f99bd52cfbafb2ce1b1d2989af6796"
+    },
+    {
+      "path": "tools/nexus-studio/static/app.js",
+      "blob": "ef954bf7c4b0413d755d4e5d9e564910fa75364a"
+    }
+  ]
+}
