@@ -1,0 +1,115 @@
+{
+  "schema": "rb04-a20-combat-integration-v034",
+  "status": "candidate_code_ready_not_deployed",
+  "scope": "Consolidated existing VFX integration, presentation corrections and tests; no engine/rules/skills expanded.",
+  "supersedes_open_pr": 302,
+  "consumes": [
+    293,
+    309,
+    305,
+    298
+  ],
+  "qa_report": {
+    "path": "tools/rb04/a20-combat-integration-v034-qa.json",
+    "blob": "5fff2c41b336485904a5274e6aac38a761e9cf7a",
+    "rb04_checks": 989,
+    "cross_role_checks": 30,
+    "total": 1019,
+    "scope": "V8 runs exact repository source, manifest, synthetic receipt, recording canvas/masks. Existing RB01/RB07 probes executed without modifying their source. No actual browser/runtime/DB/hardware evidence."
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/a20-threat-marker-v001/FXS04_native_peak.png",
+      "sha256": "9e8bab823c42041771cd9efec9a544a1af6a05688ed9d0b13b2fc2dc30d36cbc",
+      "bytes": 447293,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/FXS04_native_decision.gif",
+      "sha256": "27fc2419ae71f1f0341174063365bfacbac32188701413e24ebb4cac66d992b2",
+      "bytes": 1260969,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/raster_qa.json",
+      "sha256": "ddb7bd768234da7fadf48266c06dbbc92767b076969de88a550e6a2f99246844",
+      "bytes": 2700,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/test_static_raster.py",
+      "sha256": "2151efb67a9b68b2128b13dc35f93ef3f5eb736cf77395843c636974bf3577c9",
+      "bytes": 3560,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response.js",
+      "sha256": "0e90579227b656ebe891fee15cc6df550dc9811d664feb5ed43ce266a7b03539",
+      "bytes": 4920,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response_peaks.png",
+      "sha256": "e69353ef4d73b0a7b1a9c99fd0f34f692961780b8c02e9a15d2cc9df29a6e709",
+      "bytes": 440168,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response_reference.gif",
+      "sha256": "9ea53a4e6ccdc87b90cecb112bae167d47ba9664a9651774f76b6b7751aec8bf",
+      "bytes": 2555004,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/raster_qa.json",
+      "sha256": "05f7c040bc318df79257100d099c4025629765dbc909ba1df11ee9a3653cae84",
+      "bytes": 2080,
+      "match": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/test_raster.py",
+      "sha256": "376a7254e7868a45d6355f28ec37a6fa678918ee587c6805138505db67a866f2",
+      "bytes": 4790,
+      "match": true
+    }
+  ],
+  "studio": {
+    "blob": "e5d47a072f56f9b0b7e1745385c8b61cab025bbd",
+    "sync": {
+      "catalog_records": null,
+      "drive_copied": 0,
+      "drive_detected": null,
+      "drive_divergent": 0,
+      "drive_verified": 0,
+      "finished_at": "2026-12-16T03:06:47+00:00",
+      "github_commit": "5a4172e020e12f448b04324b45009d708bc4920a",
+      "message": "Una fuente no pudo verificarse; revisar logs locales.",
+      "started_at": "2026-12-16T03:06:40+00:00",
+      "state": "failed"
+    },
+    "build": "5bd3a8d98b1809037a3f54ad6cc412b1faad741466fb576ec6705673d0136c46",
+    "rb04_registered": 14,
+    "integrated_reported": 0,
+    "new_receipt_verified": false
+  },
+  "changes": [
+    "FXS04 actual loader and shared five-pulse marker",
+    "receiver outline with decoded pose descriptors and bounded cache",
+    "cost/target labels and exact persisted summary",
+    "fresh receipt gates, terminal result, explicit skip and reduced motion barrier timing",
+    "CONTEXTO v004 ground pivot alignment",
+    "static asset route/build hash",
+    "legacy regression updates"
+  ],
+  "remaining": [
+    "RB11 resolve failed sync; integrate in actual build and test real RM09/Chromium",
+    "RB01/RB05/RB08 finish unique attack and counter clips, visual lock",
+    "RB06/RB03 authorize thread facts and binding; do not map FXS01/02/03/05 by attack name",
+    "RB10/RB06 approve new skills as in v033"
+  ],
+  "integration": {
+    "production_authorized": false,
+    "integrated": false,
+    "blocked": true
+  }
+}

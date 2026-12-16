@@ -1,0 +1,77 @@
+{
+  "schema": "rb04-a20-combat-integration-v034-qa",
+  "status": "fixture_qa_pass",
+  "scope": "V8 runs exact repository source, manifest, synthetic receipt, recording canvas/masks. Existing RB01/RB07 probes executed without modifying their source. No actual browser/runtime/DB/hardware evidence.",
+  "source_blobs": [
+    {
+      "path": "tools/nexus-studio/static/a20-timing.js",
+      "blob": "fb115a88cf18560de1ef53a8b21dc88b6cb4732f"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-quest.js",
+      "blob": "922b4b993b9766172bc262c7980d1d04c66362d0"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-battle.js",
+      "blob": "de9163def95f27ac9328ee68f8802716f31f1817"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-v001.json",
+      "blob": "9ff2f9749feb310cc09b703b89cd1745fc7880d4"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json",
+      "blob": "dd9dcdb4a9a04bef117114e2ebbad778529ccb44"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-hit-response.js",
+      "blob": "596db4555cde4ee5ded6f0480984d2ab3519d11f"
+    }
+  ],
+  "report": [
+    {
+      "file": "tools/rb04/test_a20_threat_marker.cjs",
+      "blob": "e204119cbe90a7aba9c5ea31961e18abcbaf3606",
+      "pass": true,
+      "checks": 410
+    },
+    {
+      "file": "tools/rb04/test_a20_heal_phase.cjs",
+      "blob": "ab98a16a68b48d61b3f163f54868b581a1188200",
+      "pass": true,
+      "checks": 166
+    },
+    {
+      "file": "tools/rb04/test_a20_impact_sync.cjs",
+      "blob": "8f6efa9bb42fc5023c9c849604b04c242d1cd0e1",
+      "pass": true,
+      "checks": 39
+    },
+    {
+      "file": "tools/rb04/test_a20_combat_integration_v034.cjs",
+      "blob": "93e81fe7ef12a63ad93ea61eb5c8c2c55c1c39ce",
+      "pass": true,
+      "checks": 374
+    },
+    {
+      "file": "tools/rb01/check_a20_body_anchors.cjs",
+      "blob": "b57664d551de7d35619cf485f816ebe5ef07d4d3",
+      "pass": true,
+      "summary": {
+        "passed": 26,
+        "total": 26,
+        "failures": []
+      }
+    },
+    {
+      "file": "tools/rb07/check_a20_presentation.cjs",
+      "blob": "6cd1bd0431a33454fed374ec73abf8bd871693b6",
+      "pass": true,
+      "summary": {
+        "passed": 4,
+        "total": 4,
+        "failures": []
+      }
+    }
+  ]
+}
