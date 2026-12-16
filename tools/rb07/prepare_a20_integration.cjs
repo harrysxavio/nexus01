@@ -30,15 +30,16 @@ function build(read){
  ".battle-screen[data-step=decision] .battle-action:has(.battle-action-cost){font-size:clamp(18px,6.097561cqw,25px)}\n"+
  ".battle-screen[data-step=decision] .battle-action-cost{display:block;font:600 clamp(16px,5.853659cqw,24px)/1.05 system-ui}\n";
  edits.push("Restore actual 175x88 native control geometry and prevent HEAL overflow");
+ const questWatch={exports:{}};Function("module",read("tools/rb07/quest_watch_candidate.cjs"))(questWatch);const native=questWatch.exports.applyQuestWatch(q,css);q=native.q;css=native.css;edits.push(...native.edits);const timing={exports:{}};Function("module",read("tools/nexus-studio/static/a20-timing.js"))(timing);
  new Function(q);new Function(b);
- return {before,after:{q,b,css},edits,verify:async()=>({quest:await qc.probe(q,b),lab:bc.probe(b,css,JSON.parse(read("design/ux/watch-first-v001.json")))})};
+ return {before,after:{q,b,css},edits,verify:async()=>({quest:await qc.probe(q,b),lab:bc.probe(b,css,JSON.parse(read("design/ux/watch-first-v001.json"))),questWatch:questWatch.exports.probeQuestWatch(q,timing.exports)})};
 }
 async function main(){
  const root=path.resolve(process.argv[2]||"."),out=path.resolve(process.argv[3]||"");
  if(!process.argv[3]||out===root||out.startsWith(root+path.sep))throw Error("Output must be outside checkout");
  if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error("Output must be empty");
  const read=p=>fs.readFileSync(path.join(root,p),"utf8"),c=build(read),tests=await c.verify();
- if(tests.quest.passed!==tests.quest.total||tests.lab.passed!==tests.lab.total)throw Error("Candidate QA failed");
+ if(tests.quest.passed!==tests.quest.total||tests.lab.passed!==tests.lab.total||tests.questWatch.passed!==tests.questWatch.total)throw Error("Candidate QA failed");
  const sha=x=>crypto.createHash("sha256").update(x).digest("hex"),files={};
  for(const [key,p] of [["q",Q],["b",B],["css",C]]){
   const dest=path.join(out,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,c.after[key]);files[p]={base_sha256:sha(c.before[key]),candidate_sha256:sha(c.after[key]),bytes:Buffer.byteLength(c.after[key])};
