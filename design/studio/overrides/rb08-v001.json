@@ -1286,6 +1286,223 @@
         "PNG atlas es fuente de runtime candidata; GIF es preview cuantizada. Comparativa 820x1036 y hoja 1x/2x son QA, no export runtime. Mantener originales. Builder común en walk-clean-v015; meditación #8 intacta.",
         "RB01 independent review completed; Studio already reports exact correction candidate available (studio-state blob b733a754ac7f8a282a6b803b08b2e565dcfd4d48). RB11 reconcile new explicit Visual Lock, owner decision pending; RB08 retains temporal QA. No regeneration, no new binary."
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:defend-support-key:v002",
+      "resource_id": "RB08:Tovan:defend-support-key",
+      "discipline": "RB08",
+      "category": "character",
+      "title": "Tovan — defensa v002 con apoyos de reposo fijos · revisión técnica",
+      "revision": "v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-key-v002.png",
+          "sha256": "dcd4f065156e893b290c44caf74189b648d52fa736b2c9d4963d20e09e2bad7b",
+          "bytes": 11114,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-context-v002.png",
+          "sha256": "134f397922ca689be9cfcc0071d9e73718e2cac6d55223b1baf9167133008640",
+          "bytes": 414873,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-review-v002.png",
+          "sha256": "b38c887e84575e511bed24acf994d5bde854b8e57e641bfb39da9a4668fae8ff",
+          "bytes": 450263,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            534
+          ]
+        },
+        {
+          "artifact_id": "compare",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-compare-v002.gif",
+          "sha256": "1ae63fd1d9cfcac66ab68118af1ed7e5e6cb1a6b768d70c82a8f39794dc1cc43",
+          "bytes": 390991,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            534
+          ],
+          "frames": 2,
+          "frame_delays_ms": [
+            1200,
+            1200
+          ]
+        },
+        {
+          "artifact_id": "keys-review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/rb08-keys-context-review.png",
+          "sha256": "28b8b02adbd1dde6f505f0e834b90d2b675500318f2cadaebcf56e549c257704",
+          "bytes": 934138,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            1068
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/defense-support-manifest-v002.json",
+          "sha256": "f68e5fe7f1dc7c276da8534f1c076eb96cda0e4b15c058029699cb3c5b283be3",
+          "bytes": 4556,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/build_defense_support_v002.py",
+          "sha256": "a326c38b8daef2c6a06b66d3f7257eaa280416c80b8f5052bd22f8f66f4afc96",
+          "bytes": 5917,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:Tovan:defend-key:v001",
+          "revision": "v001",
+          "relation": "Fuente RB01 #271 exacta SHA256 49c7dfd7ef595e36b012b441cda1ef12ed2c4263bc1196df8a30d4cfe255f186; preservada."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "base-v014.png SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; apoyo original."
+        }
+      ],
+      "references": [
+        {
+          "kind": "pull_request",
+          "locator": "271"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "274"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #78 / issue #237; #56 / issue #202"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB01 verificar anatomía, brazales, puños y costura inferior a 1x/2x antes de considerar clave completa; no presentar aprobación al propietario mientras bloqueada.",
+        "Conservar apoyo inicial y final o producir transferencia auténtica; falta clave intermedia de brazos, recuperación y validación temporal. No importar comparación GIF como acción.",
+        "Solicitud general #78, sin fuente revision/hash explícitos; no fabricar correction_links."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "7/7 fuentes exactas verificadas localmente; 7/7 archivos nuevos Drive relectura byte a byte. 96x112, pivote48,108 escala2 ancla104,274, alfa binaria. Costura adaptativa filas84..90; filas0..83 idénticas a #271, 90..111 a base. 809 píxeles RGBA cambiados frente a v001; cada píxel exacto de una de las dos fuentes. Apoyo y107 [34..44,60..68] igual base. Sin resize por pose ni rig.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/defense-support-manifest-v002.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Inspección estática favorable de intención defensiva y apoyo fijo; requiere confirmación independiente RB01 del nuevo ensamble, proporción de puños/brazales y unión de ropa.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/defense-support-manifest-v002.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Comparativa estática y GIF alternante antes/después, no animación de defensa; no hay clave intermedia ni playback de combate, no certificar naturalidad.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/tovan-defend-support-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-support-v002/defense-support-manifest-v002.json"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Revisión custodial RB01 y claves de transición pendientes; no runtime ni aprobación ordinaria."
+      },
+      "notes": [
+        "Ensayos de corte recto descartados por costura visible; seleccionado recorrido adaptativo de menor diferencia color/alfa, sin alterar cabeza, manos ni brazos de RB01. No se sustituye v001.",
+        "Contexto diagnóstico sin HUD ni oclusión certificada; comparativa adicional incluye esquiva #274 y S01/S02 #268/#281 en registro nominal, no secuencias. El GIF alterna dos estados para comparar, NO es clip jugable."
+      ]
     }
   ]
 }
