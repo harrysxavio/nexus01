@@ -2174,6 +2174,159 @@
         "Request #90 general feedback; no fabricated correction link. No original asset edited. No new creature or combat action.",
         "Camera and T01 exact pinned sources in A20 manifest; preview is offline composition, not runtime capture."
       ]
+    },
+    {
+      "record_id": "RB05-055:entry-grounded-s02:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Hilandera Negra — S02 asentamiento, clave candidata",
+      "revision": "entry-grounded-s02-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_HILANDERA_LANDING_S02_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "landing-pose",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-s02-candidate-v001.png",
+          "bytes": 40110,
+          "sha256": "3eea6766d6d13e564850745ec5f62947b6871d4c1fc05742c5d5be3cc60b69e3",
+          "dimensions": [
+            224,
+            192
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "native-compare",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-s02-comparativa-v001.png",
+          "bytes": 67896,
+          "sha256": "598f215b78ac8f1b52d912a6b09d0434bf74e3f440f394651adc8bba5cfea2a3",
+          "dimensions": [
+            696,
+            228
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/hilandera-landing-s02-context-410x502-v001.png",
+          "bytes": 416358,
+          "sha256": "78c9b741a549e74a3912dd84966b6ab0031d228e9db6e31888da9e148ff39cf7",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/rm05-qa/hilandera-k0-v003.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "K0-v003",
+          "relation": "Exact K0 source; distinct landmark-guided grounded pose, no K2 or #275 compression derivative"
+        },
+        {
+          "resource_id": "RB05-055",
+          "revision": "entry-suspension-s01-v001",
+          "relation": "Adjacent candidate for review only; no sequencing before both gates pass"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_HILANDERA_LANDING_S02_V001.md"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/251",
+          "section": "Request #90 and RB11 assignment 7754061758"
+        }
+      ],
+      "acceptance_criteria": [
+        "Inspect visible roots, elbows, distal segments and projected contact against exact K0 and S01 at native scale. Reject any deformed plate, unnatural joint or false ground support.",
+        "No owner review or runtime sequence before independent RB08/RB07 gates, silk attachment, continuity, and approval as applicable."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_S02_V001.md"
+            }
+          ],
+          "scope": "3/3 Drive files re-downloaded, SHA/bytes/dimensions match. Pose 224x192 RGBA binary alpha; transparent borders and one 8-connected foreground component. Exact facial core 2288 pixels after +7 px translation. Six projected support sample columns measured; no physical contact certification."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_S02_V001.md"
+            }
+          ],
+          "scope": "Static identity subcheck: same exact K0 texture sampled; lowered face core exact and abdomen ornament retained visually. Local articulated remap deliberately changes geometry; complete anatomy, joint naturalness, fang edges and pose intent require specialist review."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_HILANDERA_LANDING_S02_V001.md"
+            }
+          ],
+          "scope": "Distinct splayed foreleg silhouette viewed at 1x/3x and offline context. Right anterior plate and occluded leg roots require RB08 review; not a certified full threat key."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Specialist review of new S02 and existing S01 joints/support, silk geometry, continuity and owner art decision pending; no animation or runtime use."
+      },
+      "notes": [
+        "No new owner approval, no correction_links for general request #90. No modification to original K0, S01, or #275 QA. Candidate complete silhouette; not a hand-redrawn anatomy or certified new full key.",
+        "Diagnostic context uses exact camera C and T01, no real HUD or runtime capture."
+      ]
     }
   ]
 }
