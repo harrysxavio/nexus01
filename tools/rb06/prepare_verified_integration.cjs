@@ -76,6 +76,7 @@ function prepare(f){
  out[P.bridge]=b;
  let h=f[P.portal];
  h=change(h,'"/static/a20-hit-response.js"}:', '"/static/a20-hit-response.js", "/static/a01-inspector.js", "/static/a01-inspector.css"}:',"static allowlist");
+ h=change(h,'STATIC_DIR / "a20-hit-response.js", DEFAULT_CLI,','STATIC_DIR / "a20-hit-response.js", STATIC_DIR / "a01-inspector.js", STATIC_DIR / "a01-inspector.css", STATIC_DIR / "index.html", REPO_ROOT / "prototype/runemotion-m01/a01_inspector.py", DEFAULT_CLI,',"inspector assets included in build identity");
  const route='        if path.startswith("/api/v1/a01/sessions/") and path.endswith("/inspector"):\n            parts = path.strip("/").split("/")\n            if len(parts) != 6 or parts[:4] != ["api", "v1", "a01", "sessions"]:\n                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Ruta no encontrada."})\n                return\n            session_id = parts[4]\n            query = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query, keep_blank_values=True)\n            values = query.get("revision", [])\n            if set(query) != {"revision"} or len(values) != 1 or not re.fullmatch(r"[0-9]{1,12}", values[0]):\n                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Revisión inválida."})\n                return\n            if not SESSION_RE.fullmatch(session_id):\n                self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida A01 no encontrada."})\n                return\n            with self.app.session_lock(session_id):\n                if not self.app.a01_session_row(session_id):\n                    self.send_json(HTTPStatus.NOT_FOUND, {"error": "Partida A01 no encontrada."})\n                    return\n                try:\n                    view = self.app.bridge.a01_inspect(session_id, int(values[0]))\n                except (EngineError, ValueError, sqlite3.Error, OSError):\n                    view = {"status": "unconfirmed", "summary": None, "events": []}\n            # Unlike resume, inspection never updates the session registry.\n            self.send_json(HTTPStatus.OK, {"session_id": session_id, "inspector": view})\n            return\n';
  h=part(h,"    def do_GET(self)","    def do_POST(self)",s=>change(s,'        if path.startswith("/api/v1/a01/sessions/"):',route+'        if path.startswith("/api/v1/a01/sessions/"):',"authenticated inspector GET"));
  out[P.portal]=h;
@@ -97,7 +98,9 @@ if(typeof require!=="undefined"&&require.main===module){
  const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process");
  const [rootArg,destArg]=process.argv.slice(2);if(!rootArg||!destArg)throw Error("usage: checkout empty-outside-dir");
  const root=fs.realpathSync(rootArg),dest=path.resolve(destArg);
- if(dest===root||dest.startsWith(root+path.sep))throw Error("Output must be outside checkout");
+ let ancestor=dest;while(!fs.existsSync(ancestor)){const parent=path.dirname(ancestor);if(parent===ancestor)throw Error("No output ancestor");ancestor=parent;}
+ const actual=path.resolve(fs.realpathSync(ancestor),path.relative(ancestor,dest));
+ if([dest,actual].some(p=>p===root||p.startsWith(root+path.sep)))throw Error("Output must be outside checkout");
  if(fs.existsSync(dest)){const real=fs.realpathSync(dest);if(real===root||real.startsWith(root+path.sep)||fs.readdirSync(dest).length)throw Error("Unsafe or nonempty output");}
  const f=Object.fromEntries(Object.values(P).map(p=>[p,fs.readFileSync(path.join(root,p),"utf8")]));
  const {out,checks}=prepare(f);const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
