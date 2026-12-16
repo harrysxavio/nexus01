@@ -1,0 +1,71 @@
+{
+  "schema": "rb04-a20-threat-marker-v001",
+  "status": "candidate_not_deployed",
+  "asset": "design/effects/creative-vfx-v001/FXS04_atlas.png",
+  "asset_sha256": "009a32f807d9306ab20de1637c543fb6325959b46eb22b9a041e45b009554084",
+  "source_blobs": [
+    {
+      "path": "tools/nexus-studio/static/a20-timing.js",
+      "blob": "6c6a048b9c47c142d7942dffd0c4a8cc3fecda9b"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-quest.js",
+      "blob": "a9bc16697dac974b9e269d6ddb3cbfd49461ea4c"
+    },
+    {
+      "path": "tools/nexus-studio/static/a20-battle.js",
+      "blob": "07e392197febd84e79570eb86f7d21e30c60586b"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-v001.json",
+      "blob": "9ff2f9749feb310cc09b703b89cd1745fc7880d4"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json",
+      "blob": "dd9dcdb4a9a04bef117114e2ebbad778529ccb44"
+    },
+    {
+      "path": "tools/rb04/test_a20_threat_marker.cjs",
+      "blob": "e204119cbe90a7aba9c5ea31961e18abcbaf3606"
+    }
+  ],
+  "qa": {
+    "adapter_checks": 410,
+    "static_raster_checks": 36,
+    "frames": 12,
+    "source_sha_verified": 4,
+    "peak_glyph_pixels": 140,
+    "scope": "Actual JS adapters with synthetic readback and recording canvas; Pillow static composition using exact reference assets and representative HUD; no browser/runtime/hardware certification."
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/a20-threat-marker-v001/FXS04_native_peak.png",
+      "sha256": "9e8bab823c42041771cd9efec9a544a1af6a05688ed9d0b13b2fc2dc30d36cbc",
+      "bytes": 447293,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/FXS04_native_decision.gif",
+      "sha256": "27fc2419ae71f1f0341174063365bfacbac32188701413e24ebb4cac66d992b2",
+      "bytes": 1260969,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/raster_qa.json",
+      "sha256": "ddb7bd768234da7fadf48266c06dbbc92767b076969de88a550e6a2f99246844",
+      "bytes": 2700,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-threat-marker-v001/test_static_raster.py",
+      "sha256": "2151efb67a9b68b2128b13dc35f93ef3f5eb736cf77395843c636974bf3577c9",
+      "bytes": 3560,
+      "drive_metadata_verified": true
+    }
+  ],
+  "integration": {
+    "production_authorized": false,
+    "integrated": false,
+    "blocker": "RB11 real quest/lab and RB07 native legibility, confirmation of threat text; coordinate #298."
+  }
+}
