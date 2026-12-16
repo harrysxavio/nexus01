@@ -1,0 +1,119 @@
+{
+  "schema": "rb04-fxp04-geometry-v036",
+  "status": "candidate_runtime_guard_and_diagnostic_evidence",
+  "sources": {
+    "previous_pr": 328,
+    "independent_qa_pr": 329,
+    "body_study_pr": 332,
+    "body_study_sha": "14529557b039d7a1183c6f2fd8bbdc44ceef6be1710be6e82343975224f5d10c",
+    "alternative_key_sha": "eccc3eefec383710be3d1791d90bee74e201f1c3b6e989fa0f7e711626eae6de",
+    "fx_atlas_sha": "ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead"
+  },
+  "changes": [
+    "Strict source cell, destination geometry, effect pivot, camera availability and enemy native cell/scale per RB07.",
+    "Actual drawn camera required, decoded dimensions 410x502; omit effect when absent or mismatched.",
+    "No rebind of unapproved clip; no change to sprites or effect atlas.",
+    "Library FXP01 explicitly ground contact only; FXP02 material-pair gate preserved."
+  ],
+  "qa": {
+    "reference_regression_checks": 1518,
+    "independent_geometry": {
+      "baseline": "1/6",
+      "candidate": "6/6"
+    },
+    "static_raster": {
+      "source_hashes": 8,
+      "poses": 4,
+      "frames_per_pose": 8,
+      "assertions": 96,
+      "changed_actor_pixels": 0,
+      "changed_outside_lane": 0,
+      "changed_column_x_ge_134": 0,
+      "peak_visible_pixels": {
+        "base": 846,
+        "preparation": 1056,
+        "extension": 953,
+        "alternative": 749
+      }
+    },
+    "scope": "Reference JS fixtures and actual static candidate raster sources; not live RM09/browser/hardware or final pose approval."
+  },
+  "diagnostic_timing": {
+    "study_sequence": [
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "study_delays_ms": [
+      160,
+      300,
+      140,
+      180,
+      220
+    ],
+    "duration_ms": 1000,
+    "extension_ms": 140,
+    "fx_original_ms": 480,
+    "unmatched_ms": 340,
+    "required": "Select final body line and authorize frame-specific fist/occlusion anchors with RB01/RB08/RB07; revise timing, do not stretch body or use preview as runtime."
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/a20-strike-geometry-v036/FXP04_candidate_pose_comparison.png",
+      "sha256": "e15e61a8a9c60a8800619b6625eafa375cd4d31ca25d7f48730f93acbba23113",
+      "bytes": 1095199,
+      "drive_metadata_verified": true,
+      "role": "diagnostic_evidence_not_runtime"
+    },
+    {
+      "path": "design/effects/a20-strike-geometry-v036/FXP04_RB08_study_timing.gif",
+      "sha256": "e73dc757f86e79eb907e01c722ea185d307423141a76d0a3bd7f2ee3724f4fe5",
+      "bytes": 1375567,
+      "drive_metadata_verified": true,
+      "role": "diagnostic_evidence_not_runtime"
+    },
+    {
+      "path": "design/effects/a20-strike-geometry-v036/FXP04_candidate_pose_qa.json",
+      "sha256": "65413469ae86d20f35af6531721b92313e0818b66d8f230d7e56e738f273637c",
+      "bytes": 8759,
+      "drive_metadata_verified": true,
+      "role": "diagnostic_evidence_not_runtime"
+    },
+    {
+      "path": "design/effects/a20-strike-geometry-v036/compare_candidates.py",
+      "sha256": "8d6a5fd436db0dfcf4350338c196d019432107cd4df66e5d31a94cad7ea4ebea",
+      "bytes": 5697,
+      "drive_metadata_verified": true,
+      "role": "diagnostic_evidence_not_runtime"
+    }
+  ],
+  "studio": {
+    "blob": "b51d392f5076cbebaa7572cc03022b8ee17aa7e6",
+    "sync": {
+      "catalog_records": null,
+      "drive_copied": 0,
+      "drive_detected": null,
+      "drive_divergent": 0,
+      "drive_verified": 0,
+      "finished_at": "2026-12-16T03:06:47+00:00",
+      "github_commit": "5a4172e020e12f448b04324b45009d708bc4920a",
+      "message": "Una fuente no pudo verificarse; revisar logs locales.",
+      "started_at": "2026-12-16T03:06:40+00:00",
+      "state": "failed"
+    },
+    "build": "735ba24c91f3d1a9a6d12bbca53deac48bc376e2e7b14680b3f6adf40b3bf9ed",
+    "receipt_new_verified": false
+  },
+  "integration": {
+    "integrated": false,
+    "production_authorized": false,
+    "blockers": [
+      "Private original strike atlas still unavailable for active-pose acceptance.",
+      "RB08 #332 study blocked, final pose and recovery not approved.",
+      "Studio sync failure not resolved in latest projection.",
+      "RB11 must adopt/rebase and validate both actual experiences."
+    ]
+  }
+}
