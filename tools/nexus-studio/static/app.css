@@ -467,3 +467,14 @@
 .a20-device[data-stage=COMBAT][data-mode=decision] .a20-control-stack{max-height:none;gap:4px;overflow:visible}
 .a20-device[data-stage=COMBAT][data-mode=decision] .a20-choice,.a20-device[data-stage=COMBAT][data-mode=decision] .a20-small-control,.a20-device[data-stage=COMBAT][data-mode=decision] .a20-primary{min-height:40px;padding:5px 8px;font-size:12px;line-height:1.1}
 .a20-device[data-stage=COMBAT][data-mode=decision] [data-a20-open-battle-lab],.a20-device[data-stage=COMBAT][data-mode=decision] .a20-lab-hint{display:none}
+
+/* RB07 native decision candidate */
+.battle-screen[data-step=decision]{container-type:inline-size}
+.battle-screen[data-step=decision] .battle-actions-panel{position:absolute;left:5.853659%;right:5.853659%;top:57.768924%;bottom:4.780876%;min-height:0;padding:0;border:0;background:none;box-shadow:none}
+.battle-screen[data-step=decision] .battle-prompt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.battle-screen[data-step=decision] .battle-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.926829cqw;height:100%;margin:0}
+.battle-screen[data-step=decision] .battle-action,.battle-screen[data-step=decision] .battle-page,.battle-screen[data-step=decision] .battle-confirm:not([data-battle-next]){box-sizing:border-box;min-height:0;min-width:0;height:100%;padding:4px 6px;font:700 clamp(18px,6.829268cqw,28px)/1.08 system-ui;overflow-wrap:anywhere}
+.battle-screen[data-step=decision] .battle-page{grid-column:1;grid-row:2;border:1px solid #beaa72;border-radius:9px;background:#212b29;color:#fff3d6}
+.battle-screen[data-step=decision] .battle-confirm:not([data-battle-next]){position:absolute;right:0;bottom:0;width:calc((100% - 2.926829cqw)/2);height:calc((100% - 2.926829cqw)/2)}
+.battle-screen[data-step=decision] .battle-error:empty{display:none}
+.battle-screen[data-step=decision] .battle-error:not(:empty){position:absolute;bottom:100%;left:0;right:0;z-index:8;background:#251c1a;color:#fff4df;padding:6px}

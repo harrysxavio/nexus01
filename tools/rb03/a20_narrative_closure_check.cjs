@@ -57,11 +57,15 @@ function audit(js,manuscript,contract,preview){
  }
  if(preview){
    const anchor="    const measure=document.createElement(\"canvas\").getContext(\"2d\");";
-   if(src.split(anchor).length!==2)throw Error("Pagination anchor changed");
-   src=src.replace(anchor,"    text=selectClosure(s,text,state.story.scenes);\n"+anchor);
-   const cueAnchor='if(predicate==="fen_visible_at_R")return s?.fen_visible_at_R===true;return false;';
-   if(src.split(cueAnchor).length!==2)throw Error("Cue proof anchor changed");
-   src=src.replace(cueAnchor,`if(predicate==="fen_visible_at_R")return s?.fen_visible_at_R===true;if(predicate==="fen_audible_confirmed")return s?.fen_alive_audible===true||facts.has("a20_fen_audible_confirmed");if(predicate==="boss_driven_off_confirmed")return s?.ending==="driven_off";if(predicate==="safe_position_confirmed")return s?.location==="E";if(predicate==="escape_completed_confirmed")return s?.ending==="escaped"&&s?.location==="E";if(predicate==="fen_safe_at_E")return s?.location==="E"&&s?.fen_status==="safe"&&facts.has("a20_fen_safe");return false;`);
+   if(!src.includes("text=selectClosure(s,text,state.story.scenes)")){
+     if(src.split(anchor).length!==2)throw Error("Pagination anchor changed");
+     src=src.replace(anchor,"    text=selectClosure(s,text,state.story.scenes);\n"+anchor);
+   }
+   if(!src.includes('predicate==="fen_audible_confirmed"')){
+     const cueAnchor='if(predicate==="fen_visible_at_R")return s?.fen_visible_at_R===true;return false;';
+     if(src.split(cueAnchor).length!==2)throw Error("Cue proof anchor changed");
+     src=src.replace(cueAnchor,`if(predicate==="fen_visible_at_R")return s?.fen_visible_at_R===true;if(predicate==="fen_audible_confirmed")return s?.fen_alive_audible===true||facts.has("a20_fen_audible_confirmed");if(predicate==="boss_driven_off_confirmed")return s?.ending==="driven_off";if(predicate==="safe_position_confirmed")return s?.location==="E";if(predicate==="escape_completed_confirmed")return s?.ending==="escaped"&&s?.location==="E";if(predicate==="fen_safe_at_E")return s?.location==="E"&&s?.fen_status==="safe"&&facts.has("a20_fen_safe");return false;`);
+   }
  }
  const state={story:{scenes,dialogue_cues:contract.avanza_197_dialogue_cues},portraits:{assets:{}},showResult:false};
  const doc={createElement:()=>({getContext:()=>({measureText:t=>({width:t.length*8})})})};
