@@ -1,0 +1,103 @@
+{
+  "schema": "rb04-a20-hit-response-v001",
+  "status": "candidate_not_integrated",
+  "scope": "Brief receiver contour, presentation only. Not an attack clip, contact, new skill, damage calculation or actual integration.",
+  "source": {
+    "timing_blob": "a5ad9cacf7bad804ccdcb4a4abe04a70f516f9c6",
+    "manifest_blob": "d326e882b68bc9ea1b1284d0d97b8fe54c008470",
+    "layout": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+    "studio_state_blob": "0fbbd21f1cf2711efd6e5830c430ac3292056d85"
+  },
+  "profiles": [
+    {
+      "attacker": "tovan",
+      "receiver": "hilandera",
+      "source_sha256": "668ce8ce442c7bfcb613864b9e517837d08bb8fc43fb5b8a3e1fe3557c2ee6b6",
+      "phase_window_ms": [
+        260,
+        460
+      ],
+      "rgb": [
+        255,
+        217,
+        142
+      ]
+    },
+    {
+      "attacker": "hilandera",
+      "receiver": "tovan",
+      "source_sha256": "a62273b90ee33f54e02142cbfede4fb1ecd777f8e78b49b8b8034766e4022518",
+      "phase_window_ms": [
+        280,
+        420
+      ],
+      "rgb": [
+        255,
+        132,
+        99
+      ]
+    }
+  ],
+  "viewport": [
+    24,
+    78,
+    386,
+    278
+  ],
+  "qa": {
+    "reference_checks": 335,
+    "raster_checks": 42,
+    "static_samples": 10,
+    "exact_source_sha_verified": 3,
+    "peak_changed_pixels": {
+      "hilandera": 1724,
+      "tovan": 1416
+    },
+    "changed_actor_pixels": 0,
+    "changed_outside_viewport": 0,
+    "scope": "Real timing and manifest with synthetic receipts and masks. Actual component rendered in Chromium with stationary exact sources. No active pose or live Studio, no physical hardware benchmark."
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response.js",
+      "sha256": "0e90579227b656ebe891fee15cc6df550dc9811d664feb5ed43ce266a7b03539",
+      "bytes": 4920,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response_peaks.png",
+      "sha256": "e69353ef4d73b0a7b1a9c99fd0f34f692961780b8c02e9a15d2cc9df29a6e709",
+      "bytes": 440168,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/hit_response_reference.gif",
+      "sha256": "9ea53a4e6ccdc87b90cecb112bae167d47ba9664a9651774f76b6b7751aec8bf",
+      "bytes": 2555004,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/raster_qa.json",
+      "sha256": "05f7c040bc318df79257100d099c4025629765dbc909ba1df11ee9a3653cae84",
+      "bytes": 2080,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/a20-hit-response-v001/test_raster.py",
+      "sha256": "376a7254e7868a45d6355f28ec37a6fa678918ee587c6805138505db67a866f2",
+      "bytes": 4790,
+      "drive_metadata_verified": true
+    }
+  ],
+  "integration": {
+    "blocked": true,
+    "integrated": false,
+    "production_authorized": false,
+    "requires": [
+      "RB11 resolves failed catalog sync, merges/adopts #302 and coordinates #298 result boundaries",
+      "RB07/RB11 validate visual response with actual pose and event clock",
+      "RB01/RB05/RB08 complete and approve authored sprites per #104; do not use contour in place of pose",
+      "No evidence of thread contact, release or break yet; do not bind FXS01/02/03/05 based on enemy_attack name alone"
+    ]
+  }
+}
