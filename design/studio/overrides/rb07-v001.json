@@ -356,9 +356,16 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "pending",
+        "state": "approved",
         "scope": "art",
-        "evidence": []
+        "authority": "Propietario · decisión exacta de Studio",
+        "evidence": [
+          {
+            "kind": "owner_decision",
+            "locator": "35",
+            "section": "v001; 841b4ab82552d87e75683bd0e6135a4e6b6d9481e9b992d4b47978ad59863684; Studio-state blob 0bc87b40b6e1da50d3077cb1ec0c864533a855ae; exact master only"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -459,8 +466,14 @@
         },
         "perceptual": {
           "state": "not_verified",
-          "scope": "New static candidate inspected for narrative intent; no owner approval or runtime playtest.",
-          "evidence": []
+          "scope": "Owner art approval exact master #35 recorded separately; no runtime playtest or hardware validation.",
+          "evidence": [
+            {
+              "kind": "owner_decision",
+              "locator": "35",
+              "section": "v001; 841b4ab82552d87e75683bd0e6135a4e6b6d9481e9b992d4b47978ad59863684; Studio-state blob 0bc87b40b6e1da50d3077cb1ec0c864533a855ae; exact master only"
+            }
+          ]
         },
         "functional": {
           "state": "not_verified",
@@ -475,7 +488,7 @@
         "blocked": true,
         "exported": true,
         "integrated": false,
-        "blocker": "Custodial static partial-leg cinematic identity PASS. New owner art decision pending; RB11 exact receipt, RB03 authorized text and two-beat runtime integration/acceptance remain separate."
+        "blocker": "Static identity PASS and owner art approved exact master #35; RB11 exact receipt, RB03 authorized text and two-beat runtime integration/acceptance remain pending."
       },
       "notes": [
         "Issue #250 / owner request #89. Original approved reveal master b9a8a1cdb9eff9d472baef37373f11640c2e961f9c410334525d109a569f9fc6; original watch 4a70861ab46506ee58439badb9259a70ecc5c779195959d3ae6a7ea4c9b34811. Both unchanged.",
