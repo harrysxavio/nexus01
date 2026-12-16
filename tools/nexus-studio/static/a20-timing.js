@@ -27,9 +27,9 @@
       event?.persisted === true && event?.storage_receipt_valid === true && event?.campaign_write === false &&
       Number.isInteger(event?.revision) && event.revision === result?.snapshot?.revision && !!event?.battle_event || false;
   }
-  function battlePresentationDuration(result, manifest) {
-    if (!presentsTransientBattle(result)) return 0;
-    const event=result.event, battle=event.battle_event, cues=battle.body_cues||[], effects=event.effect_cues||[];
+  function battlePresentationDuration(result, manifest, supportOffset=null) {
+    if (!presentsTransientBattle(result) && !(result?.snapshot?.experience==='a20_battle_lab' && confirmedGuide(result,'HEAL'))) return 0;
+    const event=result.event, battle=event.battle_event||event, cues=battle.body_cues||[], effects=battle.effect_cues||[];
     const durations=[];
     const action=battle.raider_action;
     const actionMeta=action==="strike"?manifest?.assets?.tovanBattleAttack:manifest?.action_candidates?.actions?.[action];
@@ -43,13 +43,13 @@
       const g01=binding||manifest?.assets?.g01?.frame_durations_ms;
       if(g01?.length) durations.push(g01.reduce((a,b)=>a+(Number(b)||0),0));
     }
-    if (effects.includes("VFX_HEAL")) {
+    if (effects.includes("VFX_HEAL") && supportOffset===null) {
       const heal=manifest?.assets?.g02Heal;
       const duration=Number(heal?.duration_ms)||heal?.frame_durations_ms?.reduce((a,b)=>a+(Number(b)||0),0);
       if(duration)durations.push(duration);
     }
     if (effects.includes("VFX_STRIKE")||effects.includes("VFX_ENEMY_STRIKE")) durations.push(420);
-    return Math.max(0,...durations);
+    return Math.max(0,...durations)+(supportOffset||0);
   }
   function representativeActionFrame(action, sequence) {
     if (!Array.isArray(sequence)||!sequence.length) return null;
@@ -81,7 +81,71 @@
     const timing=frameAt(clip.sequence,clip.frame_durations_ms,elapsed);
     return !!timing && !timing.done && timing.index===peak;
   }
-  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase };
+  // RB04 #256/#279: exact reference pose for a sequential, presentation-only heal.
+  // Never apply this static body mask to an attack, evade or guard pose.
+  const HEAL_REF={
+    cameraC:["023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",410,502],
+    g02Heal:["13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",1152,576],
+    g02HealFront:["c377ef0a9c37f12f9583d8cb71231b247f42338971f20914aff3f05c43c45b3e",1152,576],
+    g02ReferenceTovan:["c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122",96,112],
+    hilanderaK0:["2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1",224,192]
+  };
+  const HEAL_TIMES=[70,80,80,90,90,100,100,110,110,120,150,150,110,110,100,100,100,130];
+  function confirmedGuide(result,action){
+    const e=result?.event,b=e?.battle_event||e;
+    if(result?.status!=="ok"||!result?.trace?.includes("commit_ok")||!result?.trace?.includes("readback_ok")||
+      e?.persisted!==true||e?.storage_receipt_valid!==true||e?.campaign_write!==false||
+      !Number.isInteger(e?.revision)||e.revision!==result?.snapshot?.revision||b?.guide_intervention!==action||
+      !Array.isArray(b.effect_cues))return false;
+    if(action==="G01")return b.barrier_applied===true&&b.cost_applied===1&&b.effect_cues.includes("VFX_G01")&&!b.effect_cues.includes("VFX_HEAL");
+    if(action==="HEAL")return Number.isFinite(b.healing_applied)&&b.healing_applied>0&&b.healing_applied<=15&&b.cost_applied===2&&b.effect_cues.includes("VFX_HEAL")&&!b.effect_cues.includes("VFX_G01");
+    return false;
+  }
+  function healOffset(result,manifest,getImage,reduced=false){
+    if(reduced||!confirmedGuide(result,"HEAL"))return 0;
+    const a=manifest?.assets||{};
+    // Server mvp_source_path verifies actual SHA; also require decoded dimensions.
+    for(const [key,[sha,w,h]] of Object.entries(HEAL_REF)){
+      const im=getImage(key);
+      if(a[key]?.sha256!==sha||!im||(im.naturalWidth||im.width)!==w||(im.naturalHeight||im.height)!==h)return 0;
+    }
+    for(const key of ["g02Heal","g02HealFront"]){
+      const v=a[key];
+      if(v.duration_ms!==1900||JSON.stringify(v.cell)!=="[192,192]"||JSON.stringify(v.grid)!=="[6,3]"||JSON.stringify(v.pivot)!=="[96,174]"||JSON.stringify(v.frame_durations_ms)!==JSON.stringify(HEAL_TIMES))return 0;
+    }
+    return 1900;
+  }
+  function healFrame(offset,elapsed){
+    if(offset!==1900||!Number.isFinite(elapsed)||elapsed<0||elapsed>=offset)return -1;
+    return frameAt(HEAL_TIMES.map((_,i)=>i),HEAL_TIMES,elapsed).frame;
+  }
+  function paintHealReference(ctx,frame,getImage,buffers){
+    if(!Number.isInteger(frame)||frame<0||frame>=18)return false;
+    const rear=getImage("g02Heal"),front=getImage("g02HealFront"),actor=getImage("g02ReferenceTovan"),enemy=getImage("hilanderaK0");
+    if(!rear||!front||!actor||!enemy||!buffers?.front||!buffers?.mask)return false;
+    const sx=(frame%6)*192,sy=Math.floor(frame/6)*192;
+    const cell=(c,im)=>c.drawImage(im,sx,sy,192,192,8,100,192,192);
+    const clip=c=>{c.beginPath();c.rect(24,50,362,228);c.clip();};
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalCompositeOperation="source-over";
+    ctx.save();clip(ctx);ctx.globalAlpha=.95;cell(ctx,rear);ctx.restore();
+    ctx.globalAlpha=1;ctx.drawImage(enemy,0,0,224,192,182,80,224,192);
+    ctx.drawImage(actor,0,0,96,112,8,58,192,224);
+    const f=buffers.front.getContext("2d"),m=buffers.mask.getContext("2d");
+    for(const c of [f,m]){c.globalCompositeOperation="source-over";c.globalAlpha=1;c.clearRect(0,0,410,502);c.imageSmoothingEnabled=false;}
+    cell(f,front);m.drawImage(actor,0,0,96,112,8,58,192,224);
+    // Exact base-v014 protection; no inferred anatomical contact.
+    m.globalCompositeOperation="destination-out";m.fillStyle="#000";m.fillRect(0,58,410,100);
+    m.drawImage(enemy,0,0,224,192,182,80,224,192);m.globalCompositeOperation="source-over";
+    f.globalCompositeOperation="destination-in";f.drawImage(buffers.mask,0,0);f.globalCompositeOperation="source-over";
+    ctx.save();clip(ctx);ctx.drawImage(buffers.front,0,0);ctx.restore();ctx.restore();
+    return true;
+  }
+  function healBuffers(existing,create){
+    if(existing)return existing;
+    const make=()=>{const c=create();c.width=410;c.height=502;return c;};
+    return {front:make(),mask:make()};
+  }
+  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();
