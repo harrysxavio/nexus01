@@ -3,7 +3,7 @@
   "issue": 289,
   "base": "85a01d9bf6d16587a581872d11f29c2d93b1819a",
   "engine_blob": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f",
-  "method": "Python real SQLite and exact engine excerpts manually transferred from pinned GitHub blob; FNV-1a and length matched each excerpt; standard library imports and A01_ACTIONS set reconstructed. No full checkout, HTTP, Chromium, private live DB or production test.",
+  "method": "Python real SQLite and exact engine excerpts manually transferred from pinned GitHub blob; FNV-1a and length matched each excerpt; standard library imports and A01_ACTIONS set reconstructed. No full checkout, HTTP, private live DB or production test. Component-only Chromium test recorded separately.",
   "excerpts": [
     {
       "lines": "18–28",
@@ -33,7 +33,10 @@
   "published_blobs": {
     "inspector": "38f5b3d2fd10d98d4e68db8ac7ceb28dbe9e5453",
     "tests": "55d481ae6d6592020b6e31a4fbeea29041b41304",
-    "checker": "e86ebdd09054793f5e2808f355c4644d04d5ad20"
+    "checker": "e86ebdd09054793f5e2808f355c4644d04d5ad20",
+    "view_js": "b6b6d3e7679bd3f93f35989705484988d58b85a7",
+    "view_css": "8a4ae878df3e0b53569f830df09c08f6461ea021",
+    "view_check": "02885d0ce2bbe56a3c9220df238e62c8d53af267"
   },
   "inspector": {
     "methods_passed": 7,
@@ -68,7 +71,38 @@
     "python3 tools/rb06/check_a01_store_boundary.py --preview-fix",
     "RB11 review three exact replacement anchors, apply only approved changes to runtime, rerun checker without flag (10/10 expected).",
     "Use existing authenticated session resolution; do not accept database path from client. Inspector outside watch collapsed by default, revision-bound; never use preview/nonpersisted snapshot; response fields and status safe for private owner, do not publish private event IDs.",
-    "Review #310 vocabulary and inspector; do not invent XP or stages. Read result/selector if authorized in same transaction, no unchosen outcomes. Verify live endpoint and browser no writes, access isolation, stale response."
+    "Review #310 vocabulary and inspector; do not invent XP or stages. Read result/selector if authorized in same transaction, no unchosen outcomes. Verify live endpoint and browser no writes, access isolation, stale response.",
+    "python3 tools/rb06/check_a01_inspector_view.py (Playwright/Chromium; use existing executable). Reuse candidate render and scoped CSS or integrate equivalent; pass selected session identity privately in the authenticated controller, do not race UI requests or pass preview. Test guard/custody and fallback UI separately; this browser case covers mediation route."
   ],
-  "scope": "No runtime changes, no auto-merge, no new art, no closure of request."
+  "scope": "No runtime changes, no auto-merge, no new art, no closure of request.",
+  "view": {
+    "browser": "Real local Chromium (existing executable), Playwright, isolated DOM with placeholder Watch surface, payloads from actual temporary A01 receipts. No server/portal HTTP.",
+    "viewports": [
+      360,
+      390,
+      442,
+      1366
+    ],
+    "revisions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cases_passed": 16,
+    "cases_failed": 0,
+    "js_errors": 0,
+    "network_requests": 0,
+    "checks": [
+      "initially collapsed",
+      "outside native screen",
+      "no horizontal overflow",
+      "current revision only",
+      "no unchosen memory",
+      "history length equals revision",
+      "five non-evaluated dimensions",
+      "stale payload suppresses summary and events",
+      "refuses mount inside Watch"
+    ]
+  }
 }
