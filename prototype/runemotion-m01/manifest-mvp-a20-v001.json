@@ -633,7 +633,579 @@
         ],
         "peak_visual_index": 5,
         "loop": false
+      },
+      "physical_library": {
+        "id": "FXS04",
+        "title": "Advertencia de ataque",
+        "state": "Código v034 fusionado · despliegue no verificado",
+        "use": "Aviso de amenaza confirmada antes de decisión, sin plazo; integrado en código v034.",
+        "peak": 6
       }
+    },
+    "fxLibraryFXP01": {
+      "path": "design/effects/physical-vfx-v001/FXP01_atlas.png",
+      "sha256": "0e5fbe2775717442612c05aaec021ed90805f39fd0f8971c7377002b6b1baf5b",
+      "dimensions": [
+        448,
+        216
+      ],
+      "cell": [
+        112,
+        72
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "frame_durations_ms": [
+        60,
+        50,
+        50,
+        60,
+        60,
+        70,
+        70,
+        80,
+        80,
+        90,
+        100,
+        130
+      ],
+      "frames": 12,
+      "duration_ms": 900,
+      "pivot": [
+        56,
+        58
+      ],
+      "physical_library": {
+        "id": "FXP01",
+        "title": "Polvo de impacto",
+        "state": "Candidato · contacto pendiente",
+        "use": "Contacto de suelo o superficie polvorienta confirmado; punto real. Columna #320: candidato, no contacto aprobado.",
+        "peak": 5
+      }
+    },
+    "fxLibraryFXP02": {
+      "path": "design/effects/physical-vfx-v001/FXP02_atlas.png",
+      "sha256": "c092b1ca588a847bc497c9321d02802ad1b2f91438c9cfcdb560d66d22351b64",
+      "dimensions": [
+        480,
+        176
+      ],
+      "cell": [
+        96,
+        88
+      ],
+      "grid": [
+        5,
+        2
+      ],
+      "frame_durations_ms": [
+        60,
+        50,
+        50,
+        50,
+        60,
+        70,
+        80,
+        100,
+        100,
+        130
+      ],
+      "frames": 10,
+      "duration_ms": 750,
+      "pivot": [
+        48,
+        44
+      ],
+      "physical_library": {
+        "id": "FXP02",
+        "title": "Chispas de contacto duro",
+        "state": "Candidato · contacto pendiente",
+        "use": "Contacto duro y materiales compatibles; no golpe de carne ni barrera mágica.",
+        "peak": 1
+      }
+    },
+    "fxLibraryFXP03": {
+      "path": "design/effects/creative-vfx-v001/FXP03_atlas.png",
+      "sha256": "07799a764724a8f50ced691b606e48ed1b2ade6fd5ca573d982dfd740cfc7201",
+      "dimensions": [
+        560,
+        168
+      ],
+      "cell": [
+        112,
+        56
+      ],
+      "grid": [
+        5,
+        3
+      ],
+      "frame_durations_ms": [
+        60,
+        50,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        100,
+        110
+      ],
+      "frames": 15,
+      "duration_ms": 1020,
+      "pivot": [
+        82,
+        40
+      ],
+      "physical_library": {
+        "id": "FXP03",
+        "title": "Estela de esquiva",
+        "state": "Candidato · contexto pendiente",
+        "use": "Esquiva con desplazamiento real y dirección; root motion actual cero, no activar.",
+        "peak": 7
+      }
+    },
+    "fxLibraryFXS01": {
+      "path": "design/effects/creative-vfx-v001/FXS01_atlas.png",
+      "sha256": "eb92c5c7a47d98271bc9bcf84baa66f6bbca16b1aff2ac8b844647fa7f06a597",
+      "dimensions": [
+        672,
+        224
+      ],
+      "cell": [
+        168,
+        56
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110
+      ],
+      "frames": 16,
+      "duration_ms": 1270,
+      "pivot": [
+        84,
+        30
+      ],
+      "physical_library": {
+        "id": "FXS01",
+        "title": "Tensión de seda",
+        "state": "Candidato · contexto pendiente",
+        "use": "Hilo existente, extremos y tensión confirmados.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXS02": {
+      "path": "design/effects/creative-vfx-v001/FXS02_atlas.png",
+      "sha256": "34b41472056829e60eca9669f77790f1d1f2bea646c06b99b12dc32eac4739e7",
+      "dimensions": [
+        672,
+        256
+      ],
+      "cell": [
+        168,
+        64
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        60,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        90,
+        90,
+        100,
+        110
+      ],
+      "frames": 16,
+      "duration_ms": 1150,
+      "pivot": [
+        84,
+        33
+      ],
+      "physical_library": {
+        "id": "FXS02",
+        "title": "Ruptura y retroceso de seda",
+        "state": "Candidato · contexto pendiente",
+        "use": "Ruptura física y retroceso confirmados; no usar por daño genérico.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXS05": {
+      "path": "design/effects/creative-vfx-v001/FXS05_atlas.png",
+      "sha256": "a47b80c1a40511ecead633d301e5383c4189e5bde75b7074d749fda2513f3cd5",
+      "dimensions": [
+        672,
+        288
+      ],
+      "cell": [
+        168,
+        72
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        90,
+        90,
+        100,
+        100,
+        110,
+        120
+      ],
+      "frames": 16,
+      "duration_ms": 1310,
+      "pivot": [
+        84,
+        32
+      ],
+      "physical_library": {
+        "id": "FXS05",
+        "title": "Destensado de seda sin ruptura",
+        "state": "Candidato · contexto pendiente",
+        "use": "Destensado confirmado sin ruptura.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXS03": {
+      "path": "design/effects/creative-vfx-v001/FXS03_atlas.png",
+      "sha256": "4628b20d17afd261b21b21df662c3c11a8f8478b32ed7b7584fad811c27c817a",
+      "dimensions": [
+        704,
+        256
+      ],
+      "cell": [
+        176,
+        64
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        50,
+        40,
+        40,
+        40,
+        40,
+        50,
+        50,
+        50,
+        50,
+        60,
+        60,
+        60,
+        70,
+        70,
+        80,
+        100
+      ],
+      "frames": 16,
+      "duration_ms": 910,
+      "pivot": [
+        88,
+        33
+      ],
+      "physical_library": {
+        "id": "FXS03",
+        "title": "Proyección de seda",
+        "state": "Candidato · contexto pendiente",
+        "use": "Proyección de seda autorizada y origen/destino reales; no ataque habilitado aún.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXI01": {
+      "path": "design/effects/creative-vfx-v001/FXI01_atlas.png",
+      "sha256": "2f56c3b5e8e6b902d51cc17da77742d275e24f2d43a6e18fd594cd0256348169",
+      "dimensions": [
+        256,
+        256
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        70,
+        70,
+        70,
+        70,
+        80,
+        80,
+        80,
+        90,
+        90,
+        90,
+        100,
+        100,
+        100,
+        110,
+        110,
+        120
+      ],
+      "frames": 16,
+      "duration_ms": 1430,
+      "pivot": [
+        32,
+        32
+      ],
+      "physical_library": {
+        "id": "FXI01",
+        "title": "Enfoque de objeto o pista",
+        "state": "Candidato · contexto pendiente",
+        "use": "Objeto o pista marcada que realmente se examina.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXI02": {
+      "path": "design/effects/creative-vfx-v001/FXI02_atlas.png",
+      "sha256": "f6ccd9917326fc71bcb995fc75fc1768290d237eab80116face60d406df2636d",
+      "dimensions": [
+        224,
+        224
+      ],
+      "cell": [
+        56,
+        56
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        70,
+        60,
+        60,
+        60,
+        70,
+        70,
+        80,
+        80,
+        90,
+        90,
+        90,
+        100,
+        100,
+        110,
+        110,
+        130
+      ],
+      "frames": 16,
+      "duration_ms": 1370,
+      "pivot": [
+        28,
+        28
+      ],
+      "physical_library": {
+        "id": "FXI02",
+        "title": "Destello de objeto hallado",
+        "state": "Candidato · contexto pendiente",
+        "use": "Hallazgo real confirmado, objeto y ubicación conocidos.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXA01": {
+      "path": "design/effects/creative-vfx-v001/FXA01_atlas.png",
+      "sha256": "65f90465583cfff70cf0228d3378232144f7b4df3f5e0f019c68d4b33b221c2c",
+      "dimensions": [
+        640,
+        448
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "frames": 16,
+      "duration_ms": 2400,
+      "pivot": [
+        80,
+        56
+      ],
+      "physical_library": {
+        "id": "FXA01",
+        "title": "Motas ambientales suspendidas",
+        "state": "Candidato · contexto pendiente",
+        "use": "Ambiente compatible, visibilidad y ancla verificadas; no hecho nuevo.",
+        "peak": 8
+      }
+    },
+    "fxLibraryFXA02": {
+      "path": "design/effects/creative-vfx-v001/FXA02_atlas.png",
+      "sha256": "ef9b9447101a25126b23efdf7e958b979017e6673ba704f9f15f2bbf922826ce",
+      "dimensions": [
+        256,
+        448
+      ],
+      "cell": [
+        64,
+        112
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frame_durations_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "frames": 16,
+      "duration_ms": 1600,
+      "pivot": [
+        32,
+        94
+      ],
+      "physical_library": {
+        "id": "FXA02",
+        "title": "Goteo de caverna",
+        "state": "Candidato · contexto pendiente",
+        "use": "Caverna húmeda y ancla de goteo compatibles; no lluvia ni daño inferidos.",
+        "peak": 8
+      }
+    },
+    "fxStrikeMotion": {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_strike_motion_atlas.png",
+      "sha256": "ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead",
+      "dimensions": [
+        512,
+        224
+      ],
+      "status": "candidate_pending_active_pose_and_perceptual_review",
+      "role": "physical motion accent only; not damage or skill",
+      "cell": [
+        128,
+        112
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "frame_durations_ms": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "frames": 8,
+      "duration_ms": 480,
+      "pivot": [
+        96,
+        56
+      ],
+      "physical_library": {
+        "id": "FXP04",
+        "title": "Estela de golpe desarmado",
+        "state": "Candidato v035 · revisión pose activa",
+        "use": "Estela física del golpe desarmado confirmado, independiente del daño; ventana de pose exacta.",
+        "peak": 2
+      }
+    },
+    "fxStrikeReference": {
+      "path": "design/effects/a20-strike-motion-v035/FXP04_reference_comparison.png",
+      "sha256": "6d19c73812b3584e7101482a45aca90ec4e4dfe04d60a3f5007330946604676b",
+      "dimensions": [
+        820,
+        502
+      ],
+      "role": "static comparison; not attack pose or live battle"
+    },
+    "fxHitResponseReview": {
+      "path": "design/effects/a20-hit-response-v001/hit_response_peaks.png",
+      "sha256": "e69353ef4d73b0a7b1a9c99fd0f34f692961780b8c02e9a15d2cc9df29a6e709",
+      "dimensions": [
+        820,
+        502
+      ],
+      "role": "static receiver contour reference, v034 code merged; deployment unverified"
     }
   },
   "composition": {
