@@ -1,0 +1,17 @@
+/* Isolated external panel; never style the native Watch surface. */
+.rb06-inspector{box-sizing:border-box;max-width:760px;margin:16px auto;padding:16px;border:1px solid #565b58;border-radius:12px;background:#18201e;color:#f2eee3;font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.rb06-inspector *{box-sizing:border-box}
+.rb06-inspector summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0;font-size:18px}
+.rb06-inspector p{margin:6px 0}
+.rb06-inspector h3{font-size:15px;margin:0 0 6px;color:#ead6a5}
+.rb06-inspector .rb06-scope,.rb06-inspector small{color:#bec8bd;font-size:13px}
+.rb06-inspector .rb06-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.rb06-inspector .rb06-count{padding:10px 8px;background:#24302b;border-radius:8px;min-width:0}
+.rb06-inspector .rb06-count strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.rb06-inspector .rb06-count span{font-size:12px}
+.rb06-inspector .rb06-dimensions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:12px 0}
+.rb06-inspector .rb06-dimension{border:1px solid #3c4b43;border-radius:8px;padding:12px;min-width:0}
+.rb06-inspector .rb06-events{padding-left:22px;margin:8px 0 0}
+.rb06-inspector .rb06-events li{padding:8px 0;border-bottom:1px solid #3c4b43}
+.rb06-inspector .rb06-unconfirmed{color:#f1c9a8}
+@media(max-width:380px){.rb06-inspector{padding:12px}.rb06-inspector .rb06-counts{gap:5px}.rb06-inspector .rb06-count{padding:8px 5px}}

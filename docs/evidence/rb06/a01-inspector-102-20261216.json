@@ -1,0 +1,108 @@
+{
+  "request": 102,
+  "issue": 289,
+  "base": "85a01d9bf6d16587a581872d11f29c2d93b1819a",
+  "engine_blob": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f",
+  "method": "Python real SQLite and exact engine excerpts manually transferred from pinned GitHub blob; FNV-1a and length matched each excerpt; standard library imports and A01_ACTIONS set reconstructed. No full checkout, HTTP, private live DB or production test. Component-only Chromium test recorded separately.",
+  "excerpts": [
+    {
+      "lines": "18–28",
+      "chars": 357,
+      "fnv1a": "832f8336",
+      "sha256": "f07109b504cea57a55fb2157d0f1a4fc40fb37077c5eab5022ed549de62866c2"
+    },
+    {
+      "lines": "228–236",
+      "chars": 459,
+      "fnv1a": "c7455004",
+      "sha256": "dae9b7c31c18784753294d28c2d11535cffaa8a307cae72b73f12799e6d6fbcb"
+    },
+    {
+      "lines": "621–736",
+      "chars": 7384,
+      "fnv1a": "d594c206",
+      "sha256": "5d6f03f943d25e0993e76e1226da4993b829abc9a9afb0974d19cd43e9f8de0f"
+    },
+    {
+      "lines": "879–1134",
+      "chars": 14802,
+      "fnv1a": "a2bbb823",
+      "sha256": "e55abf9ef23a3b70cc9029474f2aeed25f21285c3883907fd762a984c99b3eef"
+    }
+  ],
+  "published_blobs": {
+    "inspector": "38f5b3d2fd10d98d4e68db8ac7ceb28dbe9e5453",
+    "tests": "55d481ae6d6592020b6e31a4fbeea29041b41304",
+    "checker": "e86ebdd09054793f5e2808f355c4644d04d5ad20",
+    "view_js": "b6b6d3e7679bd3f93f35989705484988d58b85a7",
+    "view_css": "8a4ae878df3e0b53569f830df09c08f6461ea021",
+    "view_check": "02885d0ce2bbe56a3c9220df238e62c8d53af267"
+  },
+  "inspector": {
+    "methods_passed": 7,
+    "methods_failed": 0,
+    "nominal_routes": 6,
+    "committed_actions": 18,
+    "initial_reads": 6,
+    "duplicate_replays": 18,
+    "corruption_cases": 5,
+    "stale_invalid_revision": true,
+    "missing_file_no_creation": true,
+    "forged_initial_rejected": true,
+    "concurrent_writer_snapshot_consistency": true,
+    "campaign_tables_unchanged": true,
+    "pending_and_fallback": "Reducer-only vectors. Fixed authored S02 currently cannot produce these modified contexts through a valid nominal chain; do not fake persisted proof."
+  },
+  "boundary": {
+    "baseline_passed": 5,
+    "candidate_passed": 10,
+    "total": 10,
+    "failed_on_baseline": [
+      "reject_forged_seed_before_insert",
+      "reject_forged_zero_read",
+      "no_commit_after_invalid_baseline",
+      "reject_forged_latest_receipt",
+      "reject_orphan_latest_receipt"
+    ],
+    "reproduction": "Forged revision zero with letters_lintel_seen accepted; ask_private committed revision 1 then read-back threw PersistenceError. Separately, lab_latest_event returned persisted and storage_receipt_valid true for manipulated observe result, whereas lab_state rejected history. Candidate protects A01 only; no claim for A20 or CLI two-read race. Need expose one consistent read from existing authenticated bridge."
+  },
+  "integration": [
+    "python3 -m unittest discover -s tests -p test_a01_inspector_candidate.py -v",
+    "python3 tools/rb06/check_a01_store_boundary.py --preview-fix",
+    "RB11 review three exact replacement anchors, apply only approved changes to runtime, rerun checker without flag (10/10 expected).",
+    "Use existing authenticated session resolution; do not accept database path from client. Inspector outside watch collapsed by default, revision-bound; never use preview/nonpersisted snapshot; response fields and status safe for private owner, do not publish private event IDs.",
+    "Review #310 vocabulary and inspector; do not invent XP or stages. Read result/selector if authorized in same transaction, no unchosen outcomes. Verify live endpoint and browser no writes, access isolation, stale response.",
+    "python3 tools/rb06/check_a01_inspector_view.py (Playwright/Chromium; use existing executable). Reuse candidate render and scoped CSS or integrate equivalent; pass selected session identity privately in the authenticated controller, do not race UI requests or pass preview. Test guard/custody and fallback UI separately; this browser case covers mediation route."
+  ],
+  "scope": "No runtime changes, no auto-merge, no new art, no closure of request.",
+  "view": {
+    "browser": "Real local Chromium (existing executable), Playwright, isolated DOM with placeholder Watch surface, payloads from actual temporary A01 receipts. No server/portal HTTP.",
+    "viewports": [
+      360,
+      390,
+      442,
+      1366
+    ],
+    "revisions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cases_passed": 16,
+    "cases_failed": 0,
+    "js_errors": 0,
+    "network_requests": 0,
+    "checks": [
+      "initially collapsed",
+      "outside native screen",
+      "no horizontal overflow",
+      "current revision only",
+      "no unchosen memory",
+      "history length equals revision",
+      "five non-evaluated dimensions",
+      "stale payload suppresses summary and events",
+      "refuses mount inside Watch"
+    ]
+  }
+}
