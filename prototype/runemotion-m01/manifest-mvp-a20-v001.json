@@ -1206,6 +1206,15 @@
         502
       ],
       "role": "static receiver contour reference, v034 code merged; deployment unverified"
+    },
+    "r01MatteReview": {
+      "path": "design/effects/v009/R01/matte-candidate-v001/R01_candidate_comparison.png",
+      "sha256": "be2255a117148bc4a6f2455fb75d1fa214b1998f06011780339e1a5906d91c81",
+      "dimensions": [
+        768,
+        424
+      ],
+      "role": "candidate comparison only; no replacement or whitelist"
     }
   },
   "composition": {
