@@ -6068,5 +6068,606 @@
         ]
       }
     }
+  },
+  "inspector_102": {
+    "revision": "2026-12-16",
+    "source_build": "3dea3ebb3a7fa45138a790741fe0b481d9aa246a",
+    "source_prs": [
+      76,
+      85,
+      207,
+      224,
+      294,
+      301
+    ],
+    "issue": 289,
+    "request": 102,
+    "status": "author-side contract and expected fixtures; implementation pending",
+    "source": {
+      "engine": "prototype/runemotion-m01/engine.py",
+      "engine_blob": "ad01bcf4ff63206f0e7a3e3b9ea9b42b59d2aa7f",
+      "portal": "tools/nexus-studio/static/app.js",
+      "portal_blob": "cbe9b8fd59cb2c89d98966d83d41c577ffedb771",
+      "progression": "docs/PROGRESSION_V011.md",
+      "progression_blob": "b382e40f10afbc14572787afa1191a265f0ce264"
+    },
+    "purpose": "Read-only diagnostic outside the native 410x502 play surface. Show observed local progression vs unevaluated characteristics, before/after per confirmed action and full session. No game mutations, no new reward logic, no pretend XP. Apply to A01 first per owner request; A20 condition/reserve remain situational, independent of Raider permanent progression.",
+    "layout": {
+      "title": "Evaluación de la interacción",
+      "scope_label": "Laboratorio local · no modifica campaña",
+      "summary": [
+        "Conocimientos adquiridos",
+        "Recuerdo conservado",
+        "Crónica registrada",
+        "Características evaluadas"
+      ],
+      "event_rows": [
+        "Revisión",
+        "Sugerencia/acción solicitada",
+        "Acción real confirmada (si consta)",
+        "Resultado",
+        "Cambio verificado",
+        "Estado de evidencia"
+      ],
+      "state_columns": [
+        "Dimensión",
+        "Antes",
+        "Después",
+        "Cambio",
+        "Evaluación"
+      ],
+      "technical_expandable": [
+        "session identifier (private)",
+        "namespace",
+        "revision",
+        "event_id",
+        "receipt validity",
+        "event/snapshot agreement",
+        "source fact IDs"
+      ],
+      "no_spoilers": "Show only facts acquired in selected session and current verified history; never show unchosen ending or hidden letter contents. Keep inspector outside watch, collapsed by default, without requiring taps to continue story."
+    },
+    "evidence": {
+      "existing_fields": [
+        "namespace",
+        "experience",
+        "revision",
+        "stage",
+        "facts",
+        "memory",
+        "chronicle",
+        "decision",
+        "finished",
+        "campaign_write",
+        "last_event_id"
+      ],
+      "result_fields": [
+        "action",
+        "fact",
+        "memory",
+        "decision",
+        "output_selector",
+        "consent_evidence.actual_raider_action",
+        "consent_evidence.maela_custody_decision",
+        "consent_evidence.maela_private_share_decision",
+        "consent_evidence.ivar_invitation_decision",
+        "chronicle_entry",
+        "pending"
+      ],
+      "proof": "Use actual selected session and Store-validated lab event chain. _validate_lab_history validates ordered revisions/payload/snapshot chain. lab_latest_event alone returns only latest record; latest close is not proof of prior clue/consent. Current /a01/sessions/{id} returns resume result, app acceptA01 discards event; no complete historical inspector is exposed. RB06/RB11 must read already persisted history in one consistent read snapshot using existing validation, not infer origin from final facts or use browser cache. Read-only endpoint/projection if required, no duplicate DB/ledger. Expose sanitized result, not private letter or author secrets. At revision 0 verified baseline can show no acquisitions; missing history after revision>0 -> unconfirmed (not zero).",
+      "requirements": [
+        "same session/namespace and experience=a01",
+        "validated full chain and matching current snapshot",
+        "ordered contiguous revisions and unique event IDs",
+        "payload integrity, persisted/readback and campaign_write=false",
+        "origin event matches fact/memory/card gates from projection and #85",
+        "close receipt confirms chronicle exactly once; no contradictory family"
+      ],
+      "replay": "Read/reload repeats display only; same event identity contributes once; do not re-run resolver for evaluation. Any mismatch -> 'No verificable', suppress asserted gains until reconciliation."
+    },
+    "dimensions": [
+      {
+        "id": "personality",
+        "label": "Personalidad",
+        "status": "not_evaluated",
+        "reason": "No trait values or authored signed personality evidence in A01 reducer; do not infer empathy, courage or morality from choices."
+      },
+      {
+        "id": "gift_mastery",
+        "label": "Maestría del don",
+        "status": "not_evaluated",
+        "reason": "D06 remains blocked, no authorized use or milestone; no stage or percentage."
+      },
+      {
+        "id": "weapon_mastery",
+        "label": "Dominio del arma",
+        "status": "not_evaluated",
+        "reason": "No weapon action or stage evaluated in A01."
+      },
+      {
+        "id": "wisdom",
+        "label": "Sabiduría / conocimiento",
+        "status": "qualitative_evidence_only",
+        "before": "Sin pista registrada in this session only",
+        "after": "Existing verified clue(s) only; neither path implies wisdom stage or numerical growth."
+      },
+      {
+        "id": "bonds",
+        "label": "Vínculos / memoria",
+        "status": "qualitative_evidence_only",
+        "before": "Sin recuerdo registrado in this session only",
+        "after": "Verified memory corresponding to outcome; consent is evidence of scene, not permanent relationship score. Both outcomes valid."
+      },
+      {
+        "id": "legacy",
+        "label": "Legado / crónica",
+        "status": "qualitative_evidence_only",
+        "before": "Sin entrada en crónica local",
+        "after": "Existing one close entry; not stage Legado of weapon/don, nor campaign reward."
+      },
+      {
+        "id": "techniques",
+        "label": "Técnicas del Raider",
+        "status": "not_evaluated",
+        "reason": "No authorized learning event in A01; no new unlock."
+      },
+      {
+        "id": "guide",
+        "label": "Poderes del Guía",
+        "status": "not_evaluated",
+        "reason": "Separate profile; A01 grants none, no shared XP."
+      }
+    ],
+    "vocabulary": {
+      "letters_maela_testimony": "Cartas de otros inviernos",
+      "letters_lintel_seen": "Sello y dintel coinciden",
+      "letters_consent": "Mediación consentida",
+      "letters_guarded": "Custodia de la carta",
+      "A01_seen": "Aventura cerrada",
+      "table_for_two": "Una mesa para dos",
+      "closed_envelope": "El sobre cerrado"
+    },
+    "fixtures": [
+      {
+        "id": "ask_private_mediate",
+        "actions": [
+          "ask_private",
+          "mediate",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [
+              "letters_maela_testimony"
+            ],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_maela_testimony",
+              "letters_consent"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_maela_testimony",
+              "letters_consent",
+              "A01_seen"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [
+              "letters_consent"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [
+            "Cartas de otros inviernos"
+          ],
+          "memory": "Una mesa para dos",
+          "chronicle": [
+            "Mediación consentida"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      },
+      {
+        "id": "ask_private_guard_closed",
+        "actions": [
+          "ask_private",
+          "guard_closed",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [
+              "letters_maela_testimony"
+            ],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_maela_testimony",
+              "letters_guarded"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_maela_testimony",
+              "letters_guarded",
+              "A01_seen"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [
+              "letters_guarded"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [
+            "Cartas de otros inviernos"
+          ],
+          "memory": "El sobre cerrado",
+          "chronicle": [
+            "Custodia de la carta"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      },
+      {
+        "id": "examine_seal_mediate",
+        "actions": [
+          "examine_seal",
+          "mediate",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [
+              "letters_lintel_seen"
+            ],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_lintel_seen",
+              "letters_consent"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_lintel_seen",
+              "letters_consent",
+              "A01_seen"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [
+              "letters_consent"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [
+            "Sello y dintel coinciden"
+          ],
+          "memory": "Una mesa para dos",
+          "chronicle": [
+            "Mediación consentida"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      },
+      {
+        "id": "examine_seal_guard_closed",
+        "actions": [
+          "examine_seal",
+          "guard_closed",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [
+              "letters_lintel_seen"
+            ],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_lintel_seen",
+              "letters_guarded"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_lintel_seen",
+              "letters_guarded",
+              "A01_seen"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [
+              "letters_guarded"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [
+            "Sello y dintel coinciden"
+          ],
+          "memory": "El sobre cerrado",
+          "chronicle": [
+            "Custodia de la carta"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      },
+      {
+        "id": "observe_mediate",
+        "actions": [
+          "observe",
+          "mediate",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_consent"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_consent",
+              "A01_seen"
+            ],
+            "memory": "table_for_two",
+            "chronicle": [
+              "letters_consent"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [],
+          "memory": "Una mesa para dos",
+          "chronicle": [
+            "Mediación consentida"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      },
+      {
+        "id": "observe_guard_closed",
+        "actions": [
+          "observe",
+          "guard_closed",
+          "close"
+        ],
+        "baseline": {
+          "revision": 0,
+          "facts": [],
+          "memory": null,
+          "chronicle": [],
+          "finished": false
+        },
+        "expected_snapshots": [
+          {
+            "revision": 1,
+            "stage": "S02",
+            "facts": [],
+            "memory": null,
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 2,
+            "stage": "END",
+            "facts": [
+              "letters_guarded"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [],
+            "finished": false
+          },
+          {
+            "revision": 3,
+            "stage": "DONE",
+            "facts": [
+              "letters_guarded",
+              "A01_seen"
+            ],
+            "memory": "closed_envelope",
+            "chronicle": [
+              "letters_guarded"
+            ],
+            "finished": true
+          }
+        ],
+        "expected_summary": {
+          "knowledge": [],
+          "memory": "El sobre cerrado",
+          "chronicle": [
+            "Custodia de la carta"
+          ],
+          "personality": "not_evaluated",
+          "gift_mastery": "not_evaluated",
+          "weapon_mastery": "not_evaluated",
+          "wisdom": "knowledge_only",
+          "bonds": "memory_only_no_relationship_score",
+          "legacy": "chronicle_only_no_mastery_stage",
+          "new_techniques": "not_evaluated",
+          "guide_power": "not_evaluated",
+          "campaign_write": false
+        }
+      }
+    ],
+    "edge_cases": [
+      {
+        "id": "pending",
+        "expected": "only prior verified clue, no memory or close family; actual action pending, no trait evaluation"
+      },
+      {
+        "id": "mediation_fallback",
+        "expected": "if requested mediate and actual guard_closed with independent authorized custody, show actual custody and closed_envelope; never claim mediation"
+      },
+      {
+        "id": "reload_DONE",
+        "expected": "same memory and chronicle once, unchanged revision, no new award"
+      },
+      {
+        "id": "missing_event_history",
+        "expected": "unconfirmed, no gain asserted"
+      },
+      {
+        "id": "family_conflict",
+        "expected": "unconfirmed, not default custody"
+      },
+      {
+        "id": "unplayed",
+        "expected": "verified initial session, no acquisitions; other dimensions not evaluated"
+      }
+    ],
+    "qa": {
+      "nominal_routes": 6,
+      "expected_reference_checks": 54,
+      "scope": "Checks are consistency of expected fixtures derived from current reducer, NOT execution of RM09, Store, browser or actual session. Edge cases specified, not run.",
+      "acceptance": "RB06/RB11 run all six routes plus pending/fallback/reload/orphan/conflict on isolated real Store; compare per-event and cumulative inspector output against actual snapshots and evidence, verify no writes on opening/refresh and no change to campaign. Owner review on deployed Studio."
+    }
   }
 }
