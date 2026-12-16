@@ -28,7 +28,7 @@
       Number.isInteger(event?.revision) && event.revision === result?.snapshot?.revision && !!event?.battle_event || false;
   }
   function battlePresentationDuration(result, manifest, supportOffset=null) {
-    if (!presentsTransientBattle(result) && !(result?.snapshot?.experience==='a20_battle_lab' && confirmedGuide(result,'HEAL'))) return 0;
+    if (!presentsTransientBattle(result) && !freshCombat(result)) return 0;
     const event=result.event, battle=event.battle_event||event, cues=battle.body_cues||[], effects=battle.effect_cues||[];
     const durations=[];
     const action=battle.raider_action;
@@ -188,7 +188,21 @@
   // Only describes currently authorized A20 actions. Eligibility remains server-owned.
   function guideCost(action){return action==="G01"?1:action==="HEAL"?2:null;}
   function guideActionLabel(action,label){const cost=guideCost(action);return cost===null?label:label+" · "+cost+" reserva"+(cost===1?"":"s");}
-  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel };
+  // Describe persisted combat facts; avoid claiming damage applied from historical v1 nominal amounts.
+  function combatResultSummary(result) {
+    if(!freshCombat(result))return "";
+    const e=result.event,b=e.battle_event||e;
+    if(b.guide_intervention==="RETREAT")return "Tovan se retira. Resultado guardado.";
+    const action=b.tovan_attack==="contraataque"?"Tovan contraataca":({strike:"Tovan ataca",defend:"Tovan se defiende",evade:"Tovan esquiva"})[b.raider_action]||"Tovan actúa";
+    const enemy=THREAT_NAMES.includes(b.enemy_attack)?"Hilandera: "+b.enemy_attack:b.enemy_attack===null?"Hilandera sin respuesta":"";
+    const exact=b.ruleset==="A20_BATTLE_PROTOTYPE_002"||e.ruleset==="A20_QUEST_PROTOTYPE_002";
+    const out=e.battle_event?e.damage_to_hilandera:b.damage_to_hilandera,inc=e.battle_event?e.damage_to_tovan:b.damage_to_tovan;
+    const damage=exact&&Number.isInteger(out)&&out>=0&&Number.isInteger(inc)&&inc>=0?"Daño: "+out+" infligido · "+inc+" recibido":"";
+    const support=confirmedGuide(result,"G01")?"Barrera · 1 reserva":confirmedGuide(result,"HEAL")?"Vida +"+b.healing_applied+" · 2 reservas":"";
+    const lead=b.guide_intervention==="OBSERVE"?"Guía observa. ":"";
+    return lead+[action,enemy,damage,support].filter(Boolean).join(". ")+".";
+  }
+  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel, combatResultSummary };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();
