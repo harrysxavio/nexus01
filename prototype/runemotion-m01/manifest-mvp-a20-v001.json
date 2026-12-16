@@ -580,6 +580,60 @@
       "visual_lock": "PASS",
       "master_path": "design/enemies/hilandera-pre-reveal-v001-master.png",
       "master_sha256": "841b4ab82552d87e75683bd0e6135a4e6b6d9481e9b992d4b47978ad59863684"
+    },
+    "fxThreatWarning": {
+      "path": "design/effects/creative-vfx-v001/FXS04_atlas.png",
+      "sha256": "009a32f807d9306ab20de1637c543fb6325959b46eb22b9a041e45b009554084",
+      "dimensions": [
+        320,
+        144
+      ],
+      "cell": [
+        80,
+        48
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "frames": 12,
+      "frame_durations_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "duration_ms": 1200,
+      "pivot": [
+        40,
+        34
+      ],
+      "status": "candidate_presentation_marker_not_mechanic",
+      "role": "FXS04 threat announcement in isolated A20 decision; not attack, contact or damage",
+      "presentation": {
+        "viewport": [
+          188,
+          52,
+          222,
+          78
+        ],
+        "destination": [
+          185,
+          52,
+          40,
+          24
+        ],
+        "peak_visual_index": 5,
+        "loop": false
+      }
     }
   },
   "composition": {
