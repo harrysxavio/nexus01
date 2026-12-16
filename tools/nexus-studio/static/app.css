@@ -230,6 +230,7 @@
 #main .visual-lab .animation-lab-stage img{max-height:330px;object-fit:contain}
 #main .visual-lab .animation-lab-item.selected{border-color:#d9ac63;background:#342b1a}
 #main .visual-lab .animation-lab-item span{font-size:14px;white-space:normal}
+ .g02-depth-lab{display:grid;gap:12px;margin:1rem 0}.g02-depth-lab header h3{margin:.35rem 0}.g02-depth-lab header p,.g02-depth-lab .notice{max-width:65ch;color:var(--muted,#9ba6b5);font-size:.85rem;line-height:1.45}.g02-depth-screen{width:min(100%,410px);aspect-ratio:410/502;margin:.25rem auto;background:#0d1219;border:1px solid var(--line,#303847);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px #0005}.g02-depth-screen canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #main .home-section .home-play-card{cursor:pointer}
 #main .home-inline-link{min-height:40px}
 #main .home-play-card[data-nav=mvp] img{object-position:50% 33%}
