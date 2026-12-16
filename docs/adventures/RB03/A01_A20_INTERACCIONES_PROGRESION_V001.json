@@ -5636,6 +5636,121 @@
           "Missing/rejected expression falls back to eligible neutral, then scene; no false approval, no extra facts."
         ]
       },
+      "reading_focus_325": {
+        "revision": "001",
+        "status": "author-side candidate; no scene art approval or runtime authorization implied",
+        "requests": [
+          69,
+          61,
+          103
+        ],
+        "issues": [
+          223,
+          215,
+          303
+        ],
+        "source": {
+          "manuscript": "RB-A20-reina-hilos-negros.md",
+          "blob": "defc32cb347affdcb800d1492ea61e343183ccf9",
+          "adapter_blob": "922b4b993b9766172bc262c7980d1d04c66362d0"
+        },
+        "scope": "Existing A20 scene focus only. Do not replace approved reveal illustration or interrupt combat result, scene transition, or camera. No new prop, event, discovery, skill, reward or fact.",
+        "cues": [
+          {
+            "scene": "A20.S01",
+            "id": "entrance_thread",
+            "source_substring": "Un hilo oscuro atravesaba la entrada de un lado al otro.",
+            "location": "E",
+            "subject": "hilo oscuro y abertura",
+            "mode": "scene",
+            "voice": "Narración",
+            "visual_focus": null,
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing scene; no new close-up, highlight, crop or portrait forced; if detail is not actually present, do not claim it is rendered"
+          },
+          {
+            "scene": "A20.S02",
+            "id": "gallery_light",
+            "source_substring": "La luz de la entrada se hizo estrecha a su espalda.",
+            "location": "G",
+            "subject": "luz de la entrada",
+            "mode": "scene",
+            "voice": "Narración",
+            "visual_focus": null,
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing scene; no new close-up, highlight, crop or portrait forced; if detail is not actually present, do not claim it is rendered"
+          },
+          {
+            "scene": "A20.S02",
+            "id": "chalk_mark",
+            "source_substring": "En una piedra se distinguía una marca trazada con tiza.",
+            "location": "G",
+            "subject": "marca de tiza en piedra",
+            "mode": "scene",
+            "voice": "Narración",
+            "visual_focus": null,
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing scene; no new close-up, highlight, crop or portrait forced; if detail is not actually present, do not claim it is rendered"
+          },
+          {
+            "scene": "A20.S03",
+            "id": "silk_column",
+            "source_substring": "En el centro, una columna de piedra se elevaba hasta perderse en el techo, y en torno a ella se extendían hilos que relucían cuando alcanzaban la luz.",
+            "location": "C",
+            "subject": "columna e hilos",
+            "mode": "scene",
+            "voice": "Narración",
+            "visual_focus": null,
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing scene; no new close-up, highlight, crop or portrait forced; if detail is not actually present, do not claim it is rendered"
+          },
+          {
+            "scene": "A20.S07",
+            "id": "gallery_opening",
+            "source_substring": "Algo cayó desde lo alto.",
+            "location": "C",
+            "subject": "entorno de la cámara",
+            "mode": "scene",
+            "voice": "Narración",
+            "visual_focus": null,
+            "requires": [
+              "existing_passage_eligible"
+            ],
+            "fallback": "existing scene; no new close-up, highlight, crop or portrait forced; if detail is not actually present, do not claim it is rendered"
+          }
+        ],
+        "page_policy": {
+          "selection": "Determine speaker/focus from eligible intact span before wrapping; carry same cue through all pages of that span. Do not infer new voice from partial words. Split mixed authored spans only where focus changes; preserve punctuation, order and words.",
+          "precedence": [
+            "reveal or committed combat result or scene transition",
+            "eligible dialogue span",
+            "explicit object/environment span",
+            "eligible actor narrative focus",
+            "ordinary scene"
+          ],
+          "opening": "Do not force Tovan portrait when mode=scene/reveal. Keep full body in movement/exploration when already required, not in place of a portrait in a speaking cue.",
+          "art": "Use existing exact assets and receipt/approval gates; absent portrait does not erase speaker identity; no forced close-up on unbound prop.",
+          "resume": "Recompute pages from same eligible text and preserve semantic cursor, not animation replay or action. Apply existing #312 state and #313 evidence gates first."
+        },
+        "qa": {
+          "source_spans": 5,
+          "simulated_cases": 78,
+          "baseline_pass": 26,
+          "preview_pass": 78,
+          "measurement": "three simulated viewport widths × two constant glyph-width models; not real font metrics",
+          "source_check": "literal",
+          "browser": "NOT_VERIFIED",
+          "hardware": "NOT_VERIFIED"
+        }
+      },
       "owner_followup_65_69": {
         "request_ids": [
           65,
