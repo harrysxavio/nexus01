@@ -14,14 +14,14 @@ function timing(){const module={exports:{}};new Function('module','window',files
 const base={status:'ok',trace:['commit_ok','readback_ok'],snapshot:{revision:3,stage:'COMBAT',location:'C',tovan_condition:80,hilandera_condition:70,reserve:2},event:{revision:3,persisted:true,storage_receipt_valid:true,campaign_write:false,raider_action:'strike',enemy_attack:'embestida',body_cues:['TOVAN_ATTACK','HILANDERA_ATTACK'],effect_cues:['VFX_STRIKE','VFX_ENEMY_STRIKE'],damage_to_hilandera:18,damage_to_tovan:12}};
 function simulate(mode,time,modifier={},missing=[],reduced=false,stage='COMBAT'){
  const res=JSON.parse(JSON.stringify(base));Object.assign(res,modifier.top||{});Object.assign(res.event,modifier.event||{});res.snapshot.stage=stage;
- if(mode==='quest')res.event.battle_event={...res.event};
+ if(mode==='quest'){res.snapshot.experience='a20_full_quest';res.event.battle_event={...res.event};}else res.snapshot.experience='a20_battle_lab';
  const calls=[],ctx=new Proxy({drawImage:(im,...args)=>calls.push({id:im?.id,args}),createLinearGradient:()=>({addColorStop(){}})},{get:(t,k)=>k in t?t[k]:()=>{},set:(t,k,v)=>(t[k]=v,true)});
- const canvas={dataset:{},getContext:()=>ctx},w={NexusA20Timing:timing()},storage={getItem:()=>null,setItem:()=>{}};
+ const canvas={dataset:{},getContext:()=>ctx},w={NexusA20Timing:timing(),addEventListener(){},removeEventListener(){}},storage={getItem:()=>null,setItem:()=>{}};
  let code=files[mode==='quest'?1:2],line=mode==='quest'?'window.NexusA20Quest={render,stop};':code.match(/window\.NexusA20Battle\s*=\s*\{[^}]+\};/)?.[0];
  if(!line||code.split(line).length!==2)throw Error('Renderer export changed; inspect harness.');
  code=code.replace(line,line+'\nwindow.__qa={state,draw};');
  new Function('window','performance','matchMedia','localStorage','setTimeout','clearTimeout','setInterval','clearInterval','document',code)(w,{now:()=>1000+time},()=>({matches:reduced}),storage,()=>0,()=>{},()=>0,()=>{},{createElement:()=>canvas});
- const st=w.__qa.state;Object.assign(st,{manifest,snapshot:res.snapshot,result:res,showResult:true,effectStartedAt:1000,resultAt:1000,ctx:{isCurrent:()=>true},frame:0,epoch:0});
+ const st=w.__qa.state;Object.assign(st,{manifest,snapshot:res.snapshot,result:res,showResult:true,step:"result",effectStartedAt:1000,resultAt:1000,ctx:{isCurrent:()=>true},frame:0,epoch:0});
  const imgs={};for(const [k,v] of Object.entries({...manifest.assets,...manifest.action_candidates.assets}))if(!missing.includes(k))imgs[k]={id:k,width:v.dimensions?.[0]||410,height:v.dimensions?.[1]||502,complete:true,naturalWidth:v.dimensions?.[0]||410};
  st.images=mode==='quest'?imgs:new Map(Object.entries(imgs).map(([k,v])=>[k,{value:v}]));
  if(mode==='quest')w.__qa.draw(canvas);else w.__qa.draw(canvas,0);
@@ -39,5 +39,5 @@ for(const mode of ['quest','battle']){
  eq(simulate(mode,300,{},['tovanBattleAttack']),['hilandera'],mode+' missing raider pose');
  eq(simulate(mode,300,{},[],true),[],mode+' reduced motion');
 }
-eq(simulate('quest',300,{},[],false,'ENDING'),[],'no flash outside combat scene');
+eq(simulate('quest',300,{},[],false,'ENDING'),['hilandera','tovan'],'fresh terminal pulse retains combat presentation');
 console.log(JSON.stringify({checks,scope:'actual renderer JS, recording canvas; fixture events; browser/raster/runtime/hardware NOT_VERIFIED'}));
