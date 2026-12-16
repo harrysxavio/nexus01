@@ -1623,6 +1623,14 @@
         {
           "kind": "private_review_event",
           "locator": "Studio #78/#56/#100; issue #237, dictamen custodial RB01 posterior a PR286"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "296"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/studio/overrides/rb01-v001.json"
         }
       ],
       "acceptance_criteria": [
@@ -1647,7 +1655,7 @@
         },
         "visual_lock": {
           "state": "not_verified",
-          "scope": "Material más texturizado en comparación estática; pendiente dictamen RB01 del conjunto y puños.",
+          "scope": "Material más texturizado en comparación estática; pendiente dictamen RB01 del conjunto y puños. RB01 independent static comparison of exact base/v002/both v003: leather and wrist material of this version preferred as sole next work reference; hand volume, wrist articulation and elbow connection still NOT_VERIFIED. No complete identity pass.",
           "evidence": [
             {
               "kind": "test_report",
@@ -1656,12 +1664,16 @@
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/rb01-defense-v003-comparison-410x502.png"
             }
           ]
         },
         "perceptual": {
           "state": "not_verified",
-          "scope": "Se descartaron tres pruebas de sustitución del puño por costura de muñeca visible. No se secuencia; falta anatomía y transición.",
+          "scope": "Se descartaron tres pruebas de sustitución del puño por costura de muñeca visible. No se secuencia; falta anatomía y transición. Identical alpha to alternate RB01 v003: these are one pose with two textures, not two moves. No sequence authorized until anatomy and transitions pass.",
           "evidence": [
             {
               "kind": "test_report",
@@ -1670,6 +1682,10 @@
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/qa/defend-material-v003/tovan-defend-material-detail-v003.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/rb01-defense-v003-comparison-410x502.png"
             }
           ]
         },
@@ -1690,7 +1706,8 @@
       },
       "notes": [
         "No reemplaza v002 ni #271; versiones y originales intactos. 120 cambios, 69/45 en paneles y 6 en muñeca. Solo texels originales, no nuevo color ni forma global. Pruebas de puño rechazadas no publicadas.",
-        "QA estática 410×502, detalle 8x; sin atlas, sin GIF jugable, sin runtime. No cierre #78/#56/#100."
+        "QA estática 410×502, detalle 8x; sin atlas, sin GIF jugable, sin runtime. No cierre #78/#56/#100.",
+        "RB01 comparative gate: prefer this exact SHA for next anatomical edit only, not runtime or ordinary owner approval. Alternate RB01 bracer v003 retired to historical evidence; no owner decision changed. 146 RGB differences between the two v003, including 56 conflicting overlap edits; no pixel-patch merge. Preserve fixed support, identity and source. Required next key is anatomically coherent raised hands/forearms, followed by intermediate lift and recovery, not another surface retouch."
       ]
     }
   ]
