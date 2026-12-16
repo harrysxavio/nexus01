@@ -1,0 +1,100 @@
+{
+  "schema": "rb08-a20-body-presentation-bindings-v001",
+  "scope": "candidate consumer contract; not runtime activation or new approval",
+  "source_state": "131c1663801cd4a16e6df420b849db2ac1bb7b6f",
+  "canvas": [
+    410,
+    502
+  ],
+  "anchor": [
+    104,
+    274
+  ],
+  "cell": [
+    96,
+    112
+  ],
+  "pivot": [
+    48,
+    108
+  ],
+  "scale": 2,
+  "observation": {
+    "asset": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/listen-v017.png",
+      "sha256": "4b4014c759bf10a1a1faeffe10eae0454142a3bd6fee693c9a760ed713411d9e",
+      "dimensions": [
+        384,
+        112
+      ],
+      "bytes": 46796
+    },
+    "approval": {
+      "decision_id": 29,
+      "asset_id": "9328b66051aaa01e17020f287e781586f3773dd63648d16b6e57553041416961",
+      "revision": "v001",
+      "sha256": "750f3bbf4ffdcf555e528a780412bede94c1e694f9f78f1b100e8933da10bc65",
+      "path": "design/characters/ursak/bambu/tovan/qa/observe-listen-v001/tovan-observe-listen-review-410x502-v001.gif",
+      "scope": "art"
+    },
+    "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "frame_durations_ms": [
+      220,
+      380,
+      480,
+      560,
+      220
+    ],
+    "duration_ms": 1860,
+    "default_enabled": false,
+    "role": "optional presentation lead only; must never replace or suppress confirmed autonomous action"
+  },
+  "idle_review": {
+    "asset": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/idle-v014.png",
+      "sha256": "c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043",
+      "dimensions": [
+        768,
+        112
+      ],
+      "bytes": 93069
+    },
+    "original_approval": {
+      "decision_id": 12,
+      "asset_id": "e87779e00351a8268e81496b88c9d484e9b52b4f82bb73fe12f1911993a3944d",
+      "revision": "v014",
+      "path": "design/characters/ursak/bambu/tovan/previews/idle-v014.gif",
+      "sha256": "1a6ee5e9e880ba64e400afc2d6eb435b535399d2736921a99e730537104dcce0",
+      "scope": "art of original GIF only"
+    },
+    "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame_durations_ms": [
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "duration_ms": 1920,
+    "default_enabled": false,
+    "combat_gate": "NOT_VERIFIED; T01 stays active until native contextual review and decision"
+  }
+}
