@@ -66,7 +66,7 @@
     const pose=reducedMotion?window.NexusA20Timing?.representativeActionFrame(action,spec?.sequence):window.NexusA20Timing?.frameAt(spec?.sequence,spec?.frame_durations_ms,elapsed);
     if(im&&spec&&pose&&!pose.done)body={im,frame:pose.frame,cell:spec.cell||[192,224]};
     let actorSprite;
-    if(body){const pivot=spec.pivot||[48,108];actorSprite={im:body.im,assetKey:spec.asset||"tovanBattleAttack",frame:body.frame,cell:body.cell,x:104-pivot[0]*192/body.cell[0],y:274-pivot[1]*224/body.cell[1],w:192,h:224};canvas.dataset.tovanPose=`${attackCue?"strike":action}:${body.frame}`;blit(body.im,body.frame*body.cell[0],0,body.cell[0],body.cell[1],actorSprite.x,actorSprite.y,192,224);}
+    if(body){actorSprite={im:body.im,assetKey:spec.asset||"tovanBattleAttack",frame:body.frame,cell:body.cell,x:104-(spec.pivot?.[0]??48)*192/body.cell[0],y:274-(spec.pivot?.[1]??108)*224/body.cell[1],w:192,h:224};canvas.dataset.tovanPose=`${attackCue?"strike":action}:${body.frame}`;blit(body.im,body.frame*body.cell[0],0,body.cell[0],body.cell[1],actorSprite.x,actorSprite.y,192,224);}
     else if(images.tovanT01){const m=a.tovanT01||{},seq=m.sequence||[0,1,2,3,2,1],delays=m.frame_durations_ms||[560,240,240,480,320,320];let t=now%delays.reduce((x,y)=>x+y,0),i=0;while(i<delays.length-1&&t>=delays[i])t-=delays[i++];actorSprite={im:images.tovanT01,assetKey:"tovanT01",frame:seq[i],cell:[96,112],x:8,y:58,w:192,h:224};canvas.dataset.tovanPose=`idle:${seq[i]}`;blit(images.tovanT01,seq[i]*96,0,96,112,8,58,192,224);}
     if(g01Active&&images.front&&actorSprite){
       const buffers=state.g01Buffers||(state.g01Buffers={front:document.createElement("canvas"),mask:document.createElement("canvas")});
