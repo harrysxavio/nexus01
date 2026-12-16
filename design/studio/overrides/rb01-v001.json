@@ -2970,12 +2970,17 @@
       "title": "Tovan — defensa v003 · refinamiento de material de brazales",
       "revision": "v003",
       "classification": "proposed",
-      "lifecycle": "candidate",
+      "lifecycle": "historical",
       "approval": {
-        "state": "pending",
+        "state": "not_applicable",
         "scope": "art",
-        "authority": "RB01/propietario",
-        "evidence": []
+        "authority": "RB01 custodial consolidation; no owner rejection or approval inferred",
+        "evidence": [
+          {
+            "kind": "test_report",
+            "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/rb01-defense-v003-comparison-410x502.png"
+          }
+        ]
       },
       "artifacts": [
         {
@@ -3000,6 +3005,24 @@
           "path": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png",
           "sha256": "71e9127ba4a0ffe70cc858d018937fe016fc60171a1b37ee00d417615be4faf3",
           "bytes": 40849,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ],
+          "derived_from": [
+            "key"
+          ]
+        },
+        {
+          "artifact_id": "parallel-v003-comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/rb01-defense-v003-comparison-410x502.png",
+          "sha256": "c486e2a744596354d78fe70802d2b803c1c43e1939085b00dfa309edd7f487ff",
+          "bytes": 55824,
           "integrity": "verified",
           "availability": "available",
           "mime": "image/png",
@@ -3040,6 +3063,10 @@
         {
           "kind": "pull_request",
           "locator": "271"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "297"
         }
       ],
       "acceptance_criteria": [
@@ -3055,6 +3082,10 @@
             {
               "kind": "test_report",
               "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/tovan-defend-bracer-qa-410x502-v003.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/defend-bracer-v003/rb01-defense-v003-comparison-410x502.png"
             }
           ]
         },
@@ -3090,13 +3121,14 @@
       },
       "production": {
         "blocked": true,
-        "blocker": "RB08/RB07 review of localized material and complete anatomical pose, transition and recovery pending.",
+        "blocker": "Parallel material experiment retained as historical evidence only; next anatomical working reference is RB08:Tovan:defend-material-key:v003, itself blocked. No owner decision or runtime.",
         "exported": true,
         "integrated": false
       },
       "notes": [
         "Method: keep old RGBA except existing opaque bracer interiors matching flat palette {(177,120,66),(151,99,54),(99,62,38),(183,133,53),(72,48,32)}. Near arm sample base along elbow→wrist source (35.5,55)→(35.5,64) vs target (49,56)→(58,45), lateral coordinate scaled 0.75, width3.4; retain leather RGB with R>1.12G,R>=40,B<=G, reject |Rnew−Rold|>65. Initial far arm trial source (67,56)→(70,64), target (69,49)→(74,40), width3.1, same filters. Final far arm pass for x67..78,y40..52: t=(50−y)/10,c=69.5+3t, accept −0.2<=t<=1,|x−c|<=4.2; source sy=round(57+clip(t,0,1)*6), sx=round(68.7+clip(t,0,1)*2.4+(x−c)*0.70), accept R>1.13G,R>42,G>=B, alpha255. Nearest exact sample; no global recolor, no alpha edit or new anatomy.",
-        "This derivative improves texture only; v002 remains independently available. No master changed, no owner approval or gameplay implied."
+        "This derivative improves texture only; v002 remains independently available. No master changed, no owner approval or gameplay implied.",
+        "Independent exact-byte comparison of base, support v002, RB01 bracer v003 and RB08 material v003: all 96×112; both v003 alpha identical to v002, identical sole runs y107 [34..44,60..68]; 82 and 120 RGBA changed vs v002 respectively. 146 RGBA differ between v003 versions; 56 overlapping edited pixels conflict, 26 RB01-only, 64 RB08-only. Do not merge pixel patches blindly. Static detail review favors RB08 material v003 as working reference because it also refines wrist material; both share incomplete articulation. No final identity/perceptual pass. Preserve both binaries, no approval transfer or new animation."
       ]
     }
   ]
