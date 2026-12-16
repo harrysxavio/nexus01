@@ -1,0 +1,376 @@
+{
+  "schema": "rb02-mvp-batch-qa-v001",
+  "date": "2026-12-16",
+  "owner": "RB02",
+  "consumers": [
+    "RB10",
+    "RB11",
+    "RB07",
+    "RB05",
+    "RB08",
+    "RB03"
+  ],
+  "scope": "independent material QA and one isolated foreground candidate; no new map, actor, gameplay, runtime or approval",
+  "lifecycle": "candidate_diagnostic_only",
+  "base": {
+    "deployed_commit": "3dea3ebb3a7fa45138a790741fe0b481d9aa246a",
+    "studio_state_blob": "e5d47a072f56f9b0b7e1745385c8b61cab025bbd",
+    "reported_sync": "failed at 2026-12-16T03:06:47Z",
+    "receipt_count": 1540,
+    "prior_prs": [
+      79,
+      87,
+      114,
+      136,
+      208,
+      287,
+      301,
+      311
+    ]
+  },
+  "workstreams": {
+    "sanctuary": {
+      "issues": [
+        288
+      ],
+      "request": 101,
+      "manifest": "prototype/runemotion-m01/manifest-sanctuary-v001.json",
+      "manifest_blob": "aeab6ae699ed209d198daf1b7048c34e7e5639d0",
+      "walk_sha": "ea1b2d3a521f6e21c1f0bc41913abd07322993fb50540a3930a735a390472b10",
+      "rest_sha": "8d3056785e3c69c6174ddbb49a32874eff80c0807ea2b4465d01f95bd5826e8c",
+      "receipts": "both RECEIVED_HASH_VERIFIED exact SHA in latest published receipt snapshot",
+      "cases_manifest_pivot": {
+        "pass": 2728,
+        "total": 2728,
+        "support_y": 309
+      },
+      "cases_renderer_cell_bottom": {
+        "pass": 2728,
+        "total": 2728,
+        "support_y": 301
+      },
+      "details": "Each placement case checks bottom alpha row inside manual floor minus obstacles and bbox. 2664 walk across x150..260, 32 idle,16 read,16 rest, two lights. CSS positions full cell bottom so approx 8px above pivot target at native size; both pass. No new anchor required. Walk old/new differs 391 RGBA pixels, alpha identical. Not animation seam, gait, browser full UI or device acceptance. Preserve rebind #301.",
+      "status": "PASS screen support and exact source binding; actual perceptual NOT_VERIFIED",
+      "next": "RB11 play real walk both directions and rest, day/night; verify halo gone, no shadow/furniture conflict and latest build; do not regenerate"
+    },
+    "camera": {
+      "issues": [
+        304,
+        118
+      ],
+      "request": 104,
+      "background": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
+      "background_sha": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",
+      "layout_source": "design/combat/rb07/runemotion-m01/context-layout-v004.json",
+      "layer": {
+        "mask": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-foreground-mask-candidate.png",
+        "rgba": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-foreground-candidate.png",
+        "offset": [
+          0,
+          0
+        ],
+        "scale": 1,
+        "mask_value": 255,
+        "canvas": [
+          410,
+          502
+        ],
+        "bbox_xyxy": [
+          134,
+          47,
+          194,
+          268
+        ],
+        "opaque_pixels": 8053,
+        "outline": "manually traced conservative stone-only silhouette, see qa.json; not full root silhouette",
+        "rgb": "unchanged exact source pixels",
+        "alpha_outside": 0,
+        "layer_on_empty_background": "pixel-exact original",
+        "behind_actor_test": "5026 overlapped actor pixels restored to exact source; all outside-mask pixels unchanged; staged proxy position for layer test only, not playable destination",
+        "gate": "draw only when actor actually behind column in accepted pose/presentation; composite foreground over that actor, then front actors and VFX/HUD; never unconditionally cover combat or use as collision mask; default OFF until RB07 verifies",
+        "status": "candidate exported, no owner approval or runtime binding"
+      },
+      "existing_support": {
+        "K0_visible_annotated_tips": 6,
+        "inside_floor": 6,
+        "on_alpha": 6,
+        "hidden_tips": "NOT_VERIFIED",
+        "scope": "static exact K0 at V004 placement (182,80), not anatomy, forces or motion"
+      },
+      "column_hit": {
+        "surface_point": [
+          180,
+          205
+        ],
+        "roi_xyxy": [
+          168,
+          188,
+          182,
+          221
+        ],
+        "scope": "candidate physical stone surface reference for RB05/RB08 column-strike pose, not damage/impact event or ground contact; manuscript A20.S07; use only with actual contact confirmed by existing resolver/contract; no new effects",
+        "dependencies": "RB05/RB08 complete keyed anatomy and movement, RB07 accept common view and depth, RB11 consume only after gate"
+      },
+      "next": "Use supplied foreground and target reference to avoid strike through stone; no new family animation produced; silk sweep and lateral swipe need distinct keyed poses, not invent offsets or contact."
+    },
+    "posada": {
+      "issues": [
+        223,
+        118
+      ],
+      "requests": [
+        69
+      ],
+      "current_css_subset": "published app.css of deployed 3dea3ebb; local system Chromium, literal source sentence and simplified controls, no portrait or full DOM",
+      "tests": {
+        "panels_percent": [
+          30,
+          36
+        ],
+        "story_y": [
+          269,
+          239
+        ],
+        "browser_frames_per_layer_per_panel": 12,
+        "total_layer_frames": 48,
+        "median_pixels_channel_delta_gt15": {
+          "rain": [
+            72,
+            72
+          ],
+          "fire": [
+            618.5,
+            618.5
+          ]
+        },
+        "native_geometric_without_ui": {
+          "rain": 41,
+          "fire": 701
+        },
+        "native_geometric_remaining_both_panels": {
+          "rain": 41,
+          "fire": 701
+        },
+        "prior_pr87_css83_medians": {
+          "rain": 3.5,
+          "fire": 0
+        },
+        "interpretation": "improved visibility in tested layout only; sample rain forced diagnostically despite live gate; cannot compare as a full live experience. Actual portrait overlap, all text pages, reduced motion, perceptual loop and hardware NOT_VERIFIED."
+      },
+      "rain_gate": {
+        "current_source": "stage === END && snapshot.decision === letters_guarded",
+        "defect": "S01 explicit opening cue omitted; 03B explicit Ivar looked at rain; common END morning does not establish rain by choice. S02 only if actual continuing weather context, no new rule or weather fact.",
+        "proposal": "RB03/RB11 map approved page/beat cue to existing atmosphere presentation, don't key by custody alone; apply reduced motion and clear stale layers. Do not directly set 03B if runtime only exposes END: map exact authored beat not guess stage.",
+        "status": "FAIL source binding; not modified by RB02"
+      },
+      "focus": {
+        "master_sha": "9bd7eaf5e22ed114479ef2e73d49d8a7ab3f3ec28733803f8adad91928f79fe5",
+        "native_sha": "8e5284d35753aa933794c806e760e5c25a6442c3ce1ffc672ca2842180bdfdca",
+        "roi_xyxy": [
+          0,
+          125,
+          185,
+          352
+        ],
+        "method": "diagnostic existing table and hearth crop from exact native PNG, not new background; source geometry preserved; use full scene if sufficient; close-up only if RB03/RB07 approved cue demands",
+        "unbound": "letter, quest milk bowl, chair, lintel, drawer, box and page remain unbound; don't use decorative jug as quest milk; steam OFF.",
+        "status": "candidate evidence only, no new active art or story"
+      },
+      "next": "RB11 align rain gate to exact authored spans; test actual portraits, weather and entire pages; #69 focus existing objects if needed, no unsupported bindings"
+    },
+    "entry": {
+      "issues": [
+        278,
+        303
+      ],
+      "requests": [
+        99,
+        103
+      ],
+      "PR208": "merged, seven prior exact receipt SHA verified",
+      "PR287": "merged",
+      "PR311": "merged",
+      "previous_v002_and_pose_handoff": "11/11 names and sizes in Drive; 0/11 records in latest 1540 receipt snapshot, which is stale after failed sync; no assertion about current mirror files",
+      "build_source": "deployed 3dea3ebb still uses horizontal approach and E position during G fade; pose proposal V04/V05 pending custody; previous evidence retained no duplicate generation",
+      "next": "RB10 decide #99 presentation scope; RB01/RB08 K0 rear pose; RB11 sync 11 assets and test actual path/portrait cue once per persisted entry; no claim closed"
+    }
+  },
+  "assets": [
+    {
+      "artifact_id": "sanctuary-current-sprites-qa.png",
+      "store": "drive",
+      "path": "design/environments/santuario/v002/anchors-mvp-v001/qa-rebind-v001/sanctuary-current-sprites-qa.png",
+      "bytes": 941776,
+      "sha256": "195dd36d3ca84ad8441848ce2b58fa06db0e54c907318c09827d1143be10adda",
+      "dimensions": [
+        820,
+        1080
+      ],
+      "role": "evidence",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "c-column-foreground-mask-candidate.png",
+      "store": "drive",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-foreground-mask-candidate.png",
+      "bytes": 913,
+      "sha256": "f63769b203f336b8b4f31e25c9d26351f4dd3c0ab9322d5e6b8e5f6db49a9eec",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "mask",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "PASS drive redownload sha exact"
+    },
+    {
+      "artifact_id": "c-column-foreground-candidate.png",
+      "store": "drive",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-foreground-candidate.png",
+      "bytes": 492244,
+      "sha256": "a99c00b762b53261e089d40d184c72aa0ffc77fb223fef4f08f078b810748278",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "foreground_candidate",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "PASS drive redownload sha exact"
+    },
+    {
+      "artifact_id": "c-column-occlusion-review.png",
+      "store": "drive",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-occlusion-review.png",
+      "bytes": 949866,
+      "sha256": "afeaa84c4505f9fdf77d9a7a5fe1f72b66d8db3e025b09650b50ca616053aa69",
+      "dimensions": [
+        820,
+        1080
+      ],
+      "role": "evidence",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "c-column-contact-reference.png",
+      "store": "drive",
+      "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/qa-depth-v001/c-column-contact-reference.png",
+      "bytes": 483969,
+      "sha256": "993a7348e423460cab26182464ac51d05563e040401dcd8ed30adce52f4428d1",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "evidence",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "posada-focus-review.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-current-v001/posada-focus-review.png",
+      "bytes": 710924,
+      "sha256": "e02f234ed140f4d6bd24d08bc3862869db6d9e5c7f32dd510172fc204f2bd46e",
+      "dimensions": [
+        820,
+        540
+      ],
+      "role": "evidence",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "posada-current-panel-browser-qa.png",
+      "store": "drive",
+      "path": "design/environments/posada/salon/ambient-v001/qa-current-v001/posada-current-panel-browser-qa.png",
+      "bytes": 580979,
+      "sha256": "84a9fe48a27e2d92077b232b1059703f21d3fd3f2f71e792fec6a2a1f033774b",
+      "dimensions": [
+        820,
+        1080
+      ],
+      "role": "evidence",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "qa.json",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/qa.json",
+      "bytes": 15067,
+      "sha256": "e6c60c4d54252b2bd0ea3bf1b334b69979a86ecd7663c7581572a7ccda48b98a",
+      "dimensions": null,
+      "role": "test",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "posada-browser-qa.json",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/posada-browser-qa.json",
+      "bytes": 1561,
+      "sha256": "f184e429541bc086ba8e6fd1695dcddf5741793aa5111182c16a54714845bba4",
+      "dimensions": null,
+      "role": "test",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "check_batch.py",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/check_batch.py",
+      "bytes": 12308,
+      "sha256": "073d4f30a3b410d4b098d62c7771e60d3ce1aa1b1db40c019c3282645affcbd4",
+      "dimensions": null,
+      "role": "script",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "check_posada_browser.py",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/check_posada_browser.py",
+      "bytes": 5476,
+      "sha256": "e076a06c288293aa338273336e051e44941281ec8eb9d31ceb499d4f87a58c14",
+      "dimensions": null,
+      "role": "script",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "manifest.json",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/manifest.json",
+      "bytes": 2381,
+      "sha256": "f1e542a70d30452f9ee673dd8f9689b61270e99aefa8552ed2ddd06f3c78dafb",
+      "dimensions": null,
+      "role": "manifest",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    },
+    {
+      "artifact_id": "RB02_MVP_BATCH_QA_V001.zip",
+      "store": "drive",
+      "path": "design/environments/qa-mvp-20261216-v001/RB02_MVP_BATCH_QA_V001.zip",
+      "bytes": 4163225,
+      "sha256": "b3574625ba969758b16ac4864f75f8289364686c25f0f389042aa8789e890f56",
+      "dimensions": null,
+      "role": "package",
+      "lifecycle": "candidate_or_evidence_not_approved",
+      "integrity": "local sha computed and Drive listing name/size verified"
+    }
+  ],
+  "qa": {
+    "source_sha_verified": 20,
+    "drive_assets_name_size": "13/13 PASS",
+    "drive_redownload_sha": "2/2 native column layers PASS",
+    "zip_entries": 12,
+    "zip_crc": "PASS",
+    "reproduction": "Both scripts and QA in ZIP. Python Pillow NumPy; Playwright system Chromium /usr/bin/chromium. Existing source files in /mnt/data paths or pass local source root; no scripts fetch or mutate Studio. qa.json includes 20 source basenames, hashes and sizes, script declares exact paths. Browser reproduces relevant CSS subset not full runtime.",
+    "approval": "NOT_REQUESTED; technical evidence and candidate mask only",
+    "runtime": "NOT_CHANGED",
+    "physical": "NOT_VERIFIED"
+  },
+  "next": "RB10/RB11 prioritize P0 combat #104 with real column target and candidate foreground, accept by RB07 after contact pose; apply exact rain cue and replay sanctuary, resolve failed sync and verify #287/#311 + this delivery. Keep open issues until exact build and owner review."
+}
