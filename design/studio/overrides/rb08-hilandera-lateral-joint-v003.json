@@ -1,0 +1,145 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB08:RB05-055:lateral-joint:v003",
+      "resource_id": "RB05-055",
+      "discipline": "RB08",
+      "category": "creature",
+      "title": "Hilandera — anticipación lateral, unión y margen v003 (QA)",
+      "revision": "lateral-joint-v003",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB05/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-key-v003.png",
+          "sha256": "e0f03122b02331990010083e4c9fcdfc5c26bf88ff9937e19caa15b85484c69f",
+          "bytes": 37734,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            224,
+            192
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-context-v003.png",
+          "sha256": "c5044fe647c22060a5ef36e56cfe23ea2d0985347cf9e4b86fa6c47605833a91",
+          "bytes": 416463,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-review-v003.png",
+          "sha256": "aeed1b7b5c1ebbe2cc719bd1d2e88551af20bbf71b6c91a097ac678cd4cb9d8f",
+          "bytes": 441616,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            820,
+            742
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "lateral-light-v002",
+          "relation": "#332 SHA d93f5f071719bf091b3170ee47c8f3fe445ab3ca44faa92907a1a845bb214cb0; revisión local sin tocar maestro K0."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/304"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "335"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB05 comprobar bisagra de placas, apoyo posterior y anatomía a escala nativa; RB07 comprobar lectura y reserva. No asumir que pintura local resuelve oclusión integral.",
+        "Mantener celda 224x192, pivote 112,166, escala 1, ancla 294,246; bbox [18,20,201,174], borde nativo x200 (reserva x198).",
+        "No secuenciar ni activar hasta dictamen favorable; ejecución y recuperación aún no existen."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "3/3 PNG Drive re-descargados byte exactos. 1104 RGBA modificados, 1047 alfa; x>=80 e y>=104 intactos. Fuente v002 contiene 1001 píxeles semitransparentes, salida 0 (umbral 128 únicamente en región donante). No certificar anatomía.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-review-v003.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Retoque local de bisagra/oclusión, margen y alfa; raíz requiere dictamen RB05.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-review-v003.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Comparativa nativa y ampliada; mejora local propuesta, sin clip.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-joint-v003/hilandera-lateral-joint-review-v003.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Gate anatómico y perceptual RB05/RB07 pendiente, ejecución y recuperación no producidas."
+      },
+      "notes": [
+        "Drive folder: https://drive.google.com/drive/folders/1zR_uV5hPkCnmrx8XxVk9SFSitcOlb4yV",
+        "No ampliar luz general ni trasladar actor. Transparencia binaria localizada al umbral 128; contorno puede requerir retoque posterior.",
+        "No reemplaza v002 ni cambia aprobación."
+      ]
+    }
+  ]
+}
