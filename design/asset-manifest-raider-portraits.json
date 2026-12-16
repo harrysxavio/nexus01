@@ -494,8 +494,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Orven:dialogue-neutral-alpha:v001",
+        "source_sha256": "b5857e5882e5016e858c33cd0911c823c964a8a16ab391f83c1e9a4302db3e3d",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/ursak/albos/orven/portraits/orven-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "ffa8684bc3c89797cbb9b041866366ca150eda0c638d45774cf0c9684856c9e8",
+        "bytes": 34970,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/ursak/albos/orven/portraits/orven-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "cac5d3995e981806177c039d759a6279c280bdbccdd78e437c5991aaf1e20534",
+          "bytes": 1850002,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "rhydan",
@@ -505,8 +528,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Rhydan:dialogue-neutral-alpha:v001",
+        "source_sha256": "bac2ea29d207cb7ed6b9b052ac5b385e97e9caa137a23a95e8a259e123db46f6",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "151df00f569927e6f2b13db0091f907e5f10ec86e53181dde776f7f7edfc0fe8",
+        "bytes": 37021,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/ursak/bermejos/rhydan/portraits/rhydan-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "b15fe37daf669069200a4aed638ba11e81e326587607363fc6f22d38ca69281c",
+          "bytes": 2246097,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "saeryn",
@@ -516,8 +562,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Saeryn:dialogue-neutral-alpha:v001",
+        "source_sha256": "51fd5a99f06772a8e420c5c92d226eaa24daa2aab48312c95e0970211c0d7427",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "646c1e5d23efd57f0bd0a51b6f0b9bdd927e8a1b0576c88a6c80cfa56502ee90",
+        "bytes": 36438,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/aethrakar/argenteos/saeryn/portraits/saeryn-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "fc186c32e3554d3e49f8748a9888bc6f3bf075120d0c83297cee68eb562de4a3",
+          "bytes": 2158558,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "maelor",
@@ -527,8 +596,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Maelor:dialogue-neutral-alpha:v001",
+        "source_sha256": "a17d50b254a246206acd01aa97b3a4c8e4383cff0ebd060e4172eec96a26b477",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/aethrakar/jade/maelor/portraits/maelor-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "30f53aba4d9a3db054717cf0bc19ce8cd083e712c5614153bc3ad0068125ce23",
+        "bytes": 41633,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/aethrakar/jade/maelor/portraits/maelor-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "1be206084d0c0b1bf82940ff16b0c68f8d4cf6d960131ef3f54bb8c114e088a2",
+          "bytes": 2474143,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "kaedra",
@@ -538,8 +630,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Kaedra:dialogue-neutral-alpha:v001",
+        "source_sha256": "b41f84c39882594fc5e3870463db578ebb3a89916613d753518825e8b4508d43",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "a3879beb4d9f5e8cae56bb00389234ab46aa87d6f493cdb84ac95d3c3f975e34",
+        "bytes": 34001,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/aethrakar/obsidianos/kaedra/portraits/kaedra-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "c86e02083f46926a8dd0531a875bde776cfb76eca9576ada75a9777d14b2a5b6",
+          "bytes": 1945104,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "elira",
@@ -549,8 +664,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Elira:dialogue-neutral-alpha:v001",
+        "source_sha256": "c5a317fc4eb1106330892fc8092d5ff7f7fcd1f8e1f19249461006c4b268634d",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/lethari/nivales/elira/portraits/elira-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "09808f8b29be4432e727cf9433b277991ca764933f3aec9b85ab1a7ae817851e",
+        "bytes": 33198,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/lethari/nivales/elira/portraits/elira-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "85db59e1834b69bd09f3acbc433b3ea1dc627417cf812751c88aeb21c2afd569",
+          "bytes": 1972390,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "siven",
@@ -560,8 +698,31 @@
       "visualApproval": true,
       "storage": "google_drive",
       "verified": "remote_listing_name_size_not_hash",
-      "runtimeExport": "pending",
-      "technicalIdentityQA": "pending"
+      "runtimeExport": "candidate_transparent_export_pending_review",
+      "technicalIdentityQA": "pending",
+      "runtimeCandidate": {
+        "revision": "v001",
+        "record_id": "RB01:Siven:dialogue-neutral-alpha:v001",
+        "source_sha256": "6e0dcccbe2c7896b4c5f5a40e601e11725976f80e0d8db71cc7265b9320a3062",
+        "source_verification": "downloaded exact bytes match Drive SHA256 metadata; prior source visual approval preserved",
+        "path": "design/characters/lethari/silvestres/siven/portraits/siven-dialogue-neutral-alpha-128-v001.png",
+        "sha256": "14dc61aeed6fbdcefb44006b5f369b571ed4fccc2691246178bb05c927c76494",
+        "bytes": 27004,
+        "dimensions": [
+          128,
+          128
+        ],
+        "alphaSource": {
+          "path": "design/characters/lethari/silvestres/siven/portraits/siven-dialogue-neutral-alpha-source-v001.png",
+          "sha256": "7bfd4f89735e8c88254fad6e2c0e4d8836863e0d0babc0e7f464a2b07f9f80d1",
+          "bytes": 1729333,
+          "dimensions": [
+            1254,
+            1254
+          ]
+        },
+        "status": "candidate_not_approved_not_integrated"
+      }
     },
     {
       "id": "neris",
