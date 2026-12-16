@@ -54,6 +54,65 @@ function probe(labSrc,questSrc){
  check("Replay does not paint transient body or support",!replay,{replay});
  return checks;
 }
+
+// #104: inspect real sprite dispatch for each named engine threat.
+// Synthetic confirmed receipts deliberately isolate rendering from rules.
+// This is candidate clip coverage, never an owner-art approval.
+function coverage(labSrc,questSrc){
+ const phases=[...read("prototype/runemotion-m01/engine.py").matchAll(/\{"scene": "(A20\.S0[4-8])", "enemy_attack": "([^"]+)", "incoming": (\d+), "strike": (\d+)\}/g)].map(m=>({scene:m[1],attack:m[2]}));
+ if(phases.length!==5)throw Error("Engine phase contract changed");
+ const rows=[],checks=[],times=[0,180,300,420,760];
+ const actorKeys={strike:"tovanBattleAttack",evade:"tovanEvadeAction",defend:"tovanDefendAction"};
+ const cue={strike:"TOVAN_ATTACK",evade:"TOVAN_EVADE",defend:"TOVAN_DEFEND"};
+ const check=(name,pass,observed)=>checks.push({name,pass:!!pass,observed});
+ const build=(mode,phase,pulse,action,guide)=>{
+  const r=makeReceipt(mode);
+  const b={...r.event,...(r.event.battle_event||{}),scene_id:phase.scene,pulse,raider_action:action,guide_intervention:guide,enemy_attack:phase.attack,body_cues:[cue[action],"HILANDERA_ATTACK"],effect_cues:[],damage_to_tovan:0,damage_to_hilandera:0};
+  delete b.battle_event;r.event={...b,...(mode==="quest"?{battle_event:b}:{})};
+  r.snapshot.scene_id=pulse===5?"A20.S08":"A20.S0"+(pulse+4);r.snapshot.pulse=Math.min(5,pulse+1);
+  return r;
+ };
+ const create=(mode,reduced=false)=>setup(mode,mode==="quest"?questSrc:labSrc,reduced);
+ const accept=(x,mode,r,animate=true)=>mode==="quest"?x.win.__qa.setResponse(r,animate):x.win.__qa.accept(r,{animate});
+ const draws=(x,t)=>x.at(t).filter(c=>c.dest==="screen"&&/^(tovan|hilandera)/.test(c.id||"")).map(c=>({key:c.id,src:c.args.slice(0,4),xy:c.args.slice(4,6)}));
+ // Compare source rectangles through time, not destination translations.
+ // Distinct subclips in a shared atlas qualify; moving the same pixels does not.
+ for(const [i,phase] of phases.entries())for(const mode of ["battle","quest"])for(const action of ["strike","evade","defend"]){
+  const x=create(mode);accept(x,mode,build(mode,phase,i+1,action,{strike:"ATTACK",evade:"EVADE",defend:"DEFEND"}[action]));
+  const trace=times.map(t=>({t,frames:draws(x,t)}));
+  const frames=trace.find(f=>f.t===300).frames;
+  rows.push({scene:phase.scene,attack:phase.attack,mode,action,actor:frames.find(f=>f.key===actorKeys[action])||null,enemyTrace:trace.map(f=>f.frames.filter(x=>x.key.startsWith("hilandera")).map(x=>[x.key,...x.src]))});
+ }
+ check("Every sampled Raider action dispatches its named candidate atlas",rows.every(r=>r.actor),{total:rows.length,missing:rows.filter(r=>!r.actor)});
+ for(const mode of ["battle","quest"]){
+  const five=rows.filter(r=>r.mode===mode&&r.action==="strike");
+  const signatures=[...new Set(five.map(r=>JSON.stringify(r.enemyTrace)))];
+  check(mode+" distinguishes four named threat families",signatures.length>=4,{distinct:signatures.length,phases:five.map(r=>({scene:r.scene,attack:r.attack,trace:r.enemyTrace}))});
+ }
+ // OBSERVE remains a Guide choice, not an invented physical action.
+ for(const mode of ["battle","quest"])for(const [i,action] of [[0,"strike"],[1,"defend"]]){
+  const x=create(mode);accept(x,mode,build(mode,phases[i],i+1,action,"OBSERVE"));
+  const frames=draws(x,300);check(mode+" OBSERVE dispatches "+action,frames.some(f=>f.key===actorKeys[action]),frames);
+ }
+ // Current counter cue is confirmed in RM09, not covered by the guard clip.
+ for(const mode of ["battle","quest"]){
+  const x=create(mode),r=build(mode,phases[0],1,"defend","DEFEND");
+  const b=r.event.battle_event||r.event;b.body_cues.push("TOVAN_COUNTER");b.effect_cues.push("VFX_STRIKE");b.damage_to_hilandera=14;
+  accept(x,mode,r);
+  const frames=times.flatMap(t=>draws(x,t));
+  check(mode+" counter has a dedicated body clip",frames.some(f=>/counter/i.test(f.key)),[...new Set(frames.map(f=>f.key))]);
+ }
+ // Reduced motion must never retain an old result pose after replay.
+ for(const mode of ["battle","quest"]){
+  const x=create(mode,true),r=build(mode,phases[0],1,"strike","ATTACK");
+  r.status="replay";r.trace=["readback_ok"];accept(x,mode,r,false);
+  const frames=draws(x,300);check(mode+" reduced-motion replay is idle",!frames.some(f=>Object.values(actorKeys).includes(f.key)),frames);
+ }
+ const refs=Object.fromEntries([...Object.entries(manifest.assets),...Object.entries(manifest.action_candidates.assets)].filter(([k])=>["tovanBattleAttack","tovanEvadeAction","tovanDefendAction","hilanderaBattleSequenceV002"].includes(k)).map(([k,v])=>[k,{path:v.path,sha256:v.sha256,status:v.status}]));
+ return {refs,rows,checks,passed:checks.filter(c=>c.pass).length,total:checks.length};
+}
+
 const checks=probe(lab,quest);
 console.log(JSON.stringify({checks,passed:checks.filter(c=>c.pass).length,total:checks.length},null,2));
 if(checks.some(c=>!c.pass))process.exitCode=1;
+if(process.argv?.includes("--coverage")){const report=coverage(lab,quest);console.log(JSON.stringify(report,null,2));if(report.checks.some(c=>!c.pass))process.exitCode=1;}
