@@ -2327,6 +2327,189 @@
         "No new owner approval, no correction_links for general request #90. No modification to original K0, S01, or #275 QA. Candidate complete silhouette; not a hand-redrawn anatomy or certified new full key.",
         "Diagnostic context uses exact camera C and T01, no real HUD or runtime capture."
       ]
+    },
+    {
+      "record_id": "RB05-005:expression:sorpresa-contenida:v001",
+      "resource_id": "RB05-005",
+      "discipline": "RB05",
+      "category": "portrait",
+      "title": "Maela — sorpresa contenida, candidata A01 s03a",
+      "revision": "expression-sorpresa-contenida-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_MAELA_SORPRESA_CONTENIDA_V001.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "expression-source",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-sorpresa-contenida-v001-master.png",
+          "bytes": 1010852,
+          "sha256": "58e5512662838be66d7ecdc0771c1df4315fd47c326d251765d1813ae42044e7",
+          "dimensions": [
+            887,
+            887
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "RB05-005:neutral-master:PR59"
+          ]
+        },
+        {
+          "artifact_id": "portrait-128",
+          "role": "sprite",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-dialogue-sorpresa-contenida-alpha-128-v001.png",
+          "bytes": 29806,
+          "sha256": "2e54dad9abeb28c830983c8fb6ed892951e8ba083c8fa1f1b2b10553d4e91ac4",
+          "dimensions": [
+            128,
+            128
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "RB01:Maela:dialogue-neutral-alpha:v001"
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-sorpresa-contenida-comparativa-v001.png",
+          "bytes": 363327,
+          "sha256": "4355782f3462881df4f34842a0d90dc45cd981e759fd861db33d08f75c00069d",
+          "dimensions": [
+            920,
+            650
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "portrait-128"
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/npcs/a01-portrait-candidates-v001/maela-sorpresa-contenida-context-410x502-v001.png",
+          "bytes": 297487,
+          "sha256": "1f996ae3227da0bc44509a3a1a49de63c14279ec4d692a57a101cdd09ddab14c",
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "expression-source",
+            "portrait-128"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-005",
+          "revision": "PR59",
+          "relation": "Exact owner-approved neutral master decision #4 SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1"
+        },
+        {
+          "resource_id": "RB05-005",
+          "revision": "dialogue-neutral-alpha-v001",
+          "relation": "Owner decision #32 exact approved alpha export SHA c3e863ee5b2db735972d27d2773899bbc144a6b245808627d79f4631dd55199c"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_MAELA_SORPRESA_CONTENIDA_V001.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/A01_A20_INTERACCIONES_PROGRESION_V001.json",
+          "section": "A01-04A s03a"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "292"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/263",
+          "section": "Request #94"
+        }
+      ],
+      "acceptance_criteria": [
+        "Preserve exact framing, hair, ears, clothing, and pixels outside predeclared facial region; distinguish surprise from smile or fear at native portrait size.",
+        "RB08 review mouth naturalness and cue; RB11 receipt and actual 410x502 playtest after gates, no inherited approval."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_MAELA_SORPRESA_CONTENIDA_V001.md"
+            }
+          ],
+          "scope": "PR292 preflight PASS with exact current source decision #4 and 0 protected pixel changes, 14179 editable changed; 8/8 unit tests; 128 export 473 RGB pixels changed, alpha identical. 4/4 local PNGs and Drive metadata SHA/bytes/folder match."
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_MAELA_SORPRESA_CONTENIDA_V001.md"
+            }
+          ],
+          "scope": "Technical protected-region PASS; original frame, costume, ears and hair exact. New local facial redraw/warp requires independent naturalness and identity review, no art approval."
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_MAELA_SORPRESA_CONTENIDA_V001.md"
+            }
+          ],
+          "scope": "Distinct widened eyes, brows and parted mouth in static comparison; mouth edge/naturalness and small-scale reading require RB08 review."
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Independent Visual Lock/perceptual gate, owner decision and exact Studio receipt pending; no runtime use."
+      },
+      "notes": [
+        "Localized source-guided face editing only; not generated face pasted on portrait. Existing neutral preserved, no rejected source reused.",
+        "Offline context mockup uses existing Posada background and exact s03a narrative text; not actual Studio capture, no narrative or UI changes."
+      ]
     }
   ]
 }
