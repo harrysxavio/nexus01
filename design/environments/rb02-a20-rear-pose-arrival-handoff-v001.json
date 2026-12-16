@@ -1,0 +1,141 @@
+{
+  "schema": "rb02-a20-rear-pose-arrival-handoff-v001",
+  "status": "candidate_reference_only",
+  "requests": [
+    99,
+    103
+  ],
+  "issues": [
+    278,
+    303
+  ],
+  "base_deployed": "3dea3ebb3a7fa45138a790741fe0b481d9aa246a",
+  "state_blob": "0fbbd21f1cf2711efd6e5830c430ac3292056d85",
+  "prior": {
+    "pr": 287,
+    "merged": "cf650b641106b245f645b5d13d93aa6a67c75441",
+    "manifest": "design/environments/rb02-a20-approach-qa-v002.json",
+    "receipt": "NOT_VERIFIED: latest sync failed; no claim of receipt or integration"
+  },
+  "source_master": {
+    "path": "design/characters/ursak/bambu/tovan/reference/tovan-turnaround-360.png",
+    "sha256": "fa8921c74fcec392597bea0afdad19e6f182aae59e185ec4c304b0186707e1e3",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "approval_source": "design/characters/RM-04_RB01_TOVAN_INTAKE_M01.md and ACTIVE_ASSETS.md",
+    "view_rects_xyxy": {
+      "V04": [
+        610,
+        232,
+        780,
+        675
+      ],
+      "V05": [
+        785,
+        232,
+        972,
+        675
+      ]
+    },
+    "note": "cropped standing reference only; no pose generated"
+  },
+  "pose_request": {
+    "id_suggested": "TOVAN_A20_S02_APPROACH_CAVE_K0_V001",
+    "custodian": "RB01",
+    "animation": "RB08",
+    "execution": "RB11 centralized per AGENTS.md; obtain gate RB10 on #278 before release",
+    "orientation": "V04 rear three-quarter screen right, V05 back as complement, not mirror; walking away toward E path (158,462) to (211,356)",
+    "protect": "hair/topknot, golden band, ears, body proportions, dark green cloak and golden embroidery on back, belt, pouch, bracers, boots, materials and palette; no new gear or face redesign",
+    "allowed": "leg stride, counter-swing arms, slight lean, weight shift, naturally hidden front features; no forced turn of face",
+    "keyposes": [
+      "K0 one complete rear 3/4 walking contact pose, review against master and base v014",
+      "after K0 gate, opposite contact and passing pose for loop; RB08 owns sequence"
+    ],
+    "format": "candidate RGBA 96x112 cell, pivot [48,108], feet grounded, no baked shadow/background, match technical base stature, no per-frame scaling",
+    "timing_candidate": "reuse v002 2160ms walk then 540+540ms fades; adjust only after real gait QA",
+    "stop": "no production atlas before identity/contact review; no new playable node; keep v001 fallback; no demand to change combat priority"
+  },
+  "arrival": {
+    "source_G_sha": "39f32312e456b8f4a9546fceeb451a9786c837011227b5ecaad990914620b1fb",
+    "source_T01_sha": "fc9bc032bbf20670ad729c3ee5d5545cf5cacd4529302332425478fcea7cb426",
+    "observed_renderer": "setResponse duration 2160ms; walk phase y417 horizontal, fade_in_G draws walk at E end (226,417), subsequent body T01 top-left (109,36) at scale2; not v002 depth approach",
+    "existing": {
+      "anchor": [
+        205,
+        252
+      ],
+      "scale": 2,
+      "support": "0/4 within conservative polygon",
+      "bbox": "4/4"
+    },
+    "candidate": {
+      "anchor": [
+        210,
+        300
+      ],
+      "scale": 1.25,
+      "top_left": [
+        150,
+        165
+      ],
+      "support": "4/4",
+      "bbox": "4/4",
+      "scope": "diagnostic G cinematic placement only; do not replace existing approved user presentation without gate RB07/RB11"
+    },
+    "recommendation": "fade into G with one body at final chosen G anchor, not E end reused; keep dialogue cues and user preference for body when exploring, portrait only when authored cue. No text/controls during transition. Reduced motion direct G. Trigger once after confirmed enter_gallery E→G. Verify no jump, overlap, or blank dialogue in deployed recording.",
+    "qa": "five source SHA matched, four T01 frames per configuration; manual conservative floor polygon and alpha bottom row, not collision or motion approval. Current failure includes y251 just above manual floor boundary y253; candidate comfortably inside. No claim of user session reproduction."
+  },
+  "assets": [
+    {
+      "path": "design/environments/bosque/grieta/revision-v001/qa-approach-v002/pose-handoff-v001/pose-arrival-handoff-v001.png",
+      "bytes": 804889,
+      "sha256": "48b66c28b89e90f6a8c83ca3d663f8fbe576729028615760f42849e6ea5a9fd0",
+      "dimensions": [
+        1230,
+        620
+      ],
+      "role": "diagnostic_evidence",
+      "store": "drive"
+    },
+    {
+      "path": "design/environments/bosque/grieta/revision-v001/qa-approach-v002/pose-handoff-v001/gallery-arrival-ground-control-v001.png",
+      "bytes": 517309,
+      "sha256": "264b2e4a1ff7c947fc1e5e7f38a33e4c1f84dcff686caa9966e5626b854c0f6a",
+      "dimensions": [
+        410,
+        502
+      ],
+      "role": "diagnostic_evidence",
+      "store": "drive"
+    },
+    {
+      "path": "design/environments/bosque/grieta/revision-v001/qa-approach-v002/pose-handoff-v001/qa.json",
+      "bytes": 3018,
+      "sha256": "f4740aa722c25db89d4296aa143b833951aad1f607dc9a3c376f57ffb72ab9ca",
+      "dimensions": null,
+      "role": "diagnostic_evidence",
+      "store": "drive"
+    },
+    {
+      "path": "design/environments/bosque/grieta/revision-v001/qa-approach-v002/pose-handoff-v001/check_handoff.py",
+      "bytes": 4797,
+      "sha256": "53e931e85759d3f20d86585b1834a89504d5093df8f5feb1002abf245b45d155",
+      "dimensions": null,
+      "role": "diagnostic_evidence",
+      "store": "drive"
+    }
+  ],
+  "qa": {
+    "local_sources": "PASS 5/5",
+    "drive_listing": "PASS 4/4",
+    "visual_static": "reviewed",
+    "motion": "NOT_VERIFIED",
+    "new_pose": "NOT_PRODUCED",
+    "runtime": "NOT_CHANGED",
+    "receipt": "NOT_VERIFIED",
+    "owner_approval": "NOT_REQUESTED"
+  },
+  "next": "RB10 decide presentation-only #99; RB11 request missing rear pose via RB01/RB08 with exact references; preserve existing route and verify full recording for #103. Separate arrival QA from approval of animation, no new map."
+}
