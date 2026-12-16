@@ -18,7 +18,7 @@ function candidate(src,css){
    state.choicePage=Math.max(0,Math.min(state.choicePage||0,pages-1));
    const visible=choices.slice(state.choicePage*2,state.choicePage*2+2);
    if(!visible.includes(state.choice))state.choice=null;
-   actions.innerHTML=visible.map(x=>'<button type="button" class="battle-action'+(state.choice===x?' selected':'')+'" data-battle-choice="'+x+'" '+(state.busy?"disabled":"")+'>'+LABEL[x]+'</button>').join("")+(pages>1?'<button type="button" class="battle-page" data-battle-page="1" '+(state.busy?"disabled":"")+'>Más '+(state.choicePage+1)+'/'+pages+'</button>':"");
+   actions.innerHTML=visible.map(x=>'<button type="button" class="battle-action'+(state.choice===x?' selected':'')+'" data-battle-choice="'+x+'" '+(state.busy?"disabled":"")+'>'+escape(window.NexusA20Timing?.guideActionLabel(x,LABEL[x])||LABEL[x])+'</button>').join("")+(pages>1?'<button type="button" class="battle-page" data-battle-page="1" '+(state.busy?"disabled":"")+'>Más '+(state.choicePage+1)+'/'+pages+'</button>':"");
    actions.hidden=state.step!=="decision";
    actions.querySelectorAll("[data-battle-choice]").forEach(button=>button.addEventListener("click",()=>{if(state.busy||state.step!=="decision")return;state.choice=button.dataset.battleChoice;paintControls();}));
    actions.querySelector("[data-battle-page]")?.addEventListener("click",()=>{if(state.busy||state.step!=="decision")return;state.choicePage=(state.choicePage+1)%pages;state.choice=null;paintControls();});
