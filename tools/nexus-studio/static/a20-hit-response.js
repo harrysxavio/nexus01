@@ -87,10 +87,12 @@
       JSON.stringify(fx.frame_durations_ms)!=="[60,60,60,60,60,60,60,60]"||!image||(image.naturalWidth||image.width)!==512||(image.naturalHeight||image.height)!==224||
       !Number.isFinite(elapsed)||elapsed<260||elapsed>=740)return null;
     const assets={...a,...manifest?.action_candidates?.assets},t=poseFromDraw(drawn.tovan,assets),enemy=poseFromDraw(drawn.hilandera,assets);
-    if(!t||!enemy||JSON.stringify(clip.pivot)!=="[96,220]"||t.dest[0]+96*t.dest[2]/192!==104||t.dest[1]+220*t.dest[3]/224!==274)return null;
+    if(!t||!enemy||JSON.stringify(t.source)!=="[192,0,192,224]"||JSON.stringify(t.dest)!=="[8,54,192,224]"||enemy.source[2]!==224||enemy.source[3]!==192||enemy.dest[2]!==224||enemy.dest[3]!==192||JSON.stringify(fx.pivot)!=="[96,56]"||a.cameraC?.available!==true||!a.cameraC?.url||JSON.stringify(clip.pivot)!=="[96,220]"||t.dest[0]+96*t.dest[2]/192!==104||t.dest[1]+220*t.dest[3]/224!==274)return null;
     return {frame:Math.floor((elapsed-260)/60),poses:[t,enemy],origin:[8,126]};
   }
-  function paintStrikeMotion(ctx,timing,result,manifest,elapsed,reduced,drawn,image,cache,create){
+  function paintStrikeMotion(ctx,timing,result,manifest,elapsed,reduced,drawn,image,cache,create,background){
+    // Actual decoded background, not merely a manifest entry. Both adapters pass the image drawn on this frame.
+    if(!background||background.complete===false||(background.naturalWidth||background.width)!==410||(background.naturalHeight||background.height)!==502)return false;
     const phase=strikeMotionFrame(timing,result,manifest,elapsed,reduced,drawn,image);
     if(!phase||!cache)return false;
     const [x0,y0,x1,y1]=STRIKE_LANE,w=x1-x0,h=y1-y0;
