@@ -10,17 +10,6 @@ const api=tm.exports,pm=JSON.parse(read("prototype/runemotion-m01/manifest-chara
 function candidate(q,b){
  const edits=[];
  function e(which,old,next,label){let s=which==="q"?q:b;if(s.split(old).length!==2)throw Error("Rebase: "+label);s=s.replace(old,next);if(which==="q")q=s;else b=s;edits.push(label);}
- e("b",'state.step=r.snapshot.finished?"finished":animate&&r.event?"result":"decision";','state.step=animate&&r.status==="ok"&&r.trace?.includes("commit_ok")&&r.event?.persisted===true&&r.event?.storage_receipt_valid===true&&r.event?.campaign_write===false&&r.event?.revision===r.snapshot.revision?"result":r.snapshot.finished?"finished":"decision";',"Final pulse result");
- e("b",'state.resultAt=animate&&r.status==="ok"&&r.event?.persisted&&r.event?.storage_receipt_valid?performance.now():0;','state.resultAt=state.step==="result"?performance.now():0;',"Validated result clock");
- e("b",'const pose=reducedMotion?window.NexusA20Timing?.representativeActionFrame(action,spec?.sequence):','const pose=reducedMotion&&state.step==="result"&&state.resultAt?window.NexusA20Timing?.representativeActionFrame(action,spec?.sequence):',"No stale reduced-motion pose");
- e("b",'if(state.healDuration&&performance.now()-state.resultAt<state.healDuration)return;','if(state.step!=="result")return;',"Explicit Continue skips");
- e("b",'if(next)next.disabled=rawElapsed<state.healDuration;','if(next)next.disabled=false;',"No forced heal wait");
- e("q",'state.showResult=transientBattle;','state.showResult=animate&&transientBattle;',"Readback is not result replay");
- e("q",'if(state.showResult){state.effectStartedAt=performance.now();state.frame=0;}','if(state.showResult){state.effectStartedAt=performance.now();state.frame=0;}else{state.effectStartedAt=0;}if(!animate)state.sceneTransition=null;',"Clear stale clock");
- e("q",'state.motion=result?.event?.action==="RETREAT"&&next?.stage==="CHECKPOINT"?','state.motion=animate&&result?.status==="ok"&&result?.event?.persisted===true&&result?.event?.storage_receipt_valid===true&&result?.event?.action==="RETREAT"&&next?.stage==="CHECKPOINT"?',"No retreat replay");
- e("q",'state.presentationReady=!state.showResult||matchMedia("(prefers-reduced-motion: reduce)").matches||state.resultDuration<=0;','state.presentationReady=true;',"Optional skip");
- e("q",'state.presentationReady=matchMedia("(prefers-reduced-motion: reduce)").matches||performance.now()-state.effectStartedAt>=state.resultDuration;','state.presentationReady=true;',"Continue stays enabled");
- e("q",'if(!state.presentationReady)return;state.showResult=false;state.page=0;renderGame();','if(!state.showResult)return;state.showResult=false;state.effectStartedAt=0;state.healOffset=0;state.resultDuration=0;state.page=0;renderGame();',"Clear clock on Continue");
  e("q",'const entry=previewScenes.find(item=>item.id===sceneId);if(!entry)return;','const entry=previewScenes.find(item=>item.id===sceneId);if(!entry||state.busy||state.unconfirmed||state.sceneTransition||state.showResult)return;',"Preview isolation");
  e("q",'choicePage:state.choicePage};','choicePage:state.choicePage,revealPhase:state.revealPhase,revealSceneKey:state.revealSceneKey,dialogueAdvancedKey:state.dialogueAdvancedKey};',"Backup reader");
  e("q",'state.choicePage=saved.choicePage;state.revealPhase=null;state.revealSceneKey=null;','state.choicePage=saved.choicePage;state.revealPhase=saved.revealPhase;state.revealSceneKey=saved.revealSceneKey;state.dialogueAdvancedKey=saved.dialogueAdvancedKey;',"Restore reader");
@@ -37,7 +26,7 @@ function candidate(q,b){
 }
 function receipt(mode,finished=false){
  const body={scene_id:"A20.S04",pulse:1,raider_action:"strike",body_cues:["TOVAN_ATTACK"],effect_cues:["VFX_STRIKE"]};
- return {status:"ok",trace:["commit_ok","readback_ok"],snapshot:{experience:mode==="q"?"a20_full_quest":"a20_battle_lab",campaign_write:false,revision:2,scene_id:"A20.S05",stage:"COMBAT",location:"C",finished,facts:[],tovan_condition:80,hilandera_condition:70,reserve:2},event:{...body,revision:2,persisted:true,storage_receipt_valid:true,campaign_write:false,...(mode==="q"?{battle_event:body}:{})},presentation:{choices:["ATTACK","G01","HEAL"]}};
+ return {status:"ok",trace:["commit_ok","readback_ok"],snapshot:{experience:mode==="q"?"a20_full_quest":"a20_battle_lab",campaign_write:false,revision:2,scene_id:"A20.S05",stage:mode==="q"?"COMBAT":"PRE_DECISION",location:"C",finished,facts:[],tovan_condition:80,hilandera_condition:70,reserve:2},event:{...body,revision:2,persisted:true,storage_receipt_valid:true,campaign_write:false,...(mode==="q"?{battle_event:body}:{})},presentation:{choices:["ATTACK","G01","HEAL"]}};
 }
 function setup(mode,src){
  const win={NexusA20Timing:api,addEventListener(){}},writes=[],storage=new Map();
@@ -46,7 +35,7 @@ function setup(mode,src){
  const ctx={main:{querySelector:()=>null},request:async(u,opt)=>{if(opt?.method==="POST")writes.push(u);return {result:receipt(mode)};}};
  class Img{async decode(){if(this.src==="broken")throw Error("decode failure");}}
  const token=mode==="q"?"window.NexusA20Quest={render,stop};":"window.NexusA20Battle={render,stop};";
- const exp=mode==="q"?"state,setResponse,previewScene,returnFromPreview,resume,submit,playerSheetMarkup,load,img":"state,accept";
+ const exp=mode==="q"?"state,setResponse,previewScene,returnFromPreview,resume,submit,playerSheetMarkup,load,img,dismissResult":"state,accept";
  if(src.split(token).length!==2)throw Error("Export changed");
  // Stub DOM construction, not handlers or state transitions.
  if(mode==="q")src=src.replace("function renderGame(){","function renderGame(){return;");
@@ -59,7 +48,7 @@ async function probe(q,b){
  {const x=B();x.accept(receipt("b",true),{animate:true});c("Final result before end",x.state.step==="result",x.state.step);}
  {const x=B(),r=receipt("b");r.event.revision=1;x.accept(r,{animate:true});c("Invalid receipt cannot animate",x.state.resultAt===0,x.state.resultAt);}
  {const x=Q();x.setResponse(receipt("q"),false);c("Readback does not replay battle",!x.state.showResult,x.state.showResult);}
- {const x=Q();x.setResponse(receipt("q"),true);c("Fresh result can be skipped",x.state.presentationReady,x.state.presentationReady);}
+ {const x=Q();x.setResponse(receipt("q"),true);c("Fresh result has an explicit skip handler",x.state.showResult&&x.dismissResult()&&!x.state.showResult&&x.state.effectStartedAt===0,x.state.effectStartedAt);}
  {const x=Q(),r=receipt("q");r.event.action="RETREAT";r.snapshot.stage="CHECKPOINT";delete r.event.battle_event;x.setResponse(r,false);c("Readback does not replay retreat",!x.state.motion,x.state.motion?.type);}
  {const x=Q();x.state.busy=true;x.previewScene("A20.S02");c("Preview cannot interrupt save",!x.state.preview,x.state.preview);}
  {const x=Q();x.state.showResult=true;x.previewScene("A20.S02");c("Preview cannot interrupt result",!x.state.preview,x.state.preview);}
