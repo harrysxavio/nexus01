@@ -1,0 +1,1633 @@
+{
+  "schema": "rb04-skill-integration-v033",
+  "status": "candidate_handoff_not_new_rules",
+  "source_refs": [
+    {
+      "path": "design/effects/skill-selection-v032.json",
+      "blob": "bd420bf60c56c22a3b0c76c381b70e4b7286410d"
+    },
+    {
+      "path": "design/effects/scene-opportunities-v031.json",
+      "blob": "24de63014715ace24074eae8fedd80bb7735c7c5"
+    },
+    {
+      "path": "design/effects/rb04-vfx-intake-audit-v001.json",
+      "blob": "5bd118784c94cf6462ee1e3776a293d32aede36a"
+    },
+    {
+      "path": "prototype/runemotion-m01/manifest-mvp-a20-v001.json",
+      "blob": "d326e882b68bc9ea1b1284d0d97b8fe54c008470"
+    }
+  ],
+  "scope": "Un solo catálogo y un solo motor; agrega requisitos de integración sobre v032/v031, sin ampliar autorización.",
+  "latest_receipt": {
+    "studio_state_blob": "b8cc7b3b004c5b512de3175014c94a418f4bd766",
+    "g02_front_received_sha256": "c377ef0a9c37f12f9583d8cb71231b247f42338971f20914aff3f05c43c45b3e",
+    "g02_front_received_bytes": 538566,
+    "three_new_files_received": true,
+    "registered_rb04_deliveries": 14,
+    "integrated_reported": 0
+  },
+  "current_a20": {
+    "scope": "isolated prototype only",
+    "rulesets": [
+      "A20_BATTLE_PROTOTYPE_001",
+      "A20_BATTLE_PROTOTYPE_002"
+    ],
+    "guide_actions": [
+      {
+        "skill_id": "G01",
+        "action_id": "G01",
+        "cue": "VFX_G01",
+        "cost": 1,
+        "availability": "server presentation.choices; reserve >= 1",
+        "result": "barrier_applied===true",
+        "limit": "reduce incoming by up to 20 after physical resolution; no claim of actual damage prevented without evidence"
+      },
+      {
+        "skill_id": "G02",
+        "action_id": "HEAL",
+        "cue": "VFX_HEAL",
+        "cost": 2,
+        "availability": "server presentation.choices; reserve >= 2 and condition < 100",
+        "result": "healing_applied > 0",
+        "limit": "min(15, missing condition); subsequent damage independent"
+      }
+    ],
+    "unknown_choice_policy": "Do not show executable unknown skill; flag missing adapter to RB11 without losing normal options.",
+    "enemy": "enemy_attack and HILANDERA_ATTACK are separate actor channel; no player cost, no new named skill or magic cue inferred; require RB05 authored attack definition and confirmed outcome before binding additional effect."
+  },
+  "families": [
+    {
+      "skill_id": "D01",
+      "channel": "raider_gift",
+      "usage_description": "Calmar criatura",
+      "context_tags_proposed": [
+        "interaction",
+        "creature"
+      ],
+      "canonical_primitive": "CALM_CREATURE",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v016",
+        "atlas_path": "design/effects/v016/D01/D01_atlas.png",
+        "sha256": "ec2b8790cfe79a51abf5c37a7cfdd42a634ac6eceb462c2eab3db02d49b2d822",
+        "cell": [
+          208,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          41,
+          166
+        ],
+        "times_ms": [
+          60,
+          90,
+          100,
+          100,
+          100,
+          110,
+          110,
+          110,
+          120,
+          150,
+          150,
+          120,
+          110,
+          110,
+          100,
+          100,
+          90,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2060,
+        "anchor": "actor.compatible_emitter",
+        "layer": "directional_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O014",
+        "RB04-O037"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "D02",
+      "channel": "raider_gift",
+      "usage_description": "Encontrar ruta",
+      "context_tags_proposed": [
+        "exploration",
+        "route"
+      ],
+      "canonical_primitive": "FIND_ROUTE",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v018",
+        "atlas_path": "design/effects/v018/D02/D02_atlas.png",
+        "sha256": "db71cb9aac2a92627b8af2cd37bc1ed5e1627eb615c80feac565f70427b2ce61",
+        "cell": [
+          208,
+          160
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          63,
+          128
+        ],
+        "times_ms": [
+          60,
+          90,
+          100,
+          110,
+          110,
+          110,
+          120,
+          120,
+          130,
+          160,
+          160,
+          130,
+          120,
+          120,
+          110,
+          100,
+          100,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2180,
+        "anchor": "route.authorized_start",
+        "layer": "ground_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O015",
+        "RB04-O031",
+        "RB04-O032",
+        "RB04-O033",
+        "RB04-O051",
+        "RB04-O055",
+        "RB04-O059",
+        "RB04-O062"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "D03",
+      "channel": "raider_gift",
+      "usage_description": "Recordar contexto",
+      "context_tags_proposed": [
+        "investigation",
+        "known_lore"
+      ],
+      "canonical_primitive": "RECALL_LORE",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v019",
+        "atlas_path": "design/effects/v019/D03/D03_atlas.png",
+        "sha256": "90f2aa89fd3fa64878f7e0b92effcbf03e795d7f8228e7ddf1ccf35dc0e3b5a3",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          80,
+          90,
+          90,
+          100,
+          100,
+          100,
+          110,
+          120,
+          160,
+          180,
+          160,
+          120,
+          110,
+          100,
+          100,
+          90,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2100,
+        "anchor": "scene.context_point",
+        "layer": "target_overlay",
+        "review": "pending_explicit"
+      },
+      "opportunity_ids": [
+        "RB04-O016",
+        "RB04-O049",
+        "RB04-O052",
+        "RB04-O057",
+        "RB04-O061"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Exportación pendiente de aprobación expresa; no recordar secretos ni datos no conocidos"
+    },
+    {
+      "skill_id": "D04",
+      "channel": "raider_gift",
+      "usage_description": "Reparar objeto",
+      "context_tags_proposed": [
+        "interaction",
+        "repair"
+      ],
+      "canonical_primitive": "REPAIR_OBJECT",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v020",
+        "atlas_path": "design/effects/v020/D04/D04_atlas.png",
+        "sha256": "ac7128e913abdd56c6a45611570a672a0c61f87ecbc0dd7c53e0db8f32c2df14",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          80,
+          90,
+          90,
+          100,
+          100,
+          100,
+          110,
+          120,
+          160,
+          180,
+          160,
+          120,
+          110,
+          100,
+          100,
+          90,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2100,
+        "anchor": "scene.marked_object",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O017",
+        "RB04-O048"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "D05",
+      "channel": "raider_gift",
+      "usage_description": "Señal a aliado",
+      "context_tags_proposed": [
+        "cooperation",
+        "signal"
+      ],
+      "canonical_primitive": "SIGNAL_ALLY",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v021",
+        "atlas_path": "design/effects/v021/D05/D05_atlas.png",
+        "sha256": "687de117d6e4ce1f6da717eeb62ebb8205ba3abcaa6a04d92c58bb9a9907b05e",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          80,
+          90,
+          90,
+          100,
+          100,
+          100,
+          110,
+          120,
+          160,
+          180,
+          160,
+          120,
+          110,
+          100,
+          100,
+          90,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2100,
+        "anchor": "actor.ground_or_signal_point",
+        "layer": "behind_actor_or_point",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O018",
+        "RB04-O043",
+        "RB04-O045",
+        "RB04-O065"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "D06",
+      "channel": "raider_gift",
+      "usage_description": "Revelar pista",
+      "context_tags_proposed": [
+        "investigation",
+        "clue"
+      ],
+      "canonical_primitive": "REVEAL_CLUE",
+      "technique_family": null,
+      "priority": "P1_A01_candidate_blocked",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v022",
+        "atlas_path": "design/effects/v022/D06/D06_atlas.png",
+        "sha256": "241fcd694edec690639b4fcdad4e8b51aeec1fb6477251d4c7b57f6393f3256c",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          80,
+          90,
+          90,
+          90,
+          100,
+          100,
+          110,
+          120,
+          160,
+          180,
+          160,
+          130,
+          110,
+          100,
+          90,
+          90,
+          90,
+          80,
+          60
+        ],
+        "duration_ms": 2090,
+        "anchor": "scene.marked_surface",
+        "layer": "surface_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O019",
+        "RB04-O028",
+        "RB04-O029",
+        "RB04-O034",
+        "RB04-O039",
+        "RB04-O040",
+        "RB04-O053",
+        "RB04-O056",
+        "RB04-O060",
+        "RB04-O063",
+        "RB04-O064"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "A01.S02: don no asignado ni autorizado; geometría de tablilla no válida para dintel; ver RB04_D06_A01_CONTEXT_REVIEW_V001.md"
+    },
+    {
+      "skill_id": "D07",
+      "channel": "raider_gift",
+      "usage_description": "Estabilizar objeto",
+      "context_tags_proposed": [
+        "exploration",
+        "stabilization"
+      ],
+      "canonical_primitive": "STABILIZE_OBJECT",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v023",
+        "atlas_path": "design/effects/v023/D07/D07_atlas.png",
+        "sha256": "493fa148d983b83713f407e47990a250a54a5341c7bea4521ac7128c4826486a",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          70,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          120,
+          140,
+          160,
+          160,
+          130,
+          110,
+          100,
+          90,
+          90,
+          80,
+          70,
+          50
+        ],
+        "duration_ms": 2000,
+        "anchor": "scene.marked_object",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O020",
+        "RB04-O030",
+        "RB04-O035",
+        "RB04-O044",
+        "RB04-O054"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "D08",
+      "channel": "raider_gift",
+      "usage_description": "Proteger aliado",
+      "context_tags_proposed": [
+        "combat",
+        "ally_protection"
+      ],
+      "canonical_primitive": "PROTECT_ALLY",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v024",
+        "atlas_path": "design/effects/v024/D08/D08_atlas.png",
+        "sha256": "a0078849b8ebe93e3ed9abe279b0818d9b3cedb92220a27d0d088cb97e631fa2",
+        "cell": [
+          256,
+          256
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          128,
+          238
+        ],
+        "times_ms": [
+          60,
+          70,
+          90,
+          90,
+          90,
+          100,
+          100,
+          110,
+          120,
+          160,
+          180,
+          160,
+          120,
+          100,
+          100,
+          90,
+          80,
+          80,
+          70,
+          60
+        ],
+        "duration_ms": 2030,
+        "anchor": "recipient.ground",
+        "layer": "behind_recipient",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O021",
+        "RB04-O036",
+        "RB04-O041",
+        "RB04-O047",
+        "RB04-O050",
+        "RB04-O058"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Instancia persistente compatible, affordance y disponibilidad confirmadas por motor"
+    },
+    {
+      "skill_id": "G01",
+      "channel": "guide",
+      "usage_description": "Protección ante amenaza",
+      "context_tags_proposed": [
+        "combat",
+        "threat"
+      ],
+      "canonical_primitive": "BARRIER",
+      "technique_family": null,
+      "priority": "P0_fix_existing",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": "G01",
+        "a20_isolated_effect_cue": "VFX_G01",
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v002",
+        "atlas_path": "design/effects/v002/G01/G01_atlas.png",
+        "sha256": "f5aecc8d1ebfb999f636bb906bb69b93367842acb26338fc3d374f01f3ce1407",
+        "cell": [
+          160,
+          160
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          80,
+          145
+        ],
+        "times_ms": [
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          90,
+          90,
+          90,
+          100,
+          100,
+          110,
+          130,
+          150
+        ],
+        "duration_ms": 1790,
+        "anchor": "recipient.ground",
+        "layer": "behind_and_foreground_masked",
+        "review": "not_certified_for_runtime",
+        "front_binding": "design/effects/g01-depth-binding-v003.json"
+      },
+      "opportunity_ids": [
+        "RB04-O001",
+        "RB04-O022",
+        "RB04-O038",
+        "RB04-O046"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "A20 aislado ya tiene acción; falta aceptación visual de capas/poses y paridad lab/quest; no promover campaña"
+    },
+    {
+      "skill_id": "G02",
+      "channel": "guide",
+      "usage_description": "Recuperación de resistencia",
+      "context_tags_proposed": [
+        "combat",
+        "recovery"
+      ],
+      "canonical_primitive": "HEAL",
+      "technique_family": null,
+      "priority": "P0_fix_existing",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": "HEAL",
+        "a20_isolated_effect_cue": "VFX_HEAL",
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v003",
+        "atlas_path": "design/effects/v003/G02/G02_atlas.png",
+        "sha256": "13c7d090726f9a96a5448b031d8f95f6111a86104e04f74ecd650cbdd6f00f92",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          96,
+          174
+        ],
+        "times_ms": [
+          70,
+          80,
+          80,
+          90,
+          90,
+          100,
+          100,
+          110,
+          110,
+          120,
+          150,
+          150,
+          110,
+          110,
+          100,
+          100,
+          100,
+          130
+        ],
+        "duration_ms": 1900,
+        "anchor": "recipient.ground",
+        "layer": "behind_and_foreground_masked",
+        "review": "not_certified_for_runtime",
+        "front_binding": "design/studio/overrides/rb04-support-candidates-v001.json"
+      },
+      "opportunity_ids": [
+        "RB04-O002",
+        "RB04-O023"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "A20 aislado ya tiene acción; falta aceptación visual de capas/poses y paridad lab/quest; no promover campaña"
+    },
+    {
+      "skill_id": "G03",
+      "channel": "guide",
+      "usage_description": "Revelación de pista autorizada",
+      "context_tags_proposed": [
+        "exploration",
+        "investigation"
+      ],
+      "canonical_primitive": "REVEAL",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v004",
+        "atlas_path": "design/effects/v004/G03/G03_atlas.png",
+        "sha256": "fbd23dd8e6bf905e79452d1789d6774e66aea64110f53e026d0c9dc88fe4f6a3",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          96,
+          174
+        ],
+        "times_ms": [
+          60,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          120,
+          160,
+          160,
+          120,
+          100,
+          100,
+          90,
+          90,
+          90,
+          60
+        ],
+        "duration_ms": 1810,
+        "anchor": "scene.marked_target",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O003",
+        "RB04-O024"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Autorización contextual, efecto y coste por resolver; no añadir acción hasta confirmación"
+    },
+    {
+      "skill_id": "G04",
+      "channel": "guide",
+      "usage_description": "Apoyo a objetivo marcado",
+      "context_tags_proposed": [
+        "combat",
+        "rescue"
+      ],
+      "canonical_primitive": "SPIRIT_ASSIST",
+      "technique_family": null,
+      "priority": "P1_A20_candidate_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v005",
+        "atlas_path": "design/effects/v005/G04/G04_atlas.png",
+        "sha256": "e276754b228bd4b8796abfbe87efa9b382f391532931038bd72d2d6f4535b54e",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          166,
+          140
+        ],
+        "times_ms": [
+          60,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          120,
+          160,
+          160,
+          120,
+          100,
+          100,
+          90,
+          90,
+          90,
+          60
+        ],
+        "duration_ms": 1810,
+        "anchor": "scene.marked_target",
+        "layer": "directional_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O004",
+        "RB04-O025"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Autorización contextual, efecto y coste por resolver; no añadir acción hasta confirmación"
+    },
+    {
+      "skill_id": "G05",
+      "channel": "guide",
+      "usage_description": "Distracción de amenaza marcada",
+      "context_tags_proposed": [
+        "combat",
+        "escape"
+      ],
+      "canonical_primitive": "DISTRACT",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v006",
+        "atlas_path": "design/effects/v006/G05/G05_atlas.png",
+        "sha256": "c5d4273747f3b137b9bf0fc5373166ea64804350211f82b82f612db9f0650cf5",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "times_ms": [
+          60,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          120,
+          160,
+          160,
+          120,
+          100,
+          100,
+          90,
+          90,
+          90,
+          60
+        ],
+        "duration_ms": 1810,
+        "anchor": "scene.marked_threat",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O005",
+        "RB04-O042"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Autorización contextual, efecto y coste por resolver; no añadir acción hasta confirmación"
+    },
+    {
+      "skill_id": "G06",
+      "channel": "guide",
+      "usage_description": "Enlace de ayuda consentida",
+      "context_tags_proposed": [
+        "cooperation",
+        "consent"
+      ],
+      "canonical_primitive": "LINK",
+      "technique_family": null,
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v007",
+        "atlas_path": "design/effects/v007/G06/G06_atlas.png",
+        "sha256": "812f1f607a747ec688c074028c5f24c7726ee6e464c66a89267ff8604c626330",
+        "cell": [
+          240,
+          192
+        ],
+        "grid": [
+          6,
+          4
+        ],
+        "pivot": [
+          120,
+          172
+        ],
+        "times_ms": [
+          70,
+          70,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          100,
+          100,
+          100,
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          70,
+          100
+        ],
+        "duration_ms": 2010,
+        "anchor": "link.midpoint",
+        "layer": "between_endpoints",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O006"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Consentimiento, sincronización y presupuesto de servidor; no crear carga ni cadena"
+    },
+    {
+      "skill_id": "G07",
+      "channel": "guide",
+      "usage_description": "Estabilización de elemento marcado",
+      "context_tags_proposed": [
+        "exploration",
+        "combat"
+      ],
+      "canonical_primitive": "ANCHOR",
+      "technique_family": null,
+      "priority": "P1_A20_candidate_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v008",
+        "atlas_path": "design/effects/v008/G07/G07_atlas.png",
+        "sha256": "4ce91bc8c4d10dea0b98e9a0ba9b536b5903ac7a54bbf914d18758bb85d0d203",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          151
+        ],
+        "times_ms": [
+          100,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          130,
+          130,
+          130,
+          130,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          80,
+          100
+        ],
+        "duration_ms": 1900,
+        "anchor": "scene.marked_element",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O007",
+        "RB04-O026"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "Autorización contextual, efecto y coste por resolver; no añadir acción hasta confirmación"
+    },
+    {
+      "skill_id": "R01",
+      "channel": "raider_technique",
+      "usage_description": "Corte",
+      "context_tags_proposed": [
+        "combat",
+        "compatible_weapon"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "corte",
+      "priority": "P2_A15_candidate_blocked",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v009",
+        "atlas_path": "design/effects/v009/R01/R01_atlas.png",
+        "sha256": "c3b349eba076725c9a769a8808d251822ea3f97c3b00952af916c04ce688e0d3",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          30,
+          159
+        ],
+        "times_ms": [
+          80,
+          60,
+          60,
+          60,
+          60,
+          60,
+          50,
+          50,
+          50,
+          50,
+          70,
+          70,
+          70,
+          70,
+          100,
+          100,
+          100,
+          100,
+          80,
+          100
+        ],
+        "duration_ms": 1440,
+        "anchor": "actor.hand_or_weapon",
+        "layer": "directional_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O008",
+        "RB04-O027"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, técnica aprendida, arma/emisor, contacto y clip de corte verificado pendientes; candidato de mate no aprobado"
+    },
+    {
+      "skill_id": "R02",
+      "channel": "raider_technique",
+      "usage_description": "Proyección elemental",
+      "context_tags_proposed": [
+        "combat",
+        "compatible_emitter"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "proyección elemental",
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v010",
+        "atlas_path": "design/effects/v010/R02/R02_atlas.png",
+        "sha256": "3f8feaf28e0b0f23ed6c5ac6826e6a575ec1b1a6dc97ec3cbf449adf78a308bf",
+        "cell": [
+          224,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          29,
+          129
+        ],
+        "times_ms": [
+          80,
+          70,
+          80,
+          80,
+          80,
+          80,
+          70,
+          70,
+          70,
+          70,
+          80,
+          80,
+          80,
+          80,
+          110,
+          110,
+          110,
+          110,
+          90,
+          100
+        ],
+        "duration_ms": 1700,
+        "anchor": "actor.compatible_emitter",
+        "layer": "directional_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O009"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, asignación aprendida, contexto y clip/socket pendientes"
+    },
+    {
+      "skill_id": "R03",
+      "channel": "raider_technique",
+      "usage_description": "Control natural",
+      "context_tags_proposed": [
+        "rescue",
+        "marked_ground"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "control natural",
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v011",
+        "atlas_path": "design/effects/v011/R03/R03_atlas.png",
+        "sha256": "1e57219d40a2d1ebd6cfeffae273e38b407bae185d36b53f5cfc1456f7b71662",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          169
+        ],
+        "times_ms": [
+          80,
+          80,
+          90,
+          90,
+          90,
+          90,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          110,
+          110,
+          110,
+          110,
+          90,
+          90
+        ],
+        "duration_ms": 1940,
+        "anchor": "scene.marked_ground",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O010"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, asignación aprendida, contexto y clip/socket pendientes"
+    },
+    {
+      "skill_id": "R04",
+      "channel": "raider_technique",
+      "usage_description": "Impacto físico",
+      "context_tags_proposed": [
+        "combat",
+        "actual_contact"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "impacto físico",
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v012",
+        "atlas_path": "design/effects/v012/R04/R04_atlas.png",
+        "sha256": "735d012927ce981b76cddfac9652215fa7140a4628de4a53145f0b62f02e433e",
+        "cell": [
+          224,
+          192
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "pivot": [
+          112,
+          165
+        ],
+        "times_ms": [
+          80,
+          60,
+          60,
+          60,
+          60,
+          70,
+          80,
+          90,
+          110,
+          110,
+          100,
+          100,
+          100,
+          100,
+          110,
+          120,
+          140,
+          180
+        ],
+        "duration_ms": 1730,
+        "anchor": "scene.contact_point",
+        "layer": "ground_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O011"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, asignación aprendida, contexto y clip/socket pendientes"
+    },
+    {
+      "skill_id": "R05",
+      "channel": "raider_technique",
+      "usage_description": "Movilidad",
+      "context_tags_proposed": [
+        "escape",
+        "actual_movement"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "movilidad",
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v013",
+        "atlas_path": "design/effects/v013/R05/R05_atlas.png",
+        "sha256": "ec52c75d58a7f5ef549b5af49ceee759345934dc2370c57faa86f11e2f805aa2",
+        "cell": [
+          224,
+          144
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          207,
+          120
+        ],
+        "times_ms": [
+          100,
+          60,
+          60,
+          60,
+          60,
+          60,
+          50,
+          50,
+          50,
+          50,
+          60,
+          60,
+          60,
+          60,
+          70,
+          70,
+          70,
+          70,
+          90,
+          130
+        ],
+        "duration_ms": 1340,
+        "anchor": "actor.ground",
+        "layer": "behind_actor",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O012"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, asignación aprendida, contexto y clip/socket pendientes"
+    },
+    {
+      "skill_id": "R06",
+      "channel": "raider_technique",
+      "usage_description": "Control elemental",
+      "context_tags_proposed": [
+        "combat",
+        "marked_ground"
+      ],
+      "canonical_primitive": null,
+      "technique_family": "control elemental",
+      "priority": "P2_contextual_authorization",
+      "runtime": {
+        "campaign_authorized": false,
+        "a20_isolated_existing_action": null,
+        "a20_isolated_effect_cue": null,
+        "do_not_enable_from_art": true
+      },
+      "art": {
+        "revision": "v014",
+        "atlas_path": "design/effects/v014/R06/R06_atlas.png",
+        "sha256": "6e291a359ffbc540b71e43ab74f4f3650658b9be995aaff4d82e061275f4c2b2",
+        "cell": [
+          192,
+          192
+        ],
+        "grid": [
+          5,
+          4
+        ],
+        "pivot": [
+          96,
+          166
+        ],
+        "times_ms": [
+          60,
+          60,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          100,
+          100,
+          100,
+          100,
+          90,
+          90,
+          90,
+          90,
+          90,
+          80,
+          80
+        ],
+        "duration_ms": 1690,
+        "anchor": "scene.marked_ground",
+        "layer": "target_overlay",
+        "review": "not_certified_for_runtime"
+      },
+      "opportunity_ids": [
+        "RB04-O013"
+      ],
+      "required_approval": [
+        "RB03: affordance de escena y límite del resultado",
+        "RB06: regla, elegibilidad, coste y persistencia",
+        "RB07/RB02: objetivo y ancla de presentación",
+        "RB11: integración, pruebas y evidencia",
+        "RB10: autorización de alcance y decisión del propietario cuando corresponda"
+      ],
+      "specific_blocker": "ID mecánico, asignación aprendida, contexto y clip/socket pendientes"
+    }
+  ],
+  "context_requirements": {
+    "combat": "Threat and target authored, action allowed in current pulse; support before autonomous decision per adopted rule; enemy telegraph/attack/recovery; actual damage is not inferred by animation. Do not hold result forever.",
+    "exploration": "Only explicit authored clue/route/target, known and reachable; no teleport or automatic success. Show ordinary alternatives.",
+    "interaction": "Consent, NPC agency, actual prop and affordance; do not reveal secret, force dialogue, or change objects without result.",
+    "rest": "No skill automatically just because rest, idle, sleep or tools. Recover reserve/energy only via authorized rest event; no clock-based regeneration or farm. No authored new skill for rest identified by v031.",
+    "cooperation": "Server-authorized consent, target/version/pulse and sender budget; late, revoked, duplicated or offline unconfirmed help no debit or replay."
+  },
+  "acceptance": {
+    "blocking_P0": [
+      "Same authoritative choices in full adventure and lab for equivalent state",
+      "Direct access to eligible powers; show cost and availability; unavailable library cards never submit",
+      "Guide power, Raider autonomous technique/gift, enemy attacks separate; no second engine",
+      "Exact atlas revision, pivot, active pose mask, clip timings, confirmed effect and target; exclude head/enemy/HUD unless explicit target; missing assets keep saved result",
+      "No success animation on rejected action, no duplicate cost/fact on reload, replay or skip",
+      "Real isolated RM09 and Chromium 410x502; both result terminal and nonterminal; reduced motion; no hidden/clipped control"
+    ],
+    "functional_acceptance_owner": "RB06",
+    "render_acceptance_owner": "RB07/RB11",
+    "new_opportunities": "Refer to source opportunity id. All 65 remain editorial and unauthorized; do not alter source matrix.",
+    "hardware": "Measure ESP32 separately; not a gate for isolated web demonstration."
+  }
+}
