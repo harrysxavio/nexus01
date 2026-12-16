@@ -95,6 +95,30 @@
     ],
     "duration_ms": 1920,
     "default_enabled": false,
-    "combat_gate": "NOT_VERIFIED; T01 stays active until native contextual review and decision"
+    "combat_gate": "Owner perceptual decision #33 exact verified. Functional/receipt and live runtime integration still pending RB11; no auto-switch from this contract. Candidate T01 remains actual deployed until RB11 verifies binding. Do not regenerate.",
+    "context_approval": {
+      "decision_id": 33,
+      "asset_id": "rb11:delivery:RB01:Tovan:idle-sprite-v014-review:v001",
+      "revision": "v001",
+      "sha256": "3e63164c945ee2f1bcbb056aa762cfd99ca17818b1540856129e4da15e3b390c",
+      "path": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif",
+      "scope": "perceptual",
+      "bytes": 1604762,
+      "dimensions": [
+        410,
+        502
+      ],
+      "frames": 8,
+      "delays_ms": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ]
+    }
   }
 }
