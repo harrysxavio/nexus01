@@ -1,0 +1,139 @@
+{
+  "schema": "rb07-tovan-fxp04-acceptance-v001",
+  "source_prs": [
+    326,
+    328,
+    324
+  ],
+  "requests": [
+    105,
+    106,
+    104
+  ],
+  "source_blobs": {
+    "fxp04_helper": "aa0d30eb71f99bd52cfbafb2ce1b1d2989af6796",
+    "quest": "922b4b993b9766172bc262c7980d1d04c66362d0",
+    "battle": "de9163def95f27ac9328ee68f8802716f31f1817"
+  },
+  "binary_readback": {
+    "tovan_keys_and_contexts_and_comparison": 7,
+    "fxp04_atlas_and_comparison_and_gif": 3,
+    "sha256": "matched downloaded bytes against published metadata; see #326 and #328 artifact records. GIF comparison reference only."
+  },
+  "static_pose_metrics": {
+    "strike": {
+      "bbox": [
+        16,
+        4,
+        94,
+        108
+      ],
+      "alpha_pixels": 3737
+    },
+    "recoil": {
+      "bbox": [
+        15,
+        4,
+        71,
+        108
+      ],
+      "alpha_pixels": 3615
+    },
+    "skill": {
+      "bbox": [
+        16,
+        4,
+        91,
+        108
+      ],
+      "alpha_pixels": 3790
+    },
+    "alpha_binary": true,
+    "pairwise_visible_union_changed": [
+      {
+        "a": "strike",
+        "b": "recoil",
+        "changed": 4443,
+        "union": 4670
+      },
+      {
+        "a": "strike",
+        "b": "skill",
+        "changed": 3980,
+        "union": 4263
+      },
+      {
+        "a": "recoil",
+        "b": "skill",
+        "changed": 3317,
+        "union": 4316
+      }
+    ]
+  },
+  "static_review": {
+    "strike": "Reads as extension, but torso upright and weight transfer weak; fist aligns with pillar in current static C context. Not evidence of enemy contact. Add anticipation and recovery with coherent whole-body mechanics.",
+    "recoil": "Arm gathered and upright stance reads guard/ready; distinguish retreat of torso, bent knee and recovery; no invented displacement or flash.",
+    "skill": "Open palm reads distinct gesture. Keep Guide intervention separate from Raider action; do not bind as replacing resolved action or implying Tovan cast. Fingers/wrist check RB01/RB08.",
+    "status": "PARTIAL; technical dimensions and soles pass, anatomy/temporal/full runtime remain unverified."
+  },
+  "fxp04": {
+    "original_qa_reexecuted": 495,
+    "exact_binding_additional": {
+      "baseline": "1/6",
+      "candidate": "6/6"
+    },
+    "atlas_sha256": "ea2672b42a146b315d6c7760f06c2e4bfbfdd22bd548bd76623413de90d16ead",
+    "offline_compatibility_diagnostic": {
+      "pose": "new strike-extension (not old exact bound atlas)",
+      "actor_origin": [
+        8,
+        58
+      ],
+      "fx_origin": [
+        8,
+        126
+      ],
+      "lane": [
+        24,
+        112,
+        134,
+        244
+      ],
+      "visible_pixels_per_frame": [
+        524,
+        819,
+        1002,
+        711,
+        526,
+        410,
+        268,
+        134
+      ],
+      "actor_pixels_changed_per_frame": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_frame": 2,
+      "peak_bbox": [
+        24,
+        142,
+        76,
+        217
+      ],
+      "candidate_rightmost_fist_x": 194,
+      "conclusion": "Static overlay protects actor but is behind cape / opposite side from forward fist. Not runtime authorization: old FXP04 bound to old atlas and static reference, retain existing gate until new complete clip and frame-specific rebind. Never move effect to invented contact or cross pillar."
+    }
+  },
+  "ui": {
+    "deployed_commit_reported": "1eca0b2be61b07c9293c0ff4413f685ac95df199",
+    "build": "e33663e39b322575a5886064dcc30d21dc2755abfc017befdd6082c3bba7ecf9",
+    "notes": "#324 implements CSS to expose actors; source battle still no choicePage, 312/314 QA merged but not consumed in runtime. CSS declares min-height40px for quest combat controls; not a measured hitbox. RB11 Chromium verification reported, not independently reproduced."
+  },
+  "limits": "No full animation, no new production artwork, no approval, no live Studio, no hardware. Exact private old attack atlas not available; #328 cannot be accepted against candidate static key. New script changes only in-memory helper. No new game rules."
+}
