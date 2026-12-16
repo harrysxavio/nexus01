@@ -461,3 +461,9 @@
 .a20-sheet-open strong{font:700 11px/1 system-ui,sans-serif}
 .a20-sheet-open small{color:#d7cdaf;font:9px/1 system-ui,sans-serif}
 .a20-head-actions .a20-sheet-open{position:static;top:auto;left:auto;min-height:42px;flex:0 0 auto}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-story-panel{top:42%;bottom:2%;gap:4px;padding:8px 10px;background:linear-gradient(165deg,#101713ed,#101412f7)}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-story-panel h2{font-size:9px;line-height:1.1}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-story-panel>p{font:14px/1.2 Georgia,serif;max-height:2.4em;overflow:hidden}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-control-stack{max-height:none;gap:4px;overflow:visible}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-choice,.a20-device[data-stage=COMBAT][data-mode=decision] .a20-small-control,.a20-device[data-stage=COMBAT][data-mode=decision] .a20-primary{min-height:40px;padding:5px 8px;font-size:12px;line-height:1.1}
+.a20-device[data-stage=COMBAT][data-mode=decision] [data-a20-open-battle-lab],.a20-device[data-stage=COMBAT][data-mode=decision] .a20-lab-hint{display:none}
