@@ -5742,7 +5742,10 @@
         },
         "qa": {
           "source_spans": 5,
-          "simulated_cases": 39,
+          "simulated_cases": 78,
+          "baseline_pass": 26,
+          "preview_pass": 78,
+          "measurement": "three simulated viewport widths × two constant glyph-width models; not real font metrics",
           "source_check": "literal",
           "browser": "NOT_VERIFIED",
           "hardware": "NOT_VERIFIED"
