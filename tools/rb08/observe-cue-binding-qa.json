@@ -1,0 +1,39 @@
+{
+  "scope": "V8 synthetic result fixtures with exact source a20-timing.js module; not live runtime or new art",
+  "studio_state": "131c1663801cd4a16e6df420b849db2ac1bb7b6f",
+  "timing_blob": "fb115a88cf18560de1ef53a8b21dc88b6cb4732f",
+  "passed": 25,
+  "failed": 0,
+  "cases": [
+    "a20_full_quest strike",
+    "a20_full_quest defend",
+    "a20_battle_lab strike",
+    "a20_battle_lab defend",
+    "disabled",
+    "reduced",
+    "skip",
+    "boundary unavailable",
+    "unverified bytes",
+    "wrong hash",
+    "wrong approval",
+    "counter",
+    "guide G01",
+    "support",
+    "replay",
+    "bad receipt",
+    "revision mismatch",
+    "boundary 0",
+    "boundary 219",
+    "boundary 220",
+    "boundary 600",
+    "boundary 1080",
+    "boundary 1640",
+    "boundary 1859",
+    "boundary 1860"
+  ],
+  "limits": [
+    "No renderer modified; optional lead requires RB11 acceptance, duration budget and exact resource readback",
+    "Idle context remains candidate, original approval not inherited",
+    "No replay or animation on stale/missing receipt"
+  ]
+}
