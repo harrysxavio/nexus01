@@ -1,0 +1,51 @@
+{
+  "schema": "rb04-a20-heal-live-candidate-v001",
+  "status": "candidate_not_deployed",
+  "source_blobs": {
+    "timing": "a5ad9cacf7bad804ccdcb4a4abe04a70f516f9c6",
+    "quest": "301900a1e80cf184521ab3ec3cf7bc4203506297",
+    "battle": "b1d31a59cf18bc0788b4a5bca09a6b9eff080c5b"
+  },
+  "qa": {
+    "adapter_recording_canvas_checks": 166,
+    "chromium_raster_frames": 18,
+    "chromium_protected_checks": 54,
+    "peak_front_pixels": 9480,
+    "protected_outside_pixel_frames": 0,
+    "protected_head_pixel_frames": 0,
+    "front_enemy_pixel_frames": 0,
+    "source_sha_verified": 5,
+    "scope": "Static reference compositor in real Chromium; actual adapter source recording canvas with synthetic receipts; not end-to-end quest, live RM09, active-pose or hardware."
+  },
+  "artifacts": [
+    {
+      "path": "design/effects/support-depth-v001/a20-live-candidate-v001/G02_candidate_browser_peak.png",
+      "sha256": "f64a7e58ccdf21c4365c39f78c3ea6312d54983c85f5098f19e8fc250a5fe0e1",
+      "bytes": 438522,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/a20-live-candidate-v001/raster_qa.json",
+      "sha256": "d5cd7e83e7089ec14dfd629bfe776a94109cb18120df5f14bb1fd7af1a0cb885",
+      "bytes": 3425,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/a20-live-candidate-v001/test_raster.py",
+      "sha256": "d5b65bb84365a589c152dd03106d2c8bce250efd4400773c00040cfc587f3f6b",
+      "bytes": 4661,
+      "drive_metadata_verified": true
+    },
+    {
+      "path": "design/effects/support-depth-v001/a20-live-candidate-v001/paint_reference.js",
+      "sha256": "7eb87c994876bf17d9c821b857aa274fffb4271e996997c4bc675f908cd91f4c",
+      "bytes": 1578,
+      "drive_metadata_verified": true
+    }
+  ],
+  "integration": {
+    "production_authorized": false,
+    "integrated": false,
+    "requires": "RB11 adopt/rebase with RB07 result boundary work; actual isolated RM09/browser acceptance; owner perceptual and timing approval."
+  }
+}
