@@ -80,7 +80,7 @@
     // Same authored phase windows as the full quest. Never replay a saved flash.
     const impactTiming=window.NexusA20Timing,impactReduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hit=window.RB04HitResponse;
-    canvas.dataset.strikeMotion=String(!!(presenting&&hit?.paintStrikeMotion(ctx,timing,state.result,state.manifest,elapsed,impactReduced,{tovan:actorSprite,hilandera:enemySprite},images.fxStrikeMotion,state.strikeCache||(state.strikeCache={}),()=>document.createElement("canvas"))));
+    canvas.dataset.strikeMotion=String(!!(presenting&&hit?.paintStrikeMotion?.(ctx,timing,state.result,state.manifest,elapsed,impactReduced,{tovan:actorSprite,hilandera:enemySprite},images.fxStrikeMotion,state.strikeCache||(state.strikeCache={}),()=>document.createElement("canvas"))));
     canvas.dataset.hitReceivers=presenting&&hit?hit.paintCombatResponses(ctx,timing,state.result,state.manifest,elapsed,impactReduced,{tovan:actorSprite,hilandera:enemySprite},state.hitCache||(state.hitCache={}),()=>document.createElement("canvas")).join(","):"";
     if(!hit&&images.a20BattleImpact&&state.resultAt){
       if(impactTiming?.impactPhase(state.result,"tovan",a.tovanBattleAttack,elapsed,!!images.tovanBattleAttack,impactReduced))blit(images.a20BattleImpact,0,0,128,128,224,128,112,112,.8);
