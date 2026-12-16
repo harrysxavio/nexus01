@@ -1902,6 +1902,609 @@
         "Autoría de un nuevo segmento de pata mediante ImageGen interno, máscara del donante seleccionado; no se publica el cuerpo generado descartado. Se conserva el maestro y las variantes S01/S02, H01 y ataque actual.",
         "El donante es fuente privada de autoría, no pose reutilizable ni objeto de aprobación. No sustituir zarpazo por embestida ni actuar por un label anticipado."
       ]
+    },
+    {
+      "record_id": "RB08:Tovan:strike-full-key:v001",
+      "resource_id": "Tovan",
+      "discipline": "RB08",
+      "category": "character",
+      "title": "Tovan — golpe desarmado, extensión corporal v001 (QA)",
+      "revision": "strike-full-key-v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-key-v001.png",
+          "sha256": "eccc3eefec383710be3d1791d90bee74e201f1c3b6e989fa0f7e711626eae6de",
+          "bytes": 11911,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-context-v001.png",
+          "sha256": "eebb6777f0a9ac047a9086fe2d99b9ade26a084dc0bf5d5bf377ee939ed439d7",
+          "bytes": 417996,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-review-v001.png",
+          "sha256": "40b667329e68a09ba95464a8ef04c3fc2b4ef729a7bfade4b10bef1c34d88686",
+          "bytes": 453072,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            820,
+            526
+          ]
+        },
+        {
+          "artifact_id": "donor",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/strike-body-donor-v001.png",
+          "sha256": "1030dfbf4d0a8388f1290aef6083e6b582faff62669b75563c33b478d7d4f109",
+          "bytes": 9777,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/strike-qa-v001.json",
+          "sha256": "e50f62d483d1fe810868312a0f963fc772f21ab696b478ba4da08730aaf2c03f",
+          "bytes": 2256,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/build_strike_and_lateral_qa.py",
+          "sha256": "dab21a4696c04292524806155bb5421a37063e4fd87ef72d59ad34f727197a21",
+          "bytes": 5790,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "base-v014 exacto c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; base original exacta, nueva pose corporal con cabeza y broches restaurados."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "321"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB01 cotejar cintura, vestuario, unión de cuello y extremidades a igual escala; comparar con #326, seleccionar una sola línea de ataque, no combinar automáticamente.",
+        "RB07 verificar ancho de apoyo y espacio junto a columna; no inferir contacto ni daño. Ancla 104,274, pivote 48,108, 2x.",
+        "Una clave estática, no clip. No presentar como aprobación ordinaria ni activar en runtime."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "6/6 archivos Drive relectura exacta, 5 fuentes fijadas; 96x112, alfa binaria, bbox [8,19,89,108], cabeza original trasladada (-2,15).",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-review-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/strike-qa-v001.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "NOT_VERIFIED identidad integral de cuerpo y articulaciones; restauración de cabeza y dos broches no certifica vestuario.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-review-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/strike-qa-v001.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Pose de puñetazo distinguible; no prueba de continuidad ni contacto.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/tovan-strike-review-v001.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/strike-qa-v001.json"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Comparación custodial #326 y articulación, transiciones y espacio pendientes."
+      },
+      "notes": [
+        "Nueva alternativa de pose, no sustitución del lote RB01 #326. El donante aislado es autoría privada, no arte activo.",
+        "Builder reproduce también el retoque lateral de Hilandera con sus fuentes exactas."
+      ]
+    },
+    {
+      "record_id": "RB08:RB05-055:lateral-light:v002",
+      "resource_id": "RB05-055",
+      "discipline": "RB08",
+      "category": "creature",
+      "title": "Hilandera — zarpazo lateral, luz localizada v002 (QA)",
+      "revision": "lateral-light-v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB05/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-key-v002.png",
+          "sha256": "d93f5f071719bf091b3170ee47c8f3fe445ab3ca44faa92907a1a845bb214cb0",
+          "bytes": 39719,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            224,
+            192
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-context-v002.png",
+          "sha256": "07d04e22eda11b9bc2426e9c3c064a4c09bae81e2586c60fcb5b5366e21dc0bc",
+          "bytes": 416421,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-review-v002.png",
+          "sha256": "3f583c39f792d69db697d297f26aeb652deedd0398102e682c029758fcc5615a",
+          "bytes": 429249,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            820,
+            526
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-light-v002/lateral-light-qa-v002.json",
+          "sha256": "7a9930cc64897be370f2b38d0c51bb68a9ff172cb6a1d499cf3be75c0ea1974c",
+          "bytes": 1989,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "lateral-anticipation-v001",
+          "relation": "#321 exacto b62a756e6352b963778bbc4aadfcc2a042a8ce4b051320059a933f022e43db0f."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/304"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "321"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB07 comprobar contraste y lectura a 410×502, sin halo; mediana 1.10→1.24:1 es diagnóstico, no umbral normativo.",
+        "RB05 confirmar raíz/anatomía y oclusión de patas. La reserva izquierda sigue excedida 3px; resolver sin reescala por pose.",
+        "No secuenciar para producción hasta gate; no nueva familia completa."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "4/4 archivos Drive relectura exacta. 1163 píxeles RGBA cambiados en región local, alfa y bbox [13,20,201,174] idénticos a v001. Contraste 220 px, bajo 1.5:1 de 172 a 133. Fuente y zonas protegidas preservadas.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/lateral-light-qa-v002.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "NOT_VERIFIED, material/local únicamente; no corrección anatómica.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/lateral-light-qa-v002.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "NOT_VERIFIED, lectura lateral parcialmente mejorada; no movimiento.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/hilandera-lateral-light-review-v002.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-light-v002/lateral-light-qa-v002.json"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Articulación, espacio, ejecución y recuperación pendientes."
+      },
+      "notes": [
+        "Retoca solamente la iluminación del candidato #321, no el maestro. Comparativa estática.",
+        "Builder exacto compartido: design/characters/ursak/bambu/tovan/qa/strike-full-key-v001/build_strike_and_lateral_qa.py SHA dab21a4696c04292524806155bb5421a37063e4fd87ef72d59ad34f727197a21."
+      ]
+    },
+    {
+      "record_id": "RB08:Tovan:strike-study:qa:v001",
+      "resource_id": "Tovan",
+      "discipline": "RB08",
+      "category": "test",
+      "title": "Tovan — ensayo animado de golpe, preparación y extensión (NO IMPORTAR)",
+      "revision": "strike-study-v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "reference",
+        "authority": "RB01/RB07",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "preview",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-410x502.gif",
+          "sha256": "ba376a46683d06dc7b36d5cbc0e47b50d161b7d7a6c55fc016899f9e722b6e2d",
+          "bytes": 983471,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/gif",
+          "dimensions": [
+            410,
+            502
+          ],
+          "frames": 5,
+          "frame_delays_ms": [
+            160,
+            300,
+            140,
+            180,
+            220
+          ]
+        },
+        {
+          "artifact_id": "atlas",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-atlas.png",
+          "sha256": "14529557b039d7a1183c6f2fd8bbdc44ceef6be1710be6e82343975224f5d10c",
+          "bytes": 27781,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            288,
+            112
+          ]
+        },
+        {
+          "artifact_id": "prep",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/tovan-strike-study-key-0.png",
+          "sha256": "68f12e23cf28cf2b1e55ca94e2a1554004f2991c35a344bf4a0380f360387c4c",
+          "bytes": 9274,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "extension",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/tovan-strike-study-key-1.png",
+          "sha256": "b807986f451b16ce4dc081da05a295b185def677179aecf5e566997ea09d35f2",
+          "bytes": 9980,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "donor-prep",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/body-donor-0.png",
+          "sha256": "bf8e6534dde8859832e0eb5aafcf8a75aaaccb6583b2b11ce012275db4e25352",
+          "bytes": 7246,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "donor-extension",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/body-donor-1.png",
+          "sha256": "7e2eb760d57e627d54cd84a1528943447086e7a24077ed411977832c7e9a616c",
+          "bytes": 7970,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-review.png",
+          "sha256": "9b028e4f39b3ed0db0100ade478664d3869ce4e8996906748a39f0397910ea2b",
+          "bytes": 470847,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            526
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-qa.json",
+          "sha256": "a9c01e5edb8e11ea896590b1c72edc2176527ae293163ff9a09a72b21fa300c4",
+          "bytes": 3124,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/rebuild_strike_study.py",
+          "sha256": "7603b920a332b0f1d8d6336979116823dfdfc1b4554a7de86edf9b9aa874b341",
+          "bytes": 2644,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014",
+          "relation": "base exacta c30cf1ad…; dos posturas corporales nuevas de una sola tira de autoría, escala uniforme 0.105, restauración exacta cabeza/broche."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "321"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        }
+      ],
+      "acceptance_criteria": [
+        "Ensayo especialista, no importar. 3 poses distintas (incluida base), secuencia [0,1,2,1,0], delays [160,300,140,180,220] ms, duración 1000 ms. No 5 poses nuevas.",
+        "La preparación reutilizada como retorno no es recuperación independiente. RB01/RB08 requieren transición de peso y revisión de vestuario/cabeza, antes de clip jugable.",
+        "RB07 verificar articulación, contacto visual y oclusión de columna; RB04 solo vincular FXP04 al clip definitivo autorizado, no al ensayo."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "9/9 Drive relectura byte exacta; 5/5 salidas de reconstrucción exactas, GIF decodificado 5 cuadros con duración correcta, atlas RGBA 288x112, celdas 96x112, alfa binaria, y108, pivote48,108, escala2, ancla104,274.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-qa.json"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "NOT_VERIFIED, las dos posturas nuevas mantienen cabeza y broche de referencia pero ropa/cuerpo/articulación necesitan gate.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-qa.json"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "NOT_VERIFIED, cambio de altura de cabeza y apoyos abrupto, retorno provisional; no contacto, daño, magia, ni evento.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/strike-study-v001/strike-study-qa.json"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Ensayo QA, no recuperación propia ni transferencia natural, revisión custodial pendiente."
+      },
+      "notes": [
+        "No se utilizó la infografía errónea ni se contabilizó como arte. El GIF es evidencia de prueba y no asset de runtime.",
+        "No mezclar con #326; comparar y elegir una sola línea de autoría de ataque, sin recrear aprobados."
+      ]
     }
   ]
 }
