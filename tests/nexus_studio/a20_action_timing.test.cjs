@@ -357,3 +357,76 @@ for(const [action,key] of [["strike","tovanBattleAttack"],["evade","tovanEvadeAc
     assert.deepEqual(probeLabBodyTiming(source,action,key,times),expected);
   });
 }
+
+// RB07 #100: the laboratory must present a confirmed final pulse, and
+// continuing/skipping must retire its transient clock before the next state.
+// Uses the actual mounted adapter with inert DOM/network primitives.
+async function probeLabResultBoundary(source, {finished=false,replay=false}={}) {
+  const timing=require("../../tools/nexus-studio/static/a20-timing.js");
+  const win={NexusA20Timing:timing};
+  const nextHandlers=[];
+  const node=()=>({hidden:false,disabled:false,textContent:"",innerHTML:"",
+    querySelector(){return node();},querySelectorAll(){return [];},
+    addEventListener(type,fn){if(type==="click")this.click=fn;}});
+  const controls=Object.fromEntries([".battle-topline",".battle-prompt",".battle-action-grid",
+    ".battle-confirm",".battle-result",".battle-end",".battle-error"].map(key=>[key,node()]));
+  const shell={querySelector:key=>controls[key]||null};
+  const document={querySelector:key=>key===".battle-screen"?shell:null,getElementById:()=>null};
+  const main={innerHTML:"",querySelector(selector){
+    const el=node();if(selector==="[data-battle-next]"){
+      el.addEventListener=(type,fn)=>{if(type==="click")nextHandlers.push(fn);};
+    }return el;
+  },querySelectorAll(){return [];}};
+  const ctx={main,isCurrent:()=>true,pageHead:()=>"",renderNav(){},
+    request:async()=>{throw Error("Unexpected network in isolated presentation probe");}};
+  const instrumented=source.replace("window.NexusA20Battle={render,stop};",
+    "window.NexusA20Battle={render,stop};window.probe={state,accept};");
+  assert.notEqual(instrumented,source,"Lab export changed; update probe");
+  Function("window","document","performance","matchMedia","setTimeout","clearTimeout","localStorage",instrumented)(
+    win,document,{now:()=>10000},()=>({matches:false}),()=>1,()=>{}, {getItem:()=>null,setItem(){},removeItem(){}});
+  const {state,accept}=win.probe;
+  // No assets are decoded. This tests presentation state, not drawing or storage.
+  state.manifest={assets:{},action_candidates:{assets:{},actions:{}}};
+  state.snapshot={experience:"a20_battle_lab",campaign_write:false,revision:4,scene_id:"A20.S08",pulse:5};
+  state.session="isolated";
+  const snapshot={...state.snapshot,revision:5,finished,scene_id:finished?"A20.S09B":"A20.S05",
+    outcome:finished?"victory_test":null};
+  const event={revision:5,persisted:true,storage_receipt_valid:true,campaign_write:false,
+    scene_id:"A20.S08",pulse:5,raider_action:"strike",body_cues:["TOVAN_ATTACK"],
+    effect_cues:[],narrative:"Resultado confirmado."};
+  accept({status:replay?"replay":"ok",trace:replay?["readback_ok"]:["commit_ok","readback_ok"],
+    snapshot,event},{animate:!replay});
+  const saved=JSON.stringify(state.snapshot);
+  await win.NexusA20Battle.render(ctx);
+  const before={step:state.step,clock:state.resultAt,resultVisible:!controls[".battle-result"].hidden,
+    endingVisible:!controls[".battle-end"].hidden};
+  assert.equal(nextHandlers.length,1,"Expected actual mounted Continue handler");
+  if(!replay)nextHandlers[0]();
+  const after={step:state.step,clock:state.resultAt,resultVisible:!controls[".battle-result"].hidden,
+    endingVisible:!controls[".battle-end"].hidden};
+  assert.equal(JSON.stringify(state.snapshot),saved,"Presentation mutated saved result");
+  win.NexusA20Battle.stop();
+  return {before,after};
+}
+test("lab Continue retires the previous pulse before the next decision (#100)",async()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-battle.js"),"utf8");
+  const actual=await probeLabResultBoundary(source);
+  assert.deepEqual(actual,{
+    before:{step:"result",clock:10000,resultVisible:true,endingVisible:false},
+    after:{step:"decision",clock:0,resultVisible:false,endingVisible:false}
+  });
+});
+test("lab final pulse remains readable before ending; Continue retires its clock (#100)",async()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-battle.js"),"utf8");
+  const actual=await probeLabResultBoundary(source,{finished:true});
+  assert.deepEqual(actual,{
+    before:{step:"result",clock:10000,resultVisible:true,endingVisible:false},
+    after:{step:"finished",clock:0,resultVisible:false,endingVisible:true}
+  });
+});
+test("lab resumed final receipt does not replay the transient result (#100)",async()=>{
+  const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-battle.js"),"utf8");
+  const actual=await probeLabResultBoundary(source,{finished:true,replay:true});
+  assert.deepEqual(actual.before,{step:"finished",clock:0,resultVisible:false,endingVisible:true});
+  assert.deepEqual(actual.after,actual.before);
+});
