@@ -681,7 +681,7 @@
         "id": "FXP01",
         "title": "Polvo de impacto",
         "state": "Candidato · contacto pendiente",
-        "use": "Contacto de suelo o superficie polvorienta confirmado; punto real. Columna #320: candidato, no contacto aprobado.",
+        "use": "H04 / ground_contact confirmado, superficie polvorienta y ancla de suelo verificadas. No usar en columna: el contacto vertical requiere binding/efecto propio.",
         "peak": 5
       }
     },
@@ -722,7 +722,7 @@
         "id": "FXP02",
         "title": "Chispas de contacto duro",
         "state": "Candidato · contacto pendiente",
-        "use": "Contacto duro y materiales compatibles; no golpe de carne ni barrera mágica.",
+        "use": "Contacto físico o desvío persistido, par de materiales compatible con chispas y ancla verificada. No por golpe genérico, carne, defensa o barrera mágica.",
         "peak": 1
       }
     },
