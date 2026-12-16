@@ -84,6 +84,16 @@ class OperationalExchangeTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_general_correction_issue_routes_to_discipline_by_observed_defect(self):
+        samples = [
+            ({"request_type": "general", "category": "gameplay", "value": "G01 queda detrás del cuerpo"}, "RB04", ["RB06"]),
+            ({"request_type": "general", "category": "gameplay", "value": "La acción observar inicia un ataque"}, "RB06", ["RB07"]),
+            ({"request_type": "general", "category": "gameplay", "value": "Tovan camina sin cambiar de pose"}, "RB08", ["RB01"]),
+        ]
+        for request, expected_primary, expected_support in samples:
+            with self.subTest(request=request["value"]):
+                self.assertEqual(self.exchange._discipline(request), (expected_primary, expected_support))
+
     def test_exact_projected_closure_must_cover_every_issue_member(self):
         from unittest.mock import patch
         exchange = OperationalExchange(self.app)

@@ -3515,6 +3515,7 @@
     {
       "record_id": "RB05-008:reveal:v001",
       "resource_id": "RB05-008",
+      "presentation_artifact_id": "reveal-watch",
       "discipline": "RB05",
       "category": "creature",
       "title": "Bestia bajo las raíces — revelación cinematográfica candidata",
@@ -3597,6 +3598,10 @@
         }
       ],
       "references": [
+        {
+          "kind": "pull_request",
+          "locator": "335"
+        },
         {
           "kind": "repo_document",
           "locator": "docs/RB05_RAICES_REVELACION_LATERAL_GATE_V001.md"
