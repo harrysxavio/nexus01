@@ -1,0 +1,66 @@
+{
+  "schema": "rb07-lateral-anticipation-native-review-v001",
+  "request_ids": [
+    104,
+    106
+  ],
+  "source_pr": 321,
+  "inputs": {
+    "key": {
+      "sha256": "b62a756e6352b963778bbc4aadfcc2a042a8ce4b051320059a933f022e43db0f",
+      "bytes": 39485,
+      "dimensions": [
+        224,
+        192
+      ]
+    },
+    "context": {
+      "sha256": "43a2927eb9c30e544aeb9cc9d1caf16bbe4d6f2f3e60f9946a90af957907d9e6",
+      "bytes": 416497,
+      "dimensions": [
+        410,
+        502
+      ]
+    },
+    "review": {
+      "sha256": "5b6110ebf142500e435100521e4293a5ec72258d4e7fb1887dbc5899975edac3",
+      "bytes": 434363,
+      "dimensions": [
+        820,
+        526
+      ]
+    }
+  },
+  "checks": {
+    "drive_download_sha_match": "PASS 3/3",
+    "context_matches_right_half": "PASS pixel exact",
+    "changed_context_pixels": 2719,
+    "changed_context_bbox_xyxy": [
+      195,
+      132,
+      259,
+      251
+    ],
+    "left_extension_alpha_pixels": 220,
+    "extension_bbox_xyxy": [
+      195,
+      143,
+      205,
+      184
+    ],
+    "relative_luminance_ratio_median": 1.0999190019215321,
+    "ratio_below_1_5": 171,
+    "ratio_below_2": 204,
+    "method": "Pillow/NumPy: compare composite with reference context on pixels of new key in source x<23 (outside original bbox), projected x+182,y+80. sRGB linear luminance ratio. Diagnostic contrast, not a normative art threshold.",
+    "static_watch_readability": "PARTIAL: raised near-side limb visible in side-by-side, dark arc blends with roots/column at native 410x502; does not yet read as a clear lateral attack on its own.",
+    "geometry": "New bbox inside viewport; 3px outside reserved enemy rect, no gameplay contact certified.",
+    "anatomy": "NOT_VERIFIED; RB05 custodian checks root/occlusion",
+    "temporal": "NOT_VERIFIED; only anticipation pose, no execution/recovery",
+    "production": "blocked pending gates"
+  },
+  "notes": [
+    "No changes to art or runtime. Do not use this pose as completed sequence.",
+    "RB08/RB05: retain candidate as key; improve local separation of raised foreleg through lighting consistent with master or pose silhouette, not bright generic outline; compare actual 410x502 against K0. Validate subsequent lateral extension/recovery and support. RB07 recheck sequence; no approval inheritance.",
+    "Existing PR #316 resolves reduced replay; #306 coverage current main 7/11 PASS, prior 4/4 PASS; both renderers still show same generic enemy clip and no counter."
+  ]
+}
