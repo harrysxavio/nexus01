@@ -1709,6 +1709,199 @@
         "QA estática 410×502, detalle 8x; sin atlas, sin GIF jugable, sin runtime. No cierre #78/#56/#100.",
         "RB01 comparative gate: prefer this exact SHA for next anatomical edit only, not runtime or ordinary owner approval. Alternate RB01 bracer v003 retired to historical evidence; no owner decision changed. 146 RGB differences between the two v003, including 56 conflicting overlap edits; no pixel-patch merge. Preserve fixed support, identity and source. Required next key is anatomically coherent raised hands/forearms, followed by intermediate lift and recovery, not another surface retouch."
       ]
+    },
+    {
+      "record_id": "RB08:RB05-055:lateral-anticipation:v001",
+      "resource_id": "RB05-055",
+      "discipline": "RB08",
+      "category": "creature",
+      "title": "Hilandera — zarpazo lateral, anticipación v001 (QA)",
+      "revision": "lateral-anticipation-v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB05/propietario",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-key-v001.png",
+          "sha256": "b62a756e6352b963778bbc4aadfcc2a042a8ce4b051320059a933f022e43db0f",
+          "bytes": 39485,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            224,
+            192
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-context-v001.png",
+          "sha256": "43a2927eb9c30e544aeb9cc9d1caf16bbe4d6f2f3e60f9946a90af957907d9e6",
+          "bytes": 416497,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-review-v001.png",
+          "sha256": "5b6110ebf142500e435100521e4293a5ec72258d4e7fb1887dbc5899975edac3",
+          "bytes": 434363,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            820,
+            526
+          ]
+        },
+        {
+          "artifact_id": "donor",
+          "role": "original",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-donor-v001.png",
+          "sha256": "33def426e3ce2285221c43b8f7bc88faa41c04256f47adf3dc665732d240a68c",
+          "bytes": 125801,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            480,
+            380
+          ]
+        },
+        {
+          "artifact_id": "manifest",
+          "role": "manifest",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-manifest-v001.json",
+          "sha256": "46726214aedcaf3b370d1f17be2f85e7f7d6aad0616f6ff1b5bdeb2325ce6de6",
+          "bytes": 2503,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "application/json"
+        },
+        {
+          "artifact_id": "builder",
+          "role": "code",
+          "store": "drive",
+          "path": "design/enemies/rm05-qa/lateral-anticipation-v001/build_hilandera_lateral_key.py",
+          "sha256": "c78145b739eb80897cac3901fe10b618ce61e3cc5a4ca750ea0ff5b71b6b6040",
+          "bytes": 5557,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "text/x-python"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-055",
+          "revision": "k0-v003",
+          "relation": "K0 exacto SHA 2e8b595dcbabb8d3ebbe52d5e6e0610bd6ee803042877ef3c6554c2b473f04c1; maestro 360 SHA 3c1f0c2c7d1bd5436edd7df8335928951373a84a9453190f3d3d3dc7d92c7568"
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/304",
+          "section": "Solicitud #104 y #100; zarpazo lateral diferenciado"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "306"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "design/combat/rb07/runemotion-m01/context-layout-v004.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "RB05 verificar raíz proximal, oclusión de pata vecina, volumen, textura y anatomía completa; RB07 revisar lectura a 410×502. No presentar como aprobación ordinaria ni usar en runtime hasta gates.",
+        "Pose completa 224×192, pivote112,166, escala1, ancla294,246. Bbox nuevo [13,20,201,174]; proyección [195,100,383,254] excede reserva izquierda nominal x198 en 3 px; RB07 resolver sin encoger por pose.",
+        "Faltan ejecución y recuperación diferenciadas; no convertir esta clave estática en clip ni en evidencia de daño/contacto."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "6/6 Drive relectura byte exacta; cuatro fuentes fijadas, 2788 píxeles RGBA cambiados exclusivamente a la izquierda de x80. Filas y>=132, x>=55 conservadas; región x>=80 y y<45 exactas. Sin reescala del cuerpo. Donante nuevo recortado y registrado.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-manifest-v001.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-review-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Inspección estática de anticipación favorable frente a ensayos descartados, cara/abdomen original; articulación proximal y pata posterior parcialmente ocluida requieren RB05. No afirmar anatomía certificada.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-manifest-v001.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-review-v001.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Solo pose; brazo anterior levantado distinguible pero contraste en cámara requiere revisión; sin ejecución, recuperación o reproducción.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-manifest-v001.json"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/enemies/rm05-qa/lateral-anticipation-v001/hilandera-lateral-anticipation-review-v001.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Gate custodial y espacial, claves de ejecución/recuperación pendientes."
+      },
+      "notes": [
+        "Autoría de un nuevo segmento de pata mediante ImageGen interno, máscara del donante seleccionado; no se publica el cuerpo generado descartado. Se conserva el maestro y las variantes S01/S02, H01 y ataque actual.",
+        "El donante es fuente privada de autoría, no pose reutilizable ni objeto de aprobación. No sustituir zarpazo por embestida ni actuar por un label anticipado."
+      ]
     }
   ]
 }
