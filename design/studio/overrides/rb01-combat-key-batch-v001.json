@@ -1,0 +1,515 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB01:Tovan:strike-extension-key:v001",
+      "resource_id": "RB01:Tovan:strike-extension-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Golpe desarmado — extensión v001",
+      "revision": "v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/RB08 specialist gate, then owner",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-strike-extension-key-v001.png",
+          "sha256": "30abb22326b4b98f78ac21fa18b4b3832700d6d54da03f55712946c360702a90",
+          "bytes": 12103,
+          "dimensions": [
+            96,
+            112
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-strike-extension-context-410x502-v001.png",
+          "sha256": "1e01254924ee2f1ec762b1241b06b3b6870ec8c7f692acb70dd3081bb6830998",
+          "bytes": 325063,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "original-v014",
+          "relation": "Approved reference original SHA256 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9; exact source checked locally."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "base-v014",
+          "relation": "Technical raster source SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; protected identity and palette."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic context only SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #106 / #104 / #78; request #105 for skill presentation"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Independent work key only; compare exact reference and this candidate at same scale. Anatomy, identity, gesture and weight must pass specialist review before any atlas or ordinary owner approval.",
+        "Cell 96×112, pivot 48,108, fixed scale2, line of ground y108 exclusive. No automatic runtime activation, no new mechanic or effect. RB08 author distinct transition/return only after gate; RB11 integrate confirmed events."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source hashes checked locally; binary alpha, transparent RGB zero, all opaque colors in original raster palette. Top 35 rows exact after x translation 6px; bbox [16,4,94,108]; 3995 RGBA changes vs source; main component plus one original isolated hair pixel; no clipping, support row y107. Two Drive SHA/size/parent verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-strike-extension-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Localized native raster work: head preserved, manual polygon silhouettes and sampled original texture for arm/bracer/hand, row-dependent torso placement and strike leg edits. Identity integral, articulation and costume folds need independent assessment. Not an unmodified full-body source.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Apoyos x30..40 y x64..72, y107. Puño adelantado y base más amplia; revisión de unión hombro/codo y transferencia de peso pendiente. Static diagnostic, no motion acceptance.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No actual combat, receipt or effect confirmed.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Anatomy/gesture/identity gate pending; no finished animation, no runtime activation.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Three local correction cycles preserved cape tail and boots and refined elbow/hand contours. No free generative redraw; no rejected guard source. Do not represent the row translations or material sampling as a completed new full pose sequence.",
+        "Apoyos x30..40 y x64..72, y107. Puño adelantado y base más amplia; revisión de unión hombro/codo y transferencia de peso pendiente."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:impact-recoil-key:v001",
+      "resource_id": "RB01:Tovan:impact-recoil-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Reacción corporal — impacto v001",
+      "revision": "v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/RB08 specialist gate, then owner",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-impact-recoil-key-v001.png",
+          "sha256": "3a81945bc9d2b5bfd1d58842b6974e9459128fce7b8f7afee790d648dd15611e",
+          "bytes": 11865,
+          "dimensions": [
+            96,
+            112
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-impact-recoil-context-410x502-v001.png",
+          "sha256": "cba7c4517fd076d2408adb0a7163880850f6a7af6e4b6ba8b0b5926d16fd32d2",
+          "bytes": 326551,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "original-v014",
+          "relation": "Approved reference original SHA256 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9; exact source checked locally."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "base-v014",
+          "relation": "Technical raster source SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; protected identity and palette."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic context only SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #106 / #104 / #78; request #105 for skill presentation"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Independent work key only; compare exact reference and this candidate at same scale. Anatomy, identity, gesture and weight must pass specialist review before any atlas or ordinary owner approval.",
+        "Cell 96×112, pivot 48,108, fixed scale2, line of ground y108 exclusive. No automatic runtime activation, no new mechanic or effect. RB08 author distinct transition/return only after gate; RB11 integrate confirmed events."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source hashes checked locally; binary alpha, transparent RGB zero, all opaque colors in original raster palette. Top 35 rows exact after x translation -9px; bbox [15,4,71,108]; 3121 RGBA changes vs source; main component plus one original isolated hair pixel; no clipping, support row y107. Two Drive SHA/size/parent verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-impact-recoil-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Localized native raster work: head preserved, manual polygon silhouettes and sampled original texture for arm/bracer/hand, row-dependent torso placement and strike leg edits. Identity integral, articulation and costume folds need independent assessment. Not an unmodified full-body source.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Apoyos originales x34..44 y x60..68, y107. Torso retrasado y brazo recogido; puede leerse como guardia, validar recoil y conexión codo. Static diagnostic, no motion acceptance.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No actual combat, receipt or effect confirmed.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Anatomy/gesture/identity gate pending; no finished animation, no runtime activation.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Three local correction cycles preserved cape tail and boots and refined elbow/hand contours. No free generative redraw; no rejected guard source. Do not represent the row translations or material sampling as a completed new full pose sequence.",
+        "Apoyos originales x34..44 y x60..68, y107. Torso retrasado y brazo recogido; puede leerse como guardia, validar recoil y conexión codo."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:skill-ready-key:v001",
+      "resource_id": "RB01:Tovan:skill-ready-key",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Preparación corporal — skill v001",
+      "revision": "v001",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "authority": "RB01/RB08 specialist gate, then owner",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-skill-ready-key-v001.png",
+          "sha256": "845f4f7c7ea2792c6324686ca0d9b8c7f90890dd64dc7d32efdb22d85ac55ac6",
+          "bytes": 12437,
+          "dimensions": [
+            96,
+            112
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-skill-ready-context-410x502-v001.png",
+          "sha256": "3aed616f6d8c2a30f1a8bcf4120333a01b2228f3c97347fb65a7c463ca45f4e0",
+          "bytes": 324943,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "original-v014",
+          "relation": "Approved reference original SHA256 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9; exact source checked locally."
+        },
+        {
+          "resource_id": "Tovan",
+          "revision": "base-v014",
+          "relation": "Technical raster source SHA256 c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; protected identity and palette."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic context only SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #106 / #104 / #78; request #105 for skill presentation"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Independent work key only; compare exact reference and this candidate at same scale. Anatomy, identity, gesture and weight must pass specialist review before any atlas or ordinary owner approval.",
+        "Cell 96×112, pivot 48,108, fixed scale2, line of ground y108 exclusive. No automatic runtime activation, no new mechanic or effect. RB08 author distinct transition/return only after gate; RB11 integrate confirmed events."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Exact source hashes checked locally; binary alpha, transparent RGB zero, all opaque colors in original raster palette. Top 35 rows exact after x translation 1px; bbox [16,4,91,108]; 2427 RGBA changes vs source; main component plus one original isolated hair pixel; no clipping, support row y107. Two Drive SHA/size/parent verified.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            },
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/tovan-skill-ready-context-410x502-v001.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Localized native raster work: head preserved, manual polygon silhouettes and sampled original texture for arm/bracer/hand, row-dependent torso placement and strike leg edits. Identity integral, articulation and costume folds need independent assessment. Not an unmodified full-body source.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Apoyos originales x34..44 y x60..68, y107. Palma adelantada, brazo flexionado; anatomía de dedos y semántica del gesto pendientes. No atribuye magia, coste ni nueva habilidad. Static diagnostic, no motion acceptance.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "scope": "No actual combat, receipt or effect confirmed.",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "blocker": "Anatomy/gesture/identity gate pending; no finished animation, no runtime activation.",
+        "exported": true,
+        "integrated": false
+      },
+      "notes": [
+        "Three local correction cycles preserved cape tail and boots and refined elbow/hand contours. No free generative redraw; no rejected guard source. Do not represent the row translations or material sampling as a completed new full pose sequence.",
+        "Apoyos originales x34..44 y x60..68, y107. Palma adelantada, brazo flexionado; anatomía de dedos y semántica del gesto pendientes. No atribuye magia, coste ni nueva habilidad."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:combat-key-batch:qa:v001",
+      "resource_id": "RB01:Tovan:combat-key-batch:qa",
+      "discipline": "RB01",
+      "category": "test",
+      "title": "Tovan — lote de tres claves, comparativa estática",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png",
+          "sha256": "d372273ebe955a3754669162529a93177fedf8fd0a53b28aaa685663451efb8b",
+          "bytes": 30276,
+          "dimensions": [
+            1152,
+            390
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png"
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:Tovan:strike-extension-key",
+          "revision": "v001",
+          "relation": "Exact candidate key shown"
+        },
+        {
+          "resource_id": "RB01:Tovan:impact-recoil-key",
+          "revision": "v001",
+          "relation": "Exact candidate key shown"
+        },
+        {
+          "resource_id": "RB01:Tovan:skill-ready-key",
+          "revision": "v001",
+          "relation": "Exact candidate key shown"
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio request #106 / #104 / #78; request #105 for skill presentation"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "308"
+        },
+        {
+          "kind": "repo_manifest",
+          "locator": "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"
+        }
+      ],
+      "acceptance_criteria": [
+        "Only diagnostic comparison at equal scale; never use as gameplay art or master."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "7/7 Drive files SHA/size/parent match local sources.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-key-batch-v001/rb01-combat-keys-work-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Evidence only"
+      }
+    }
+  ]
+}
