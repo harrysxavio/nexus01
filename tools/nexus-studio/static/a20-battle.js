@@ -3,13 +3,13 @@
   "use strict";
   const LABEL={ATTACK:"Atacar",EVADE:"Esquivar",DEFEND:"Defender",OBSERVE:"Observar",G01:"Barrera",HEAL:"Hilo de vida",RETREAT:"Retirarse"};
   const PHASE={"A20.S04":"Embestida","A20.S05":"Barrido de hilos","A20.S06":"Zarpazo lateral","A20.S07":"Golpe a la columna","A20.S08":"Embestida final"};
-  const state={session:null,snapshot:null,result:null,manifest:null,images:new Map(),choice:null,busy:false,step:"",message:"",epoch:0,timer:null,resultAt:0,ctx:null};
+  const state={session:null,snapshot:null,result:null,manifest:null,images:new Map(),choice:null,choicePage:0,busy:false,step:"",message:"",epoch:0,timer:null,resultAt:0,ctx:null};
   const escape=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function stop(){state.epoch++;if(state.timer){clearTimeout(state.timer);state.timer=null;}}
   function accept(data,{animate=false}={}){
     const r=data?.result||data;
     if(!r?.snapshot||r.snapshot.experience!=="a20_battle_lab"||r.snapshot.campaign_write!==false||!r.trace?.includes("readback_ok"))throw new Error("El motor no confirmó lectura del estado del combate.");
-    state.result=r;state.snapshot=r.snapshot;state.message="";state.choice=null;
+    state.result=r;state.snapshot=r.snapshot;state.message="";state.choice=null;state.choicePage=0;
     const fresh=animate===true&&window.NexusA20Timing?.freshCombat(r)===true;
     state.step=fresh?"result":r.snapshot.finished?"finished":"decision";
     state.resultAt=fresh?performance.now():0;
@@ -95,12 +95,24 @@
   }
   function dismissResult(){if(state.step!=="result")return false;state.step=state.snapshot?.finished?"finished":"decision";state.choice=null;state.resultAt=0;state.healOffset=0;state.healDuration=0;return true;}
   function paintControls(){
-    const shell=document.querySelector(".battle-screen");if(!shell)return;const s=state.snapshot||{},event=state.result?.event||{},shownScene=state.step==="result"?event.scene_id:s.scene_id,shownPulse=state.step==="result"?event.pulse:s.pulse,phase=PHASE[shownScene]||"Encuentro",top=shell.querySelector(".battle-topline"),prompt=shell.querySelector(".battle-prompt"),actions=shell.querySelector(".battle-action-grid"),confirm=shell.querySelector(".battle-confirm"),result=shell.querySelector(".battle-result"),end=shell.querySelector(".battle-end");
+    const shell=state.ctx?.main?.querySelector(".battle-screen");if(!shell)return;shell.dataset.step=state.step;const s=state.snapshot||{},event=state.result?.event||{},shownScene=state.step==="result"?event.scene_id:s.scene_id,shownPulse=state.step==="result"?event.pulse:s.pulse,phase=PHASE[shownScene]||"Encuentro",top=shell.querySelector(".battle-topline"),prompt=shell.querySelector(".battle-prompt"),actions=shell.querySelector(".battle-action-grid"),confirm=shell.querySelector(".battle-confirm"),result=shell.querySelector(".battle-result"),end=shell.querySelector(".battle-end");
     if(top)top.innerHTML=`<span>PULSO ${Math.min(shownPulse||1,5)} / 5</span><b>${escape(phase)}</b><small>Reserva ${Number(s.reserve||0)}</small>`;
     if(prompt)prompt.textContent=state.step==="result"?"Resultado del pulso":state.step==="finished"?"Encuentro terminado":state.step==="unconfirmed"?(state.message||"El estado todavía no está confirmado."):`La Hilandera prepara ${state.result?.presentation?.phase?.enemy_attack||phase.toLowerCase()}. ¿Qué sugieres?`;
-    if(actions){const choices=(state.result?.presentation?.choices||[]).filter(x=>LABEL[x]);actions.innerHTML=choices.map(x=>`<button type="button" class="battle-action${state.choice===x?" selected":""}" data-battle-choice="${x}" ${state.busy?"disabled":""}>${escape(window.NexusA20Timing?.guideActionLabel(x,LABEL[x])||LABEL[x])}</button>`).join("");actions.hidden=state.step!=="decision";actions.querySelectorAll("[data-battle-choice]").forEach(button=>button.addEventListener("click",()=>{state.choice=button.dataset.battleChoice;paintControls();}));}
+
+  if(actions){
+   const choices=(state.result?.presentation?.choices||[]).filter(x=>LABEL[x]);
+   const pages=Math.max(1,Math.ceil(choices.length/2));
+   state.choicePage=Math.max(0,Math.min(state.choicePage||0,pages-1));
+   const visible=choices.slice(state.choicePage*2,state.choicePage*2+2);
+   if(!visible.includes(state.choice))state.choice=null;
+   actions.innerHTML=visible.map(x=>'<button type="button" class="battle-action'+(state.choice===x?' selected':'')+'" data-battle-choice="'+x+'" '+(state.busy?"disabled":"")+'>'+escape(window.NexusA20Timing?.guideActionLabel(x,LABEL[x])||LABEL[x])+'</button>').join("")+(pages>1?'<button type="button" class="battle-page" data-battle-page="1" '+(state.busy?"disabled":"")+'>Más '+(state.choicePage+1)+'/'+pages+'</button>':"");
+   actions.hidden=state.step!=="decision";
+   actions.querySelectorAll("[data-battle-choice]").forEach(button=>button.addEventListener("click",()=>{if(state.busy||state.step!=="decision")return;state.choice=button.dataset.battleChoice;paintControls();}));
+   actions.querySelector("[data-battle-page]")?.addEventListener("click",()=>{if(state.busy||state.step!=="decision")return;state.choicePage=(state.choicePage+1)%pages;state.choice=null;paintControls();});
+  }
+
     shell.querySelector(".battle-error").textContent=state.message||"";
-    if(confirm){confirm.hidden=state.step!=="decision";confirm.disabled=!state.choice||state.busy;confirm.textContent=state.busy?"Resolviendo…":`Confirmar · ${LABEL[state.choice]||"elige acción"}`;}
+    if(confirm){confirm.hidden=state.step!=="decision";confirm.disabled=!state.choice||state.busy;confirm.textContent=state.busy?"Guardando…":"Confirmar";confirm.setAttribute("aria-label",state.choice?"Confirmar "+LABEL[state.choice]:"Elige acción");}
     if(result){result.hidden=state.step!=="result";const text=result.querySelector("span");if(text)text.textContent=window.NexusA20Timing?.combatResultSummary(state.result)||event.narrative||"Pulso guardado.";}if(end){end.hidden=!(state.step==="finished"||state.step==="unconfirmed");const title=end.querySelector("strong"),text=end.querySelector("span");if(title)title.textContent=s.outcome==="victory_test"?"Victoria de prueba":state.step==="unconfirmed"?"Partida sin confirmar":"Combate cerrado";if(text)text.textContent=s.outcome==="victory_test"?"La Hilandera ha caído.":state.message||"Estado guardado en el checkpoint.";const resume=end.querySelector("[data-battle-resume]");if(resume)resume.hidden=state.step!=="unconfirmed";}
   }
   async function submit(){if(state.busy||!state.choice||state.step!=="decision")return;state.busy=true;paintControls();const choice=state.choice,revision=state.snapshot.revision,session=state.session;try{const d=await state.ctx.request(`/battle/sessions/${encodeURIComponent(session)}/act`,{method:"POST",body:JSON.stringify({action:choice,expected_revision:revision})}),r=d.result;if(!["ok","replay"].includes(r?.status)||!r.trace?.includes("readback_ok")||(r.status==="ok"&&!r.trace?.includes("commit_ok"))||r.event?.persisted!==true||r.event?.storage_receipt_valid!==true||r.event?.campaign_write!==false||r.snapshot?.revision!==revision+1)throw new Error("El pulso no quedó confirmado por RM09.");accept(d,{animate:r.status==="ok"});paintControls();}
