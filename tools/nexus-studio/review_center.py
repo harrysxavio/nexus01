@@ -663,8 +663,16 @@ def review_center_data(app: Any) -> dict[str, Any]:
     for row in deliveries:
         row["ready_correction"] = identity(row.get("primary") or {}) in ready
     pending = sum(bool(row["eligible_for_owner_decision"] and not row["ready_correction"]) for row in deliveries)
-    available_deliveries = sum(any(item.get("available") for item in row.get("visible_artifacts", []))
-                               for row in deliveries)
+    # Keep previewability distinct from complete receipt. A delivery with its main
+    # image locally available may still be missing comparison/source/QA files.
+    deliveries_with_preview = sum(any(item.get("available") for item in row.get("visible_artifacts", []))
+                                  for row in deliveries)
+    artifact_rows = [item for row in deliveries for item in row.get("artifacts", [])]
+    artifact_available = sum(bool(item.get("available")) for item in artifact_rows)
+    artifact_missing = len(artifact_rows) - artifact_available
+    complete_receipts = sum(bool(row.get("artifacts")) and all(
+        item.get("available") for item in row.get("artifacts", [])) for row in deliveries)
+    incomplete_receipts = len(deliveries) - complete_receipts
     exact_duplicates = sum(int(row.get("exact_duplicate_records_suppressed", 0)) for row in deliveries)
     return {"sync": app.sync_status(), "corrections": requests, "deliveries": deliveries,
         "history": [row for row in history if not row.get("test_record")],
@@ -674,8 +682,15 @@ def review_center_data(app: Any) -> dict[str, Any]:
                    "corrections_active": sum(row["state"] in {"assigned", "in_progress"} and not row["test_record"] for row in groups),
                    "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in groups),
                    "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in groups),
-                   "deliveries": len(deliveries), "deliveries_available": available_deliveries,
-                   "deliveries_pending_receipt": len(deliveries) - available_deliveries,
+                   "deliveries": len(deliveries),
+                   "deliveries_available": deliveries_with_preview,
+                   "deliveries_pending_receipt": len(deliveries) - deliveries_with_preview,
+                   "deliveries_with_preview": deliveries_with_preview,
+                   "deliveries_complete_receipt": complete_receipts,
+                   "deliveries_incomplete_receipt": incomplete_receipts,
+                   "delivery_artifacts_total": len(artifact_rows),
+                   "delivery_artifacts_available": artifact_available,
+                   "delivery_artifacts_missing": artifact_missing,
                    "deliveries_exact_duplicates_suppressed": exact_duplicates,
                    "approvals_pending": pending}}
 

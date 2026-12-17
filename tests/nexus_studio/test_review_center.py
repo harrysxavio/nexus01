@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import LimitedThreadingHTTPServer, StudioApplication, StudioRequestHandler
-from review_center import _make_delivery, _review_artifact, _suggest_general_owner, _visual_lock
+from review_center import _make_delivery, _review_artifact, _suggest_general_owner, _visual_lock, review_center_data
 
 
 class ReviewCenterTests(unittest.TestCase):
@@ -59,6 +59,10 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertIn("deliveries", data)
         counts = data["counts"]
         self.assertEqual(counts["deliveries"], counts["deliveries_available"] + counts["deliveries_pending_receipt"])
+        self.assertEqual(counts["deliveries"], counts["deliveries_complete_receipt"] + counts["deliveries_incomplete_receipt"])
+        self.assertEqual(counts["delivery_artifacts_total"],
+                         counts["delivery_artifacts_available"] + counts["delivery_artifacts_missing"])
+        self.assertEqual(counts["deliveries_available"], counts["deliveries_with_preview"])
         self.assertIn("deliveries_exact_duplicates_suppressed", counts)
         self.assertIn("history", data)
         status, raw, _, _ = self.call("/api/v1/corrections", method="POST", body={
@@ -71,6 +75,21 @@ class ReviewCenterTests(unittest.TestCase):
 
     def test_visual_lock_uses_specialist_identity_gate_not_owner_perceptual_review(self):
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"perceptual": {"state": "pass"}}}), "NOT_VERIFIED")
+
+    def test_receipt_counts_separate_preview_from_complete_delivery(self):
+        rows = [
+            {"eligible_for_owner_decision": False, "artifacts": [{"available": True}, {"available": True}],
+             "visible_artifacts": [{"available": True}], "exact_duplicate_records_suppressed": 0},
+            {"eligible_for_owner_decision": False, "artifacts": [{"available": True}, {"available": False}],
+             "visible_artifacts": [{"available": True}], "exact_duplicate_records_suppressed": 0},
+        ]
+        with patch("review_center.delivery_updates", return_value=rows):
+            counts = review_center_data(self.app)["counts"]
+        self.assertEqual(counts["deliveries_with_preview"], 2)
+        self.assertEqual(counts["deliveries_complete_receipt"], 1)
+        self.assertEqual(counts["deliveries_incomplete_receipt"], 1)
+        self.assertEqual((counts["delivery_artifacts_total"], counts["delivery_artifacts_available"],
+                          counts["delivery_artifacts_missing"]), (4, 3, 1))
 
     def test_general_observations_route_by_defect_not_generic_gameplay_category(self):
         samples = [
