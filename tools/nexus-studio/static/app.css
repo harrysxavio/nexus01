@@ -539,3 +539,8 @@
 @media(max-width:380px){.a20-topline{grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr);gap:4px}}
 .a20-device[data-mode=read] .a20-story-panel:has(.a20-read-next)>p,.a20-device[data-mode=dialogue] .a20-story-panel:has(.a20-read-next)>p{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .a20-device[data-mode=read] .a20-story-panel:has(.a20-read-next)>small,.a20-device[data-mode=dialogue] .a20-story-panel:has(.a20-read-next)>small{flex:none}
+
+/* Keep the Studio header out of the Watch viewport when scrolling on mobile. */
+@media (max-width: 820px) {
+  body:has(.a20-device) .topbar { position: relative; }
+}
