@@ -131,7 +131,8 @@ test("full A20 quest retains one live animation clock across start and reading, 
 // regression above. Stub images expose their source rectangles; no private
 // pixels, network, campaign state or production decisions are accessed.
 function probeEffectLifetime(source, effect, assetKey, times) {
-  const win={NexusA20Timing:{frameAt,presentsTransientBattle},addEventListener(){}};
+  const timing=require("../../tools/nexus-studio/static/a20-timing.js");
+  const win={NexusA20Timing:timing,addEventListener(){}};
   let now=0, calls=[];
   const ctx=()=>({
     clearRect(){}, fillRect(){}, drawImage(im,...args){calls.push({key:im.key,args});},
@@ -149,16 +150,17 @@ function probeEffectLifetime(source, effect, assetKey, times) {
   const {state,draw}=win.__probe;
   const depth=JSON.parse(fs.readFileSync(path.join(root,"design/effects/g01-depth-binding-v003.json"),"utf8"));
   state.manifest={...battleManifest,g01_depth:{state:"candidate_verified",binding:depth.binding}};
-  const keys=["cameraC","g01","g02Heal","tovanT01","hilanderaK0"];
+  const keys=["cameraC","g01","g02Heal","g02HealFront","g02ReferenceTovan","tovanT01","hilanderaK0"];
   state.images=Object.fromEntries(keys.map(key=>[key,{
     key,width:battleManifest.assets[key].dimensions[0],height:battleManifest.assets[key].dimensions[1]
   }]));
   // The frontal layer shares G01's clock. No pixel-approval inference from this stub.
   state.images.g01Front={key:"g01Front",width:960,height:480};
-  state.snapshot={location:"C",scene_id:"A20.S04",stage:"COMBAT",tovan_condition:70,hilandera_condition:100,facts:[]};
+  state.snapshot={experience:"a20_full_quest",revision:7,location:"C",scene_id:"A20.S04",stage:"COMBAT",tovan_condition:70,hilandera_condition:100,facts:[]};
   state.showResult=true;
   state.effectStartedAt=0;
-  state.result={event:{battle_event:{raider_action:"defend",body_cues:[]},effect_cues:[effect]}};
+  state.healOffset=effect==="VFX_HEAL"?1900:0;
+  state.result={status:"ok",trace:["commit_ok","readback_ok"],snapshot:state.snapshot,event:{revision:7,persisted:true,storage_receipt_valid:true,campaign_write:false,battle_event:{scene_id:"A20.S04",raider_action:"defend",body_cues:[],guide_intervention:effect==="VFX_HEAL"?"HEAL":"G01",barrier_applied:effect==="VFX_G01",healing_applied:effect==="VFX_HEAL"?8:0,cost_applied:effect==="VFX_HEAL"?2:1,effect_cues:[effect]}}};
   return times.map(t=>{
     now=t;calls=[];draw(canvas);
     return {
@@ -337,11 +339,11 @@ function probeLabBodyTiming(source, action, key, times) {
   state.ctx={isCurrent:()=>true};
   state.manifest={...battleManifest,action_candidates:actionManifest};
   state.images=new Map(["cameraC","tovanT01","hilanderaK0",key].map(k=>[k,{value:{key:k,complete:true,naturalWidth:1}}]));
-  state.snapshot={revision:1,tovan_condition:70,hilandera_condition:45};
+  state.snapshot={experience:"a20_battle_lab",revision:1,tovan_condition:70,hilandera_condition:45};
   state.result={status:"ok",trace:["commit_ok","readback_ok"],snapshot:state.snapshot,
     event:{revision:1,persisted:true,storage_receipt_valid:true,campaign_write:false,
       raider_action:action,body_cues:[action==="strike"?"TOVAN_ATTACK":action==="evade"?"TOVAN_EVADE":"TOVAN_DEFEND"],effect_cues:[]}};
-  state.resultAt=10000;
+  state.step="result";state.resultAt=10000;
   return times.map(t=>{now=10000+t;calls=[];draw(canvas,state.epoch);
     return {frame:calls.find(x=>x.key===key)?.args[0]??null,
       idle:calls.some(x=>x.key==="tovanT01")};});
@@ -367,12 +369,14 @@ async function probeLabResultBoundary(source, {finished=false,replay=false}={}) 
   const nextHandlers=[];
   const node=()=>({hidden:false,disabled:false,textContent:"",innerHTML:"",
     querySelector(){return node();},querySelectorAll(){return [];},
+    setAttribute(name,value){this[name]=value;},
     addEventListener(type,fn){if(type==="click")this.click=fn;}});
   const controls=Object.fromEntries([".battle-topline",".battle-prompt",".battle-action-grid",
     ".battle-confirm",".battle-result",".battle-end",".battle-error"].map(key=>[key,node()]));
-  const shell={querySelector:key=>controls[key]||null};
+  const shell={dataset:{},querySelector:key=>controls[key]||null};
   const document={querySelector:key=>key===".battle-screen"?shell:null,getElementById:()=>null};
   const main={innerHTML:"",querySelector(selector){
+    if(selector===".battle-screen")return shell;
     const el=node();if(selector==="[data-battle-next]"){
       el.addEventListener=(type,fn)=>{if(type==="click")nextHandlers.push(fn);};
     }return el;
@@ -400,7 +404,7 @@ async function probeLabResultBoundary(source, {finished=false,replay=false}={}) 
   await win.NexusA20Battle.render(ctx);
   const before={step:state.step,clock:state.resultAt,resultVisible:!controls[".battle-result"].hidden,
     endingVisible:!controls[".battle-end"].hidden};
-  assert.equal(nextHandlers.length,1,"Expected actual mounted Continue handler");
+  assert.equal(nextHandlers.length,1,"Expected actual mounted Continue handler; rendered="+main.innerHTML);
   if(!replay)nextHandlers[0]();
   const after={step:state.step,clock:state.resultAt,resultVisible:!controls[".battle-result"].hidden,
     endingVisible:!controls[".battle-end"].hidden};
