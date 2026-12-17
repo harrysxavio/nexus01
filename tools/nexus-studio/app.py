@@ -1045,6 +1045,23 @@ class StudioApplication:
                 continue
             asset["available"] = True
             asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        idle = manifest["assets"].get("tovanIdleV014", {})
+        review = idle.get("context_approval", {})
+        idle["owner_perceptual_approved"] = False
+        if idle.get("available") and review.get("decision_id") == 33 and self.mvp_source_path(review):
+            asset_id = review.get("asset_id")
+            decisions = [item for item in self.decisions(asset_id=asset_id, limit=200)
+                         if item.get("artifact_sha256") == review.get("sha256")
+                         and item.get("revision") == review.get("revision")]
+            corrections = [item for item in self.corrections(asset_id=asset_id, limit=200)
+                           if item.get("artifact_sha256") == review.get("sha256")
+                           and item.get("revision") == review.get("revision")]
+            latest = max(decisions, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            idle["owner_perceptual_approved"] = bool(
+                latest and latest.get("id") == review["decision_id"] and latest.get("decision") == "approved"
+                and latest.get("scope") == "perceptual" and latest.get("source_path") == review.get("path")
+                and (not correction or latest.get("created_at", "") > correction.get("created_at", "")))
         for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
             manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})

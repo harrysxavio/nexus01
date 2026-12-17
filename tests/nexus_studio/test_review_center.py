@@ -300,7 +300,7 @@ class ReviewCenterTests(unittest.TestCase):
         outside = current.with_name("frame-003.png")
         outside.write_bytes(b"stale-out-of-range")
         handler = object.__new__(StudioRequestHandler)
-        handler.app = self.app
+        handler.server = self.server
         gif = self.data / "test.gif"
         gif.write_bytes(b"test-gif")
         with patch.object(self.app, "resource_path", return_value=gif):

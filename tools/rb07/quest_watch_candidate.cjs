@@ -3,7 +3,7 @@
 function applyQuestWatch(q,css){
  // All changes confined to presentation, preserve engine choices and story.
  const edits=[];
- function edit(old,next,label){if(q.split(old).length!==2)throw Error("Quest Watch rebase: "+label);q=q.replace(old,next);edits.push(label);}
+ function edit(old,next,label){const count=q.split(old).length-1;if(q.includes(next)){edits.push("Already applied: "+label);return;}if(count===1){q=q.replace(old,next);edits.push(label);return;}throw Error("Quest Watch rebase: "+label);}
  edit("  function choicesMarkup(){",'  function combatReadKey(s){return JSON.stringify([state.session,s?.revision,s?.scene_id,s?.text_id]);}\n  function combatReadingPending(s,stage,lastPage,revealCard){return !!s&&stage==="COMBAT"&&!state.preview&&!state.showResult&&!state.unconfirmed&&!revealCard&&lastPage&&possible().length>0&&state.combatReadKey!==combatReadKey(s);}\n  function choicesMarkup(){',"Read gate per confirmed revision");
  edit('state.choicePage=Math.min(state.choicePage,lastPage);const visible=','state.choicePage=Math.max(0,Math.min(state.choicePage||0,lastPage));const visible=',"Clamp choice page");
  edit('disabled=state.busy||!!state.sceneTransition;return','disabled=state.busy||!!state.sceneTransition,combat=state.snapshot?.stage==="COMBAT";if(combat&&!visible.includes(state.choice))state.choice=null;return',"No stale hidden selection");
@@ -25,7 +25,7 @@ function applyQuestWatch(q,css){
  // Hint is noninteractive; the canvas already has keyboard activation.
  edit('${parts.length>1&&!state.showResult?`<small>${state.page+1} / ${parts.length}</small>`:""}','${parts.length>1&&!state.showResult?`<small>${state.page+1} / ${parts.length}${combatReadPending?" · Toca para decidir":""}</small>`:combatReadPending?\'<small>Toca para decidir</small>\':""}',"Explicit final read hint");
  const sel='.a20-device[data-native-combat="true"]';
- css+="\n/* RB07 native decision controls: separate authored reading from choice. */\n"+[
+ const watchCss="/* RB07 native decision controls: separate authored reading from choice. */\n"+[
  sel+"{container-type:inline-size;border:0;outline:1px solid #b89a5e;outline-offset:-1px}",
  sel+" .a20-story-panel{position:absolute;left:5.853659%;right:5.853659%;top:57.768924%;bottom:4.780876%;padding:0;border:0;box-shadow:none;background:none;overflow:visible}",
  sel+" .a20-story-panel>h2,"+sel+" .a20-story-panel>p:not(.a20-error),"+sel+" .a20-story-panel>small,"+sel+" .a20-suggestion-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}",
@@ -38,7 +38,8 @@ function applyQuestWatch(q,css){
  sel+" [data-a20-page]{grid-column:1;grid-row:2}",
  sel+" [data-a20-confirm]{position:absolute;right:0;bottom:0;width:calc((100% - 2.926829cqw)/2);height:calc((100% - 2.926829cqw)/2)}",
  sel+" .a20-error{position:absolute;bottom:100%;left:0;right:0;background:#251c1a;color:#fff4df;padding:6px;z-index:8}"
- ].join("\n")+"\n";
+ ].join("\n");
+ if(!css.includes(watchCss))css+="\n"+watchCss+"\n";
  new Function(q);return {q,css,edits};
 }
 function probeQuestWatch(src,timing){
