@@ -154,7 +154,7 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
                    visual_lock: dict[str, Any] | None = None,
                    presentation_artifact_id: str | None = None) -> dict[str, Any]:
     all_artifacts = [_review_artifact(app, item) for item in artifacts]
-    visible_roles = {"master", "pose", "sprite", "spritesheet", "animation", "map", "effect",
+    visible_roles = {"master", "pose", "sprite", "spritesheet", "animation", "map", "effect", "preview",
                      "portrait_expression_candidate", "portrait_master_candidate"}
     visible = [item for item in all_artifacts if item.get("role") in visible_roles and item["available"]]
     primary = next((item for item in visible if item.get("role") == "animation"), None)
