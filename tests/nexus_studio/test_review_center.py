@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
 from app import LimitedThreadingHTTPServer, StudioApplication
-from review_center import _review_artifact, _visual_lock
+from review_center import _make_delivery, _review_artifact, _suggest_general_owner, _visual_lock
 
 
 class ReviewCenterTests(unittest.TestCase):
@@ -57,6 +57,9 @@ class ReviewCenterTests(unittest.TestCase):
         data = json.loads(raw)
         self.assertIn("corrections", data)
         self.assertIn("deliveries", data)
+        counts = data["counts"]
+        self.assertEqual(counts["deliveries"], counts["deliveries_available"] + counts["deliveries_pending_receipt"])
+        self.assertIn("deliveries_exact_duplicates_suppressed", counts)
         self.assertIn("history", data)
         status, raw, _, _ = self.call("/api/v1/corrections", method="POST", body={
             "request_type": "general", "category": "gameplay", "value": "Revisar la legibilidad."})
@@ -68,6 +71,36 @@ class ReviewCenterTests(unittest.TestCase):
 
     def test_visual_lock_uses_specialist_identity_gate_not_owner_perceptual_review(self):
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"perceptual": {"state": "pass"}}}), "NOT_VERIFIED")
+
+    def test_general_observations_route_by_defect_not_generic_gameplay_category(self):
+        samples = [
+            ("los skills quedan detrás del personaje", "RB04"),
+            ("la acción de observar hace ataque", "RB06"),
+            ("Tovan debe caminar hasta la cueva", "RB08"),
+            ("el texto deja mucho espacio vacío", "RB07"),
+            ("Ivar no aparece en la conversación", "RB05"),
+            ("agregar lluvia al escenario", "RB02"),
+        ]
+        for value, expected in samples:
+            with self.subTest(value=value):
+                actual, _, _ = _suggest_general_owner({"request_type": "general", "category": "gameplay", "value": value})
+                self.assertEqual(actual, expected)
+
+    def test_manifest_can_show_a_watch_preview_without_making_it_the_approval_target(self):
+        artifacts = [
+            {"artifact_id": "master", "role": "master", "path": "master.png", "sha256": "a" * 64},
+            {"artifact_id": "watch", "role": "preview", "path": "watch.png", "sha256": "b" * 64},
+        ]
+        with patch("review_center._review_artifact", side_effect=lambda app, item: {
+                **item, "available": True, "url": "/preview"}):
+            row = _make_delivery(self.app, record_id="fixture:reveal:v001", title="Reveal",
+                discipline="RB05", category="creature", revision="v001", pr=335,
+                lifecycle="candidate", approval={"scope": "art"}, qa={}, production={},
+                artifacts=artifacts, source_manifest="fixture.json", decision_scope="art",
+                presentation_artifact_id="watch")
+        self.assertEqual(row["primary"]["artifact_id"], "master")
+        self.assertEqual(row["presentation_artifact"]["artifact_id"], "watch")
+        self.assertFalse(row["decision_required"])
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "pass"},
                                                                           "perceptual": {"state": "not_verified"}}}), "PASS")
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "fail"},
@@ -119,7 +152,7 @@ class ReviewCenterTests(unittest.TestCase):
         item = next(row for row in json.loads(raw)["corrections"] if row["id"] == correction_id)
         self.assertEqual(item["state"], "assigned")
         self.assertEqual(item["responsibility"]["primary"], "RB11")
-        self.assertIn("Asignación operativa registrada", item["responsibility"]["reason"])
+        self.assertIn("el estado no acredita inicio del trabajo", item["responsibility"]["reason"])
 
     def test_detail_api_resolves_exact_id_without_catalog_prefetch(self):
         asset = self.assets[-1]

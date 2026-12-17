@@ -478,3 +478,5 @@
 .battle-screen[data-step=decision] .battle-confirm:not([data-battle-next]){position:absolute;right:0;bottom:0;width:calc((100% - 2.926829cqw)/2);height:calc((100% - 2.926829cqw)/2)}
 .battle-screen[data-step=decision] .battle-error:empty{display:none}
 .battle-screen[data-step=decision] .battle-error:not(:empty){position:absolute;bottom:100%;left:0;right:0;z-index:8;background:#251c1a;color:#fff4df;padding:6px}
+.review-presentation{display:grid;gap:.5rem;padding:.75rem;border-left:3px solid var(--accent,#73d6c7);background:color-mix(in srgb,var(--accent,#73d6c7) 7%,transparent);border-radius:0 10px 10px 0;min-width:0}
+.review-presentation h4{margin:.1rem 0}

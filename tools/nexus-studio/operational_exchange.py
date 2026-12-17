@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from review_center import _suggest_general_owner
+
 REPOSITORY = "harrysxavio/nexus01"
 STATE_BRANCH = "studio-state"
 STATE_PATH = "operational/studio-state.json"
@@ -392,9 +394,12 @@ class OperationalExchange:
         if "ivar" in path or "maela" in path:
             return "RB05", ["RB01"]
         if "tovan" in path or "ursak" in path:
+            if "portrait" in path or "portraits" in path:
+                return "RB01", ["RB07"]
             return "RB08", ["RB01"]
-        if row.get("request_type") == "general" and row.get("category") == "characters":
-            return "RB03", []
+        if row.get("request_type") == "general":
+            primary, supporting, _ = _suggest_general_owner(row)
+            return primary or "RB11", supporting
         return "RB11", []
 
     def _create_issue_groups(self, issues: list[dict[str, Any]]) -> None:

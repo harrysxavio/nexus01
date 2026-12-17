@@ -151,7 +151,8 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
                    source_manifest: str, decision_scope: str, blocker: str | None = None,
                    comparison: list[dict[str, Any]] | None = None,
                    correction_links: list[dict[str, Any]] | None = None,
-                   visual_lock: dict[str, Any] | None = None) -> dict[str, Any]:
+                   visual_lock: dict[str, Any] | None = None,
+                   presentation_artifact_id: str | None = None) -> dict[str, Any]:
     all_artifacts = [_review_artifact(app, item) for item in artifacts]
     visible_roles = {"master", "pose", "sprite", "spritesheet", "animation", "map", "effect",
                      "portrait_expression_candidate", "portrait_master_candidate"}
@@ -168,6 +169,8 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
         primary = next((item for item in visible if item.get("role") not in {"evidence", "preview"}), None)
     if primary is None:
         primary = next((item for item in visible if item.get("role") in {"preview", "evidence"}), None)
+    presentation = next((item for item in all_artifacts
+                         if item.get("artifact_id") == presentation_artifact_id), None)
     for artifact in all_artifacts:
         if artifact.get("asset_id") and not artifact.get("version"):
             artifact["version"] = revision
@@ -176,6 +179,7 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
            "production": production, "blocker": blocker or production.get("blocker"),
            "source_manifest": source_manifest, "artifacts": all_artifacts,
            "visible_artifacts": visible, "primary": primary,
+           "presentation_artifact": presentation,
            "correction_links": correction_links or [],
            "visual_lock_evidence": visual_lock or qa.get("visual_lock") or qa.get("identity"),
            "auxiliary_count": max(0, len(artifacts) - len(visible)),
@@ -183,7 +187,10 @@ def _make_delivery(app: Any, *, record_id: str, title: str, discipline: str, cat
            "decision_scope": decision_scope, "owner_decision": None,
            "decision_required": bool(primary and primary.get("asset_id") and lifecycle == "candidate")}
     if not row["comparison"] and primary:
-        master = next((item for item in all_artifacts if item.get("role") == "master" and item is not primary and item.get("available")), None)
+        primary_identity = (primary.get("sha256"), primary.get("path"))
+        master = next((item for item in all_artifacts if item.get("role") == "master"
+                      and (item.get("sha256"), item.get("path")) != primary_identity
+                      and item.get("available")), None)
         if master:
             row["comparison"] = [master, primary]
     if primary and primary.get("asset_id"):
@@ -391,6 +398,11 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
             master_ref = dependency.get("master") if isinstance(dependency, dict) else None
             if isinstance(master_ref, dict):
                 comparison.append({"role": "master", **master_ref})
+            artifact_by_id = {item.get("artifact_id"): item for item in artifacts
+                              if isinstance(item, dict) and item.get("artifact_id")}
+            for artifact_id in record.get("comparison_artifact_ids", []):
+                if artifact_id in artifact_by_id:
+                    comparison.append(artifact_by_id[artifact_id])
             result.append(_make_delivery(app, record_id=record_id,
                 title=str(record.get("title") or record_id),
                 discipline=str(record.get("discipline") or "Sin disciplina confirmada"),
@@ -400,7 +412,8 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
                 source_manifest=str(path.relative_to(repo)), decision_scope=scope,
                 blocker=(record.get("production") or {}).get("blocker"), comparison=comparison,
                 correction_links=record.get("correction_links") or [],
-                visual_lock=record.get("visual_lock") or (record.get("qa") or {}).get("visual_lock")))
+                visual_lock=record.get("visual_lock") or (record.get("qa") or {}).get("visual_lock"),
+                presentation_artifact_id=record.get("presentation_artifact_id")))
             existing.add(record_id)
     merged_dates = _published_pr_dates(repo)
     for delivery in result:
@@ -419,6 +432,9 @@ def delivery_updates(app: Any) -> list[dict[str, Any]]:
             row["eligible_for_owner_decision"] = False
         if key not in unique:
             unique[key] = row
+            row["exact_duplicate_records_suppressed"] = 0
+        else:
+            unique[key]["exact_duplicate_records_suppressed"] = unique[key].get("exact_duplicate_records_suppressed", 0) + 1
     return list(unique.values())
 
 
@@ -466,19 +482,23 @@ def correction_workboard(app: Any) -> dict[str, Any]:
                 and request.get("category") == "characters"):
             request["responsibility"] = {"primary": "RB03", "supporting": [],
                 "reason": "La solicitud #9 es una propuesta narrativa sobre historia antigua; permanece en backlog, sin encargo ni ejecución."}
-        elif "ivar" in path.casefold():
+        elif "ivar" in path.casefold() or "maela" in path.casefold():
             request["responsibility"] = {"primary": "RB05", "supporting": ["RB01"],
-                "reason": "RB05 custodia NPC y expresiones; RB01 apoya consistencia de personaje. Propuesta, pendiente de aceptación real del encargo."}
+                "reason": "RB05 custodia identidad NPC y expresiones; RB01 apoya consistencia. Ruta inferida del recurso; no implica recepción del encargo."}
         elif "tovan" in path or "ursak" in path:
+            is_portrait = "portrait" in path or "portraits" in path
             request["responsibility"] = {"primary": "RB08", "supporting": ["RB01"],
-                "reason": "RB08 dirige movimiento y clips; RB01 conserva la custodia visual de Tovan."}
+                "reason": "RB08 dirige movimiento y clips; RB01 conserva la custodia visual de Tovan. Ruta inferida; no implica recepción del encargo."}
+            if is_portrait:
+                request["responsibility"] = {"primary": "RB01", "supporting": ["RB08"],
+                    "reason": "El recurso es un retrato de Tovan: RB01 custodia identidad; RB08 apoya cues de movimiento cuando corresponda."}
         elif discipline:
             request["responsibility"] = {"primary": discipline, "supporting": [],
                 "reason": "Responsable propuesto por disciplina y recurso; todavía no asignado."}
         else:
-            suggested = GENERAL_OWNER_DISCIPLINE.get(request.get("category")) if request_type == "general" else None
-            request["responsibility"] = {"primary": suggested, "supporting": [],
-                "reason": "Disciplina sugerida por categoría; no asignada ni notificada." if suggested else
+            suggested, support, reason = _suggest_general_owner(request)
+            request["responsibility"] = {"primary": suggested, "supporting": support,
+                "reason": reason if suggested else
                           "Responsable no confirmado con la referencia persistida."}
         history = event_map.get(request["id"], [])
         latest = history[-1] if history else None
@@ -488,7 +508,7 @@ def correction_workboard(app: Any) -> dict[str, Any]:
                 and latest.get("responsible")):
             request["responsibility"] = {
                 "primary": latest["responsible"], "supporting": [],
-                "reason": f"Asignación operativa registrada como {STATES[latest['state']]} el {latest['created_at']}."}
+                "reason": f"Asignada a {latest['responsible']} el {latest['created_at']}; el estado no acredita inicio del trabajo."}
         request["status_history"] = [{key: value for key, value in item.items() if key != "principal"} for item in history]
         request["related_revisions"] = []
         request["comparison_artifacts"] = []
@@ -554,13 +574,63 @@ def correction_workboard(app: Any) -> dict[str, Any]:
 def work_order_message(request: dict[str, Any]) -> str:
     responsible = request.get("responsibility", {})
     support = ", ".join(responsible.get("supporting", []))
+    state = request.get("state", "pending_assignment")
+    status_line = (f"Assignment routed to {responsible.get('primary')}; specialist receipt/execution not confirmed."
+                   if state == "assigned" else
+                   f"Current tracking state: {STATES.get(state, state)}.")
     return (f"NEXUS correction request #{request['id']} — {request.get('resource', {}).get('label') if request.get('resource') else request.get('asset_id')}\n"
-            f"Responsible discipline proposal: {responsible.get('primary') or 'unconfirmed'}"
-            f"{f' · coordinate with {support}' if support else ''}. Assignment has not been sent.\n"
+            f"Responsible discipline: {responsible.get('primary') or 'unconfirmed'}"
+            f"{f' · coordinate with {support}' if support else ''}. {status_line}\n"
             f"Resource: {request.get('source_path') or 'general request'}\nRevision: {request.get('revision') or 'not recorded'}\n"
             f"SHA-256: {request.get('artifact_sha256') or 'not recorded'}\nCreated: {request.get('created_at')}\n"
             f"Owner request (verbatim): {request.get('value')}\n"
-            "Create a new version linked to this correction ID. Preserve the source master, record exact input master ID/revision/SHA and requested change, evaluate Visual Lock, and leave approval independent. Do not overwrite the source. Return the candidate and evidence through the NEXUS delivery manifest/PR. Keep status pending assignment until the custodian actually accepts.")
+            "Create a new version linked to this correction ID. Preserve the source master, record exact input master ID/revision/SHA and requested change, evaluate Visual Lock, and leave approval independent. Do not overwrite the source. Return the candidate and evidence through the NEXUS delivery manifest/PR. Do not mark work in progress until the assigned specialist confirms receipt and starts.")
+
+
+def _suggest_general_owner(request: dict[str, Any]) -> tuple[str | None, list[str], str]:
+    """Route owner observations by the concrete defect, not the generic gameplay label."""
+    value = str(request.get("value") or "").split("\n\ncontext", 1)[0].casefold()
+    category = str(request.get("category") or "").casefold()
+    has = lambda *words: any(word in value for word in words)
+    if request.get("request_type") == "general" and category == "characters" and request.get("id") == 9:
+        return "RB03", [], "Propuesta de historia antigua: RB03 conserva el backlog narrativo."
+    if has("observar hace ataque", "observar ataca", "observar inicia un ataque") or (has("observar") and has("ataque", "golpe", "daño", "dano")):
+        return "RB06", ["RB07"], "Acción o resultado incorrecto: RB06 valida funcionalidad; RB07 apoya presentación."
+    if has("no funciona", "resultado incorrecto", "eventos de ataque", "laboratorio de combate", "características con esta interacción", "caracteristicas con esta interaccion"):
+        return "RB06", ["RB07"], "Comportamiento, eventos o estado de juego: RB06 valida la funcionalidad; RB07 apoya presentación."
+    if has("no puedo entrar", "no puedo ir a la galería", "no puedo ir a la galeria"):
+        return "RB11", ["RB07"], "Bloqueo del flujo navegable: RB11 corrige integración; RB07 apoya control e interacción."
+    if has("lluvia", "fuego", "ambiente", "máscara", "mascara", "ancla", "anclas"):
+        return "RB02", ["RB07"], "Defecto de escenario o ambiente: RB02 custodia el recurso; RB07 revisa composición."
+    if has("primer texto", "tovan primero vio", "siguiente aparezca", "nuevo texto") and has("hilandera", "araña", "arana"):
+        return "RB03", ["RB05", "RB07"], "Ajuste de secuencia narrativa/revelación: RB03 conserva continuidad; RB05/07 integran arte y escena."
+    if has("es un pésimo mvp", "pésimo mvp", "pesimo mvp", "solicitudes de mejora en combate"):
+        return "RB11", ["RB06", "RB07", "RB08", "RB04"], "Mejora transversal del encuentro: RB11 coordina una entrega jugable con las disciplinas funcionales, visuales y de efectos."
+    if has("corrección visual no aplicada", "reincidencia"):
+        return "RB07", ["RB11"], "Corrección de escena reiterada: RB07 revisa composición; RB11 comprueba que el arreglo llegue al build."
+    if has("presentación", "presentacion", "imagen sobre el enemigo", "imagen de la hilandera", "imagen de hilandera", "revelación de la hilandera", "revelacion de la hilandera") and has("enemigo", "araña", "arana", "hilandera"):
+        return "RB05", ["RB04", "RB07"], "Arte de presentación de criatura: RB05 custodia; RB04/RB07 apoyan efectos y composición."
+    if has("recuadro oscuro", "dentro del cuadro", "fuera del cuadro", "espacio entre", "espacio vacío", "espacio vacio", "botón es grande", "boton es grande", "botón de leer", "boton de leer", "distribución de los botones", "distribucion de los botones", "a la izquierda del texto", "a la derecha del texto", "logos encerrados", "perfil según", "perfil segun", "según quien hable", "segun quien hable", "cuerpo entero", "cuadro negro", "toda la pantalla", "se corta con el botón", "se corta con el boton", "tamaño de letra", "letra es grande", "ubicación de maela", "ubicacion de maela"):
+        return "RB07", ["RB11"], "Composición de diálogo/escena o control: RB07 custodia layout; RB11 integra y verifica interfaz."
+    if has("g01", "partícula", "particula", "skill", "habilidad", "poder", "efecto", "barrera", "magia") and not has("no tiene casi ninguna animación", "animaciones por sprite", "falta animación", "falta animacion"):
+        return "RB04", ["RB06"], "Presentación o binding de habilidad/efecto: RB04 custodia; RB06 valida el evento funcional."
+    if has("camin", "animaci", "pose", "esquivar", "defender", "ataque", "atacar", "retirada", "movimiento", "sprites"):
+        if has("hilandera", "araña", "arana", "bestia", "enemigo"):
+            return "RB08", ["RB05"], "Acción corporal/continuidad: RB08 dirige movimiento; RB05 custodia criatura."
+        return "RB08", ["RB01"], "Movimiento o animación: RB08 dirige secuencia; RB01 custodia identidad del Raider."
+    if has("raider") and has("npc") and has("expresi"):
+        return "RB01", ["RB05"], "Expresiones de Raider y NPC: RB01 custodia al Raider; RB05 entrega cues NPC."
+    if has("ivar", "maela", "npc", "nutria") and has("retrato", "expresi", "rostro", "cara", "reconocimiento", "incertidumbre", "dimensiones", "aparece"):
+        return "RB05", ["RB01"], "Corrección de identidad/expresión NPC: RB05 custodia; RB01 apoya coherencia."
+    if has("historia", "diálogo", "dialogo", "narrativa", "consentimiento", "recuerdo", "crónica", "cronica", "pista", "desenlace"):
+        return "RB03", ["RB06"], "Continuidad o consecuencia narrativa: RB03 custodia; RB06 valida estado persistido."
+    if has("perfil", "retrato", "expresi", "rostro", "cara") and has("tovan", "raider"):
+        return "RB01", ["RB07"], "Corrección de retrato del Raider: RB01 custodia identidad; RB07 integra composición."
+    if has("scroll", "perfil", "distribución", "distribucion", "pantalla", "tamaño", "tamano", "leer", "entrada", "fade", "a la derecha del texto", "a la izquierda del texto"):
+        return "RB07", ["RB11"], "Composición, lectura o controles: RB07 custodia layout; RB11 integra y verifica interfaz."
+    if has("combate", "golpe", "daño", "dano", "observar", "resolver", "resultado", "elegibilidad", "autonomía", "autonomia", "laboratorio"):
+        return "RB06", ["RB07"], "Regla/resultado de juego: RB06 conserva autoridad funcional; RB07 apoya presentación."
+    return "RB11", [], "Defecto de integración general: RB11 coordina la corrección y conserva contratos existentes."
 
 
 def review_center_data(app: Any) -> dict[str, Any]:
@@ -593,6 +663,9 @@ def review_center_data(app: Any) -> dict[str, Any]:
     for row in deliveries:
         row["ready_correction"] = identity(row.get("primary") or {}) in ready
     pending = sum(bool(row["eligible_for_owner_decision"] and not row["ready_correction"]) for row in deliveries)
+    available_deliveries = sum(any(item.get("available") for item in row.get("visible_artifacts", []))
+                               for row in deliveries)
+    exact_duplicates = sum(int(row.get("exact_duplicate_records_suppressed", 0)) for row in deliveries)
     return {"sync": app.sync_status(), "corrections": requests, "deliveries": deliveries,
         "history": [row for row in history if not row.get("test_record")],
         "history_test_records_excluded": sum(bool(row.get("test_record")) for row in history),
@@ -601,7 +674,10 @@ def review_center_data(app: Any) -> dict[str, Any]:
                    "corrections_active": sum(row["state"] in {"assigned", "in_progress"} and not row["test_record"] for row in groups),
                    "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in groups),
                    "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in groups),
-                   "deliveries": len(deliveries), "approvals_pending": pending}}
+                   "deliveries": len(deliveries), "deliveries_available": available_deliveries,
+                   "deliveries_pending_receipt": len(deliveries) - available_deliveries,
+                   "deliveries_exact_duplicates_suppressed": exact_duplicates,
+                   "approvals_pending": pending}}
 
 
 def record_status(app: Any, data: dict[str, Any], principal: str, *, verified_custodian_receipt: bool = False) -> dict[str, Any]:
