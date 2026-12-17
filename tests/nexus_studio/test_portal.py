@@ -100,7 +100,7 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
 
     def test_root_versions_all_static_assets_with_the_current_build_id(self):
         body=self.call("/")[1].decode("utf-8")
-        for asset in ("app.css","app.js","a20-battle.js","a20-timing.js","a20-quest.js"):
+        for asset in ("app.css","app.js","a20-battle.js","a20-timing.js","a20-combat-presentation.js","a20-quest.js"):
             self.assertIn(f"./static/{asset}?v={self.app.build_id}",body)
         self.assertNotIn(b"__BUILD_ID__",body.encode("utf-8"))
 
@@ -111,6 +111,18 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
         self.assertIn(b"function frameAt", raw)
         self.assertIn(b"a20-timing.js", self.call("/")[1])
         self.assertTrue(self.app.build_id)
+
+    def test_shared_combat_presentation_is_served_and_used_by_both_a20_surfaces(self):
+        status, raw, content_type, _ = self.call("/static/a20-combat-presentation.js")
+        self.assertEqual(status, 200)
+        self.assertIn("javascript", content_type)
+        self.assertIn(b"NexusA20CombatPresentation", raw)
+        root = self.call("/")[1]
+        self.assertIn(b"a20-combat-presentation.js", root)
+        quest = (Path(__file__).parents[2] / "tools/nexus-studio/static/a20-quest.js").read_bytes()
+        lab = (Path(__file__).parents[2] / "tools/nexus-studio/static/a20-battle.js").read_bytes()
+        self.assertIn(b"shared?.render", quest)
+        self.assertIn(b"shared?.render", lab)
 
     def test_a20_playable_text_uses_authored_npc_free_passages(self):
         status, raw, _, _ = self.call("/api/v1/mvp/story")

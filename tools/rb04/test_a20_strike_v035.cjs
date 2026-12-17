@@ -3,7 +3,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8'),load=code=>{const module={exports:{}};new Function('module',code)(module);return module.exports};
-const sources=['a20-timing.js','a20-hit-response.js','a20-quest.js','a20-battle.js','app.js'].map(p=>read('tools/nexus-studio/static/'+p));
+const sources=['a20-timing.js','a20-hit-response.js','a20-combat-presentation.js','a20-quest.js','a20-battle.js','app.js'].map(p=>read('tools/nexus-studio/static/'+p));
 const timing=load(sources[0]),hit=load(sources[1]),manifest=JSON.parse(read('prototype/runemotion-m01/manifest-mvp-a20-v001.json'));
 manifest.action_candidates=JSON.parse(read('prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json'));
 const assets={...manifest.assets,...manifest.action_candidates.assets},images={};
@@ -27,8 +27,10 @@ function run(mode,ms,opts={}){
  const r=receipt(mode,2,opts.damage??18);if(opts.change)opts.change(r);
  let calls=[],idx=0;
  function canvas(id){const ctx=new Proxy({drawImage:(im,...args)=>calls.push({dest:id,id:im?.id,args}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)});return {id,dataset:{},getContext:()=>ctx}}
- const can=canvas('main'),w={NexusA20Timing:timing,RB04HitResponse:hit,addEventListener(){},removeEventListener(){}},ex=mode==='quest'?'window.NexusA20Quest={render,stop};':'window.NexusA20Battle={render,stop};',code=sources[mode==='quest'?2:3];
- new Function('window','performance','matchMedia','localStorage','setTimeout','clearTimeout','setInterval','clearInterval','document',code.replace(ex,ex+'\nwindow.__qa={state,draw};'))(w,{now:()=>1000+ms},()=>({matches:!!opts.reduced}),{getItem:()=>null,setItem:()=>{}},()=>0,()=>{},()=>0,()=>{},{createElement:()=>canvas('buf'+idx++),querySelector:()=>null});
+ const can=canvas('main'),doc={createElement:()=>canvas('buf'+idx++),querySelector:()=>null},w={NexusA20Timing:timing,RB04HitResponse:hit,addEventListener(){},removeEventListener(){}},ex=mode==='quest'?'window.NexusA20Quest={render,stop};':'window.NexusA20Battle={render,stop};';
+ new Function('window','document',sources[2])(w,doc);
+ const code=sources[mode==='quest'?3:4];
+ new Function('window','performance','matchMedia','localStorage','setTimeout','clearTimeout','setInterval','clearInterval','document',code.replace(ex,ex+'\nwindow.__qa={state,draw};'))(w,{now:()=>1000+ms},()=>({matches:!!opts.reduced}),{getItem:()=>null,setItem:()=>{}},()=>0,()=>{},()=>0,()=>{},doc);
  const st=w.__qa.state,ims={...images};if(opts.missing)delete ims.fxStrikeMotion;if(opts.noCamera)delete ims.cameraC;if(opts.badCamera)ims.cameraC={...ims.cameraC,naturalWidth:409};
  Object.assign(st,{manifest,result:r,snapshot:r.snapshot,session:'test',mode:opts.decision?'decision':'result',step:opts.decision?'decision':'result',showResult:!opts.decision,frame:0,epoch:0,resultAt:1000,effectStartedAt:1000,healOffset:opts.heal?1900:0,resultDuration:3360,healDuration:3360,ctx:{isCurrent:()=>true}});
  st.images=mode==='quest'?ims:new Map(Object.entries(ims).map(([k,v])=>[k,{value:v}]));
@@ -44,7 +46,7 @@ for(const mode of ['quest','battle']){
 const library=Object.values(manifest.assets).filter(a=>a.physical_library);
 eq(library.length,13,'13 nonmagical resources');eq(new Set(library.map(a=>a.physical_library.id)).size,13,'distinct IDs');
 for(const a of library){eq(a.frames,a.frame_durations_ms.length,'frame count');eq(a.duration_ms,a.frame_durations_ms.reduce((x,y)=>x+y,0),'timing');eq(a.dimensions,[a.cell[0]*a.grid[0],a.cell[1]*a.grid[1]],'atlas geometry');eq(a.physical_library.peak>=0&&a.physical_library.peak<a.frames,true,'valid preview');eq(/^[a-f0-9]{64}$/.test(a.sha256),true,'SHA');eq(!!a.physical_library.use,true,'context');}
-const app=sources[4],part=app.slice(app.indexOf('  function physicalEffectBook(){'),app.indexOf('  function bindPhysicalEffectBook(){'));const html=new Function('effectsLab','esc',part+'\nreturn physicalEffectBook();')({mvp:manifest},String);
+const app=sources[5],part=app.slice(app.indexOf('  function physicalEffectBook(){'),app.indexOf('  function bindPhysicalEffectBook(){'));const html=new Function('effectsLab','esc',part+'\nreturn physicalEffectBook();')({mvp:manifest},String);
 eq((html.match(/<option value=/g)||[]).length,13,'book exposes all');eq(html.includes('no concede poderes'),true,'library not skill');
 const selection=receipt('quest',2);selection.event.action='ATTACK';
 eq(timing.confirmedSelection(selection,{revision:2},true),true,'fresh selection');
