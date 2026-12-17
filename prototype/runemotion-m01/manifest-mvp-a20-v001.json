@@ -3,6 +3,24 @@
   "source_binding": "design/effects/g01-mvp02-binding-v001.json",
   "namespace": "MVP01",
   "assets": {
+    "hilanderaEntrySuspended": {
+      "path": "design/enemies/rm05-qa/hilandera-s01-joint-retouch-v002.png",
+      "sha256": "f68bd976179b3683d0d9f301fa59453b197b870ce00da1a1a6591e74aba9ef9d",
+      "dimensions": [224, 192],
+      "role": "provisional A20 entrance presentation, artistic acceptance pending"
+    },
+    "hilanderaEntryContact": {
+      "path": "design/enemies/rm05-qa/hilandera-s02-joint-retouch-v002.png",
+      "sha256": "1c3ce13c869d41ef4cd43b79f01e6eb26e23f6e591447d408b5430c7341c2cd6",
+      "dimensions": [224, 192],
+      "role": "provisional A20 entrance presentation, artistic acceptance pending"
+    },
+    "hilanderaEntrySilk": {
+      "path": "design/enemies/rm05-qa/hilandera-silk-s01-layer-v001.png",
+      "sha256": "663c02f2d9bf134fccc63e2a50430eedc93951e787b948125b5bfda2ac7aff38",
+      "dimensions": [410, 502],
+      "role": "provisional A20 entrance presentation, artistic acceptance pending"
+    },
     "cameraC": {
       "path": "design/environments/bosque/camara-hilandera/revision-rm03-v001/camara-c-preview-410x502.png",
       "sha256": "023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd",

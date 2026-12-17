@@ -110,7 +110,7 @@ async function exerciseQuestLifecycle(source) {
   for(const fn of [...timers.values()])fn();
   const drawsOnCurrentTick=draws-beforeDraw;
   assert.match(markup,/data-a20-tap-advance="true"/);
-  assert.doesNotMatch(markup,/data-a20-read-next|Leer siguiente/);
+  assert.match(markup,/data-a20-read-next/);
   assert.ok(deviceHandler,"Game surface tap handler missing");
   deviceHandler({target:{closest:()=>null}});
   const afterPage=[...timers.keys()];
@@ -337,8 +337,8 @@ test("A20 reading pages retain scene composition until actual choices are displa
   const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
   for(const width of [360,390,442,1366]){
     assert.deepEqual(probeStoryReadMode(source,width),[
-      {mode:"read",read:true,button:false,choice:false,sameSnapshot:true},
-      {mode:"read",read:true,button:false,choice:false,sameSnapshot:true},
+      {mode:"read",read:true,button:true,choice:false,sameSnapshot:true},
+      {mode:"read",read:true,button:true,choice:false,sameSnapshot:true},
       {mode:"decision",read:false,button:false,choice:true,sameSnapshot:true}
     ],"viewport "+width);
   }
