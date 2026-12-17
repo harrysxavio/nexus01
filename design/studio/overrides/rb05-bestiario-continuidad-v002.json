@@ -3785,6 +3785,158 @@
       "notes": [
         "RB08 owns source candidate. No editing, duplicate or approval."
       ]
+    },
+    {
+      "record_id": "RB05-089:reveal:v001",
+      "resource_id": "RB05-089",
+      "discipline": "RB05",
+      "category": "creature",
+      "title": "Quebravientos — revelación cinematográfica candidata A22.S03",
+      "revision": "reveal-v001",
+      "classification": "confirmed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "art",
+        "evidence": [
+          {
+            "kind": "repo_document",
+            "locator": "docs/RB05_QUEBRAVIENTOS_Y_GATE_LATERAL_V003.md"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "reveal-master",
+          "role": "master",
+          "store": "drive",
+          "path": "design/enemies/quebravientos-reveal-v001-master.png",
+          "sha256": "962360f3500704c5bc14359f422930f283d5b164c326bf40afdfd63b9a93d637",
+          "bytes": 3157806,
+          "dimensions": [
+            1133,
+            1388
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "design/enemies/quebravientos-turnaround-360.png"
+          ]
+        },
+        {
+          "artifact_id": "reveal-watch",
+          "role": "preview",
+          "store": "drive",
+          "path": "design/enemies/quebravientos-reveal-v001-watch-410x502.png",
+          "sha256": "e6b35c2037d6c265257ca0d2bccfd4ad73e12d5875364f959f408552f76d97bb",
+          "bytes": 451450,
+          "dimensions": [
+            410,
+            502
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master"
+          ]
+        },
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/enemies/quebravientos-reveal-v001-comparativa.png",
+          "sha256": "74a6eb4743c181ba64e4154f0eaa69f5550e27001334e9ae2f4ee019830bceda",
+          "bytes": 530935,
+          "dimensions": [
+            900,
+            552
+          ],
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "derived_from": [
+            "reveal-master",
+            "design/enemies/quebravientos-turnaround-360.png"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB05-089",
+          "revision": null,
+          "relation": "Exact owner-approved turnaround according to RB05 inventory; SHA 57d803a6bbe6c6d5351e9a53713a76b54951a6af735a7b630188c1ff284a85bd"
+        }
+      ],
+      "references": [
+        {
+          "kind": "repo_document",
+          "locator": "docs/RB05_QUEBRAVIENTOS_Y_GATE_LATERAL_V003.md"
+        },
+        {
+          "kind": "repo_document",
+          "locator": "docs/adventures/RB03/RB-A22-caceria-quebravientos.md",
+          "section": "A22.S03"
+        },
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/280"
+        }
+      ],
+      "acceptance_criteria": [
+        "Review identity against approved turnaround: four-legged wingless silhouette, irregular paired horns, oxidized plates, red mane, tail and muzzle. Verify possible additional horn-like silhouette, oversized beak/claws and shoulder plates before owner review.",
+        "A22.S03 emergence among pillars/dust, no executed charge, magic, flight, new canon or pre-reveal. Native 410x502 legibility."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "3/3 PNG re-downloaded from Drive; exact SHA256, bytes and decoded dimensions. Native export crop Lanczos, master unchanged.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_QUEBRAVIENTOS_Y_GATE_LATERAL_V003.md"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Reference traits recognizable, cinematic perspective changes horn curvature/possible additional contour, muzzle, forelimb proportions, copper saturation and plates. Requires independent specialist review; not a replacement reference.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_QUEBRAVIENTOS_Y_GATE_LATERAL_V003.md"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Native static composition inspected. No owner review, gameplay or hardware test.",
+          "evidence": [
+            {
+              "kind": "repo_document",
+              "locator": "docs/RB05_QUEBRAVIENTOS_Y_GATE_LATERAL_V003.md"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Independent visual identity and exact art approval pending; RB11 receive files via authorized transport, no runtime."
+      },
+      "notes": [
+        "Original cinematic candidate, not a resized source sprite. No new attack, lore, map or pre-reveal. Source turnaround unchanged."
+      ]
     }
   ]
 }
