@@ -972,24 +972,7 @@ class StudioApplication:
             return None
         return path, Path(asset["path"]).suffix.lower()
 
-    def mvp_manifest(self) -> dict[str, Any]:
-        manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
-        if manifest.get("schema") != "rb11-mvp-a20-sprite-lock-v001":
-            raise RuntimeError("MVP asset manifest schema is invalid")
-        for key, asset in manifest["assets"].items():
-            target = self.mvp_source_path(asset)
-            if target is None:
-                asset["available"] = False
-                continue
-            valid_image = self.verify_png(target, asset.get("dimensions"))
-            if not valid_image:
-                asset["available"] = False
-                continue
-            asset["available"] = True
-            asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
-        for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
-            manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
-        pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})
+    def resolve_pre_reveal_gate(self, pre_reveal: dict[str, Any]) -> None:
         # The approved illustration is the master; the pinned Watch export is
         # a mechanically reproduced derivative, not a separately approved artwork.
         # Match both identities and never inherit approval from another revision.
@@ -1026,7 +1009,28 @@ class StudioApplication:
         pre_reveal["presentation_gate"] = (
             "eligible" if approved else "watch_export_missing_or_invalid" if not pre_reveal.get("available")
             else "master_receipt_missing" if master is None and not direct_export_approval
+            else "visual_lock_not_passed" if pre_reveal.get("visual_lock") != "PASS"
             else "exact_owner_decision_missing_or_superseded")
+
+    def mvp_manifest(self) -> dict[str, Any]:
+        manifest = json.loads(self.mvp_manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "rb11-mvp-a20-sprite-lock-v001":
+            raise RuntimeError("MVP asset manifest schema is invalid")
+        for key, asset in manifest["assets"].items():
+            target = self.mvp_source_path(asset)
+            if target is None:
+                asset["available"] = False
+                continue
+            valid_image = self.verify_png(target, asset.get("dimensions"))
+            if not valid_image:
+                asset["available"] = False
+                continue
+            asset["available"] = True
+            asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
+            manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})
+        self.resolve_pre_reveal_gate(pre_reveal)
         action_manifest = json.loads(self.mvp_action_manifest_path.read_text(encoding="utf-8"))
         if action_manifest.get("schema") != "rb11-mvp-a20-action-candidates-v001":
             raise RuntimeError("MVP action candidate manifest schema is invalid")
