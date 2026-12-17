@@ -1983,7 +1983,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if not item:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
             return
-        if item.get("source") in {"github", "drive", "package"}:
+        if item.get("source") in {"github", "drive", "local", "package"}:
             self.serve_catalog_resource(item, parts[4:])
             return
         package = self.app.package_dir.resolve()
