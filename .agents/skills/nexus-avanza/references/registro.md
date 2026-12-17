@@ -32,3 +32,7 @@ Validación local v1 · PASS de formato en las cuatro skills con quick_validate.
 ### Incremento 2026-12-13
 
 Quinta skill local [rune-boy-studio-playtest](../../rune-boy-studio-playtest/SKILL.md). Implementación propia RB11. Reutiliza las entradas Game Studio MIT del registro y conceptos de claves y superposición descritos en el manual Krita 5.3 sin redistribuir materiales ni instalar binarios externos. Ejecución con Python, Pillow, Chromium y Playwright existentes. Casos reales de Maela, Tovan, G01 y ambas ramas de A01. Los clientes sin terminal pueden seguir las recetas por GitHub. No confundir acceso al repositorio con acceso al espejo o a una sesión de Studio.
+
+### Incremento 2026-12-17
+
+Sexta skill de proyecto: [rune-boy-pixelfx](../../rune-boy-pixelfx/SKILL.md), adaptador propio para PixelFX MIT fijado a `5294518ce7c72e48b6100a744596e0acf57f2826`. Autoría offline, no motor ni dependencia runtime. Instalación y prueba en servidor pendientes de RB11; no se ha ejecutado código upstream. Usar únicamente para correcciones #346, conservar Visual Lock y decisiones exactas.
