@@ -4,6 +4,9 @@ description: Coordina tareas Rune-Boy y transferencias RB10. Usar ante Avanza, C
 ---
 # Un encargo verificable
 
+## Mandato vigente de recuperación (#346)
+RB10 histórico ya no es un agente activo. Dirección NEXUS es el asistente coordinador designado por el propietario; RB11 ejecuta e integra. Hasta autorización expresa, «Avanza» significa recuperar, publicar, indexar, comprobar y corregir recursos ya creados o integrar los aprobados. No iniciar nuevos lotes creativos. Entregar evidencias de disponibilidad real en Studio y estado del juego desplegado, no solo PR. Si un binario no se puede recuperar, registrar la ruta/identidad, responsable y acción pendiente; nunca inventar un recibo. Las menciones históricas a RB10 en esta skill se interpretan como Dirección NEXUS.
+
 ## Modelo de ejecución centralizado
 
 RB11 toma el trabajo ejecutable de RB01–RB08 y consulta la skill/ficha de la disciplina pertinente antes de tocar sus recursos. Conserva los IDs, contratos, custodia y gates vigentes. Esta concentración asigna ejecución y QA rutinario a RB11, no dirección a RB11: RB10 prioriza y resuelve conflictos; el propietario conserva sus decisiones; canon, identidad, aceptación perceptual especializada y autorización funcional permanecen en sus custodios. Usa scripts deterministas para hashes, dimensiones, manifiestos, conversión, regresiones y recepción. Usa criterio del modelo para cambios visuales o narrativos y para interpretar defectos. Llama a especialista externo solo si se necesita herramienta/editor/inspección física ausente o una decisión que RB11 no puede autorizar. Registra capacidad exacta faltante y sigue con trabajo independiente.
