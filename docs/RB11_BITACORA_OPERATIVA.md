@@ -2,15 +2,13 @@
 
 ## Estado vigente — 2026-12-17
 
-- Rama de trabajo: `feature/rb11-a20-combat-cue-rendering`.
-- Base de trabajo: `36df42bdbbd85283cb709e4128eda5b67a6888e6` (main actualizado tras #349).
-- Código base del checkout servido: `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1`; overlay A20 desplegado desde PR #352 (cambio runtime `012bbfd5b45083e0bfb2898da9a21fa03492b861`), build `9e9899c555afb2436fa378fb80f7e215692ce8f5b464ae584bef0f6fe13ad35d`.
-- Main recibido por el sincronizador: `36df42bdbbd85283cb709e4128eda5b67a6888e6`.
-- Drive: lectura `drive.readonly`; inventario completado sin reautenticación. 1.164 rutas remotas verificadas por tamaño y MD5; SHA-256 local comparado con catálogo en las 1.164, sin faltantes ni divergencias. Sincronización copió 103 archivos en la ejecución inicial y 0 en la verificación incremental final.
-- Catálogo Studio: 1.843 registros (671 GitHub, 1.164 Drive, 1 archivo local conservado y 7 entradas de paquete); 991 imágenes con dimensiones y GIF con conteo de cuadros. La fuente local no listada es una referencia de composición aprobada por el propietario, no arte de juego.
-- Build privada: activa; Studio y Ovis responden correctamente. A20 abre desde Studio y muestra escena real del bosque con Tovan.
-- Sincronización: `complete`, 0 discrepancias y 0 transferencias parciales detectadas. Se conservaron originales, duplicados, históricos y divergencias locales; no se borraron ni sobrescribieron recursos.
-- Aprobación: la referencia de diálogo de Issue #176 se muestra como aprobada únicamente para composición. No se transfirió esa aprobación a arte o recurso de runtime.
+- Rama de trabajo: `feature/rb11-shared-combat-presentation`, commit `f39244ae36c83273fbd5a77b08dd6784be01df73`, PR #355 abierto sobre PR #352; no se fusionaron PR automáticamente.
+- Build privada verificada: `8d5d81fa1bfd580b80939666c0426682291137478b9c64338ec37a729b78d7cc`. El checkout servido conserva base `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1` y overlay de los cambios A20; el handler local del servidor requirió habilitar la ruta estática del renderer compartido. Se preservó respaldo privado antes del despliegue.
+- Studio y Ovis: HTTP 200 tras reiniciar únicamente `nexus-studio.service`. Chromium headless confirmó el módulo compartido, combate y canvas 410×502 sin errores de consola.
+- A20 en build servida: una partida aislada persistió desde bosque por galería/revelación, cinco fases de combate con G01, rescate, retorno y epílogo. G01 consumió una unidad de reserva (3→2); sesión de laboratorio independiente también resolvió una acción.
+- PixelFX evaluado fuera del runtime, en checkout privado fijado a `5294518ce7c72e48b6100a744596e0acf57f2826`; licencia MIT. Node 24.18 renderizó un spritesheet RGBA transparente de 60 cuadros y metadatos a 30 FPS sin instalar dependencias ni importar arte genérico al juego.
+- Drive permanece de solo lectura. Último inventario previamente verificado: 1.164 rutas y catálogo de 1.843 registros, sin nuevas transferencias en esta intervención.
+- Bloqueo: el descenso de Hilandera por hilo sigue sin recurso aprobado/material que supere los gates de RB05/RB08/RB07 (#251). No se fabricó con K0. El cierre integral visual de A20 permanece parcial hasta recibir ese recurso.
 
 ## Historial
 
@@ -47,3 +45,18 @@
 - **Bloqueos/pendientes:** combinar #351 con la reconciliación de origen de #349 antes de aplicar su builder; determinar en Cloud Console si OAuth está en modo Testing (sin reautenticar); completar una partida E2E por navegador móvil. PR #349 y #350 están listos para revisión; no se fusionaron automáticamente.
 - **Próximas acciones:** revisar el delta de #351; actualizar el catálogo solo tras confirmar estados exactos; publicar recibos y accesos de recursos nuevos en Studio; dejar el despliegue de cada código posterior condicionado a PR fusionado o autorización explícita.
 - **Comunicación:** resultado publicado en Issue #346, comentario `7795331030`; no se incluyeron credenciales ni rutas personales.
+
+
+### 2026-12-17 — Renderer común de combate, PixelFX y verificación de A20 servida
+
+- **Trabajo:** validar PR #350–#353 y añadir presentación compartida de combate A20/laboratorio. Inicio sobre corrección RM09 del PR #352 (`5902533a5c96a0132a2ff3b60fe154cc01ea3788`); rama `feature/rb11-shared-combat-presentation`, commit `f39244ae36c83273fbd5a77b08dd6784be01df73`, PR #355 abierto y basado en #352. PR #350–#353 permanecen abiertos para revisión; no se fusionaron.
+- **Validación de PR:** #350: 4 pruebas de recuperación de sincronización PASS. #351: 45 pruebas enfocadas de catálogo/revisión PASS; 1 recurso privado opcional omitido. Las pruebas dimensionales que requieren Pillow quedaron NOT_VERIFIED porque Pillow no está disponible y no se instaló una dependencia extra. #352: 19 pruebas JS de cues y 14 pruebas A20/RM09 PASS. #353: contrato A20 leído; skill no se considera auto-descubierta mientras su PR siga abierto.
+- **Implementación:** nuevo `tools/nexus-studio/static/a20-combat-presentation.js` centraliza resolución de cues RM09, cuerpo/recuperación, secuencias de Hilandera, profundidad y capas G01, reacción, amenaza y HUD. A20 y el laboratorio usan el mismo componente visual, manteniendo stores/sesiones RM09 aisladas. Sin cambios de reglas, costos, daño, autonomía o persistencia.
+- **Defecto de despliegue hallado y corregido:** la primera revisión de Chromium encontró 404 del nuevo JS porque el allowlist de rutas estáticas del checkout servido no lo incluía. Se habilitó únicamente esa ruta, se validó `py_compile` y se reinició `nexus-studio.service`; Studio y Ovis respondieron 200. La build servida es `8d5d81fa1bfd580b80939666c0426682291137478b9c64338ec37a729b78d7cc`.
+- **A20 real en Chromium móvil 390×844 / canvas 410×502:** inicio persistido; bosque → galería → cámara/revelación; cinco pulsos consecutivos; G01 confirmado y reserva 3→2; rescate de Fen, retorno y epílogo persistidos en revisión 15. Se guardaron capturas reales de bosque, galería, cámara, cinco fases y epílogo en el paquete privado de evidencia. No se declaró aprobado el descenso de Hilandera.
+- **Laboratorio real:** acceso desde Inicio; canvas 410×502, mismo `NexusA20CombatPresentation`, sesión RM09 propia. Se eligió y confirmó una acción; llegó al estado persistido `result`. Sin errores JS/consola en esta prueba.
+- **Pruebas repetidas:** 60 pruebas Python (1 omitida opcional); `node --test tests/nexus_studio/a20_action_timing.test.cjs` (19 PASS); `node tools/rb04/test_a20_strike_v035.cjs` (499 checks); `py_compile`, `node --check` y `git diff --check` PASS.
+- **PixelFX:** inspeccionado licencia, scripts y dependencias antes de ejecutar. Checkout privado exacto `5294518ce7c72e48b6100a744596e0acf57f2826`, licencia MIT, Node v24.18. Render local de prueba produjo spritesheet 720×720 RGBA, 60 cuadros, alfa transparente/sem transparente y metadatos 30 FPS. No se instalaron dependencias ni se integró material genérico.
+- **FXP04:** 6/6 hashes del recurso existente coinciden y 6/6 gates geométricos legacy pasan. No se regeneró: el defecto reportado es compatibilidad temporal/oclusión con el clip corporal (480 ms frente a extensión candidata de 140 ms), sin ancla de puño/capa autorizada para remapeo. El recurso no se habilitó por esta prueba.
+- **Estados:** #350/#351/#352/#353/#355 listos para revisión según corresponda; despliegue probado parcialmente en Studio. A20 está funcional en el tramo recorrido, pero la experiencia total queda **NOT_VERIFIED** hasta validar en navegador otros desenlaces/G02 y resolver el descenso S01/S02 con recurso autorizado. No se alteraron decisiones reales de aprobación.
+- **Bloqueo y responsable:** descenso por hilo, Issue #251; RB05/RB08 producen/revisan movimiento y RB07 revisa composición. Mantener S01/S02 sin animación inventada hasta que el material pase Visual Lock; continuar independientemente el resto.
