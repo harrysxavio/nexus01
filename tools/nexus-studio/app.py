@@ -658,6 +658,24 @@ class StudioApplication:
         candidate = (root / rel).resolve()
         return candidate if candidate.is_relative_to(root) and candidate.is_file() else None
 
+    @staticmethod
+    def exact_resource_bytes(path: Path, asset: dict[str, Any]) -> bool:
+        """Verify the catalogue receipt against the current file, not just its path."""
+        expected = asset.get("sha256")
+        if not isinstance(expected, str) or not HEX_RE.fullmatch(expected):
+            return False
+        try:
+            digest = hashlib.sha256()
+            count = 0
+            with path.open("rb") as stream:
+                while block := stream.read(1024 * 1024):
+                    digest.update(block)
+                    count += len(block)
+            size = asset.get("size_bytes", asset.get("bytes"))
+            return digest.hexdigest() == expected and (size is None or count == size)
+        except OSError:
+            return False
+
     def thumbnail_path(self, asset: dict[str, Any]) -> Path | None:
         thumb = asset.get("thumbnail")
         if not isinstance(thumb, str) or not re.fullmatch(r"[0-9a-f]{64}\.png", thumb):
@@ -1979,7 +1997,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(size))
-        self.send_header("Cache-Control", "private, max-age=300" if not attachment else "private, no-store")
+        # These catalogue URLs may retain their stable path across revisions.
+        self.send_header("Cache-Control", "private, no-cache" if not attachment else "private, no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
         self.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
@@ -2018,6 +2037,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         source = self.app.resource_path(item)
         if source is None:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Origen no disponible."})
+            return
+        if not self.app.exact_resource_bytes(source, item):
+            self.send_json(HTTPStatus.CONFLICT, {"error": "El archivo actual no coincide con el catálogo. Actualiza la sincronización antes de revisarlo."})
             return
         if action == "content":
             if source.suffix.lower() not in TEXT_MIME or source.stat().st_size > 1024 * 1024:
@@ -2064,6 +2086,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             count = min(int(item.get("frame_count") or 0), 120)
             if count <= 0 or frame > count:
                 return None
+            if not self.app.exact_resource_bytes(source, item):
+                return None
             temp_dir = cache / ".frames-tmp"
             temp_dir.mkdir(mode=0o700, exist_ok=True)
             for attempt in range(2):
@@ -2079,6 +2103,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     outputs = [temp_dir / f"frame-{n:03d}.png" for n in range(1, count + 1)]
                     if not all(output.is_file() and output.stat().st_size > 0 for output in outputs):
                         raise OSError("incomplete extracted frame set")
+                    # A sync might have replaced the source during extraction.
+                    if not self.app.exact_resource_bytes(source, item):
+                        raise OSError("animation source changed during extraction")
                     for output in outputs:
                         os.chmod(output, 0o600)
                         output.replace(cache / output.name)
@@ -2488,6 +2515,11 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 or data.get("artifact_revision") != asset.get("version")):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Confirma la decisión para el ID, revisión y SHA-256 exactos del recurso."})
             return
+        if asset.get("source") in {"github", "drive", "package"}:
+            target = self.app.resource_path(asset)
+            if target is None or not self.app.exact_resource_bytes(target, asset):
+                self.send_json(HTTPStatus.CONFLICT, {"error": "No se puede confirmar una decisión: el archivo actual no coincide con su SHA-256 registrado."})
+                return
         previous_id = data.get("prior_decision_id")
         if previous_id is not None:
             with self.app.connect() as conn:
