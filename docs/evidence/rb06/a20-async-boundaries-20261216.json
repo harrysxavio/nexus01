@@ -1,0 +1,103 @@
+{
+  "base": "f3a04e18582af7a85ba3a2c32117f33424db88c2",
+  "deployed": "3ddc26a38c2067743441803f41cb02d77f2d5cce",
+  "build": "da1684e459ad2a9c72f46bf5f889045babc3b24e7e40999b0a2f7ce5d884c607",
+  "checker_blob": "8b1c0b5109a1f867e575c68806bedbd368bce3ee",
+  "method": "Exact adapter JS loaded from pinned GitHub source into V8; replace only UI paint/render and quest load with a recording no-op for the fixture. Deferred promises and localStorage fixture, actual start/resume/submit/render/stop functions. Not Chromium or real network/database. Candidate uses anchored replacements and can stage complete JS files outside checkout; filesystem CLI staging not run in this environment.",
+  "results": {
+    "quest": {
+      "source_blob": "2de41c35aa5c035cf6358cabfbf72b9312d65742",
+      "before": {
+        "stop_releases_busy": false,
+        "late_submit_no_render": false,
+        "late_submit_no_state_change": false,
+        "wrong_session_rejected": false,
+        "wrong_action_rejected": false,
+        "wrong_receipt_revision_rejected": false,
+        "valid_commit_accepted": true,
+        "old_finally_preserves_new_busy": false,
+        "late_resume_no_state_change": false,
+        "late_start_keeps_previous_saved_session": false,
+        "ineligible_no_post": true,
+        "late_failure_no_render": false,
+        "resume_wrong_session_rejected": false,
+        "reentry_reads_current_revision": true,
+        "late_render_cannot_mutate": false,
+        "stop_restores_saved_before_discarding_preview": false
+      },
+      "after": {
+        "stop_releases_busy": true,
+        "late_submit_no_render": true,
+        "late_submit_no_state_change": true,
+        "wrong_session_rejected": true,
+        "wrong_action_rejected": true,
+        "wrong_receipt_revision_rejected": true,
+        "valid_commit_accepted": true,
+        "old_finally_preserves_new_busy": true,
+        "late_resume_no_state_change": true,
+        "late_start_keeps_previous_saved_session": true,
+        "ineligible_no_post": true,
+        "late_failure_no_render": true,
+        "resume_wrong_session_rejected": true,
+        "reentry_reads_current_revision": true,
+        "late_render_cannot_mutate": true,
+        "stop_restores_saved_before_discarding_preview": true
+      }
+    },
+    "battle": {
+      "source_blob": "e99dd41a9292e8729941e396b9f9134cdac9180d",
+      "before": {
+        "stop_releases_busy": false,
+        "late_submit_no_render": false,
+        "late_submit_no_state_change": false,
+        "wrong_session_rejected": false,
+        "wrong_action_rejected": false,
+        "wrong_receipt_revision_rejected": false,
+        "valid_commit_accepted": true,
+        "old_finally_preserves_new_busy": false,
+        "late_resume_no_state_change": false,
+        "late_start_keeps_previous_saved_session": false,
+        "ineligible_no_post": false,
+        "late_failure_no_render": false,
+        "resume_wrong_session_rejected": false,
+        "reentry_reads_current_revision": false,
+        "late_render_cannot_mutate": true
+      },
+      "after": {
+        "stop_releases_busy": true,
+        "late_submit_no_render": true,
+        "late_submit_no_state_change": true,
+        "wrong_session_rejected": true,
+        "wrong_action_rejected": true,
+        "wrong_receipt_revision_rejected": true,
+        "valid_commit_accepted": true,
+        "old_finally_preserves_new_busy": true,
+        "late_resume_no_state_change": true,
+        "late_start_keeps_previous_saved_session": true,
+        "ineligible_no_post": true,
+        "late_failure_no_render": true,
+        "resume_wrong_session_rejected": true,
+        "reentry_reads_current_revision": true,
+        "late_render_cannot_mutate": true
+      }
+    }
+  },
+  "inspector_rebase": {
+    "pr": 337,
+    "anchors_pass": 28,
+    "output_files": 9,
+    "async_checks_pass": 14,
+    "engine_unchanged": true,
+    "app_blob": "c9f7d02a7233ef86b375b85a429d4935b93dfc21",
+    "note": "Generator and async view checker rerun on actual main; no claim deployed or full HTTP integrated."
+  },
+  "total": 31,
+  "baseline_pass": 5,
+  "candidate_pass": 31,
+  "integration": [
+    "Run checker without flag then --preview-fix. --stage <empty-directory-outside-checkout> produces both complete adapters plus SHA256 manifest only if all checks pass.",
+    "RB11 review staging against current runtime, preserve #333/#336/#341 and no direct main write; rerun existing browser/Node suites, verify navigation during delayed HTTP, session restart, overlay, re-entry and lost response using isolated actual RM09.",
+    "Discard stale UI responses, not committed actions. A new server session created before navigation can remain in registry; do not delete it or assume cancellation. Confirm persisted state on re-entry. Session ownership/access unchanged.",
+    "Keep #337 integration independent (its app/bridge/engine files do not overlap these adapters); run full acceptance as already prepared."
+  ]
+}
