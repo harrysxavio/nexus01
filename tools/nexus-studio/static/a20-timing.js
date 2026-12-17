@@ -29,7 +29,11 @@
   }
   function battlePresentationDuration(result, manifest, supportOffset=null) {
     if (!presentsTransientBattle(result) && !freshCombat(result)) return 0;
-    const event=result.event, battle=event.battle_event||event, cues=battle.body_cues||[], effects=battle.effect_cues||[];
+    const event=result.event, battle=event.battle_event||event;
+    // Older and current RM09 receipts can place presentation cues at either level.
+    // Merge them so a persisted top-level effect cannot be omitted from playback.
+    const cues=[...new Set([...(event.body_cues||[]),...(battle.body_cues||[])])];
+    const effects=[...new Set([...(event.effect_cues||[]),...(battle.effect_cues||[])])];
     const durations=[];
     const action=battle.raider_action;
     const actionMeta=action==="strike"?manifest?.assets?.tovanBattleAttack:manifest?.action_candidates?.actions?.[action];
@@ -60,6 +64,8 @@
   // Require a fresh committed result and the exact authored pose actually available.
   function impactPhase(result, actor, clip, elapsed, poseAvailable, reduced=false) {
     const e=result?.event, b=e?.battle_event||e;
+    const bodyCues=[...new Set([...(e?.body_cues||[]),...(b?.body_cues||[])])];
+    const effectCues=[...new Set([...(e?.effect_cues||[]),...(b?.effect_cues||[])])];
     if (reduced || !poseAvailable || result?.status!=="ok" ||
         !result?.trace?.includes("commit_ok") || !result?.trace?.includes("readback_ok") ||
         e?.persisted!==true || e?.storage_receipt_valid!==true || e?.campaign_write!==false ||
@@ -69,10 +75,10 @@
     if (!strike && !enemy) return false;
     // A counter has no dedicated authorized pose in this manifest. Keep the saved result,
     // but do not show a strike flash over a guard or idle body.
-    if (strike && (b.raider_action!=="strike" || !b.body_cues?.includes("TOVAN_ATTACK") ||
-        !b.effect_cues?.includes("VFX_STRIKE") || !(b.damage_to_hilandera>0))) return false;
-    if (enemy && (!b.enemy_attack || !b.body_cues?.includes("HILANDERA_ATTACK") ||
-        !b.effect_cues?.includes("VFX_ENEMY_STRIKE") || !(b.damage_to_tovan>0))) return false;
+    if (strike && (b.raider_action!=="strike" || !bodyCues.includes("TOVAN_ATTACK") ||
+        !effectCues.includes("VFX_STRIKE") || !(b.damage_to_hilandera>0))) return false;
+    if (enemy && (!b.enemy_attack || !bodyCues.includes("HILANDERA_ATTACK") ||
+        !effectCues.includes("VFX_ENEMY_STRIKE") || !(b.damage_to_tovan>0))) return false;
     const expected=strike?[0,1,2]:[0,1,2,1,0], peak=strike?1:2;
     if (!Array.isArray(clip?.sequence) || clip.sequence.length!==expected.length ||
         clip.sequence.some((v,i)=>v!==expected[i]) ||
@@ -93,12 +99,13 @@
   const HEAL_TIMES=[70,80,80,90,90,100,100,110,110,120,150,150,110,110,100,100,100,130];
   function confirmedGuide(result,action){
     const e=result?.event,b=e?.battle_event||e;
+    const effectCues=[...new Set([...(e?.effect_cues||[]),...(b?.effect_cues||[])])];
     if(result?.status!=="ok"||!result?.trace?.includes("commit_ok")||!result?.trace?.includes("readback_ok")||
       e?.persisted!==true||e?.storage_receipt_valid!==true||e?.campaign_write!==false||
       !Number.isInteger(e?.revision)||e.revision!==result?.snapshot?.revision||b?.guide_intervention!==action||
-      !Array.isArray(b.effect_cues))return false;
-    if(action==="G01")return b.barrier_applied===true&&b.cost_applied===1&&b.effect_cues.includes("VFX_G01")&&!b.effect_cues.includes("VFX_HEAL");
-    if(action==="HEAL")return Number.isFinite(b.healing_applied)&&b.healing_applied>0&&b.healing_applied<=15&&b.cost_applied===2&&b.effect_cues.includes("VFX_HEAL")&&!b.effect_cues.includes("VFX_G01");
+      effectCues.length===0)return false;
+    if(action==="G01")return b.barrier_applied===true&&b.cost_applied===1&&effectCues.includes("VFX_G01")&&!effectCues.includes("VFX_HEAL");
+    if(action==="HEAL")return Number.isFinite(b.healing_applied)&&b.healing_applied>0&&b.healing_applied<=15&&b.cost_applied===2&&effectCues.includes("VFX_HEAL")&&!effectCues.includes("VFX_G01");
     return false;
   }
   function healOffset(result,manifest,getImage,reduced=false){
@@ -207,7 +214,11 @@
     const e=result?.event,s=result?.snapshot;
     return animate===true&&!reduced&&result?.status==="ok"&&result?.trace?.includes("commit_ok")&&result?.trace?.includes("readback_ok")&&e?.persisted===true&&e?.storage_receipt_valid===true&&e?.campaign_write===false&&Number.isInteger(before?.revision)&&Number.isInteger(s?.revision)&&s.revision===before.revision+1&&e.revision===s.revision&&typeof e.action==="string"||false;
   }
-  const api = { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel, combatResultSummary, confirmedSelection };
+  function combatIdleKey(manifest,image,eligible){
+    const a=manifest?.assets?.tovanIdleV014;
+    return eligible===true&&a?.available===true&&a?.owner_perceptual_approved===true&&a.sha256==="c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043"&&a.path==="design/characters/ursak/bambu/tovan/sprites/idle-v014.png"&&a.context_approval?.decision_id===33&&a.context_approval?.sha256==="3e63164c945ee2f1bcbb056aa762cfd99ca17818b1540856129e4da15e3b390c"&&JSON.stringify(a.dimensions)==="[768,112]"&&JSON.stringify(a.cell)==="[96,112]"&&JSON.stringify(a.pivot)==="[48,108]"&&a.scale===2&&JSON.stringify(a.sequence)==="[0,1,2,3,4,5,6,7]"&&JSON.stringify(a.frame_durations_ms)==="[240,240,240,240,240,240,240,240]"&&a.cycle_ms===1920&&image?.complete===true&&image.naturalWidth===768&&image.naturalHeight===112?"tovanIdleV014":"tovanT01";
+  }
+  const api = { combatIdleKey, frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame, impactPhase, confirmedGuide, healOffset, healFrame, paintHealReference, healBuffers, threatFrame, paintThreatMarker, freshCombat, guideCost, guideActionLabel, combatResultSummary, confirmedSelection };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.NexusA20Timing = api;
 })();

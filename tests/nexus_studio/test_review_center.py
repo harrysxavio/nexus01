@@ -13,8 +13,8 @@ from unittest.mock import patch
 from pathlib import Path
 
 from .test_portal import OWNER, write_fixture_package
-from app import LimitedThreadingHTTPServer, StudioApplication
-from review_center import _make_delivery, _review_artifact, _suggest_general_owner, _visual_lock
+from app import LimitedThreadingHTTPServer, StudioApplication, StudioRequestHandler
+from review_center import _make_delivery, _review_artifact, _suggest_general_owner, _visual_lock, review_center_data
 
 
 class ReviewCenterTests(unittest.TestCase):
@@ -59,6 +59,11 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertIn("deliveries", data)
         counts = data["counts"]
         self.assertEqual(counts["deliveries"], counts["deliveries_available"] + counts["deliveries_pending_receipt"])
+        self.assertEqual(counts["deliveries"], counts["deliveries_complete_receipt"] + counts["deliveries_incomplete_receipt"])
+        self.assertEqual(counts["delivery_artifacts_total"],
+                         counts["delivery_artifacts_available"] + counts["delivery_artifacts_missing"])
+        self.assertEqual(counts["deliveries_available"], counts["deliveries_complete_receipt"])
+        self.assertEqual(counts["deliveries_pending_receipt"], counts["deliveries_incomplete_receipt"])
         self.assertIn("deliveries_exact_duplicates_suppressed", counts)
         self.assertIn("history", data)
         status, raw, _, _ = self.call("/api/v1/corrections", method="POST", body={
@@ -71,6 +76,21 @@ class ReviewCenterTests(unittest.TestCase):
 
     def test_visual_lock_uses_specialist_identity_gate_not_owner_perceptual_review(self):
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"perceptual": {"state": "pass"}}}), "NOT_VERIFIED")
+
+    def test_receipt_counts_separate_preview_from_complete_delivery(self):
+        rows = [
+            {"eligible_for_owner_decision": False, "artifacts": [{"available": True}, {"available": True}],
+             "visible_artifacts": [{"available": True}], "exact_duplicate_records_suppressed": 0},
+            {"eligible_for_owner_decision": False, "artifacts": [{"available": True}, {"available": False}],
+             "visible_artifacts": [{"available": True}], "exact_duplicate_records_suppressed": 0},
+        ]
+        with patch("review_center.delivery_updates", return_value=rows):
+            counts = review_center_data(self.app)["counts"]
+        self.assertEqual(counts["deliveries_with_preview"], 2)
+        self.assertEqual(counts["deliveries_complete_receipt"], 1)
+        self.assertEqual(counts["deliveries_incomplete_receipt"], 1)
+        self.assertEqual((counts["delivery_artifacts_total"], counts["delivery_artifacts_available"],
+                          counts["delivery_artifacts_missing"]), (4, 3, 1))
 
     def test_general_observations_route_by_defect_not_generic_gameplay_category(self):
         samples = [
@@ -243,6 +263,96 @@ class ReviewCenterTests(unittest.TestCase):
             states = [r[0] for r in conn.execute("SELECT state FROM correction_status_events WHERE correction_id=? ORDER BY id", (correction_id,))]
         self.assertEqual(states, ["assigned", "in_progress", "ready_for_review", "closed_by_approval"])
 
+
+
+    def test_approval_rejection_reapproval_is_not_a_historical_duplicate(self):
+        asset = self.assets[0]
+        body = {"asset_id": asset["id"], "artifact_revision": asset["version"],
+                "artifact_sha256": asset["sha256"], "scope": "art",
+                "justification": "Decisión de prueba.", "evidence_reference": "fixture",
+                "confirmed": True}
+        for decision in ("approved", "rejected", "approved"):
+            status, raw, _, _ = self.call("/api/v1/decisions", method="POST",
+                                           body={**body, "decision": decision})
+            self.assertEqual(status, 201, raw)
+        status, raw, _, _ = self.call("/api/v1/decisions", method="POST",
+                                       body={**body, "decision": "approved"})
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(raw)["duplicate"])
+        with self.app.connect() as conn:
+            rows = conn.execute("SELECT id,decision,prior_decision_id FROM review_decisions WHERE asset_id=? ORDER BY id",
+                                (asset["id"],)).fetchall()
+        self.assertEqual([r["decision"] for r in rows], ["approved", "rejected", "approved"])
+        self.assertEqual(rows[2]["prior_decision_id"], rows[1]["id"])
+        self.assertEqual(rows[1]["prior_decision_id"], rows[0]["id"])
+
+    def test_reapproval_closes_new_ready_correction_on_same_exact_bytes(self):
+        asset = self.assets[0]
+        body = {"asset_id": asset["id"], "artifact_revision": asset["version"],
+                "artifact_sha256": asset["sha256"], "scope": "art", "decision": "approved",
+                "justification": "Decisión de prueba.", "evidence_reference": "fixture",
+                "confirmed": True}
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 201)
+        # A corrected presentation can reuse exactly the same artwork.
+        with self.app.connect() as conn:
+            correction = conn.execute("INSERT INTO correction_requests(asset_id,value,principal,created_at,request_type,category) VALUES(?,?,?,?,?,?)",
+                ("general:fixture", "Corregir la presentación", OWNER, "2026-12-15T00:00:00Z", "general", "gameplay")).lastrowid
+            conn.execute("INSERT INTO correction_status_events(correction_id,state,note,linked_asset_id,linked_revision,linked_sha256,principal,created_at) VALUES(?,?,?,?,?,?,?,?)",
+                (correction, "ready_for_review", "Prueba de presentación", asset["id"], asset["version"], asset["sha256"], OWNER, "2026-12-15T00:01:00Z"))
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 201)
+        with self.app.connect() as conn:
+            row = conn.execute("SELECT state FROM correction_status_events WHERE correction_id=? ORDER BY id DESC LIMIT 1",
+                               (correction,)).fetchone()
+        self.assertEqual(row["state"], "closed_by_approval")
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 200)
+
+    def test_frame_cache_uses_content_hash_and_rejects_out_of_range(self):
+        # Same stable catalogue ID, different GIF bytes and cached frame sets.
+        item = {"id": "a" * 64, "sha256": "b" * 64, "frame_count": 2,
+                "width_px": 410, "height_px": 502}
+        root = self.app.thumbnail_dir / "frames" / item["id"]
+        old = root / "frame-001.png"
+        old.parent.mkdir(parents=True, exist_ok=True)
+        old.write_bytes(b"legacy-old-frame")
+        current = root / item["sha256"] / "frame-001.png"
+        current.parent.mkdir(parents=True)
+        current.write_bytes(b"exact-new-frame")
+        outside = current.with_name("frame-003.png")
+        outside.write_bytes(b"stale-out-of-range")
+        handler = object.__new__(StudioRequestHandler)
+        handler.server = self.server
+        gif = self.data / "test.gif"
+        gif.write_bytes(b"test-gif")
+        with patch.object(self.app, "resource_path", return_value=gif):
+            self.assertEqual(handler.catalog_frame_path(item, 1), current)
+            self.assertIsNone(handler.catalog_frame_path(item, 3))
+
+
+    def test_file_drift_blocks_view_and_approval_until_catalog_reconciled(self):
+        original = b"catalogue version one"
+        changed = b"different file bytes"
+        rel = "design/existing-test.png"
+        target = self.app.drive_root / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(original)
+        asset = {"id": "d" * 64, "source": "drive", "source_path": rel,
+                 "sha256": hashlib.sha256(original).hexdigest(), "size_bytes": len(original),
+                 "version": "v001", "resource_type": "image", "mime": "image/png",
+                 "category": "creature", "status": "Candidato", "name": target.name}
+        self.app.catalog_path.write_text(json.dumps({"assets": [asset]}))
+        endpoint = f"/api/v1/assets/{asset['id']}/file"
+        status, raw, _, headers = self.call(endpoint)
+        self.assertEqual((status, raw), (200, original))
+        self.assertIn("no-cache", headers["Cache-Control"])
+        target.write_bytes(changed)
+        self.assertEqual(self.call(endpoint)[0], 409)
+        body = {"asset_id": asset["id"], "artifact_revision": asset["version"],
+                "artifact_sha256": asset["sha256"], "scope": "art", "decision": "approved",
+                "justification": "Intento de decisión", "evidence_reference": "fixture", "confirmed": True}
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 409)
+        with self.app.connect() as conn:
+            self.assertEqual(conn.execute("SELECT count(*) FROM review_decisions WHERE asset_id=?",
+                                          (asset["id"],)).fetchone()[0], 0)
 
 if __name__ == "__main__":
     unittest.main()
