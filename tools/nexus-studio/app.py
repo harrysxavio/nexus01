@@ -2044,14 +2044,20 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if (not 1 <= frame <= 120 or int(item.get("frame_count") or 0) <= 1
                 or max(int(item.get("width_px") or 0), int(item.get("height_px") or 0)) > 2048):
             return None
-        cache = self.app.thumbnail_dir / "frames" / item["id"]
+        # Catalogue IDs are stable by path, not by contents. Cache each exact
+        # animation SHA independently and never return a frame beyond its count.
+        count = min(int(item.get("frame_count") or 0), 120)
+        digest = item.get("sha256")
+        if frame > count or not isinstance(digest, str) or not HEX_RE.fullmatch(digest):
+            return None
+        source = self.app.resource_path(item)
+        if source is None or source.suffix.lower() != ".gif":
+            return None
+        cache = self.app.thumbnail_dir / "frames" / item["id"] / digest
         cache.mkdir(parents=True, exist_ok=True, mode=0o700)
         target = cache / f"frame-{frame:03d}.png"
         if target.is_file():
             return target
-        source = self.app.resource_path(item)
-        if source is None or source.suffix.lower() != ".gif":
-            return None
         with self.app.frame_extract_lock:
             if target.is_file():
                 return target
@@ -2502,24 +2508,37 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            duplicate = conn.execute("SELECT id FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND decision=? AND scope=? ORDER BY id DESC LIMIT 1",
-                (asset_id, asset["sha256"], asset.get("version"), decision, scope)).fetchone()
+            # Only the current decision can be replayed; an old approval must
+            # never swallow a new approval after an intervening rejection.
+            latest = conn.execute("SELECT id,decision,prior_decision_id,created_at FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND scope=? ORDER BY id DESC LIMIT 1",
+                (asset_id, asset["sha256"], asset.get("version"), scope)).fetchone()
+            ready = []
+            if decision == "approved":
+                ready = conn.execute("""SELECT e.correction_id,e.evidence_reference FROM correction_status_events e
+                    WHERE e.state='ready_for_review' AND e.linked_asset_id=? AND e.linked_revision IS ?
+                    AND e.linked_sha256=? AND e.id=(SELECT MAX(last.id) FROM correction_status_events last
+                        WHERE last.correction_id=e.correction_id)""",
+                    (asset_id, asset.get("version"), asset["sha256"])).fetchall()
+            newer_correction = conn.execute("SELECT id FROM correction_requests WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND created_at>? LIMIT 1",
+                (asset_id, asset["sha256"], asset.get("version"), latest["created_at"])).fetchone() if latest else None
+            duplicate = latest and latest["decision"] == decision and not ready and not newer_correction
             if duplicate:
-                self.send_json(HTTPStatus.OK, {"saved": True, "duplicate": True, "decision_id": duplicate["id"],
+                self.send_json(HTTPStatus.OK, {"saved": True, "duplicate": True, "decision_id": latest["id"],
                     "asset_id": asset_id, "decision": decision, "scope": scope,
                     "artifact_sha256": asset["sha256"], "project_approval_changed": False})
                 return
+            # Keep the append-only decision chain linked to the actual previous
+            # decision of this exact revision and scope.
+            if previous_id is not None and (not latest or previous_id != latest["id"]):
+                self.send_json(HTTPStatus.CONFLICT, {"error": "La decisión vigente cambió; recarga el recurso antes de confirmar."})
+                return
+            previous_id = latest["id"] if latest else None
             conn.execute("INSERT INTO review_decisions(asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,evidence_reference,prior_decision_id,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                          (asset_id, asset["sha256"], asset.get("source_path") or asset.get("file") or "legacy-package",
                           asset.get("source") or "package", asset.get("version"),
                           decision, scope, justification.strip(), evidence or None, previous_id,
                           self.principal(), utc_now()))
             if decision == "approved":
-                ready = conn.execute("""SELECT e.correction_id,e.evidence_reference FROM correction_status_events e
-                    WHERE e.state='ready_for_review' AND e.linked_asset_id=? AND e.linked_revision=?
-                    AND e.linked_sha256=? AND e.id=(SELECT MAX(latest.id) FROM correction_status_events latest
-                        WHERE latest.correction_id=e.correction_id)""",
-                    (asset_id, asset.get("version"), asset.get("sha256"))).fetchall()
                 for item in ready:
                     conn.execute("INSERT INTO correction_status_events(correction_id,state,responsible,note,linked_asset_id,linked_revision,linked_sha256,evidence_reference,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
                         (item["correction_id"], "closed_by_approval", None,
