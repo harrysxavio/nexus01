@@ -52,9 +52,11 @@ def git_files(repo: Path) -> tuple[list[str], str]:
     return sorted(x.decode("utf-8", "surrogateescape") for x in paths.split(b"\0") if x), commit
 
 
-def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
-    """Read exact path/state pairs from project JSON manifests; unknowns stay unknown."""
-    found: dict[str, tuple[str, str, str]] = {}
+def load_states(repo: Path) -> dict[tuple[str, str | None], tuple[str, str, str]]:
+    """Bind manifest states to exact path/hash; never inherit approval by name."""
+    found: dict[tuple[str, str | None], tuple[str, str, str]] = {}
+    # A contradictory manifest must not silently overwrite a more cautious state.
+    conflicts: set[tuple[str, str | None]] = set()
     roots = [repo / "design", repo / "docs"]
 
     def visit(value: Any, source: Path) -> None:
@@ -68,7 +70,21 @@ def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
                 if not normalized.startswith("design/") and (repo / normalized).exists():
                     normalized = f"design/{normalized}"
                 status, note = LOCK_STATES[state]
-                found[normalized] = (status, note, source.relative_to(repo).as_posix())
+                digest = value.get("sha256")
+                exact = digest.lower() if isinstance(digest, str) and re.fullmatch(r"[0-9a-fA-F]{64}", digest) else None
+                # Old manifests without hashes may describe candidates, but they
+                # cannot confer an approval on the current bytes.
+                if status == "Aprobado" and exact is None:
+                    status, note = "Sin clasificación confirmada", "Aprobación de manifiesto sin SHA-256 exacto."
+                key = (normalized, exact)
+                evidence = source.relative_to(repo).as_posix()
+                prior = found.get(key)
+                if prior and prior[:2] != (status, note):
+                    conflicts.add(key)
+                if key in conflicts:
+                    found[key] = ("Bloqueado", "Estados de manifiesto contradictorios; reconciliar evidencia exacta.", evidence)
+                else:
+                    found[key] = (status, note, evidence)
             for child in value.values():
                 visit(child, source)
         elif isinstance(value, list):
@@ -78,7 +94,7 @@ def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
     for root in roots:
         if not root.exists():
             continue
-        for path in root.rglob("*.json"):
+        for path in sorted(root.rglob("*.json")):
             if path.stat().st_size > MAX_TEXT_BYTES:
                 continue
             try:
@@ -320,6 +336,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         if path.is_file() and not path.is_symlink():
             paths.append(("github", rel, path))
     for path in sorted(p for p in drive_root.rglob("*") if p.is_file() and not p.is_symlink()):
+        # Interrupted rclone transfers are not complete resources or receipts.
+        if re.fullmatch(r"\..+\.rb11-[0-9a-f]{32}\.part", path.name):
+            continue
         paths.append(("drive", path.relative_to(drive_root).as_posix(), path))
     package_items: list[dict[str, Any]] = []
     package_root = args.package_root.resolve() if args.package_root else (args.package_catalog.parent.resolve() if args.package_catalog else None)
@@ -359,7 +378,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         stable_id = hashlib.sha256(f"{source}\0{rel}".encode()).hexdigest()
         by_sha[sha].append(stable_id)
         full_path = rel if rel.startswith("design/") or source == "github" else f"design/{rel}"
-        lock = lock_states.get(full_path) or lock_states.get(rel)
+        exact_lock = lock_states.get((full_path, sha)) or lock_states.get((rel, sha))
+        legacy_lock = lock_states.get((full_path, None)) or lock_states.get((rel, None))
+        lock = exact_lock or legacy_lock
         supplied = package_meta.get(sha, {})
         if lock:
             status, status_note, status_source = lock
