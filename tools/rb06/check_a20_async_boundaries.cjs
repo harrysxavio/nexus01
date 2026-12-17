@@ -54,10 +54,9 @@ async function probe(source,kind){
   Object.assign(state,{ctx,session:sid,snapshot:snapshot(0),result:response(0).result,choice:"ATTACK",manifest:{assets:{}},step:"decision"});
   return {api,state,win,requests,pending,store,ctx,leave(){current=false;api.stop();},reenter(){current=true;}};
  }
- let m=make(),p=m.api.submit();const writes=m.win.__writes;m.leave();m.pending[0].resolve(response(1));await p;
+ let m=make(),p=m.api.submit();const writes=m.win.__writes;m.leave();checks.stop_releases_busy=m.state.busy===false;m.pending[0].resolve(response(1));await p;
  checks.late_submit_no_render=m.win.__writes===writes;
  checks.late_submit_no_state_change=m.state.snapshot.revision===0;
- checks.stop_releases_busy=m.state.busy===false;
  m=make();p=m.api.submit();m.pending[0].resolve(response(1,{session:other}));await p;
  checks.wrong_session_rejected=m.state.snapshot.revision===0&&(quest?m.state.unconfirmed:m.state.step==="unconfirmed");
  m=make();p=m.api.submit();m.pending[0].resolve(response(1,{action:"DEFEND"}));await p;
@@ -74,6 +73,24 @@ async function probe(source,kind){
  checks.late_start_keeps_previous_saved_session=m.store.get(saveKey)===sid&&m.win.__writes===initialWrites;
  m=make();m.state.choice="HEAL";p=m.api.submit();await Promise.resolve();if(m.pending[0])m.pending[0].resolve(response(1,{action:"HEAL"}));await p;
  checks.ineligible_no_post=m.requests.length===0;
+ m=make();p=m.api.submit();m.leave();const errWrites=m.win.__writes;m.pending[0].reject(Error("network"));await p;
+ checks.late_failure_no_render=m.win.__writes===errWrites;
+ m=make();p=m.api.resume();m.pending[0].resolve(response(1,{session:other}));try{await p;}catch{}
+ checks.resume_wrong_session_rejected=m.state.snapshot.revision===0;
+ m=make();p=m.api.render(m.ctx);await Promise.resolve();await Promise.resolve();
+ const hadGET=m.requests.length>0&&m.requests[0][0].includes("/sessions/");
+ if(m.pending[0])m.pending[0].resolve(response(1));await p;
+ checks.reentry_reads_current_revision=hadGET&&m.state.snapshot.revision===1;
+ m=make();p=m.api.render(m.ctx);await Promise.resolve();await Promise.resolve();m.leave();const lateRenderWrites=m.win.__writes;
+ if(m.pending[0])m.pending[0].resolve(response(1));await p;
+ checks.late_render_cannot_mutate=m.state.snapshot.revision===0&&m.win.__writes===lateRenderWrites;
+ if(quest){
+   m=make();const actual=m.state.snapshot,actualResult=m.state.result;
+   m.state.preview="A20.S09A";m.state.previewBackup={snapshot:actual,result:actualResult};
+   m.state.snapshot={...actual,scene_id:"A20.S09A",stage:"ENDING"};m.state.result={status:"preview"};
+   m.leave();
+   checks.stop_restores_saved_before_discarding_preview=m.state.snapshot===actual&&m.state.result===actualResult&&!m.state.preview;
+ }
  return checks;
 }
 module.exports={paths,candidate,probe};
