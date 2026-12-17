@@ -990,21 +990,43 @@ class StudioApplication:
         for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
             manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})
-        exact_asset = self.asset(pre_reveal.get("asset_id", "")) if pre_reveal.get("asset_id") else None
-        if exact_asset:
-            decisions = [item for item in self.decisions(asset_id=exact_asset["id"], limit=200)
-                         if item.get("artifact_sha256") == exact_asset.get("sha256")
-                         and item.get("revision") == exact_asset.get("version") and item.get("scope") == "art"]
-            corrections = [item for item in self.corrections(asset_id=exact_asset["id"], limit=200)
-                           if item.get("artifact_sha256") == exact_asset.get("sha256")
-                           and item.get("revision") == exact_asset.get("version")]
-            latest_decision = max(decisions, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
-            latest_correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
-            manifest["assets"]["hilanderaPreRevealV001"]["owner_art_approved"] = bool(
-                latest_decision and latest_decision.get("decision") == "approved"
-                and (not latest_correction or latest_decision.get("created_at", "") > latest_correction.get("created_at", "")))
-        else:
-            manifest["assets"]["hilanderaPreRevealV001"]["owner_art_approved"] = False
+        # The approved illustration is the master; the pinned Watch export is
+        # a mechanically reproduced derivative, not a separately approved artwork.
+        # Match both identities and never inherit approval from another revision.
+        exact_assets = []
+        for id_key, hash_key in (("asset_id", "sha256"), ("master_asset_id", "master_sha256")):
+            asset_id = pre_reveal.get(id_key)
+            exact_asset = self.asset(asset_id) if asset_id else None
+            if (exact_asset and exact_asset.get("sha256") == pre_reveal.get(hash_key)
+                    and exact_asset.get("version") == pre_reveal.get("revision")):
+                exact_assets.append(exact_asset)
+        decisions = []
+        corrections = []
+        for exact_asset in exact_assets:
+            decisions.extend(item for item in self.decisions(asset_id=exact_asset["id"], limit=200)
+                             if item.get("artifact_sha256") == exact_asset.get("sha256")
+                             and item.get("revision") == exact_asset.get("version")
+                             and item.get("scope") == "art")
+            corrections.extend(item for item in self.corrections(asset_id=exact_asset["id"], limit=200)
+                               if item.get("artifact_sha256") == exact_asset.get("sha256")
+                               and item.get("revision") == exact_asset.get("version"))
+        latest_decision = max(decisions, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+        latest_correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+        # mvp_source_path verifies the exact SHA-256; the derivative must also
+        # have passed the existing dimensions/PNG validation above.
+        master = self.mvp_source_path({"path": pre_reveal.get("master_path"),
+                                       "sha256": pre_reveal.get("master_sha256")})
+        direct_export_approval = bool(latest_decision and
+                                      latest_decision.get("artifact_sha256") == pre_reveal.get("sha256"))
+        approved = bool(pre_reveal.get("available") and pre_reveal.get("visual_lock") == "PASS"
+                        and latest_decision and latest_decision.get("decision") == "approved"
+                        and (direct_export_approval or master is not None)
+                        and (not latest_correction or latest_decision.get("created_at", "") > latest_correction.get("created_at", "")))
+        pre_reveal["owner_art_approved"] = approved
+        pre_reveal["presentation_gate"] = (
+            "eligible" if approved else "watch_export_missing_or_invalid" if not pre_reveal.get("available")
+            else "master_receipt_missing" if master is None and not direct_export_approval
+            else "exact_owner_decision_missing_or_superseded")
         action_manifest = json.loads(self.mvp_action_manifest_path.read_text(encoding="utf-8"))
         if action_manifest.get("schema") != "rb11-mvp-a20-action-candidates-v001":
             raise RuntimeError("MVP action candidate manifest schema is invalid")
