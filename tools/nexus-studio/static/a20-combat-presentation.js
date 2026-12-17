@@ -83,13 +83,17 @@
   }
   function effectFrame(delays, elapsed) {
     let t = Math.max(0, Number(elapsed) || 0), frame = 0;
-    while (frame < delays.length - 1 && t >= (Number(delays[frame]) || 100)) t -= Number(delays[frame]) || 100;
+    // Advance both time and atlas index; otherwise G01 stays on frame zero.
+    while (frame < delays.length - 1 && t >= (Number(delays[frame]) || 100)) {
+      t -= Number(delays[frame]) || 100;
+      frame++;
+    }
     return frame;
   }
   function paintG01(ctx, { result, snapshot, manifest, images, effectElapsed, reducedMotion, actor, enemy, buffers }) {
     const timing = window.NexusA20Timing, depth = manifest?.g01_depth, binding = depth?.binding || {}, meta = manifest?.assets?.g01;
     const duration = (binding.timing?.effect_frame_delays_ms || meta?.frame_durations_ms || Array(18).fill(100)).reduce((sum, n) => sum + (Number(n) || 0), 0);
-    const live = confirmed(result, snapshot), active = live && effectElapsed < duration && timing?.confirmedGuide?.(result, "G01") && depth?.state === "candidate_verified" && imageOf(images, "g01");
+    const live = confirmed(result, snapshot), active = live && Number.isFinite(effectElapsed) && effectElapsed >= 0 && effectElapsed < duration && timing?.confirmedGuide?.(result, "G01") && depth?.state === "candidate_verified" && imageOf(images, "g01");
     if (!active) return { active: false, front: false };
     const delays = binding.timing?.effect_frame_delays_ms || meta?.frame_durations_ms || Array(18).fill(100), cell = binding.effect_cell || meta?.cell || [160, 160], origin = binding.origin_at_current_anchor || [4, 93], scale = Number(binding.effect_scale || 1.25), clip = binding.viewport_xyxy_exclusive || [24, 50, 386, 278], frame = effectFrame(delays, effectElapsed), image = imageOf(images, "g01"),
       grid = meta?.grid || [6, 3], back = image, frontImage = imageOf(images, "g01Front");
@@ -101,8 +105,9 @@
     f.drawImage(frontImage, (frame % grid[0]) * cell[0], Math.floor(frame / grid[0]) * cell[1], cell[0], cell[1], origin[0], origin[1], cell[0] * scale, cell[1] * scale); f.restore();
     m.clearRect(0, 0, 410, 502); paintSprite(m, actor); m.globalCompositeOperation = "destination-in";
     const head = m.createLinearGradient(0, actor.y + 88, 0, actor.y + 100); head.addColorStop(0, "rgba(255,255,255,0)"); head.addColorStop(1, "rgba(255,255,255,1)"); m.fillStyle = head; m.fillRect(0, 0, 410, 502);
-    m.globalCompositeOperation = "destination-out"; paintSprite(m, enemy); m.globalCompositeOperation = "source-over"; f.globalCompositeOperation = "destination-in"; f.drawImage(mask, 0, 0); f.globalCompositeOperation = "source-over"; ctx.drawImage(front, 0, 0);
-    return { active: true, front: true, frame };
+    m.globalCompositeOperation = "destination-out"; paintSprite(m, enemy); m.globalCompositeOperation = "source-over"; f.globalCompositeOperation = "destination-in"; f.drawImage(mask, 0, 0); f.globalCompositeOperation = "source-over";
+    // The caller draws the clipped front layer after both actors, not here.
+    return { active: true, front: true, frame, frontCanvas: front };
   }
   function paintHud(ctx, snapshot) {
     const bar = (x, value, color, label) => {
@@ -122,6 +127,7 @@
     const { bodyCues, effectCues } = receiptParts(result), live = confirmed(result, snapshot), actor = resolveRaider({ ...options, result, snapshot, manifest, images, elapsed, idleElapsed, reducedMotion, timing, decision: options.decision === true }), enemy = resolveEnemy({ result, snapshot, manifest, images, elapsed, now, timing });
     const guide = paintG01(ctx, { result: live ? result : null, snapshot, manifest, images, effectElapsed, reducedMotion, actor, enemy, buffers: options.g01Buffers });
     paintSprite(ctx, enemy); paintSprite(ctx, actor);
+    if (guide.frontCanvas) ctx.drawImage(guide.frontCanvas, 0, 0);
     const hit = window.RB04HitResponse, receivers = live && hit ? hit.paintCombatResponses(ctx, timing, result, manifest, elapsed, reducedMotion, { tovan: actor, hilandera: enemy }, options.hitCache || {}, () => document.createElement("canvas")) : [];
     const strikeMotion = live && hit ? !!hit.paintStrikeMotion(ctx, timing, result, manifest, elapsed, reducedMotion, { tovan: actor, hilandera: enemy }, imageOf(images, "fxStrikeMotion"), options.strikeCache || {}, () => document.createElement("canvas"), imageOf(images, "cameraC")) : false;
     return { actor, enemy, bodyCues, effectCues, guide, receivers, strikeMotion, confirmed: live };
