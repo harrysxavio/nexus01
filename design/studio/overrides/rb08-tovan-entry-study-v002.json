@@ -1,0 +1,219 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB08:Tovan:guard-entry-study:v002",
+      "resource_id": "Tovan",
+      "discipline": "RB08",
+      "category": "test",
+      "title": "Tovan — entrada a guardia, estudio corporal v002 (NO IMPORTAR)",
+      "revision": "guard-entry-headlock-v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "reference",
+        "authority": "RB01/RB07",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "source",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/authoring-source-3-poses.png",
+          "sha256": "dcc8bb5224385c6fef44e3b07da9f0084aed9cf7172f4dc308cb9c07d5b44a2a",
+          "bytes": 1349325,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            2103,
+            748
+          ]
+        },
+        {
+          "artifact_id": "guard-raw",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-guard-entry-study-v001.png",
+          "sha256": "8fecf627ac223be9fa2542822194a4ed79c4bf276a875d194a1627e4a870757c",
+          "bytes": 9779,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "recover-raw",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-recovery-alt-study-v001.png",
+          "sha256": "05bd2d0fe4043a42f49726421e5ce562ef9c8912f1472cae7e367c694e94d5f4",
+          "bytes": 9616,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "windup-raw",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-windup-alt-study-v001.png",
+          "sha256": "99b9aa7a32fc9e3f152e68fcd3850f086ed539b087211db67efe5c1e13d832e7",
+          "bytes": 10265,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "guard",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-guard-entry-headlock-v002.png",
+          "sha256": "f40977225df3663d26f81950add583faa6bca038d5239e2ee15ecf1ab58836a4",
+          "bytes": 10288,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "recover",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-recovery-alt-headlock-v002.png",
+          "sha256": "fcbd2299ed8a82fa6e59636e4a393267f8141dc267155356c2fe369d735c7f77",
+          "bytes": 10129,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "review",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-headlock-review-v002.png",
+          "sha256": "17b21dc897e41b56fd5ed110a4626ee0c4348c5acb57c3e7f6cedc3fb932d90b",
+          "bytes": 943641,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            1060
+          ]
+        },
+        {
+          "artifact_id": "review-raw",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-transition-native-review-v001.png",
+          "sha256": "80897c02382de06cd00160aa878f3945cf1240eb2467631695ae61202d822bad",
+          "bytes": 943293,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1230,
+            1060
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "strike-study-v001",
+          "relation": "#332 atlas exacto 14529557b039d7a1183c6f2fd8bbdc44ceef6be1710be6e82343975224f5d10c, preparación/extensión seleccionadas por #340."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "https://github.com/harrysxavio/nexus01/issues/323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "340"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "334"
+        }
+      ],
+      "acceptance_criteria": [
+        "Guardia intermedia: y15, altura 93, transición neutral y4→15→30; salto máximo del borde superior 30px nativos versus 52px directo, no prueba de continuidad ni anatomía.",
+        "RB01 corregir vestuario, cuello, articulaciones y apoyo; RB07 revisar pilar y lectura. No combinar hasta aceptación explícita.",
+        "Preparación alternativa y recuperación alternativa son evidencia archivada, no nuevas líneas de ataque. Preferir recuperación RB01 #340 para próxima revisión; no regenerar #332."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "8/8 Drive metadata SHA256/bytes/carpeta coinciden. Tres poses de autoría nueva exportadas a una escala común 0.13, 96x112, alfa binaria, suelo y108, pivote 48,108. Dos correcciones conservan 617 píxeles opacos de cabeza exactos en cada una; 665/662 RGBA cambios, exterior de máscara y cabeza exacto.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-headlock-review-v002.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Cabeza exacta no certifica vestuario; cuerpo más oscuro y proporciones/vestuario diferentes. No promover.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-headlock-review-v002.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Comparativa estática nativa 410x502, no clip ni aceptación temporal.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/transition-entry-qa-v001/tovan-headlock-review-v002.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Identidad corporal, cuello, apoyo y continuidad requieren gate de RB01/RB07; no atlas ni runtime."
+      },
+      "notes": [
+        "Drive https://drive.google.com/drive/folders/1Ffso-I4cWUyrVvWSuKt8YgrVchIkGxYP",
+        "No nuevo combate ni reemplazo de animaciones existentes. #338 fusionado, #339 no acredita nuevo dictamen anatómico de Hilandera v003; no secuenciar lateral todavía."
+      ]
+    }
+  ]
+}
