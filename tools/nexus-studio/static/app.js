@@ -131,6 +131,7 @@
     if(item.visual_lock==="FAIL")return "Identidad bloqueada";
     if(item.decision_required)return "Pendiente de tu revisión";
     const source=String(item.source_status||item.status||"").toLocaleLowerCase("es");
+    if((source==="aprobado"||source==="approved")&&/referencia/i.test(String(item.status_note||"")))return "Aprobado como referencia";
     if(source==="aprobado"||source==="approved")return "Aprobación de fuente registrada";
     if(source==="rechazado"||source==="rejected")return "Rechazado";
     if(source==="histórico"||source==="historical")return "Histórico";
@@ -146,6 +147,7 @@
     if(item.visual_lock==="FAIL")return "Bloqueado";
     if(item.owner_correction_pending)return "Cambio solicitado";
     if(item.owner_art_decision==="rejected")return "Retirado";
+    if((source==="aprobado"||source==="approved")&&/referencia/i.test(String(item.status_note||"")))return "Referencia aprobada";
     if((item.owner_art_decision==="approved"||source==="aprobado"||source==="approved")&&item.visual_lock==="PASS"&&item.visual_lock_available)return "Vigente";
     return "Candidato";
   }
