@@ -1,0 +1,580 @@
+{
+  "schema": "nexus-studio-delivery-v001",
+  "records": [
+    {
+      "record_id": "RB01:Tovan:recovery-body-study:v002",
+      "resource_id": "RB01:Tovan:recovery-body-study",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Recuperación tras golpe v002 (estudio de especialista)",
+      "revision": "v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "reference",
+        "authority": "RB01/RB08/RB07",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-recovery-key-v002.png",
+          "sha256": "d5d721f520090dd8cb36a16d42111b4c12ad785799c009fde3d94805016fcac0",
+          "bytes": 10344,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-recovery-context-410x502-v002.png",
+          "sha256": "58d36ba0b7979a9a762a72f54897a1257299840007c8b9f8653d94ec3d06c94f",
+          "bytes": 474903,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "donor",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/pose-donor-recovery.png",
+          "sha256": "ba3ee18b218e4c64f2551158056a66a3e22bd51eac6f2f923fdd75c379f05bf5",
+          "bytes": 11435,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Exact source c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; original high-res 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic background SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        },
+        {
+          "resource_id": "RB08:Tovan:strike-study:qa",
+          "revision": "strike-study-v001",
+          "relation": "Independent comparison only, use #332 as single next strike-authoring line; no automatic splicing, no approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #106 / issue #323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "334"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "329"
+        }
+      ],
+      "acceptance_criteria": [
+        "Puños retraídos, apoyo amplio; falta comprobar que sea recuperación y no segunda guardia, y coherencia con preparación/extensión RB08.",
+        "96×112, pivot [48,108], scale 2, fixed scene anchor [104,274]. Preserve original identity and material; compare at native scale before sequencing.",
+        "Specialist studies only, no ordinary owner approval or runtime while gate pending. No effect/damage/skill activation or gameplay change."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source exact SHA locally verified; binary alpha, 96×112, bbox [12,24,83,108), exclusive bottom108. 3 Drive files SHA/size/parent match local. Diagnostic 410×502 at 2×, no screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Prior generated pose donor from exact master reference; original native head/brooch/belt portions copied, cuffs locally corrected, stray hair and outsole fringe removed. Remaining donor body, cloth folds, material and proportions differ from master. Cannot claim full identity; no ordinary approval.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Puños retraídos, apoyo amplio; falta comprobar que sea recuperación y no segunda guardia, y coherencia con preparación/extensión RB08. Static review only; no sequence or natural temporal transfer demonstrated.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Requires anatomy, identity, pose intent and continuity gate; no runtime or ordinary approval."
+      },
+      "notes": [
+        "Resumed interrupted session, no new generated sheet in this turn. Extracted prior donor at native scale and restored original head/material portions. Two local correction cycles. Retain donor for traceability, not a master.",
+        "RB08 #332 preparation/extension is the preferred working line for attack because it conveys full-body intent; #326 strike preserved as identity comparison, not competing animation. Do not combine studies into atlas until explicitly validated."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:impact-body-study:v002",
+      "resource_id": "RB01:Tovan:impact-body-study",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Retroceso por impacto v002 (estudio de especialista)",
+      "revision": "v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "reference",
+        "authority": "RB01/RB08/RB07",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-impact-key-v002.png",
+          "sha256": "3f1dda9ae5e94cf09b212deb0ac528c80c85a9021404a3bca0d6cd156efd19b4",
+          "bytes": 11779,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-impact-context-410x502-v002.png",
+          "sha256": "e8fe107abda476585bb503ecc6f561135ff1471ee092f590a964539f9e7a8bdd",
+          "bytes": 470991,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "donor",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/pose-donor-impact.png",
+          "sha256": "f008164b5108486f57a5a405cf69dc4710eb462ad00e6c46a1fe2f28e03f2021",
+          "bytes": 12866,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Exact source c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; original high-res 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic background SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        },
+        {
+          "resource_id": "RB08:Tovan:strike-study:qa",
+          "revision": "strike-study-v001",
+          "relation": "Independent comparison only, use #332 as single next strike-authoring line; no automatic splicing, no approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #106 / issue #323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "334"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "329"
+        }
+      ],
+      "acceptance_criteria": [
+        "Brazos separados y tronco retrasado; expresión neutral de referencia conservada, no expresa dolor; requiere transición y diferenciación por impacto confirmado.",
+        "96×112, pivot [48,108], scale 2, fixed scene anchor [104,274]. Preserve original identity and material; compare at native scale before sequencing.",
+        "Specialist studies only, no ordinary owner approval or runtime while gate pending. No effect/damage/skill activation or gameplay change."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source exact SHA locally verified; binary alpha, 96×112, bbox [7,22,88,108), exclusive bottom108. 3 Drive files SHA/size/parent match local. Diagnostic 410×502 at 2×, no screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Prior generated pose donor from exact master reference; original native head/brooch/belt portions copied, cuffs locally corrected, stray hair and outsole fringe removed. Remaining donor body, cloth folds, material and proportions differ from master. Cannot claim full identity; no ordinary approval.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Brazos separados y tronco retrasado; expresión neutral de referencia conservada, no expresa dolor; requiere transición y diferenciación por impacto confirmado. Static review only; no sequence or natural temporal transfer demonstrated.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Requires anatomy, identity, pose intent and continuity gate; no runtime or ordinary approval."
+      },
+      "notes": [
+        "Resumed interrupted session, no new generated sheet in this turn. Extracted prior donor at native scale and restored original head/material portions. Two local correction cycles. Retain donor for traceability, not a master.",
+        "RB08 #332 preparation/extension is the preferred working line for attack because it conveys full-body intent; #326 strike preserved as identity comparison, not competing animation. Do not combine studies into atlas until explicitly validated."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:skill-body-study:v002",
+      "resource_id": "RB01:Tovan:skill-body-study",
+      "discipline": "RB01",
+      "category": "character",
+      "title": "Tovan — Preparación de habilidad v002 (estudio de especialista)",
+      "revision": "v002",
+      "classification": "proposed",
+      "lifecycle": "candidate",
+      "approval": {
+        "state": "pending",
+        "scope": "reference",
+        "authority": "RB01/RB08/RB07",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "key",
+          "role": "pose",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-skill-key-v002.png",
+          "sha256": "3534cb0ae8c31c32ef0923465cdfedf644c3b3f858f325f9f52f00ddfc1e723e",
+          "bytes": 10815,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        },
+        {
+          "artifact_id": "context",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/tovan-skill-context-410x502-v002.png",
+          "sha256": "4e5ab53291355713308a61338620d521b8f64ef509e734df8ade7d1fbd6ed272",
+          "bytes": 473736,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            410,
+            502
+          ]
+        },
+        {
+          "artifact_id": "donor",
+          "role": "original",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/pose-donor-skill.png",
+          "sha256": "56e0bd81e1dc8da828cc9abfd054202dd028e03b41e8dd173264e586d5e0238d",
+          "bytes": 11945,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            96,
+            112
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "Tovan",
+          "revision": "v014-base",
+          "relation": "Exact source c30cf1ad89af3ac40840f33ed9e6998190f564789cedf879be9a54b96e0bf122; original high-res 9d5f403b5baa4feee38554ab2e1701e33dd4f651353ad80e3630ba2e4f3518b9."
+        },
+        {
+          "resource_id": "cameraC",
+          "revision": "rm03-v001",
+          "relation": "Diagnostic background SHA256 023249fe313d526406ce11180dd9e503e614f8aa3c2fef6b4145b0c1fe7b85bd."
+        },
+        {
+          "resource_id": "RB08:Tovan:strike-study:qa",
+          "revision": "strike-study-v001",
+          "relation": "Independent comparison only, use #332 as single next strike-authoring line; no automatic splicing, no approval."
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #106 / issue #323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "334"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "329"
+        }
+      ],
+      "acceptance_criteria": [
+        "Palma vertical y apoyo flexionado; distinguir gesto de Raider de poder del Guía y revisar muñeca/dedos. No habilita habilidad ni crea efecto.",
+        "96×112, pivot [48,108], scale 2, fixed scene anchor [104,274]. Preserve original identity and material; compare at native scale before sequencing.",
+        "Specialist studies only, no ordinary owner approval or runtime while gate pending. No effect/damage/skill activation or gameplay change."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "Source exact SHA locally verified; binary alpha, 96×112, bbox [9,25,87,108), exclusive bottom108. 3 Drive files SHA/size/parent match local. Diagnostic 410×502 at 2×, no screenshot.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "visual_lock": {
+          "state": "not_verified",
+          "scope": "Prior generated pose donor from exact master reference; original native head/brooch/belt portions copied, cuffs locally corrected, stray hair and outsole fringe removed. Remaining donor body, cloth folds, material and proportions differ from master. Cannot claim full identity; no ordinary approval.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "scope": "Palma vertical y apoyo flexionado; distinguir gesto de Raider de poder del Guía y revisar muñeca/dedos. No habilita habilidad ni crea efecto. Static review only; no sequence or natural temporal transfer demonstrated.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "functional": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Requires anatomy, identity, pose intent and continuity gate; no runtime or ordinary approval."
+      },
+      "notes": [
+        "Resumed interrupted session, no new generated sheet in this turn. Extracted prior donor at native scale and restored original head/material portions. Two local correction cycles. Retain donor for traceability, not a master.",
+        "RB08 #332 preparation/extension is the preferred working line for attack because it conveys full-body intent; #326 strike preserved as identity comparison, not competing animation. Do not combine studies into atlas until explicitly validated."
+      ]
+    },
+    {
+      "record_id": "RB01:Tovan:combat-resume:qa:v001",
+      "resource_id": "RB01:Tovan:combat-resume:qa",
+      "discipline": "RB01",
+      "category": "test",
+      "title": "Tovan — comparación de recuperación, impacto y skill frente a línea RB08",
+      "revision": "v001",
+      "classification": "confirmed",
+      "lifecycle": "historical",
+      "approval": {
+        "state": "not_applicable",
+        "scope": "technical",
+        "evidence": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "comparison",
+          "role": "evidence",
+          "store": "drive",
+          "path": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png",
+          "sha256": "8be8a0571d09e348b4a1da885590a009db8d59911aa0d59bd491c7b24146598e",
+          "bytes": 88708,
+          "integrity": "verified",
+          "availability": "available",
+          "mime": "image/png",
+          "dimensions": [
+            1152,
+            800
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "resource_id": "RB01:Tovan:recovery-body-study",
+          "revision": "v002",
+          "relation": "Comparison only"
+        },
+        {
+          "resource_id": "RB01:Tovan:impact-body-study",
+          "revision": "v002",
+          "relation": "Comparison only"
+        },
+        {
+          "resource_id": "RB01:Tovan:skill-body-study",
+          "revision": "v002",
+          "relation": "Comparison only"
+        }
+      ],
+      "references": [
+        {
+          "kind": "private_review_event",
+          "locator": "Studio #106 / issue #323"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "326"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "332"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "334"
+        },
+        {
+          "kind": "pull_request",
+          "locator": "329"
+        }
+      ],
+      "acceptance_criteria": [
+        "No promotion from evidence sheet; preserve existing #326 and #332 assets."
+      ],
+      "qa": {
+        "technical": {
+          "state": "pass",
+          "scope": "10/10 PNG in Drive metadata matched SHA, size and parent; sheet actual integer-scaled six sprites.",
+          "evidence": [
+            {
+              "kind": "test_report",
+              "locator": "design/characters/ursak/bambu/tovan/qa/combat-resume-v001/rb01-combat-resume-review.png"
+            }
+          ]
+        },
+        "perceptual": {
+          "state": "not_verified",
+          "evidence": []
+        },
+        "functional": {
+          "state": "not_applicable",
+          "evidence": []
+        },
+        "hardware": {
+          "state": "not_verified",
+          "evidence": []
+        }
+      },
+      "production": {
+        "blocked": true,
+        "exported": true,
+        "integrated": false,
+        "blocker": "Evidence only."
+      }
+    }
+  ]
+}
