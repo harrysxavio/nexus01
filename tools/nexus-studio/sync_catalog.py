@@ -56,7 +56,7 @@ def run(args: argparse.Namespace) -> dict:
     worker = (state_dir / "studio-worker.lock").open("a+")
     fcntl.flock(worker, fcntl.LOCK_EX)
     bounded_env = {**os.environ, "GOMAXPROCS": "1", "GIT_TERMINAL_PROMPT": "0"}
-    result = {"started_at": now(), "finished_at": None, "state": "running",
+    result = {"started_at": now(), "finished_at": None, "state": "running", "stage": "git_status",
               "drive_detected": None, "drive_copied": 0, "drive_verified": 0,
               "drive_divergent": 0, "github_commit": None, "catalog_records": None,
               "message": "Actualización incremental en ejecución."}
@@ -70,14 +70,17 @@ def run(args: argparse.Namespace) -> dict:
                                 capture_output=True, text=True, timeout=15, check=True)
         if status.stdout.strip():
             raise RuntimeError("The canonical Git source snapshot has local changes; update stopped safely")
+        result["stage"] = "git_fetch"
         subprocess.run(["git", "-C", str(source_repo), "fetch", "--quiet", "origin", "main"],
                        capture_output=True, text=True, timeout=120, check=True,
                        env=bounded_env)
+        result["stage"] = "git_checkout"
         subprocess.run(["git", "-C", str(source_repo), "checkout", "--quiet", "--detach", "FETCH_HEAD"],
                        capture_output=True, text=True, timeout=60, check=True)
         result["github_commit"] = subprocess.check_output(
             ["git", "-C", str(source_repo), "rev-parse", "HEAD"], text=True, timeout=10).strip()
 
+        result["stage"] = "drive_inventory"
         remote = subprocess.run(["rclone", "lsjson", args.drive_remote, "--recursive", "--hash", "--files-only",
                                  "--checkers", "1", "--transfers", "1"], capture_output=True,
                                 text=True, timeout=300, env=bounded_env, check=True)
@@ -90,6 +93,7 @@ def run(args: argparse.Namespace) -> dict:
             by_path[rel] = entry
         result["drive_detected"] = len(by_path)
         result["drive_divergent_paths"] = []
+        result["stage"] = "drive_reconciliation"
         for rel, entry in by_path.items():
             target = (drive_root / rel).resolve()
             if not target.is_relative_to(drive_root):
@@ -127,12 +131,14 @@ def run(args: argparse.Namespace) -> dict:
             result["drive_copied"] += 1
             result["drive_verified"] += 1
 
+        result["stage"] = "catalog_build"
         summary = build(argparse.Namespace(repo=source_repo, drive_mirror=drive_root,
                                            output=args.catalog, thumbnails=args.thumbnails,
                                            package_catalog=args.package_catalog,
                                            package_root=args.package_catalog.parent,
                                            generate_thumbnails=True))
         # Only a complete sync can supply remote verification for this catalogue.
+        result["stage"] = "receipt_publish"
         receipt_dir = state_dir / "state"
         receipt_dir.mkdir(mode=0o700, exist_ok=True)
         inventory = {"generated_at": summary["generated_at"], "github_commit": summary["github_commit"],
@@ -142,13 +148,19 @@ def run(args: argparse.Namespace) -> dict:
         with tempfile.NamedTemporaryFile("w", dir=receipt_dir, delete=False) as output:
             json.dump(inventory, output)
         Path(output.name).replace(receipt_dir / "drive-verification.json")
-        result.update(state="complete", finished_at=now(), catalog_records=summary["total_records"],
+        result.update(state="complete", stage="complete", finished_at=now(), catalog_records=summary["total_records"],
                       catalog_summary=summary, message="Catálogo actualizado; discrepancias locales preservadas.")
     except subprocess.CalledProcessError as exc:
-        result.update(state="failed", finished_at=now(), message="Una fuente no pudo verificarse; revisar logs locales.",
+        result.update(state="failed", finished_at=now(),
+                      message=f"Falló la etapa {result['stage']} (código {exc.returncode}).",
                       failure_class="source_command_failed", return_code=exc.returncode)
+    except subprocess.TimeoutExpired:
+        result.update(state="failed", finished_at=now(),
+                      message=f"Tiempo máximo excedido en {result['stage']}.",
+                      failure_class="source_timeout")
     except Exception as exc:
-        result.update(state="failed", finished_at=now(), message=str(exc)[:240],
+        result.update(state="failed", finished_at=now(),
+                      message=f"Error en {result['stage']}: {type(exc).__name__}.",
                       failure_class=type(exc).__name__)
     finally:
         temp = state_path.with_suffix(".tmp")
