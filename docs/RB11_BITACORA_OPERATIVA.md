@@ -4,7 +4,7 @@
 
 - Rama de trabajo: `feature/rb11-a20-combat-cue-rendering`.
 - Base de trabajo: `36df42bdbbd85283cb709e4128eda5b67a6888e6` (main actualizado tras #349).
-- Código base del checkout servido: `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1`; overlay A20 desplegado desde PR #352, commit `012bbfd5b45083e0bfb2898da9a21fa03492b861`, build `9e9899c555afb2436fa378fb80f7e215692ce8f5b464ae584bef0f6fe13ad35d`.
+- Código base del checkout servido: `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1`; overlay A20 desplegado desde PR #352 (HEAD `884980989887111a5db84beb01e6ae71632f0c47`; cambio runtime `012bbfd5b45083e0bfb2898da9a21fa03492b861`), build `9e9899c555afb2436fa378fb80f7e215692ce8f5b464ae584bef0f6fe13ad35d`.
 - Main recibido por el sincronizador: `36df42bdbbd85283cb709e4128eda5b67a6888e6`.
 - Drive: lectura `drive.readonly`; inventario completado sin reautenticación. 1.164 rutas remotas verificadas por tamaño y MD5; SHA-256 local comparado con catálogo en las 1.164, sin faltantes ni divergencias. Sincronización copió 103 archivos en la ejecución inicial y 0 en la verificación incremental final.
 - Catálogo Studio: 1.843 registros (671 GitHub, 1.164 Drive, 1 archivo local conservado y 7 entradas de paquete); 991 imágenes con dimensiones y GIF con conteo de cuadros. La fuente local no listada es una referencia de composición aprobada por el propietario, no arte de juego.
