@@ -307,5 +307,32 @@ class ReviewCenterTests(unittest.TestCase):
             self.assertEqual(handler.catalog_frame_path(item, 1), current)
             self.assertIsNone(handler.catalog_frame_path(item, 3))
 
+
+    def test_file_drift_blocks_view_and_approval_until_catalog_reconciled(self):
+        original = b"catalogue version one"
+        changed = b"different file bytes"
+        rel = "design/existing-test.png"
+        target = self.app.drive_root / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(original)
+        asset = {"id": "d" * 64, "source": "drive", "source_path": rel,
+                 "sha256": hashlib.sha256(original).hexdigest(), "size_bytes": len(original),
+                 "version": "v001", "resource_type": "image", "mime": "image/png",
+                 "category": "creature", "status": "Candidato", "name": target.name}
+        self.app.catalog_path.write_text(json.dumps({"assets": [asset]}))
+        endpoint = f"/api/v1/assets/{asset['id']}/file"
+        status, raw, _, headers = self.call(endpoint)
+        self.assertEqual((status, raw), (200, original))
+        self.assertIn("no-cache", headers["Cache-Control"])
+        target.write_bytes(changed)
+        self.assertEqual(self.call(endpoint)[0], 409)
+        body = {"asset_id": asset["id"], "artifact_revision": asset["version"],
+                "artifact_sha256": asset["sha256"], "scope": "art", "decision": "approved",
+                "justification": "Intento de decisión", "evidence_reference": "fixture", "confirmed": True}
+        self.assertEqual(self.call("/api/v1/decisions", method="POST", body=body)[0], 409)
+        with self.app.connect() as conn:
+            self.assertEqual(conn.execute("SELECT count(*) FROM review_decisions WHERE asset_id=?",
+                                          (asset["id"],)).fetchone()[0], 0)
+
 if __name__ == "__main__":
     unittest.main()
