@@ -5,6 +5,8 @@ const path = require("node:path");
 const { frameAt, presentsTransientBattle, battlePresentationDuration, representativeActionFrame } = require("../../tools/nexus-studio/static/a20-timing.js");
 
 const root = path.resolve(__dirname, "../..");
+const combatPresentationSource = fs.readFileSync(path.join(root, "tools/nexus-studio/static/a20-combat-presentation.js"), "utf8");
+function installCombatPresentation(win, document) { Function("window", "document", combatPresentationSource)(win, document); }
 const battleManifest = JSON.parse(fs.readFileSync(path.join(root, "prototype/runemotion-m01/manifest-mvp-a20-v001.json"), "utf8"));
 const actionManifest = JSON.parse(fs.readFileSync(path.join(root, "prototype/runemotion-m01/manifest-mvp-a20-action-candidates-v001.json"), "utf8"));
 
@@ -92,6 +94,7 @@ async function exerciseQuestLifecycle(source) {
   const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
   const document={createElement:()=>({getContext:()=>context})};
   // Execute only the inspected local adapter, with browser globals replaced.
+  installCombatPresentation(window,document);
   Function("window","document","localStorage","setInterval","clearInterval","matchMedia","performance","Image",source)(
     window,document,localStorage,fakeSet,fakeClear,()=>({matches:false}),{now:()=>0},class {}
   );
@@ -146,6 +149,7 @@ function probeEffectLifetime(source, effect, assetKey, times) {
   const instrumented=source.replace("window.NexusA20Quest={render,stop};",
     "window.NexusA20Quest={render,stop}; window.__probe={state,draw};");
   assert.notEqual(instrumented,source,"Quest adapter export changed; update probe");
+  installCombatPresentation(win,document);
   Function("window","document","performance","matchMedia",instrumented)(win,document,{now:()=>now},()=>({matches:false}));
   const {state,draw}=win.__probe;
   const depth=JSON.parse(fs.readFileSync(path.join(root,"design/effects/g01-depth-binding-v003.json"),"utf8"));
@@ -209,8 +213,9 @@ function probeTerminalAction(source, intervention, raider, key, cue, terminal, r
   const instrumented=source.replace("window.NexusA20Quest={render,stop};",
     "window.NexusA20Quest={render,stop};window.probe={state,draw};");
   assert.notEqual(instrumented,source,"Adapter export changed; update the probe");
+  const document={createElement:()=>({getContext:()=>ctx})};installCombatPresentation(win,document);
   Function("window","document","performance","matchMedia",instrumented)(
-    win,{createElement:()=>({getContext:()=>ctx})},{now:()=>now},()=>({matches:false}));
+    win,document,{now:()=>now},()=>({matches:false}));
   const {state,draw}=win.probe;
   state.manifest={...battleManifest,action_candidates:actionManifest};
   state.images=Object.fromEntries(["cameraC","sceneE","tovanT01","hilanderaK0",
@@ -299,6 +304,7 @@ function probeStoryReadMode(source, width) {
   const instrumented=source.replace("window.NexusA20Quest={render,stop};",
     "window.NexusA20Quest={render,stop};window.__qa={state,renderGame,paragraphs};");
   assert.notEqual(instrumented,source,"Adapter export changed; update the probe.");
+  installCombatPresentation(win,doc);
   Function("window","document","localStorage","performance","matchMedia",
     "setInterval","clearInterval","setTimeout","clearTimeout",instrumented)(
     win,doc,{getItem:()=>null,setItem(){}},{now:()=>0},()=>({matches:false}),
@@ -351,8 +357,9 @@ function probeLabBodyTiming(source, action, key, times) {
   const instrumented=source.replace("window.NexusA20Battle={render,stop};",
     "window.NexusA20Battle={render,stop};window.probe={state,draw};");
   assert.notEqual(instrumented,source,"Lab export changed; update probe");
+  const document={createElement:()=>({getContext:()=>ctx})};installCombatPresentation(win,document);
   Function("window","document","performance","matchMedia","setTimeout",instrumented)(
-    win,{}, {now:()=>now},()=>({matches:false}),()=>1);
+    win,document, {now:()=>now},()=>({matches:false}),()=>1);
   const {state,draw}=win.probe;
   state.ctx={isCurrent:()=>true};
   state.manifest={...battleManifest,action_candidates:actionManifest};
@@ -404,6 +411,7 @@ async function probeLabResultBoundary(source, {finished=false,replay=false}={}) 
   const instrumented=source.replace("window.NexusA20Battle={render,stop};",
     "window.NexusA20Battle={render,stop};window.probe={state,accept};");
   assert.notEqual(instrumented,source,"Lab export changed; update probe");
+  installCombatPresentation(win,document);
   Function("window","document","performance","matchMedia","setTimeout","clearTimeout","localStorage",instrumented)(
     win,document,{now:()=>10000},()=>({matches:false}),()=>1,()=>{}, {getItem:()=>null,setItem(){},removeItem(){}});
   const {state,accept}=win.probe;

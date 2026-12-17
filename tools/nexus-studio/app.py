@@ -112,7 +112,7 @@ class StudioApplication:
         self.visual_gate_cache_lock = threading.RLock()
         build_hash = hashlib.sha256()
         for source in (APP_DIR / "app.py", APP_DIR / "review_center.py", APP_DIR / "operational_exchange.py", APP_DIR / "collection.py", APP_DIR / "rm09_bridge.py", STATIC_DIR / "app.js",
-                       STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", STATIC_DIR / "a20-timing.js", STATIC_DIR / "a20-quest.js", STATIC_DIR / "a20-hit-response.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
+                       STATIC_DIR / "app.css", STATIC_DIR / "a20-battle.js", STATIC_DIR / "a20-timing.js", STATIC_DIR / "a20-combat-presentation.js", STATIC_DIR / "a20-quest.js", STATIC_DIR / "a20-hit-response.js", DEFAULT_CLI, REPO_ROOT / "prototype/runemotion-m01/engine.py",
                        self.animation_lab_manifest_path, self.sanctuary_manifest_path,
                        self.mvp_manifest_path, self.a20_playable_path, self.a20_rm02_path, self.a20_dialogue_cues_path, self.a01_manifest_path, self.a01_contract_path,
                        self.character_review_manifest_path, self.mvp_action_manifest_path,
@@ -1631,7 +1631,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             raw = raw.replace("__BUILD_ID__", self.app.build_id)
             self.send_bytes(HTTPStatus.OK, raw.encode("utf-8"), "text/html; charset=utf-8")
             return
-        if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js", "/static/a20-timing.js", "/static/a20-quest.js", "/static/a20-hit-response.js"}:
+        if path in {"/static/app.css", "/static/app.js", "/static/a20-battle.js", "/static/a20-timing.js", "/static/a20-combat-presentation.js", "/static/a20-quest.js", "/static/a20-hit-response.js"}:
             filename = path.rsplit("/", 1)[-1]
             asset = STATIC_DIR / filename
             content_type = "text/css; charset=utf-8" if filename.endswith(".css") else "text/javascript; charset=utf-8"
