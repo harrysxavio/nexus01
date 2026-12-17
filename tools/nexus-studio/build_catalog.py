@@ -381,7 +381,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         exact_lock = lock_states.get((full_path, sha)) or lock_states.get((rel, sha))
         legacy_lock = lock_states.get((full_path, None)) or lock_states.get((rel, None))
         lock = exact_lock or legacy_lock
-        supplied = package_meta.get(sha, {})
+        # Package-specific review metadata is not a decision on another asset ID.
+        supplied = package_meta.get(sha, {}) if source == "package" else {}
         if lock:
             status, status_note, status_source = lock
         elif supplied.get("status") in {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto", "Histórico"}:
