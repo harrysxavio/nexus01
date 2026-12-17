@@ -575,6 +575,7 @@
       "source_pr": 259,
       "record_id": "RB07:A20:HILANDERA:PRE-REVEAL:v001",
       "asset_id": "rb11:delivery:RB07:A20:HILANDERA:PRE-REVEAL:v001",
+      "master_asset_id": "69c04ca1193350a6f4d40f13134865a97ed2106a79ab9247cfc7b166affd34a4",
       "revision": "v001",
       "owner_art_approved": false,
       "visual_lock": "PASS",
