@@ -1,0 +1,46 @@
+{
+  "schema": "rb07-idle-transfer-evidence-v001",
+  "source_state": "bffc2275f42670d5aa362a94196f405580ced20f",
+  "deployed_commit": "3ddc26a38c2067743441803f41cb02d77f2d5cce",
+  "actual_deployed": {
+    "quest_blob": "2de41c35aa5c035cf6358cabfbf72b9312d65742",
+    "battle_blob": "e99dd41a9292e8729941e396b9f9134cdac9180d",
+    "native_333_applied": false,
+    "fxp04_source_present": true
+  },
+  "transport": {
+    "path": "design/combat/rb07/runemotion-m01/private-transfer-v001/RB07_A20_recursos_verificados.zip",
+    "sha256": "5f841fe8013783e4c9918de006e7bc3266131fbf0d89e260c1548cebe355493c",
+    "bytes": 3441255,
+    "manifest_path": "design/combat/rb07/runemotion-m01/private-transfer-v001/transfer-manifest.json",
+    "manifest_sha256": "2bbdd9a84f5a1ddb03e92be7b5bd0bfe1d1044e6e6322a84a4025d69c1bb6f50",
+    "manifest_bytes": 4072,
+    "verified_assets": 11,
+    "crc": "PASS",
+    "readback": "11/11",
+    "negative_cases": [
+      "existing output refused",
+      "modified archive refused"
+    ],
+    "limits": "private transfer only; no auto-copy into mirror or receipt; does not contain private mvp-assets strike/defend/evade atlases"
+  },
+  "idle": {
+    "decision": 33,
+    "context_sha256": "3e63164c945ee2f1bcbb056aa762cfd99ca17818b1540856129e4da15e3b390c",
+    "atlas_sha256": "c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043",
+    "asset": "tovanIdleV014",
+    "runtime": "staging only",
+    "scope": "decision idle; never active strike/guide/support; T01 fallback; exact live decision and correction gate candidate; server syntax and ledger e2e NOT_VERIFIED",
+    "tests": {
+      "prior_333": 37,
+      "new_idle": 17,
+      "total": 54
+    },
+    "observation": {
+      "decision": 29,
+      "verified": true,
+      "activation": false,
+      "reason": "optional 1860ms lead must not delay or suppress persisted action/VFX without tested timing"
+    }
+  }
+}
