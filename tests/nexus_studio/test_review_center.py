@@ -126,6 +126,21 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertEqual(_visual_lock({"lifecycle": "candidate", "qa": {"visual_lock": {"state": "fail"},
                                                                           "perceptual": {"state": "pass"}}}), "FAIL")
 
+    def test_preview_only_delivery_is_visible_but_never_an_approval_target(self):
+        artifacts = [{"artifact_id": "anchor-review", "role": "preview", "path": "anchor-review.png",
+                      "sha256": "c" * 64, "asset_id": "anchor-preview-id", "version": "v001"}]
+        with patch("review_center._review_artifact", side_effect=lambda app, item: {
+                **item, "available": True, "url": "/preview"}):
+            row = _make_delivery(self.app, record_id="RB02:santuario-anchors:v001",
+                title="Santuario · anclas de actividad", discipline="RB02", category="environment",
+                revision="v001", pr=79, lifecycle="candidate", approval={"scope": "functional"},
+                qa={}, production={}, artifacts=artifacts, source_manifest="anchors.json",
+                decision_scope="functional")
+        self.assertEqual(row["primary"]["artifact_id"], "anchor-review")
+        self.assertTrue(row["primary"]["available"])
+        self.assertFalse(row["decision_required"])
+        self.assertFalse(row["eligible_for_owner_decision"])
+
     def test_delivery_manifest_identity_is_authoritative_over_catalog_match(self):
         rel = "design/candidates/same-file.gif"
         target = self.app.drive_root / rel
