@@ -95,6 +95,32 @@ async function probe(source,kind){
 }
 module.exports={paths,candidate,probe};
 if(typeof require!=="undefined"&&require.main===module){
- const fs=require("node:fs"),path=require("node:path"),args=process.argv.slice(2),root=args.find(x=>!x.startsWith("--"))||process.cwd(),fix=args.includes("--preview-fix");
- (async()=>{const results={};for(const [kind,file] of Object.entries(paths)){let s=fs.readFileSync(path.join(root,file),"utf8");if(fix)s=candidate(s,kind);results[kind]=await probe(s,kind);}const all=Object.values(results).flatMap(Object.values),passed=all.filter(Boolean).length;console.log(JSON.stringify({fix,results,passed,total:all.length},null,2));process.exitCode=passed===all.length?0:1;})().catch(e=>{console.error(e);process.exitCode=1;});
+ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),args=process.argv.slice(2);
+ const stageAt=args.indexOf("--stage"),stageArg=stageAt<0?null:args[stageAt+1];
+ if(stageAt>=0&&!stageArg)throw Error("--stage requires an empty directory outside the checkout");
+ const positional=args.filter((x,i)=>!x.startsWith("--")&&(stageAt<0||i!==stageAt+1));
+ const root=fs.realpathSync(positional[0]||process.cwd()),fix=args.includes("--preview-fix");
+ if(stageArg&&!fix)throw Error("--stage requires --preview-fix");
+ (async()=>{
+  const results={},files={},sha=s=>crypto.createHash("sha256").update(s).digest("hex");
+  for(const [kind,file] of Object.entries(paths)){
+   const before=fs.readFileSync(path.join(root,file),"utf8"),after=fix?candidate(before,kind):before;
+   new Function(after);
+   results[kind]=await probe(after,kind);files[file]={before:sha(before),after:sha(after),source:after};
+  }
+  const all=Object.values(results).flatMap(Object.values),passed=all.filter(Boolean).length;
+  let staged=null;
+  if(stageArg&&passed===all.length){
+   const dest=path.resolve(stageArg);let ancestor=dest;
+   while(!fs.existsSync(ancestor)){const parent=path.dirname(ancestor);if(parent===ancestor)throw Error("No destination ancestor");ancestor=parent;}
+   const real=path.resolve(fs.realpathSync(ancestor),path.relative(ancestor,dest));
+   if([dest,real].some(p=>p===root||p.startsWith(root+path.sep)))throw Error("Staging inside checkout prohibited");
+   if(fs.existsSync(dest)&&fs.readdirSync(dest).length)throw Error("Staging not empty");
+   fs.mkdirSync(dest,{recursive:true});
+   for(const [file,item] of Object.entries(files)){const target=path.join(dest,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,item.source,{flag:"wx"});}
+   const manifest={checks:results,files:Object.entries(files).map(([file,item])=>({file,before_sha256:item.before,after_sha256:item.after}))};
+   fs.writeFileSync(path.join(dest,"rb06-a20-async-manifest.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});staged=Object.keys(files).length;
+  }
+  console.log(JSON.stringify({fix,results,passed,total:all.length,staged},null,2));process.exitCode=passed===all.length?0:1;
+ })().catch(e=>{console.error(e);process.exitCode=1;});
 }
