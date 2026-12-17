@@ -1,9 +1,9 @@
 [Unit]
-Description=Daily incremental NEXUS catalogue refresh
+Description=Periodic incremental NEXUS catalogue refresh
 
 [Timer]
-OnCalendar=daily
-RandomizedDelaySec=15m
+OnCalendar=*:0/30
+RandomizedDelaySec=2m
 Persistent=true
 Unit=nexus-studio-sync.service
 
