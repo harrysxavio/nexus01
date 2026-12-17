@@ -37,6 +37,12 @@ EXPLICIT_OWNER_REFERENCES = {
 }
 
 
+# Exact bytes of the retained, owner-approved composition reference.
+EXPLICIT_OWNER_REFERENCE_SHA256 = {
+    "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png": "0ca99c304ef769bbbceef0d7489a9d1bbb29977ea51a2f8566d42ab730f4a917",
+}
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as stream:
@@ -59,9 +65,11 @@ def git_files(repo: Path) -> tuple[list[str], str]:
     return sorted(x.decode("utf-8", "surrogateescape") for x in paths.split(b"\0") if x), commit
 
 
-def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
-    """Read exact path/state pairs from project JSON manifests; unknowns stay unknown."""
-    found: dict[str, tuple[str, str, str]] = {}
+def load_states(repo: Path) -> dict[tuple[str, str | None], tuple[str, str, str]]:
+    """Bind manifest states to exact path/hash; never inherit approval by name."""
+    found: dict[tuple[str, str | None], tuple[str, str, str]] = {}
+    # A contradictory manifest must not silently overwrite a more cautious state.
+    conflicts: set[tuple[str, str | None]] = set()
     roots = [repo / "design", repo / "docs"]
 
     def visit(value: Any, source: Path) -> None:
@@ -75,7 +83,21 @@ def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
                 if not normalized.startswith("design/") and (repo / normalized).exists():
                     normalized = f"design/{normalized}"
                 status, note = LOCK_STATES[state]
-                found[normalized] = (status, note, source.relative_to(repo).as_posix())
+                digest = value.get("sha256")
+                exact = digest.lower() if isinstance(digest, str) and re.fullmatch(r"[0-9a-fA-F]{64}", digest) else None
+                # Old manifests without hashes may describe candidates, but they
+                # cannot confer an approval on the current bytes.
+                if status == "Aprobado" and exact is None:
+                    status, note = "Sin clasificación confirmada", "Aprobación de manifiesto sin SHA-256 exacto."
+                key = (normalized, exact)
+                evidence = source.relative_to(repo).as_posix()
+                prior = found.get(key)
+                if prior and prior[:2] != (status, note):
+                    conflicts.add(key)
+                if key in conflicts:
+                    found[key] = ("Bloqueado", "Estados de manifiesto contradictorios; reconciliar evidencia exacta.", evidence)
+                else:
+                    found[key] = (status, note, evidence)
             for child in value.values():
                 visit(child, source)
         elif isinstance(value, list):
@@ -85,7 +107,7 @@ def load_states(repo: Path) -> dict[str, tuple[str, str, str]]:
     for root in roots:
         if not root.exists():
             continue
-        for path in root.rglob("*.json"):
+        for path in sorted(root.rglob("*.json")):
             if path.stat().st_size > MAX_TEXT_BYTES:
                 continue
             try:
@@ -338,6 +360,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         if path.is_file() and not path.is_symlink():
             paths.append(("github", rel, path))
     for path in sorted(p for p in drive_root.rglob("*") if p.is_file() and not p.is_symlink()):
+        # Interrupted rclone transfers are not complete resources or receipts.
+        if re.fullmatch(r"\..+\.rb11-[0-9a-f]{32}\.part", path.name):
+            continue
         rel = path.relative_to(drive_root).as_posix()
         source = "drive" if remote_paths is None or rel in remote_paths else "local"
         paths.append((source, rel, path))
@@ -361,12 +386,12 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     docs = [path for source, _, path in paths if path.suffix.lower() in TEXT_EXTS]
     references = collect_references(docs, ref_by_abs, known)
 
-    package_meta: dict[str, dict[str, Any]] = {}
+    package_meta: dict[tuple[str, str], dict[str, Any]] = {}
     if args.package_catalog and args.package_catalog.is_file():
         try:
             package = json.loads(args.package_catalog.read_text(encoding="utf-8"))
             for item in package.get("assets", []):
-                package_meta[item["sha256"]] = item
+                package_meta[(item["file"], item["sha256"])] = item
         except (OSError, KeyError, json.JSONDecodeError):
             pass
 
@@ -382,11 +407,15 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         stable_id = hashlib.sha256(f"{stable_source}\0{rel}".encode()).hexdigest()
         by_sha[sha].append(stable_id)
         full_path = rel if rel.startswith("design/") or source == "github" else f"design/{rel}"
-        lock = lock_states.get(full_path) or lock_states.get(rel)
-        supplied = package_meta.get(sha, {})
+        exact_lock = lock_states.get((full_path, sha)) or lock_states.get((rel, sha))
+        legacy_lock = lock_states.get((full_path, None)) or lock_states.get((rel, None))
+        lock = exact_lock or legacy_lock
+        # Package-specific review metadata is not a decision on another asset ID.
+        supplied = package_meta.get((rel, sha), {}) if source == "package" else {}
         if lock:
             status, status_note, status_source = lock
-        elif rel in EXPLICIT_OWNER_REFERENCES:
+        elif (source in {"drive", "local"} and rel in EXPLICIT_OWNER_REFERENCES
+              and sha == EXPLICIT_OWNER_REFERENCE_SHA256.get(rel)):
             status, status_note, status_source = EXPLICIT_OWNER_REFERENCES[rel]
         elif supplied.get("status") in {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto", "Histórico"}:
             status = supplied["status"]

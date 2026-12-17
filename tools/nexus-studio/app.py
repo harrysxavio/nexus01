@@ -771,7 +771,7 @@ class StudioApplication:
         """Resolve RB04's visual family registry to exact, locally verified catalog assets."""
         try:
             registry_asset = next((a for a in self.assets()
-                                   if a.get("source") == "drive"
+                                   if a.get("source") in {"drive", "local"}
                                    and a.get("source_path") == "design/effects/v025/skills_registry.json"), None)
             if registry_asset is None:
                 raise RuntimeError("Registro RB04 v025 pendiente de recepción.")
@@ -794,7 +794,8 @@ class StudioApplication:
                 rel = skill.get(key)
                 rel_path = Path("design/effects") / str(rel or "")
                 normalized = rel_path.as_posix()
-                item = by_path.get(("drive", normalized)) if not rel_path.is_absolute() and ".." not in rel_path.parts else None
+                # Retained mirror files remain reviewable; the exact hash gate below still applies.
+                item = (by_path.get(("drive", normalized)) or by_path.get(("local", normalized))) if not rel_path.is_absolute() and ".." not in rel_path.parts else None
                 target = self.resource_path(item) if item else None
                 try:
                     verified = bool(target and hashlib.sha256(target.read_bytes()).hexdigest() == item.get("sha256"))

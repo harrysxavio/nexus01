@@ -173,6 +173,12 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
             self.assertEqual(family["gif"]["frame_count"],2)
             self.assertIn("sujeta a RB04/RB06",family["runtime_state"])
             self.assertEqual(len(family["gif"]["frame_urls"]),2)
+            # Reconciliation can retain any of these assets as private-local.
+            for item in catalog:
+                item["source"] = "local"
+            status,raw,_,_=self.call("/api/v1/effects/manifest")
+            self.assertEqual(status,200)
+            self.assertEqual(json.loads(raw)["families"][0]["gif"]["sha256"],catalog[1]["sha256"])
 
     def test_retained_local_mirror_asset_remains_openable_in_studio(self):
         rel = "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png"

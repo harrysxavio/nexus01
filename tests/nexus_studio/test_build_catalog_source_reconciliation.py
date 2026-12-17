@@ -7,12 +7,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/nexus-studio"))
 
-from build_catalog import build
+from build_catalog import build, EXPLICIT_OWNER_REFERENCE_SHA256
 
 
 class CatalogSourceReconciliationTests(unittest.TestCase):
@@ -36,7 +37,7 @@ class CatalogSourceReconciliationTests(unittest.TestCase):
             (mirror / reference_rel).write_bytes(b"approved composition reference")
             output = root / "catalog/catalog.json"
             thumbnails = root / "catalog/thumbnails"
-            summary = build(argparse.Namespace(
+            args = argparse.Namespace(
                 repo=repo,
                 drive_mirror=mirror,
                 output=output,
@@ -45,7 +46,10 @@ class CatalogSourceReconciliationTests(unittest.TestCase):
                 package_root=None,
                 generate_thumbnails=False,
                 remote_paths={"design/remote.txt"},
-            ))
+            )
+            fixture_sha = hashlib.sha256(b"approved composition reference").hexdigest()
+            with patch.dict(EXPLICIT_OWNER_REFERENCE_SHA256, {reference_rel: fixture_sha}):
+                summary = build(args)
 
             catalog = json.loads(output.read_text(encoding="utf-8"))
             records = {record["source_path"]: record for record in catalog["assets"]}
@@ -70,6 +74,15 @@ class CatalogSourceReconciliationTests(unittest.TestCase):
             self.assertEqual(reference_receipt["artifacts"][0]["store"], "server_private")
             self.assertEqual(reference_receipt["approval"], {
                 "state": "approved", "scope": "reference", "authority": None, "evidence": []})
+
+            # A replacement at the same path keeps its ID, not the approval.
+            (mirror / reference_rel).write_bytes(b"replacement composition")
+            with patch.dict(EXPLICIT_OWNER_REFERENCE_SHA256, {reference_rel: fixture_sha}):
+                build(args)
+            updated = next(r for r in json.loads(output.read_text())["assets"]
+                           if r["source_path"] == reference_rel)
+            self.assertEqual(updated["id"], reference["id"])
+            self.assertNotEqual(updated["status"], "Aprobado")
 
 
 if __name__ == "__main__":
