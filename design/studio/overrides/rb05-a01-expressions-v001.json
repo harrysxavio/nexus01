@@ -11,9 +11,9 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
             "kind": "repo_document",
@@ -30,6 +30,11 @@
           {
             "kind": "pull_request",
             "locator": "72"
+          },
+          {
+            "kind": "owner_decision",
+            "locator": "14",
+            "section": "Studio-state e23966cf4e9f571be7e723e073a91cbe0bbb14ab; v001; exact master SHA 185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af"
           }
         ]
       },
@@ -54,7 +59,7 @@
         },
         {
           "artifact_id": "portrait-128",
-          "role": "sprite",
+          "role": "evidence",
           "store": "drive",
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-cordial-v001-128.png",
           "sha256": "9938f51ddf50ff439d102c6b4a7e7f5637f9cdcd3b015d3f0a60cf0f4d5b56ba",
@@ -154,16 +159,21 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            },
+            {
+              "kind": "owner_decision",
+              "locator": "14",
+              "section": "Studio-state e23966cf4e9f571be7e723e073a91cbe0bbb14ab; v001; exact master SHA 185fe9f96d3051978ba397a9a8c44ea850a64e99b8ee3002767f55c5c77658af"
             }
           ],
-          "scope": "Identidad estática del maestro aprobado conservada; cordialidad sutil contextual. No aprobación de variante."
+          "scope": "Identidad estática del maestro aprobado conservada; cordialidad sutil contextual. No aprobación heredada del neutral. Owner art decision now reconciled for the master only."
         }
       },
       "production": {
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
+        "blocker": "Master art approved exact SHA; legacy RGB 128 is auxiliary evidence only; use separately approved alpha portrait via existing authorized manifest after RB03/RB11 scene and receipt gates. No runtime promotion."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
@@ -172,7 +182,8 @@
         "Exact local generated diff mask SHA 0ac1422282d7d445bb520cc34496fc835b4b7666f152d8b71966a96b2fd59b38 (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
         "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
-        "Source master and 128 export exact; no variant approval inherited."
+        "Source master and 128 export exact; no variant approval inherited.",
+        "Owner approved exact master #14, separately approved alpha #26 SHA 7c2774c39219c40b111d11b47f7f799da9fd815c0240c1b572fc04991f14372b in RB01 manifest. Legacy RGB 128 has a different SHA; role evidence prevents fallback as an approval target when master is missing. No inherited approval."
       ]
     },
     {
@@ -185,9 +196,9 @@
       "classification": "confirmed",
       "lifecycle": "candidate",
       "approval": {
-        "state": "candidate",
+        "state": "approved",
         "scope": "art",
-        "authority": "RB05",
+        "authority": "Propietario · decisión exacta de Studio",
         "evidence": [
           {
             "kind": "repo_document",
@@ -204,6 +215,11 @@
           {
             "kind": "pull_request",
             "locator": "72"
+          },
+          {
+            "kind": "owner_decision",
+            "locator": "13",
+            "section": "Studio-state e23966cf4e9f571be7e723e073a91cbe0bbb14ab; v001; exact master SHA 40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42"
           }
         ]
       },
@@ -228,7 +244,7 @@
         },
         {
           "artifact_id": "portrait-128",
-          "role": "sprite",
+          "role": "evidence",
           "store": "drive",
           "path": "design/npcs/a01-portrait-candidates-v001/maela-portrait-seria-v001-128.png",
           "sha256": "90a9a9e1572dcbec01679f8cea6eae1e70095041d657ffe392e538c8bad0bb89",
@@ -328,16 +344,21 @@
             {
               "kind": "repo_document",
               "locator": "docs/RB05_VISUAL_LOCK_REVISION_V003.md"
+            },
+            {
+              "kind": "owner_decision",
+              "locator": "13",
+              "section": "Studio-state e23966cf4e9f571be7e723e073a91cbe0bbb14ab; v001; exact master SHA 40877299d840c24b005c23a5d4c96a1167870b430d034ca16849b35a8bf8ba42"
             }
           ],
-          "scope": "Identidad estática del maestro aprobado conservada; legibilidad de seriedad favorable en #81."
+          "scope": "Identidad estática del maestro aprobado conservada; legibilidad de seriedad favorable en #81. Owner art decision now reconciled for the master only."
         }
       },
       "production": {
         "blocked": true,
         "exported": false,
         "integrated": false,
-        "blocker": "Owner exact-hash art decision; narrative canon and scene binding pending."
+        "blocker": "Master art approved exact SHA; legacy RGB 128 is auxiliary evidence only; use separately approved alpha portrait via existing authorized manifest after RB03/RB11 scene and receipt gates. No runtime promotion."
       },
       "notes": [
         "Source design/npcs/a01-portrait-candidates-v001/maela-portrait-neutral-master-candidate-v001.png; source SHA d7d238edec081b32238f5292b33a1e2851dfcb30e00d4f778738cfc3eef050e1",
@@ -346,7 +367,8 @@
         "Exact local generated diff mask SHA 69d483f3770a3837dbd2ba4e00a2edab5c24f73eb6e21362d558eacfc544fc9b (reproducible from method; not transferred as separate binary).",
         "Native image generation attempts rejected for framing or wrong species; delivered PNGs are direct local edits, not generated replacements.",
         "RB01 Drive metadata readback: both declared artifact SHA256 and byte lengths match; actual comparison PNGs downloaded and matched SHA. No raw variant pixel-level revalidation or runtime test.",
-        "Raw source/candidate PNGs compared, exact 128 export reproduced."
+        "Raw source/candidate PNGs compared, exact 128 export reproduced.",
+        "Owner approved exact master #13, separately approved alpha #27 SHA 249f84477dcbb26a95a41c3cd0b13159fd6d6a6e67ef24b68f7c0d58cbfdf1bf in RB01 manifest. Legacy RGB 128 has a different SHA; role evidence prevents fallback as an approval target when master is missing. No inherited approval."
       ]
     },
     {
