@@ -173,6 +173,35 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
             self.assertEqual(family["gif"]["frame_count"],2)
             self.assertIn("sujeta a RB04/RB06",family["runtime_state"])
             self.assertEqual(len(family["gif"]["frame_urls"]),2)
+            # Reconciliation can retain any of these assets as private-local.
+            for item in catalog:
+                item["source"] = "local"
+            status,raw,_,_=self.call("/api/v1/effects/manifest")
+            self.assertEqual(status,200)
+            self.assertEqual(json.loads(raw)["families"][0]["gif"]["sha256"],catalog[1]["sha256"])
+
+    def test_retained_local_mirror_asset_remains_openable_in_studio(self):
+        rel = "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png"
+        target = self.data / "drive-mirror" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        payload = b"private-local-review-source"
+        target.write_bytes(payload)
+        resolved = self.app.resource_path({"source": "local", "source_path": rel})
+        self.assertEqual(resolved, target)
+
+        asset_id = hashlib.sha256(f"drive\0{rel}".encode()).hexdigest()
+        item = {"id": asset_id, "source": "local", "source_path": rel,
+                "sha256": hashlib.sha256(payload).hexdigest(), "size_bytes": len(payload),
+                "extension": ".png", "mime": "image/png", "resource_type": "image",
+                "width_px": 941, "height_px": 1672, "frame_count": 1}
+        catalog = self.app.catalog()
+        catalog["assets"].append(item)
+        self.app.catalog_cache = catalog
+        self.app.catalog_mtime_ns = self.app.catalog_path.stat().st_mtime_ns
+        status, raw, content_type, _ = self.call(f"/api/v1/assets/{asset_id}/file")
+        self.assertEqual(status, 200)
+        self.assertEqual(raw, payload)
+        self.assertEqual(content_type, "image/png")
 
     def test_g01_depth_binding_exposes_only_all_seven_sha_verified_artifacts(self):
         mirror=self.data/"g01-depth-mirror";binding=json.loads((ROOT/"design/effects/g01-depth-binding-v003.json").read_text())

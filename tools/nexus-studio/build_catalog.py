@@ -28,6 +28,19 @@ LOCK_STATES = {
     "pilot_technical_reference": ("Candidato", "Referencia técnica piloto; no equivale a aprobación de contenido."),
     "diagnostic": ("Candidato", "Material diagnóstico; no implica aprobación."),
 }
+EXPLICIT_OWNER_REFERENCES = {
+    # Owner-approved only as a dialogue-composition reference (Issue #176);
+    # this is not approval of Maela's art or permission to use the mockup at runtime.
+    "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png": (
+        "Aprobado", "Referencia de composición aprobada por el propietario (Issue #176); no es arte runtime.",
+        "GitHub Issue #176 · decisión del propietario"),
+}
+
+
+# Exact bytes of the retained, owner-approved composition reference.
+EXPLICIT_OWNER_REFERENCE_SHA256 = {
+    "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png": "0ca99c304ef769bbbceef0d7489a9d1bbb29977ea51a2f8566d42ab730f4a917",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -170,7 +183,7 @@ def delivery_record(asset: dict[str, Any]) -> dict[str, Any]:
                 "narrative":"document", "effect":"effect", "combat":"preview", "documentation":"document",
                 "package":"package", "audio":"audio", "other":"original"}
     role = "evidence" if any(x in lower_path for x in ("/qa/", "evidence", "review")) else role_map[category]
-    store = "server_private" if asset["source"] == "package" else asset["source"]
+    store = "server_private" if asset["source"] in {"package", "local"} else asset["source"]
     artifact = {"artifact_id": asset["id"], "role": role, "store": store,
                 "path": asset["source_path"], "sha256": asset["sha256"], "expected_sha256": None,
                 "bytes": asset["size_bytes"], "integrity": "verified", "availability": "available",
@@ -190,7 +203,8 @@ def delivery_record(asset: dict[str, Any]) -> dict[str, Any]:
                          "commit":asset.get("source_commit")})
     approval_state = {"Candidato":"candidate", "En revisión":"pending"}.get(asset["status"], "unknown")
     approval_scope = "unknown"
-    if asset["status"] == "Aprobado" and "reference" in str(asset.get("status_note", "")).lower():
+    approval_note = str(asset.get("status_note", "")).casefold()
+    if asset["status"] == "Aprobado" and any(term in approval_note for term in ("reference", "referencia")):
         approval_state, approval_scope = "approved", "reference"
     approval = {"state":approval_state, "scope":approval_scope,
                 "authority":None, "evidence":evidence}
@@ -329,6 +343,16 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                 entity_metadata[name] = metadata
         except (OSError, json.JSONDecodeError):
             pass
+    remote_paths = getattr(args, "remote_paths", None)
+    if remote_paths is None:
+        inventory_path = output.parent / "state" / "drive-verification.json"
+        try:
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+            remote_paths = set(inventory.get("files", {}))
+        except (OSError, json.JSONDecodeError, TypeError):
+            # A standalone first build has no completed remote receipt yet.
+            # Preserve the previous behavior until a sync supplies its inventory.
+            remote_paths = None
     tracked, commit = git_files(repo)
     paths: list[tuple[str, str, Path]] = []
     for rel in tracked:
@@ -339,7 +363,9 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         # Interrupted rclone transfers are not complete resources or receipts.
         if re.fullmatch(r"\..+\.rb11-[0-9a-f]{32}\.part", path.name):
             continue
-        paths.append(("drive", path.relative_to(drive_root).as_posix(), path))
+        rel = path.relative_to(drive_root).as_posix()
+        source = "drive" if remote_paths is None or rel in remote_paths else "local"
+        paths.append((source, rel, path))
     package_items: list[dict[str, Any]] = []
     package_root = args.package_root.resolve() if args.package_root else (args.package_catalog.parent.resolve() if args.package_catalog else None)
     if args.package_catalog and args.package_catalog.is_file() and package_root:
@@ -360,12 +386,12 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     docs = [path for source, _, path in paths if path.suffix.lower() in TEXT_EXTS]
     references = collect_references(docs, ref_by_abs, known)
 
-    package_meta: dict[str, dict[str, Any]] = {}
+    package_meta: dict[tuple[str, str], dict[str, Any]] = {}
     if args.package_catalog and args.package_catalog.is_file():
         try:
             package = json.loads(args.package_catalog.read_text(encoding="utf-8"))
             for item in package.get("assets", []):
-                package_meta[item["sha256"]] = item
+                package_meta[(item["file"], item["sha256"])] = item
         except (OSError, KeyError, json.JSONDecodeError):
             pass
 
@@ -375,16 +401,22 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     count = len(paths)
     for index, (source, rel, path) in enumerate(paths, 1):
         sha = sha256_file(path)
-        stable_id = hashlib.sha256(f"{source}\0{rel}".encode()).hexdigest()
+        # A Drive item retained locally after disappearing remotely keeps its
+        # established asset ID; only its provenance changes to private-local.
+        stable_source = "drive" if source == "local" else source
+        stable_id = hashlib.sha256(f"{stable_source}\0{rel}".encode()).hexdigest()
         by_sha[sha].append(stable_id)
         full_path = rel if rel.startswith("design/") or source == "github" else f"design/{rel}"
         exact_lock = lock_states.get((full_path, sha)) or lock_states.get((rel, sha))
         legacy_lock = lock_states.get((full_path, None)) or lock_states.get((rel, None))
         lock = exact_lock or legacy_lock
         # Package-specific review metadata is not a decision on another asset ID.
-        supplied = package_meta.get(sha, {}) if source == "package" else {}
+        supplied = package_meta.get((rel, sha), {}) if source == "package" else {}
         if lock:
             status, status_note, status_source = lock
+        elif (source in {"drive", "local"} and rel in EXPLICIT_OWNER_REFERENCES
+              and sha == EXPLICIT_OWNER_REFERENCE_SHA256.get(rel)):
+            status, status_note, status_source = EXPLICIT_OWNER_REFERENCES[rel]
         elif supplied.get("status") in {"Pendiente", "Candidato", "En revisión", "Aprobado", "Rechazado", "Bloqueado", "Obsoleto", "Histórico"}:
             status = supplied["status"]
             status_note = "Estado de revisión heredado del paquete Ola 5; no modifica la fuente oficial."
@@ -499,7 +531,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     summary = {
         "schema": "nexus-studio-catalog-v1", "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "github_commit": commit, "github_files": sum(r["source"] == "github" for r in records),
-        "drive_files": sum(r["source"] == "drive" for r in records), "total_records": len(records),
+        "drive_files": sum(r["source"] == "drive" for r in records),
+        "local_files": sum(r["source"] == "local" for r in records), "total_records": len(records),
         "total_bytes": sum(r["size_bytes"] for r in records), "by_discipline": dict(sorted(counts_by_discipline.items())),
         "by_status": dict(sorted(counts_by_status.items())), "by_type": dict(sorted(counts_by_type.items())),
         "by_source": dict(sorted(counts_by_source.items())),

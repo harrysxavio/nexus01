@@ -1216,6 +1216,70 @@
         424
       ],
       "role": "candidate comparison only; no replacement or whitelist"
+    },
+    "tovanIdleV014": {
+      "path": "design/characters/ursak/bambu/tovan/sprites/idle-v014.png",
+      "sha256": "c2f3e88dd3968709f0f5aea92c1fe55751bff3706b12f9664778bce0b1650043",
+      "dimensions": [
+        768,
+        112
+      ],
+      "bytes": 93069,
+      "role": "contextual idle only, decision #33; no combat action or support substitution",
+      "cell": [
+        96,
+        112
+      ],
+      "pivot": [
+        48,
+        108
+      ],
+      "scale": 2,
+      "sequence": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frame_durations_ms": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ],
+      "cycle_ms": 1920,
+      "context_approval": {
+        "decision_id": 33,
+        "asset_id": "rb11:delivery:RB01:Tovan:idle-sprite-v014-review:v001",
+        "revision": "v001",
+        "sha256": "3e63164c945ee2f1bcbb056aa762cfd99ca17818b1540856129e4da15e3b390c",
+        "path": "design/characters/ursak/bambu/tovan/qa/idle-sprite-v014-review-v001/tovan-idle-sprite-v014-context-410x502-v001.gif",
+        "scope": "perceptual",
+        "bytes": 1604762,
+        "dimensions": [
+          410,
+          502
+        ],
+        "frames": 8,
+        "delays_ms": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
     }
   },
   "composition": {

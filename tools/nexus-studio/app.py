@@ -651,12 +651,31 @@ class StudioApplication:
 
     def resource_path(self, asset: dict[str, Any]) -> Path | None:
         source = asset.get("source")
-        root = self.repo_root if source == "github" else self.drive_root if source == "drive" else self.package_dir if source == "package" else None
+        root = (self.repo_root if source == "github" else self.drive_root
+                if source in {"drive", "local"} else self.package_dir if source == "package" else None)
         rel = asset.get("storage_path") if source == "package" else asset.get("source_path")
         if root is None or not isinstance(rel, str) or not rel or "\\" in rel:
             return None
         candidate = (root / rel).resolve()
         return candidate if candidate.is_relative_to(root) and candidate.is_file() else None
+
+    @staticmethod
+    def exact_resource_bytes(path: Path, asset: dict[str, Any]) -> bool:
+        """Verify the catalogue receipt against the current file, not just its path."""
+        expected = asset.get("sha256")
+        if not isinstance(expected, str) or not HEX_RE.fullmatch(expected):
+            return False
+        try:
+            digest = hashlib.sha256()
+            count = 0
+            with path.open("rb") as stream:
+                while block := stream.read(1024 * 1024):
+                    digest.update(block)
+                    count += len(block)
+            size = asset.get("size_bytes", asset.get("bytes"))
+            return digest.hexdigest() == expected and (size is None or count == size)
+        except OSError:
+            return False
 
     def thumbnail_path(self, asset: dict[str, Any]) -> Path | None:
         thumb = asset.get("thumbnail")
@@ -752,7 +771,7 @@ class StudioApplication:
         """Resolve RB04's visual family registry to exact, locally verified catalog assets."""
         try:
             registry_asset = next((a for a in self.assets()
-                                   if a.get("source") == "drive"
+                                   if a.get("source") in {"drive", "local"}
                                    and a.get("source_path") == "design/effects/v025/skills_registry.json"), None)
             if registry_asset is None:
                 raise RuntimeError("Registro RB04 v025 pendiente de recepción.")
@@ -775,7 +794,8 @@ class StudioApplication:
                 rel = skill.get(key)
                 rel_path = Path("design/effects") / str(rel or "")
                 normalized = rel_path.as_posix()
-                item = by_path.get(("drive", normalized)) if not rel_path.is_absolute() and ".." not in rel_path.parts else None
+                # Retained mirror files remain reviewable; the exact hash gate below still applies.
+                item = (by_path.get(("drive", normalized)) or by_path.get(("local", normalized))) if not rel_path.is_absolute() and ".." not in rel_path.parts else None
                 target = self.resource_path(item) if item else None
                 try:
                     verified = bool(target and hashlib.sha256(target.read_bytes()).hexdigest() == item.get("sha256"))
@@ -1027,6 +1047,23 @@ class StudioApplication:
                 continue
             asset["available"] = True
             asset["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
+        idle = manifest["assets"].get("tovanIdleV014", {})
+        review = idle.get("context_approval", {})
+        idle["owner_perceptual_approved"] = False
+        if idle.get("available") and review.get("decision_id") == 33 and self.mvp_source_path(review):
+            asset_id = review.get("asset_id")
+            decisions = [item for item in self.decisions(asset_id=asset_id, limit=200)
+                         if item.get("artifact_sha256") == review.get("sha256")
+                         and item.get("revision") == review.get("revision")]
+            corrections = [item for item in self.corrections(asset_id=asset_id, limit=200)
+                           if item.get("artifact_sha256") == review.get("sha256")
+                           and item.get("revision") == review.get("revision")]
+            latest = max(decisions, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            correction = max(corrections, key=lambda item: (item.get("created_at", ""), item.get("id", 0)), default=None)
+            idle["owner_perceptual_approved"] = bool(
+                latest and latest.get("id") == review["decision_id"] and latest.get("decision") == "approved"
+                and latest.get("scope") == "perceptual" and latest.get("source_path") == review.get("path")
+                and (not correction or latest.get("created_at", "") > correction.get("created_at", "")))
         for key in ("tovanPortraitMaster", "tovanCuriosityCandidate"):
             manifest["assets"][key]["url"] = f"{self.base_path}/api/v1/game-assets/{key}"
         pre_reveal = manifest.get("assets", {}).get("hilanderaPreRevealV001", {})
@@ -1947,7 +1984,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if not item:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
             return
-        if item.get("source") in {"github", "drive", "package"}:
+        if item.get("source") in {"github", "drive", "local", "package"}:
             self.serve_catalog_resource(item, parts[4:])
             return
         package = self.app.package_dir.resolve()
@@ -1979,7 +2016,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(size))
-        self.send_header("Cache-Control", "private, max-age=300" if not attachment else "private, no-store")
+        # These catalogue URLs may retain their stable path across revisions.
+        self.send_header("Cache-Control", "private, no-cache" if not attachment else "private, no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Robots-Tag", "noindex, nofollow, noarchive")
         self.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
@@ -2019,6 +2057,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if source is None:
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Origen no disponible."})
             return
+        if not self.app.exact_resource_bytes(source, item):
+            self.send_json(HTTPStatus.CONFLICT, {"error": "El archivo actual no coincide con el catálogo. Actualiza la sincronización antes de revisarlo."})
+            return
         if action == "content":
             if source.suffix.lower() not in TEXT_MIME or source.stat().st_size > 1024 * 1024:
                 self.send_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "Vista de texto no disponible para este formato o tamaño."})
@@ -2044,19 +2085,27 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if (not 1 <= frame <= 120 or int(item.get("frame_count") or 0) <= 1
                 or max(int(item.get("width_px") or 0), int(item.get("height_px") or 0)) > 2048):
             return None
-        cache = self.app.thumbnail_dir / "frames" / item["id"]
+        # Catalogue IDs are stable by path, not by contents. Cache each exact
+        # animation SHA independently and never return a frame beyond its count.
+        count = min(int(item.get("frame_count") or 0), 120)
+        digest = item.get("sha256")
+        if frame > count or not isinstance(digest, str) or not HEX_RE.fullmatch(digest):
+            return None
+        source = self.app.resource_path(item)
+        if source is None or source.suffix.lower() != ".gif":
+            return None
+        cache = self.app.thumbnail_dir / "frames" / item["id"] / digest
         cache.mkdir(parents=True, exist_ok=True, mode=0o700)
         target = cache / f"frame-{frame:03d}.png"
         if target.is_file():
             return target
-        source = self.app.resource_path(item)
-        if source is None or source.suffix.lower() != ".gif":
-            return None
         with self.app.frame_extract_lock:
             if target.is_file():
                 return target
             count = min(int(item.get("frame_count") or 0), 120)
             if count <= 0 or frame > count:
+                return None
+            if not self.app.exact_resource_bytes(source, item):
                 return None
             temp_dir = cache / ".frames-tmp"
             temp_dir.mkdir(mode=0o700, exist_ok=True)
@@ -2073,6 +2122,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     outputs = [temp_dir / f"frame-{n:03d}.png" for n in range(1, count + 1)]
                     if not all(output.is_file() and output.stat().st_size > 0 for output in outputs):
                         raise OSError("incomplete extracted frame set")
+                    # A sync might have replaced the source during extraction.
+                    if not self.app.exact_resource_bytes(source, item):
+                        raise OSError("animation source changed during extraction")
                     for output in outputs:
                         os.chmod(output, 0o600)
                         output.replace(cache / output.name)
@@ -2482,6 +2534,11 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 or data.get("artifact_revision") != asset.get("version")):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Confirma la decisión para el ID, revisión y SHA-256 exactos del recurso."})
             return
+        if asset.get("source") in {"github", "drive", "package"}:
+            target = self.app.resource_path(asset)
+            if target is None or not self.app.exact_resource_bytes(target, asset):
+                self.send_json(HTTPStatus.CONFLICT, {"error": "No se puede confirmar una decisión: el archivo actual no coincide con su SHA-256 registrado."})
+                return
         previous_id = data.get("prior_decision_id")
         if previous_id is not None:
             with self.app.connect() as conn:
@@ -2502,24 +2559,37 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 return
         with self.app.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            duplicate = conn.execute("SELECT id FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND decision=? AND scope=? ORDER BY id DESC LIMIT 1",
-                (asset_id, asset["sha256"], asset.get("version"), decision, scope)).fetchone()
+            # Only the current decision can be replayed; an old approval must
+            # never swallow a new approval after an intervening rejection.
+            latest = conn.execute("SELECT id,decision,prior_decision_id,created_at FROM review_decisions WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND scope=? ORDER BY id DESC LIMIT 1",
+                (asset_id, asset["sha256"], asset.get("version"), scope)).fetchone()
+            ready = []
+            if decision == "approved":
+                ready = conn.execute("""SELECT e.correction_id,e.evidence_reference FROM correction_status_events e
+                    WHERE e.state='ready_for_review' AND e.linked_asset_id=? AND e.linked_revision IS ?
+                    AND e.linked_sha256=? AND e.id=(SELECT MAX(last.id) FROM correction_status_events last
+                        WHERE last.correction_id=e.correction_id)""",
+                    (asset_id, asset.get("version"), asset["sha256"])).fetchall()
+            newer_correction = conn.execute("SELECT id FROM correction_requests WHERE asset_id=? AND artifact_sha256=? AND revision IS ? AND created_at>? LIMIT 1",
+                (asset_id, asset["sha256"], asset.get("version"), latest["created_at"])).fetchone() if latest else None
+            duplicate = latest and latest["decision"] == decision and not ready and not newer_correction
             if duplicate:
-                self.send_json(HTTPStatus.OK, {"saved": True, "duplicate": True, "decision_id": duplicate["id"],
+                self.send_json(HTTPStatus.OK, {"saved": True, "duplicate": True, "decision_id": latest["id"],
                     "asset_id": asset_id, "decision": decision, "scope": scope,
                     "artifact_sha256": asset["sha256"], "project_approval_changed": False})
                 return
+            # Keep the append-only decision chain linked to the actual previous
+            # decision of this exact revision and scope.
+            if previous_id is not None and (not latest or previous_id != latest["id"]):
+                self.send_json(HTTPStatus.CONFLICT, {"error": "La decisión vigente cambió; recarga el recurso antes de confirmar."})
+                return
+            previous_id = latest["id"] if latest else None
             conn.execute("INSERT INTO review_decisions(asset_id,artifact_sha256,source_path,source,revision,decision,scope,justification,evidence_reference,prior_decision_id,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                          (asset_id, asset["sha256"], asset.get("source_path") or asset.get("file") or "legacy-package",
                           asset.get("source") or "package", asset.get("version"),
                           decision, scope, justification.strip(), evidence or None, previous_id,
                           self.principal(), utc_now()))
             if decision == "approved":
-                ready = conn.execute("""SELECT e.correction_id,e.evidence_reference FROM correction_status_events e
-                    WHERE e.state='ready_for_review' AND e.linked_asset_id=? AND e.linked_revision=?
-                    AND e.linked_sha256=? AND e.id=(SELECT MAX(latest.id) FROM correction_status_events latest
-                        WHERE latest.correction_id=e.correction_id)""",
-                    (asset_id, asset.get("version"), asset.get("sha256"))).fetchall()
                 for item in ready:
                     conn.execute("INSERT INTO correction_status_events(correction_id,state,responsible,note,linked_asset_id,linked_revision,linked_sha256,evidence_reference,principal,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
                         (item["correction_id"], "closed_by_approval", None,

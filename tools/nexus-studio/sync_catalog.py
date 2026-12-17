@@ -58,7 +58,8 @@ def run(args: argparse.Namespace) -> dict:
     bounded_env = {**os.environ, "GOMAXPROCS": "1", "GIT_TERMINAL_PROMPT": "0"}
     result = {"started_at": now(), "finished_at": None, "state": "running", "stage": "git_status",
               "drive_detected": None, "drive_copied": 0, "drive_verified": 0,
-              "drive_divergent": 0, "github_commit": None, "catalog_records": None,
+              "drive_divergent": 0, "drive_local_unlisted": 0,
+              "github_commit": None, "catalog_records": None,
               "message": "Actualización incremental en ejecución."}
     state_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     os.chmod(state_path, 0o600)
@@ -131,12 +132,16 @@ def run(args: argparse.Namespace) -> dict:
             result["drive_copied"] += 1
             result["drive_verified"] += 1
 
+        local_paths = {p.relative_to(drive_root).as_posix()
+                       for p in drive_root.rglob("*") if p.is_file() and not p.is_symlink()}
+        result["drive_local_unlisted"] = len(local_paths - set(by_path))
         result["stage"] = "catalog_build"
         summary = build(argparse.Namespace(repo=source_repo, drive_mirror=drive_root,
                                            output=args.catalog, thumbnails=args.thumbnails,
                                            package_catalog=args.package_catalog,
                                            package_root=args.package_catalog.parent,
-                                           generate_thumbnails=True))
+                                           generate_thumbnails=True,
+                                           remote_paths=set(by_path)))
         # Only a complete sync can supply remote verification for this catalogue.
         result["stage"] = "receipt_publish"
         receipt_dir = state_dir / "state"
