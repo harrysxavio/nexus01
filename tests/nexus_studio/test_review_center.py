@@ -62,7 +62,8 @@ class ReviewCenterTests(unittest.TestCase):
         self.assertEqual(counts["deliveries"], counts["deliveries_complete_receipt"] + counts["deliveries_incomplete_receipt"])
         self.assertEqual(counts["delivery_artifacts_total"],
                          counts["delivery_artifacts_available"] + counts["delivery_artifacts_missing"])
-        self.assertEqual(counts["deliveries_available"], counts["deliveries_with_preview"])
+        self.assertEqual(counts["deliveries_available"], counts["deliveries_complete_receipt"])
+        self.assertEqual(counts["deliveries_pending_receipt"], counts["deliveries_incomplete_receipt"])
         self.assertIn("deliveries_exact_duplicates_suppressed", counts)
         self.assertIn("history", data)
         status, raw, _, _ = self.call("/api/v1/corrections", method="POST", body={

@@ -683,8 +683,10 @@ def review_center_data(app: Any) -> dict[str, Any]:
                    "corrections_blocked": sum(row["state"] == "blocked" and not row["test_record"] for row in groups),
                    "corrections_ready": sum(row["state"] == "ready_for_review" and not row["test_record"] for row in groups),
                    "deliveries": len(deliveries),
-                   "deliveries_available": deliveries_with_preview,
-                   "deliveries_pending_receipt": len(deliveries) - deliveries_with_preview,
+                   # Compatibility receipt fields retain receipt semantics;
+                   # visual previewability has its own explicit counter.
+                   "deliveries_available": complete_receipts,
+                   "deliveries_pending_receipt": incomplete_receipts,
                    "deliveries_with_preview": deliveries_with_preview,
                    "deliveries_complete_receipt": complete_receipts,
                    "deliveries_incomplete_receipt": incomplete_receipts,
