@@ -1,0 +1,2 @@
+# RB07 — storyboard de combate candidato v001
+Fuente: [director cinematográfico](../../../../docs/RB07_CINEMATIC_DIRECTOR_V001.md). Cuatro SVG 410×502, marcadores dibujados como esquemas de cámara, no fuentes aprobadas ni runtime. Orden de reproducción según evento confirmado, no el nombre de archivo. 01 evaluación, 02 cámara amenaza, 03 cámara Raider, 04 contexto. Sin nuevos binarios ni arte maestro. Sin QA física. No incorporar a paquete de producción.
