@@ -2,10 +2,10 @@
 
 ## Estado vigente — 2026-12-17
 
-- Rama de recuperación: `feature/rb11-346-runtime-recovery-final`.
-- Base de trabajo y despliegue de código: `f6d2860632a1b8f7eb709ac1544dfd9cd1b86a6d`.
-- Código desplegado en Studio: `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1` (PR #349 listo para revisión; contiene los commits de #348, que se cerró como duplicado consolidado).
-- Main recibido por el sincronizador: `5a277014c158b3990663bbb21e52447728a690e8`.
+- Rama de trabajo: `feature/rb11-a20-combat-cue-rendering`.
+- Base de trabajo: `36df42bdbbd85283cb709e4128eda5b67a6888e6` (main actualizado tras #349).
+- Código base del checkout servido: `9e8ccfc5f766c3e4ff93d1f04b3e4c36236e08b1`; overlay A20 desplegado desde PR #352 (cambio runtime `012bbfd5b45083e0bfb2898da9a21fa03492b861`), build `9e9899c555afb2436fa378fb80f7e215692ce8f5b464ae584bef0f6fe13ad35d`.
+- Main recibido por el sincronizador: `36df42bdbbd85283cb709e4128eda5b67a6888e6`.
 - Drive: lectura `drive.readonly`; inventario completado sin reautenticación. 1.164 rutas remotas verificadas por tamaño y MD5; SHA-256 local comparado con catálogo en las 1.164, sin faltantes ni divergencias. Sincronización copió 103 archivos en la ejecución inicial y 0 en la verificación incremental final.
 - Catálogo Studio: 1.843 registros (671 GitHub, 1.164 Drive, 1 archivo local conservado y 7 entradas de paquete); 991 imágenes con dimensiones y GIF con conteo de cuadros. La fuente local no listada es una referencia de composición aprobada por el propietario, no arte de juego.
 - Build privada: activa; Studio y Ovis responden correctamente. A20 abre desde Studio y muestra escena real del bosque con Tovan.
@@ -13,6 +13,21 @@
 - Aprobación: la referencia de diálogo de Issue #176 se muestra como aprobada únicamente para composición. No se transfirió esa aprobación a arte o recurso de runtime.
 
 ## Historial
+
+### 2026-12-17 — Animación confirmada de Hilandera en la aventura A20
+
+- **Trabajo:** petición del propietario sobre el laboratorio de combate y las observaciones de A20 (#118); código base `36df42bdbbd85283cb709e4128eda5b67a6888e6`, rama `feature/rb11-a20-combat-cue-rendering`.
+- **Defecto reproducido:** el resolver RM09 guarda `body_cues` en el evento superior; el render de la aventura consultaba solo `event.battle_event.body_cues`. El resultado confirmado de ataque enemigo podía mostrarse con Hilandera estática aunque el candidato de secuencia estuviera disponible. El laboratorio aislado sí usa su propio adaptador, no prueba esa ruta del quest.
+- **Corrección:** A20 combina de forma idempotente los cues superiores y anidados para cuerpo y efectos, sin cambiar resolver, reglas, daño, costes ni persistencia. Prueba de regresión cubre ambas formas del recibo y verifica los cuadros de la secuencia candidata.
+- **Pruebas:** `node --test tests/nexus_studio/a20_action_timing.test.cjs` (19 PASS); `python3 -m unittest tests.test_a20_full_quest_acceptance tests.test_a20_battle_acceptance -v` (14 PASS); `python3 -m py_compile tools/nexus-studio/app.py`; `git diff --check` (PASS).
+- **Navegador real:** Studio privado abrió en Chromium headless, sin errores de consola. A20 creó una sesión aislada de quest y ejecutó la entrada E→G: Tovan camina sobre el bosque, la transición activa `gallery-entry` durante 2.16 s y después aparece la galería con Tovan anclado en el suelo. Capturas privadas: `cave-entry-live.png` y `inside-gallery-live.png`. Los recursos de pre-revelación, revelación, H01/Hilandera sequence, walk y G01 responden como disponibles con SHA coincidente en el manifiesto runtime.
+- **Verificación de juego desplegado:** sesión limpia móvil Chromium 390×844; canvas interno 410×502. Llegó a la fase 1/5 de combate en la sesión continua A20. Recibo real: `body_cues=[TOVAN_ATTACK,HILANDERA_ATTACK]`, `effect_cues=[VFX_STRIKE,VFX_ENEMY_STRIKE]`, acción `strike`, ataque Hilandera `embestida`; render inspeccionado: `enemyAction=candidate-lunge-2`, `raiderAction=strike:1`, `strikeMotion=true`, receptores `hilandera,tovan`. Cero errores JS.
+- **G01 real en A20:** selección visible en el combate de la misma partida; recibo `barrier_applied=true`, `cost_applied=1`, `VFX_G01`, reserva `3→2`; el canvas confirmó `g01Active=true`, `g01Front=true` y Hilandera en candidato de ataque. No se alteraron reglas ni hechos.
+- **Laboratorio directo:** abierto desde Inicio en la build desplegada; G01 visible y ejecutado en su sesión de práctica. Recibo `barrier_applied=true`, coste 1, `VFX_G01`, reserva `3→2`; canvas confirmó postura `defend:2`, sin errores JS. Primera carga de esta sesión móvil tardó 7,56 s en decodificar recursos fijados antes de mostrar elecciones.
+- **Evidencia privada real:** `cave-entry-live.png`, `inside-gallery-live.png`, `reveal-pre-live.png`, `reveal-full-live.png`, `a20-combat-integrated-live.png`, `a20-g01-integrated-live.png`. No se añadió arte ni se alteró ninguna aprobación.
+- **Alcance pendiente:** la secuencia de ataque de Hilandera continúa candidata y no equivale a aprobación perceptual. No existe una secuencia liberada de descenso por hilo. `docs/RB05_HILANDERA_ENTRADA_S01_V001.md` registra que S01/S02 v002 requieren dictamen de uniones y que faltan pose asentada, hilo/ancla y apoyo verificado. Responsable artístico RB05, continuidad/movimiento RB08, colocación RB07; no reutilizar S01 como descenso ni como ataque.
+- **Estado de despliegue:** overlay desplegado y verificado en Studio privado; código fuente sigue en PR abierto, sin fusión automática. Se creó respaldo del JS servido y ref local `backup/studio-pre-a20-cues-20261217`. Studio y Ovis responden HTTP 200; servicio activo. No se cambió Drive, Tailscale, red ni configuración del servicio.
+- **PR:** #352 abierto para revisión.
 
 ### 2026-12-17 — Recuperación de Drive, reconciliación de fuentes y despliegue privado
 
