@@ -480,3 +480,27 @@
 .battle-screen[data-step=decision] .battle-error:not(:empty){position:absolute;bottom:100%;left:0;right:0;z-index:8;background:#251c1a;color:#fff4df;padding:6px}
 .review-presentation{display:grid;gap:.5rem;padding:.75rem;border-left:3px solid var(--accent,#73d6c7);background:color-mix(in srgb,var(--accent,#73d6c7) 7%,transparent);border-radius:0 10px 10px 0;min-width:0}
 .review-presentation h4{margin:.1rem 0}
+
+
+/* A20 P0: native-sized controls, no HUD/control collision. Keep the two
+   renderers on the same visual geometry until RB11 extracts a shared view. */
+.battle-screen,.a20-device{container-type:inline-size}
+@media(max-width:560px){.battle-screen{width:min(410px,calc(100vw - 28px))}}
+.battle-screen[data-step=decision] .battle-actions-panel{top:auto;bottom:4%;height:28.5cqw}
+.battle-screen[data-step=decision] .battle-action-grid{gap:2cqw;grid-template-rows:repeat(2,minmax(0,1fr))}
+.battle-screen[data-step=decision] .battle-action,.battle-screen[data-step=decision] .battle-page,.battle-screen[data-step=decision] .battle-confirm:not([data-battle-next]){font:700 clamp(12px,4.15cqw,17px)/1.12 system-ui;padding:4px 6px}
+.battle-screen[data-step=decision] .battle-confirm:not([data-battle-next]){width:calc((100% - 2cqw)/2);height:calc((100% - 2cqw)/2)}
+/* Explicit rows: the label is not an action, and navigation never pushes
+   an action into the next row. Retain a visible confirmation affordance. */
+.a20-device[data-mode=decision] .a20-story-panel{top:50%;bottom:2%;gap:4px;padding:8px 10px}
+.a20-device[data-stage=COMBAT][data-mode=decision] .a20-story-panel{top:56%;bottom:2%;gap:4px;padding:7px 9px}
+.a20-device[data-mode=decision] .a20-story-panel>p,.a20-device[data-stage=COMBAT][data-mode=decision] .a20-story-panel>p{font:clamp(12px,3.9cqw,16px)/1.2 Georgia,serif;max-height:none;min-height:0;overflow:auto;flex:0 1 auto}
+.a20-device[data-mode=decision] .a20-control-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none;overflow:visible;flex:none;margin-top:auto}
+.a20-device[data-mode=decision] .a20-options{display:contents}
+.a20-device[data-mode=decision] .a20-suggestion-label{grid-column:1/-1;font-size:10px}
+.a20-device[data-mode=decision] .a20-control-stack .a20-choice,.a20-device[data-mode=decision] .a20-control-stack .a20-small-control,.a20-device[data-mode=decision] .a20-control-stack .a20-primary,.a20-device[data-mode=decision] .a20-control-stack .a20-secondary{min-height:44px;height:auto;max-height:none;font:650 clamp(11px,3.4cqw,14px)/1.12 system-ui;padding:4px 7px;min-width:0;overflow-wrap:anywhere}
+.a20-device[data-mode=decision] .a20-control-stack .a20-small-control{grid-column:auto!important}
+.a20-device[data-mode=decision] .a20-control-stack>[data-a20-confirm]{grid-column:1/-1!important}
+.a20-device[data-mode=decision] .a20-control-stack .a20-small-control:only-child{grid-column:1/-1!important}
+.a20-device[data-mode=decision] .a20-control-stack .a20-small-control{min-height:32px}
+.a20-device[data-mode=result] .a20-primary,.a20-device[data-mode=reveal] .a20-reveal-overlay>.a20-primary{min-height:44px;height:auto;font:700 14px/1.15 system-ui}
