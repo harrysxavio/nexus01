@@ -51,9 +51,7 @@
     }
     canvas.dataset.threatMarker=String(!!window.NexusA20CombatPresentation?.paintHudAndThreat?.(ctx,{snapshot:snap,result:state.result,images:state.images,manifest:state.manifest,session:state.session,threatClock:state.threatClock||(state.threatClock={}),decision:state.step==="decision"&&!state.busy,now,reducedMotion}));
     if(state.step==="result"){const next=state.ctx?.main?.querySelector("[data-battle-next]");if(next){next.disabled=false;next.textContent=state.healDuration&&rawElapsed<state.healDuration?"Omitir animación":"Continuar";}}
-    const bar=(x,y,w,v,color,label)=>{ctx.fillStyle="#0a1114dd";ctx.fillRect(x,y,w,30);ctx.fillStyle="#fff4df";ctx.font="bold 12px system-ui";ctx.fillText(label,x+8,y+12);ctx.fillStyle="#283536";ctx.fillRect(x+8,y+18,w-16,6);ctx.fillStyle=color;ctx.fillRect(x+8,y+18,(w-16)*Math.max(0,Math.min(1,v/100)),6);};/* Keep both health meters above the actors and outside the decision dock, as in A20 quest. */bar(12,52,176,snap.tovan_condition||0,"#75c89c",`Tovan · ${snap.tovan_condition??0}`);bar(222,52,176,snap.hilandera_condition||0,"#d96762",`Hilandera · ${snap.hilandera_condition??0}`);
-    const marker=timing?.threatFrame?.(state.result,state.step==="decision"&&!state.busy,state.session,state.threatClock||(state.threatClock={}),now,reducedMotion);
-    canvas.dataset.threatMarker=String(!!timing?.paintThreatMarker?.(ctx,images.fxThreatWarning,a.fxThreatWarning,marker));
+    // HUD and threat marker are already painted by the shared renderer above.
     state.timer=setTimeout(()=>{state.timer=null;draw(canvas,epoch);},80);
   }
   function dismissResult(){if(state.step!=="result")return false;state.step=state.snapshot?.finished?"finished":"decision";state.choice=null;state.resultAt=0;state.healOffset=0;state.healDuration=0;return true;}
