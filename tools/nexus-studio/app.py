@@ -651,7 +651,8 @@ class StudioApplication:
 
     def resource_path(self, asset: dict[str, Any]) -> Path | None:
         source = asset.get("source")
-        root = self.repo_root if source == "github" else self.drive_root if source == "drive" else self.package_dir if source == "package" else None
+        root = (self.repo_root if source == "github" else self.drive_root
+                if source in {"drive", "local"} else self.package_dir if source == "package" else None)
         rel = asset.get("storage_path") if source == "package" else asset.get("source_path")
         if root is None or not isinstance(rel, str) or not rel or "\\" in rel:
             return None

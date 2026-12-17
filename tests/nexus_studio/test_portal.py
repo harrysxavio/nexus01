@@ -174,6 +174,14 @@ class PortalHTTPIntegrationTests(unittest.TestCase):
             self.assertIn("sujeta a RB04/RB06",family["runtime_state"])
             self.assertEqual(len(family["gif"]["frame_urls"]),2)
 
+    def test_retained_local_mirror_asset_remains_openable_in_studio(self):
+        rel = "design/ux/RB_WATCH_DIALOGUE_MAELA_REFERENCE_APPROVED_v001.png"
+        target = self.data / "drive-mirror" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b"private-local-review-source")
+        resolved = self.app.resource_path({"source": "local", "source_path": rel})
+        self.assertEqual(resolved, target)
+
     def test_g01_depth_binding_exposes_only_all_seven_sha_verified_artifacts(self):
         mirror=self.data/"g01-depth-mirror";binding=json.loads((ROOT/"design/effects/g01-depth-binding-v003.json").read_text())
         catalog=[]
