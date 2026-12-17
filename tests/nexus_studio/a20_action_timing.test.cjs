@@ -223,33 +223,37 @@ function probeTerminalAction(source, intervention, raider, key, cue, terminal, r
     scene_id:raider==="evade"?"A20.S09C":"A20.S09B",stage:"ENDING",revision:9}:
     {...before,revision:9};
   const battle={pulse:5,scene_id:"A20.S08",guide_intervention:intervention,
-    raider_action:raider,body_cues:[cue],enemy_attack:false,damage_to_tovan:0,damage_to_hilandera:0};
+    raider_action:raider,body_cues:[cue],enemy_attack:cue==="HILANDERA_ATTACK",damage_to_tovan:0,damage_to_hilandera:0};
   const result={status:replay?"replay":"ok",trace:replay?["readback_ok"]:["commit_ok","readback_ok"],
     snapshot:next,event:{action:intervention,scene_before:before.scene_id,scene_after:next.scene_id,
       stage_after:next.stage,revision:9,persisted:true,storage_receipt_valid:true,campaign_write:false,
       // The production RM09 receipt stores cues beside battle_event. Keep an
       // empty nested list to catch renderers that only inspect the child object.
-      body_cues:cuePlacement==="top"?[cue]:[],battle_event:{...battle,body_cues:cuePlacement==="nested"?[cue]:[]},effect_cues:[]}};
+      body_cues:cuePlacement!=="nested"?[cue]:[],battle_event:{...battle,body_cues:cuePlacement!=="top"?[cue]:[]},effect_cues:[]}};
   state.snapshot=next;state.result=result;state.showResult=presentsTransientBattle(result);
   state.effectStartedAt=0;state.sceneTransition=null;state.motion=null;
   const saved=JSON.stringify(next);
   const times=sampleTimes||[0,meta.frame_durations_ms[0],meta.frame_durations_ms[0]+meta.frame_durations_ms[1],duration-1,duration];
   const samples=times.map(ms=>{now=ms;calls=[];draw(canvas);return {
     frame:calls.find(x=>x.key===key)?.args[0]??null,
-    enemyFrame:calls.find(x=>x.key==="hilanderaBattleSequenceV002")?.args[0]/224||0,
+    // A missing draw is not frame zero: this detects static fallbacks.
+    enemyFrame:(()=>{const draw=calls.find(x=>x.key==="hilanderaBattleSequenceV002");return draw?draw.args[0]/224:null;})(),
     background:calls[0]?.key};});
   state.showResult=false;now=duration+100;calls=[];draw(canvas);
   assert.equal(JSON.stringify(state.snapshot),saved,"Presentation mutated the persisted result");
-  return {samples,after:{background:calls[0]?.key,actionDrawn:calls.some(x=>x.key===key)}};
+  return {samples,enemyAfter:calls.some(x=>x.key==="hilanderaBattleSequenceV002"),after:{background:calls[0]?.key,actionDrawn:calls.some(x=>x.key===key)}};
 }
 
 test("full A20 quest renders Hilandera's confirmed attack cue from the persisted top-level RM09 receipt",()=>{
   const source=fs.readFileSync(path.join(root,"tools/nexus-studio/static/a20-quest.js"),"utf8");
-  for(const placement of ["top","nested"]){
+  for(const placement of ["top","nested","both"]){
     const result=probeTerminalAction(source,"OBSERVE","strike","tovanBattleAttack","HILANDERA_ATTACK",false,false,[0,300,760],placement);
     assert.deepEqual(result.samples.map(sample=>sample.enemyFrame),[0,2,0],
       `A20 must render the Hilandera sequence when RM09 persists cues ${placement===`top`?`beside battle_event`:`inside battle_event`}`);
     assert.ok(result.samples.every(sample=>sample.background==="cameraC"));
+    assert.equal(result.enemyAfter,false,"Decision phase must not replay the attack");
+    const replay=probeTerminalAction(source,"OBSERVE","strike","tovanBattleAttack","HILANDERA_ATTACK",false,true,[0,300,760],placement);
+    assert.ok(replay.samples.every(sample=>sample.enemyFrame===null),"Replayed receipts must not animate the attack");
   }
 });
 for(const [intervention,raider,key,cue,frames] of [
