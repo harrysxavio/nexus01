@@ -40,7 +40,9 @@
     if (actionMeta?.frame_durations_ms?.length) durations.push(actionMeta.frame_durations_ms.reduce((a,b)=>a+(Number(b)||0),0));
     if (cues.includes("HILANDERA_ATTACK")) {
       const enemy=manifest?.assets?.hilanderaBattleSequenceV002;
-      if(enemy?.frame_durations_ms?.length) durations.push(enemy.frame_durations_ms.reduce((a,b)=>a+(Number(b)||0),0));
+      // The legacy lunge renderer is a 900 ms sequence; do not truncate at a preceding impact effect.
+      if(enemy?.frame_durations_ms?.length&&enemy.available===true) durations.push(enemy.frame_durations_ms.reduce((a,b)=>a+(Number(b)||0),0));
+      else if(manifest?.assets?.hilanderaBattleLunge?.available===true) durations.push(900);
     }
     if (effects.includes("VFX_G01")) {
       const binding=manifest?.g01_depth?.binding?.timing?.effect_frame_delays_ms;

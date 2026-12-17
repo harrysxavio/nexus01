@@ -524,3 +524,18 @@
 .a20-device[data-native-combat="true"] [data-a20-page]{grid-column:1;grid-row:2}
 .a20-device[data-native-combat="true"] [data-a20-confirm]{position:absolute;right:0;bottom:0;width:calc((100% - 2.926829cqw)/2);height:calc((100% - 2.926829cqw)/2)}
 .a20-device[data-native-combat="true"] .a20-error{position:absolute;bottom:100%;left:0;right:0;background:#251c1a;color:#fff4df;padding:6px;z-index:8}
+
+/* A20 player controls: the device owns navigation, not the Studio toolbar. */
+.a20-topline{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.65fr);gap:6px;align-items:center;min-height:44px}
+.a20-topline strong{max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a20-game-menu{width:44px;height:44px;border:1px solid #a99159;border-radius:10px;background:#111b18e8;color:#f5e4b4;font:700 23px/1 system-ui;cursor:pointer;box-shadow:0 2px 8px #0008}
+.a20-game-menu:disabled{opacity:.5;cursor:default}
+.a20-game-menu:focus-visible,.a20-read-next:focus-visible{outline:2px solid #ffe7a1;outline-offset:2px}
+.a20-read-next{display:flex;justify-content:space-between;align-items:center;flex:none;margin-top:auto;min-height:44px;padding:6px 12px;border:1px solid #beaa72;border-radius:9px;background:#715628;color:#fff3d6;font:700 clamp(14px,4cqw,18px)/1.15 system-ui;cursor:pointer}
+.a20-read-next span{font-size:25px;line-height:1}
+.a20-game-menu-actions{display:grid;gap:8px;margin-top:12px}
+.a20-game-menu-actions button{min-height:44px;font-size:14px}
+.a20-device[data-transition-active=true] .a20-game-menu{visibility:hidden}
+@media(max-width:380px){.a20-topline{grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr);gap:4px}}
+.a20-device[data-mode=read] .a20-story-panel:has(.a20-read-next)>p,.a20-device[data-mode=dialogue] .a20-story-panel:has(.a20-read-next)>p{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.a20-device[data-mode=read] .a20-story-panel:has(.a20-read-next)>small,.a20-device[data-mode=dialogue] .a20-story-panel:has(.a20-read-next)>small{flex:none}
