@@ -243,7 +243,7 @@ def build_projection(app: Any) -> dict[str, Any]:
     sync = app.sync_status()
     sync = {key: sync.get(key) for key in ("state", "started_at", "finished_at", "message",
              "drive_files", "drive_detected", "drive_verified", "drive_copied", "drive_divergent", "catalog_records",
-             "github_commit", "stage", "failure_class", "return_code") if key in sync}
+             "github_commit", "stage", "failure_class", "return_code", "progress_updated_at", "drive_processed") if key in sync}
     delivery_data = []
     for row in delivery_updates(app):
         primary = row.get("primary") or {}

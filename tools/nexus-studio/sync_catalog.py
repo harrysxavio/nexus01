@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
@@ -61,8 +62,27 @@ def run(args: argparse.Namespace) -> dict:
               "drive_divergent": 0, "drive_local_unlisted": 0,
               "github_commit": None, "catalog_records": None,
               "message": "Actualización incremental en ejecución."}
-    state_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-    os.chmod(state_path, 0o600)
+    last_publish = 0.0
+
+    def publish_progress(*, force: bool = False) -> None:
+        """Publish a coherent, atomic snapshot; throttle per-file updates."""
+        nonlocal last_publish
+        clock = time.monotonic()
+        if not force and clock - last_publish < 2:
+            return
+        result["progress_updated_at"] = now()
+        result["drive_processed"] = result["drive_verified"] + result["drive_divergent"]
+        temp = state_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        os.chmod(temp, 0o600)
+        temp.replace(state_path)
+        last_publish = clock
+
+    def stage(name: str) -> None:
+        result["stage"] = name
+        publish_progress(force=True)
+
+    publish_progress(force=True)
     try:
         drive_root = args.drive_mirror.resolve()
         drive_root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -71,17 +91,17 @@ def run(args: argparse.Namespace) -> dict:
                                 capture_output=True, text=True, timeout=15, check=True)
         if status.stdout.strip():
             raise RuntimeError("The canonical Git source snapshot has local changes; update stopped safely")
-        result["stage"] = "git_fetch"
+        stage("git_fetch")
         subprocess.run(["git", "-C", str(source_repo), "fetch", "--quiet", "origin", "main"],
                        capture_output=True, text=True, timeout=120, check=True,
                        env=bounded_env)
-        result["stage"] = "git_checkout"
+        stage("git_checkout")
         subprocess.run(["git", "-C", str(source_repo), "checkout", "--quiet", "--detach", "FETCH_HEAD"],
                        capture_output=True, text=True, timeout=60, check=True)
         result["github_commit"] = subprocess.check_output(
             ["git", "-C", str(source_repo), "rev-parse", "HEAD"], text=True, timeout=10).strip()
 
-        result["stage"] = "drive_inventory"
+        stage("drive_inventory")
         remote = subprocess.run(["rclone", "lsjson", args.drive_remote, "--recursive", "--hash", "--files-only",
                                  "--checkers", "1", "--transfers", "1"], capture_output=True,
                                 text=True, timeout=300, env=bounded_env, check=True)
@@ -94,7 +114,7 @@ def run(args: argparse.Namespace) -> dict:
             by_path[rel] = entry
         result["drive_detected"] = len(by_path)
         result["drive_divergent_paths"] = []
-        result["stage"] = "drive_reconciliation"
+        stage("drive_reconciliation")
         for rel, entry in by_path.items():
             target = (drive_root / rel).resolve()
             if not target.is_relative_to(drive_root):
@@ -107,6 +127,7 @@ def run(args: argparse.Namespace) -> dict:
                 else:
                     result["drive_divergent"] += 1
                     result["drive_divergent_paths"].append(rel)
+                publish_progress()
                 continue
             target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             if target.exists():
@@ -131,11 +152,12 @@ def run(args: argparse.Namespace) -> dict:
             os.chmod(target, 0o600)
             result["drive_copied"] += 1
             result["drive_verified"] += 1
+            publish_progress()
 
         local_paths = {p.relative_to(drive_root).as_posix()
                        for p in drive_root.rglob("*") if p.is_file() and not p.is_symlink()}
         result["drive_local_unlisted"] = len(local_paths - set(by_path))
-        result["stage"] = "catalog_build"
+        stage("catalog_build")
         summary = build(argparse.Namespace(repo=source_repo, drive_mirror=drive_root,
                                            output=args.catalog, thumbnails=args.thumbnails,
                                            package_catalog=args.package_catalog,
@@ -143,7 +165,7 @@ def run(args: argparse.Namespace) -> dict:
                                            generate_thumbnails=True,
                                            remote_paths=set(by_path)))
         # Only a complete sync can supply remote verification for this catalogue.
-        result["stage"] = "receipt_publish"
+        stage("receipt_publish")
         receipt_dir = state_dir / "state"
         receipt_dir.mkdir(mode=0o700, exist_ok=True)
         inventory = {"generated_at": summary["generated_at"], "github_commit": summary["github_commit"],
@@ -159,6 +181,13 @@ def run(args: argparse.Namespace) -> dict:
         result.update(state="failed", finished_at=now(),
                       message=f"Falló la etapa {result['stage']} (código {exc.returncode}).",
                       failure_class="source_command_failed", return_code=exc.returncode)
+        # Do not publish stderr, tokens, or remote identifiers. Only classify
+        # known OAuth failures so the owner knows when consent is required.
+        stderr = exc.stderr if isinstance(exc.stderr, str) else ""
+        if result["stage"] in {"drive_inventory", "drive_reconciliation"} and (
+                "invalid_grant" in stderr.lower() or "token has been expired or revoked" in stderr.lower()):
+            result["failure_class"] = "drive_oauth_reauthorization_required"
+            result["message"] = "Google Drive requiere renovar su autorización OAuth de solo lectura."
     except subprocess.TimeoutExpired:
         result.update(state="failed", finished_at=now(),
                       message=f"Tiempo máximo excedido en {result['stage']}.",
@@ -168,12 +197,11 @@ def run(args: argparse.Namespace) -> dict:
                       message=f"Error en {result['stage']}: {type(exc).__name__}.",
                       failure_class=type(exc).__name__)
     finally:
-        temp = state_path.with_suffix(".tmp")
-        temp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-        os.chmod(temp, 0o600)
-        temp.replace(state_path)
-        worker.close()
-        lock.close()
+        try:
+            publish_progress(force=True)
+        finally:
+            worker.close()
+            lock.close()
     return result
 
 
