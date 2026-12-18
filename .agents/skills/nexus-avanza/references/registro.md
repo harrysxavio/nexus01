@@ -36,3 +36,6 @@ Quinta skill local [rune-boy-studio-playtest](../../rune-boy-studio-playtest/SKI
 ### Incremento 2026-12-17
 
 Sexta skill de proyecto: [rune-boy-pixelfx](../../rune-boy-pixelfx/SKILL.md), adaptador propio para PixelFX MIT fijado a `5294518ce7c72e48b6100a744596e0acf57f2826`. Autoría offline, no motor ni dependencia runtime. Instalación y prueba en servidor pendientes de RB11; no se ha ejecutado código upstream. Usar únicamente para correcciones #346, conservar Visual Lock y decisiones exactas.
+
+
+Séptima skill de proyecto propuesta: [rune-boy-pixelcore](../../rune-boy-pixelcore/SKILL.md), adaptador acotado al Pixelcore 0.2.0 MIT fijado a `d6ed15e496217985402e6ef0f6c37bb6d35d7b42`. Autoría offline para pilotear una sola escena A20 y exportar arte horneado al renderer Canvas existente. No cambia runtime, RM09 ni controles; Node/Chromium/WebGL2 y QA privado quedan a cargo de RB11. La estructura del adaptador no acredita instalación ni ejecución del upstream.
