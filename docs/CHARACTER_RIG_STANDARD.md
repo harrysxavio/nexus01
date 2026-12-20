@@ -73,7 +73,7 @@ Antes de interpolar, adjuntar una lámina de las ocho poses a escala fija que ma
 
 ## Caminata bípeda lateral 4×4 — contrato de 16 cuadros
 
-**Alcance:** esta secuencia se usa únicamente cuando se solicita una caminata bípeda lateral en una hoja 4×4. No es la guía de marcha cuadrúpeda, no es una carrera y no reemplaza clips existentes, manifiestos vigentes ni aprobaciones (incluido el walk v014). El nombre **4×4** significa aquí **4 columnas × 4 filas que contienen 16 cuadros consecutivos**, no cuatro direcciones con cuatro cuadros cada una.
+**Alcance:** esta secuencia se usa únicamente cuando se solicita una caminata bípeda lateral en una hoja 4×4. No es la guía de marcha cuadrúpeda, no es una carrera y no reemplaza clips existentes, manifiestos vigentes ni aprobaciones (incluidos los walks v014/v015 y cualquier revisión aprobada). El nombre **4×4** significa aquí **4 columnas × 4 filas que contienen 16 cuadros consecutivos**, no cuatro direcciones con cuatro cuadros cada una.
 
 ### Cámara, postura inicial y lectura
 
