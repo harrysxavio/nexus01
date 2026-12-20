@@ -39,3 +39,7 @@ Read [RIG_LAB_HANDOFF.md](../../../design/characters/RIG_LAB_HANDOFF.md) first. 
 For Tovan's run, apply the pose sequence and body-part rules in docs/CHARACTER_RIG_STANDARD.md before interpolation. A text specification does not count as a finished pose sheet or a passed review.
 
 Para cambios de producción visual o jugable, aplicar el [caso ejecutable por disciplina](../rune-boy-studio-playtest/SKILL.md) y registrar resultado y revisión pendiente.
+
+
+## Caminata bípeda lateral 4×4 solicitada
+Si el encargo pide expresamente una hoja de caminata bípeda lateral 4×4, aplicar el contrato por cuadro de [CHARACTER_RIG_STANDARD.md](../../../docs/CHARACTER_RIG_STANDARD.md#caminata-bipeda-lateral-44--contrato-de-16-cuadros). «4×4» significa 16 cuadros secuenciales en una única vista lateral, no cuatro direcciones. Conservar izquierda/derecha anatómicas y braceo contralateral. No usar la secuencia cuadrúpeda ni una tabla de carrera como sustituto; tampoco sobrescribir clips aprobados existentes. Entregar la cuadrícula numerada temporal para mapear los cuadros, hoja limpia, GIF reproducible y revisión cuadro a cuadro y en bucle. Si no se pudo renderizar y mirar el GIF, marcar la continuidad temporal NOT_VERIFIED. La especificación guía la creación; no sustituye el maestro aprobado ni concede aprobación de arte.
