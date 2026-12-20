@@ -32,3 +32,7 @@ Razas anteriores de los SVG y demo v0.3 son históricas. Arte vigente en revisi�
 
 ## Adenda visual v0.13
 Dirección aprobada y referencia obligatoria: ART_BIBLE_V013.md. Primer piloto de 6 idle / 8 walk, retrato y composición 410×502, pendientes QA; no confundir ancla indexada del repo con paquete completo.
+
+
+## Aclaración de caminata lateral 4×4
+Para una solicitud de caminata bípeda en hoja 4×4, consultar el [contrato de 16 cuadros](CHARACTER_RIG_STANDARD.md#caminata-bipeda-lateral-44--contrato-de-16-cuadros). En ese contexto, 4×4 significa dieciséis cuadros consecutivos en una sola vista lateral; no cuatro direcciones. Esta guía no reemplaza el conteo, timing ni la aprobación de los clips registrados en manifiestos existentes, ni se aplica a cuadrúpedos.
